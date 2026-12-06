@@ -12,6 +12,10 @@
     {
       "file": "words-l2.json",
       "kind": "word"
+    },
+    {
+      "file": "words-l3.json",
+      "kind": "word"
     }
   ]
 }

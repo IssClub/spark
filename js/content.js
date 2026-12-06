@@ -61,10 +61,10 @@ export async function loadContent() {
 
 /**
  * מסיחים לשאלות רב-ברירה: פריטים מאותו סוג, שאינם הפריט עצמו.
- * הצבה אחת מאותו נושא ויתר מנושאים אחרים, כדי שהשאלה לא תהיה קלה מדי או קשה מדי.
+ * preferSame מסיחים מאותו נושא ויתר מנושאים אחרים, כדי שהשאלה לא תהיה קלה מדי או קשה מדי.
  * extraFilter(candidate) מאפשר למשחק להוסיף תנאי (למשל: אות פותחת שונה).
  */
-export function pickDistractors(item, pool, n, { rng = Math.random, extraFilter } = {}) {
+export function pickDistractors(item, pool, n, { rng = Math.random, extraFilter, preferSame = 1 } = {}) {
   const shuffle = (a) => a.map((v) => [rng(), v]).sort((x, y) => x[0] - y[0]).map((p) => p[1]);
   let ok = pool.filter((c) => c.key !== item.key && c.kind === item.kind && (!extraFilter || extraFilter(c)));
   // אותו חלק דיבר (פועל מול פועל): אחרת התשובה "מסתדרת" לבד. רק אם יש מספיק מסיחים כאלה.
@@ -72,9 +72,9 @@ export function pickDistractors(item, pool, n, { rng = Math.random, extraFilter 
   if (samePos.length >= n) ok = samePos;
   const same = shuffle(ok.filter((c) => item.topic && c.topic === item.topic));
   const other = shuffle(ok.filter((c) => !item.topic || c.topic !== item.topic));
-  const out = [];
-  if (same.length) out.push(same[0]);
+  // preferSame מסיחים מאותו נושא קודם (חודש מול חודשים), ואז השאר מנושאים אחרים
+  const out = same.slice(0, preferSame);
   for (const c of other) { if (out.length >= n) break; out.push(c); }
-  for (const c of same.slice(1)) { if (out.length >= n) break; out.push(c); }
+  for (const c of same.slice(preferSame)) { if (out.length >= n) break; out.push(c); }
   return out.slice(0, n);
 }

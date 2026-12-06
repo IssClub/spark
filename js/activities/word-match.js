@@ -16,7 +16,7 @@ export function modeFor(item, ctx) {
 async function ask({ stage, item, ctx, verdict, t0 }) {
   const mode = modeFor(item, ctx);
   const pool = mode === 'pic' ? (ctx.pics || ctx.words) : ctx.words;
-  const opts = shuffle([item, ...pickDistractors(item, pool, 3, { rng: ctx.rng })], ctx.rng);
+  const opts = shuffle([item, ...pickDistractors(item, pool, 3, { rng: ctx.rng, preferSame: mode === 'pic' ? 1 : 2 })], ctx.rng);
   const label = (o) => (mode === 'en2he' ? o.he : o.en);
   const buttons = opts.map((o) => el('button', {
     class: 'opt' + (mode === 'en2he' ? ' he' : ' ltr') + (label(o).length > 12 ? ' long' : ''), type: 'button',

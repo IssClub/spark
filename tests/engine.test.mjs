@@ -201,22 +201,35 @@ test('placement: התקדמות עולה מ-0 ל-1', () => {
 });
 
 // ---------- תוכן ורמות ----------
-const l2 = JSON.parse(fs.readFileSync('content/words-l2.json', 'utf8')).map((w) => ({
+const readWords = (f) => JSON.parse(fs.readFileSync(`content/${f}`, 'utf8'));
+const asItems = (arr) => arr.map((w) => ({
   key: `word:${w.id}`, kind: 'word', skill: 'vocabulary', level: w.level, topic: w.topic, pos: w.pos, en: w.en }));
+const l2 = asItems(readWords('words-l2.json'));
+const l3 = asItems(readWords('words-l3.json'));
 
-test('תוכן: מזהים ייחודיים בכל החבילות, ומילים ברמה 2 הן בלי תמונה', () => {
-  const all = [...JSON.parse(fs.readFileSync('content/words-l1.json', 'utf8')), ...JSON.parse(fs.readFileSync('content/words-l2.json', 'utf8'))];
-  assert.equal(new Set(all.map((w) => w.id)).size, all.length);
-  for (const w of all) assert.ok(w.en && w.he && w.ex && w.exHe, w.id);
-  for (const w of JSON.parse(fs.readFileSync('content/words-l2.json', 'utf8'))) assert.ok(!w.img && w.pos, w.id);
+test('תוכן: מזהים ייחודיים, שדות מלאים, חלק דיבר תקין, ותמונה אחת לכל מילה', () => {
+  const POS = new Set(['noun', 'verb', 'adjective', 'adverb', 'preposition', 'pronoun', 'number', 'conjunction', 'question']);
+  const all = [...readWords('words-l1.json'), ...readWords('words-l2.json'), ...readWords('words-l3.json')];
+  assert.equal(new Set(all.map((w) => w.id)).size, all.length, 'מזהים כפולים');
+  for (const w of all) {
+    assert.ok(w.en && w.he && w.ex && w.exHe && w.topic, w.id);
+    if (w.pos) assert.ok(POS.has(w.pos), `${w.id}: ${w.pos}`);
+    if (w.img) assert.ok(fs.existsSync(`content/img/${w.img}`), `${w.id}: חסר קובץ תמונה`);
+  }
+  const imgs = all.filter((w) => w.img).map((w) => fs.readFileSync(`content/img/${w.img}`, 'utf8'));
+  assert.equal(new Set(imgs).size, imgs.length, 'שתי מילים עם אותה תמונה בדיוק');
+  assert.ok(readWords('words-l2.json').every((w) => w.level === 2) && readWords('words-l3.json').every((w) => w.level === 3));
+  assert.ok(all.length >= 800);
 });
 
 test('buildPlan: לומד ברמה 3 מקבל קודם מילים חדשות מהרמה הכי קרובה לו', () => {
-  const all = [...letters, ...words, ...l2];
+  const all = [...letters, ...words, ...l2, ...l3];
   const plan = buildPlan({ skills: { phonics: 2, vocabulary: 3 }, progress: new Map(), items: all, activities: ACTIVITIES, rng: seeded(8) });
   const fresh = plan.steps.find((s) => s.type === 'learn').items.filter((i) => i.kind === 'word');
   assert.equal(fresh.length, 4);
-  assert.ok(fresh.every((w) => w.level === 2), 'יש 56 מילים ברמה 2, אז אין סיבה לרדת לרמה 1');
+  assert.ok(fresh.every((w) => w.level === 3), JSON.stringify(fresh.map((w) => [w.en, w.level])));
+  const l2kid = buildPlan({ skills: { phonics: 2, vocabulary: 2.4 }, progress: new Map(), items: all, activities: ACTIVITIES, rng: seeded(8) });
+  assert.ok(l2kid.steps.find((s) => s.type === 'learn').items.filter((i) => i.kind === 'word').every((w) => w.level === 2));
   const beginner = buildPlan({ skills: { phonics: 1, vocabulary: 1.2 }, progress: new Map(), items: all, activities: ACTIVITIES, rng: seeded(8) });
   assert.ok(beginner.steps.find((s) => s.type === 'learn').items.filter((i) => i.kind === 'word').every((w) => w.level === 1));
 });

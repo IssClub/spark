@@ -8,7 +8,7 @@ export const play = ({ host, ctx, items }) => runQuiz({ host, ctx, items, ask })
 async function ask({ stage, item, ctx, verdict, t0 }) {
   const pics = !!item.img;
   const pool = pics ? (ctx.pics || ctx.words) : ctx.words;
-  const opts = shuffle([item, ...pickDistractors(item, pool, 3, { rng: ctx.rng })], ctx.rng);
+  const opts = shuffle([item, ...pickDistractors(item, pool, 3, { rng: ctx.rng, preferSame: pics ? 1 : 2 })], ctx.rng);
   const say = () => ctx.speak(item.en);
   const buttons = opts.map((o) => pics
     ? el('button', { class: 'pic-opt', type: 'button', 'aria-label': 'תמונה' }, el('img', { src: o.img, alt: '' }), el('span', { class: 'cap', style: { minHeight: '22px' } }, ' '))
