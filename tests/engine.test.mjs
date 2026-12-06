@@ -1,0 +1,201 @@
+// בדיקות למנוע ההתאמה. הרצה (צריך Node 20+ ו-ts-fsrs מותקנת במקום כלשהו):
+//   TSFSRS_DIR=/path/to/dir-with-node_modules node --test tests/engine.test.mjs
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import fs from 'node:fs';
+import {
+  adjustLevel, createSrs, buildPlan, nextStreak, xpFor, pickActivity, localDate, ratingMessage,
+} from '../js/engine.js';
+import { ACTIVITIES } from '../js/activities/catalog.js';
+
+const require = createRequire((process.env.TSFSRS_DIR || process.cwd()) + '/');
+const lib = require('ts-fsrs');
+const srs = createSrs(lib);
+
+// תוכן אמיתי, באותה צורה ש-content.js מפענח
+const words = JSON.parse(fs.readFileSync('content/words-l1.json', 'utf8')).map((w) => ({
+  key: `word:${w.id}`, kind: 'word', skill: 'vocabulary', level: w.level, topic: w.topic, en: w.en }));
+const letters = JSON.parse(fs.readFileSync('content/letters.json', 'utf8')).map((l, i) => ({
+  key: `letter:${l.id}`, kind: 'letter', skill: 'phonics', level: 1, order: i, upper: l.upper }));
+const items = [...letters, ...words];
+
+// מחולל אקראי קבוע, כדי שהבדיקות יהיו יציבות
+const seeded = (seed = 1) => () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+
+test('adjustLevel: מעל 85% עולים, בין 60 ל-85 נשארים, מתחת ל-60 יורדים', () => {
+  assert.equal(adjustLevel(2, { correct: 9, total: 10, selfRating: 'ok' }).outcome, 'up');
+  assert.equal(adjustLevel(2, { correct: 7, total: 10, selfRating: 'ok' }).outcome, 'stay');
+  assert.equal(adjustLevel(2, { correct: 5, total: 10, selfRating: 'ok' }).outcome, 'down');
+  assert.equal(adjustLevel(2, { correct: 9, total: 10, selfRating: 'ok' }).level, 2.15);
+  assert.equal(adjustLevel(2, { correct: 5, total: 10, selfRating: 'ok' }).level, 1.9);
+});
+
+test('adjustLevel: "קשה" מוריד גם בביצועים טובים; "קל" עם ביצועים נמוכים: הביצועים קובעים', () => {
+  assert.equal(adjustLevel(2, { correct: 10, total: 10, selfRating: 'hard' }).outcome, 'down');
+  const r = adjustLevel(2, { correct: 4, total: 10, selfRating: 'easy' });
+  assert.equal(r.outcome, 'down');
+  assert.equal(r.conflict, true);
+});
+
+test('adjustLevel: מעט תשובות לא משנות רמה, וגבולות 1 ו-5.99', () => {
+  assert.equal(adjustLevel(2, { correct: 2, total: 2, selfRating: 'easy' }).delta, 0);
+  assert.equal(adjustLevel(1, { correct: 0, total: 10, selfRating: 'hard' }).level, 1);
+  assert.equal(adjustLevel(5.95, { correct: 10, total: 10, selfRating: 'easy' }).level, 5.99);
+});
+
+test('ratingFor: טעות=Again, איטי/קשה=Hard, רגיל=Good, מהיר וקל=Easy', () => {
+  const R = lib.Rating;
+  assert.equal(srs.ratingFor({ correct: false, ms: 1000, selfRating: 'easy' }), R.Again);
+  assert.equal(srs.ratingFor({ correct: true, ms: 9000, selfRating: 'ok' }), R.Hard);
+  assert.equal(srs.ratingFor({ correct: true, ms: 2000, selfRating: 'hard' }), R.Hard);
+  assert.equal(srs.ratingFor({ correct: true, ms: 4000, selfRating: 'ok' }), R.Good);
+  assert.equal(srs.ratingFor({ correct: true, ms: 2000, selfRating: 'easy' }), R.Easy);
+});
+
+test('review: פריט חדש מקבל שדות תקינים לשמירה, וטעות מחזירה אותו מוקדם יותר', () => {
+  const t0 = new Date('2026-12-06T10:00:00Z');
+  const a = srs.review(null, lib.Rating.Good, t0);
+  assert.equal(a.reps, 1);
+  assert.ok(new Date(a.due) > t0);
+  assert.equal(typeof a.stability, 'number');
+  const later = new Date(a.due);
+  const good = srs.review(a, lib.Rating.Good, later);
+  const again = srs.review(a, lib.Rating.Again, later);
+  assert.ok(new Date(again.due) < new Date(good.due));
+});
+
+test('nextStreak: יום ברצף, יום שהוחמץ עם הקפאה, ואיפוס בלי הקפאה', () => {
+  const base = { current_streak: 5, best_streak: 5, streak_freezes: 1 };
+  assert.equal(nextStreak({ ...base, last_active_date: '2026-12-05' }, '2026-12-06').current_streak, 6);
+  assert.equal(nextStreak({ ...base, last_active_date: '2026-12-06' }, '2026-12-06').current_streak, 5);
+  const frozen = nextStreak({ ...base, last_active_date: '2026-12-04' }, '2026-12-06');
+  assert.equal(frozen.current_streak, 6);
+  assert.equal(frozen.streak_freezes, 0);
+  assert.equal(nextStreak({ ...base, last_active_date: '2026-12-01' }, '2026-12-06').current_streak, 1);
+  assert.equal(nextStreak({ current_streak: 0, best_streak: 0, streak_freezes: 1, last_active_date: null }, '2026-12-06').current_streak, 1);
+});
+
+test('nextStreak: הקפאה חדשה כל 7 ימים, עד 3', () => {
+  const r = nextStreak({ current_streak: 6, best_streak: 6, streak_freezes: 1, last_active_date: '2026-12-05' }, '2026-12-06');
+  assert.equal(r.current_streak, 7);
+  assert.equal(r.streak_freezes, 2);
+  const cap = nextStreak({ current_streak: 6, best_streak: 6, streak_freezes: 3, last_active_date: '2026-12-05' }, '2026-12-06');
+  assert.equal(cap.streak_freezes, 3);
+});
+
+test('xpFor ו-localDate', () => {
+  assert.equal(xpFor(10), 70);
+  assert.match(localDate(new Date(2026, 11, 6)), /^2026-12-06$/);
+});
+
+test('buildPlan: יום ראשון: לומדים אותיות ומילים, בלי חזרה', () => {
+  const plan = buildPlan({ skills: { phonics: 1, vocabulary: 1 }, progress: new Map(), items, activities: ACTIVITIES, rng: seeded(3) });
+  assert.equal(plan.empty, false);
+  assert.equal(plan.counts.review, 0);
+  const learn = plan.steps.find((s) => s.type === 'learn');
+  assert.equal(learn.items.filter((i) => i.kind === 'letter').length, 2);
+  assert.equal(learn.items.filter((i) => i.kind === 'word').length, 4);
+  assert.deepEqual(learn.items.filter((i) => i.kind === 'letter').map((i) => i.upper), ['A', 'B']);
+  const topics = new Set(learn.items.filter((i) => i.kind === 'word').map((i) => i.topic));
+  assert.equal(topics.size, 4, 'מילים חדשות מנושאים שונים');
+  assert.ok(plan.steps.some((s) => s.type === 'play' && s.role === 'new'));
+  assert.ok(plan.steps.every((s) => s.type === 'learn' || s.items.every((i) => i.kind === s.kind)));
+});
+
+test('buildPlan: פריטים שהגיע זמנם נכנסים לחזרה, ופריטים שעוד לא הגיע זמנם לא', () => {
+  const now = new Date('2026-12-10T10:00:00Z');
+  const progress = new Map();
+  const due = words.slice(0, 3), notDue = words.slice(3, 5);
+  for (const w of due) progress.set(w.key, { reps: 2, due: '2026-12-09T10:00:00Z' });
+  for (const w of notDue) progress.set(w.key, { reps: 2, due: '2026-12-20T10:00:00Z' });
+  const plan = buildPlan({ skills: { phonics: 2, vocabulary: 1.5 }, progress, items, activities: ACTIVITIES, now, rng: seeded(5) });
+  const rev = plan.steps.find((s) => s.role === 'review');
+  assert.deepEqual(rev.items.map((i) => i.key).sort(), due.map((w) => w.key).sort());
+  const learnKeys = plan.steps.find((s) => s.type === 'learn').items.map((i) => i.key);
+  for (const w of [...due, ...notDue]) assert.ok(!learnKeys.includes(w.key), 'לא מלמדים מחדש מילים מוכרות');
+  assert.equal(learnKeys.filter((k) => k.startsWith('letter:')).length, 0, 'phonics 2+ לא מקבל אותיות חדשות');
+});
+
+test('buildPlan: כשהכול מוכר ואין חזרה, נשאר אתגר; בלי תוכן הסשן ריק', () => {
+  const progress = new Map(items.map((i) => [i.key, { reps: 3, due: '2030-01-01T00:00:00Z' }]));
+  const plan = buildPlan({ skills: { phonics: 1, vocabulary: 1 }, progress, items, activities: ACTIVITIES, now: new Date('2026-12-06T10:00:00Z'), rng: seeded(2) });
+  assert.equal(plan.empty, false);
+  assert.ok(plan.steps.every((s) => s.role === 'challenge'));
+  const none = buildPlan({ skills: {}, progress, items: [], activities: ACTIVITIES });
+  assert.equal(none.empty, true);
+});
+
+test('pickActivity: מכבד סוג תוכן ורמה, ונמנע מחזרה', () => {
+  const rng = seeded(7);
+  assert.equal(pickActivity(ACTIVITIES, { kind: 'letter', level: 1, rng }).id, 'letter-sound');
+  assert.equal(pickActivity(ACTIVITIES, { kind: 'letter', level: 3, rng }), null);
+  const first = pickActivity(ACTIVITIES, { kind: 'word', level: 2, rng });
+  const second = pickActivity(ACTIVITIES, { kind: 'word', level: 2, exclude: new Set([first.id]), rng });
+  assert.notEqual(first.id, second.id);
+  for (let i = 0; i < 30; i++) assert.notEqual(pickActivity(ACTIVITIES, { kind: 'word', level: 1, rng }).id, 'spell-it');
+});
+
+test('ratingMessage: ההסבר תלוי בדירוג וגם בביצועים בפועל', () => {
+  const conflict = ratingMessage('easy', adjustLevel(2, { correct: 4, total: 10, selfRating: 'easy' }));
+  assert.match(conflict, /טעויות/);
+  assert.match(ratingMessage('easy', adjustLevel(2, { correct: 10, total: 10, selfRating: 'easy' })), /נעלה/);
+  assert.match(ratingMessage('hard', adjustLevel(2, { correct: 9, total: 10, selfRating: 'hard' })), /נוריד/);
+  assert.match(ratingMessage('ok', adjustLevel(2, { correct: 7, total: 10, selfRating: 'ok' })), /הרמה הנכונה/);
+  assert.match(ratingMessage('ok', adjustLevel(2, { correct: 4, total: 10, selfRating: 'ok' })), /נחזק/);
+});
+
+// ---------- מבחן מיקום ----------
+import { createPlacement, startLevelForAge } from '../js/engine.js';
+const bank = JSON.parse(fs.readFileSync('content/placement.json', 'utf8'));
+
+function runPlacement(startLevel, answerFn, seed = 1) {
+  const t = createPlacement({ bank, startLevel, rng: seeded(seed) });
+  const asked = [];
+  for (let q; (q = t.next()); ) { asked.push(q); t.record(q, answerFn(q)); }
+  return { asked, result: t.result() };
+}
+
+test('בנק המבחן: 60 שאלות, 2 בכל רמה בכל מיומנות, תשובה תקינה', () => {
+  assert.equal(bank.length, 60);
+  for (const q of bank) {
+    assert.ok(q.answer >= 0 && q.answer < q.options.length, q.id);
+    assert.ok(q.ask && q.level >= 1 && q.level <= 5, q.id);
+  }
+  assert.equal(new Set(bank.map((q) => q.id)).size, 60);
+  const cells = new Set(bank.map((q) => `${q.skill}${q.level}`));
+  assert.equal(cells.size, 30);
+});
+
+test('startLevelForAge', () => {
+  assert.deepEqual([8, 9, 10, 11, 12, 15].map(startLevelForAge), [1, 1, 2, 2, 3, 3]);
+});
+
+test('placement: מי שיודע הכול מגיע גבוה, ומי שלא יודע כלום יורד לרמה 1', () => {
+  const top = runPlacement(3, () => true).result;
+  const bottom = runPlacement(3, () => false).result;
+  for (const s of Object.keys(top)) { assert.ok(top[s] >= 5, `${s} ${top[s]}`); assert.equal(bottom[s], 1); }
+});
+
+test('placement: כל מיומנות מקבלת 3 עד 4 שאלות, בלי חזרות, ומתחלפות בין מיומנויות', () => {
+  const { asked } = runPlacement(2, (q) => q.level <= 3);
+  const per = {};
+  for (const q of asked) per[q.skill] = (per[q.skill] || 0) + 1;
+  for (const n of Object.values(per)) assert.ok(n >= 3 && n <= 4, JSON.stringify(per));
+  assert.equal(new Set(asked.map((q) => q.id)).size, asked.length);
+  assert.ok(asked.length >= 18 && asked.length <= 24);
+  assert.notEqual(asked[0].skill, asked[1].skill);
+});
+
+test('placement: לומד ברמה 3 מקבל הערכה קרובה לרמה האמיתית שלו', () => {
+  const { result } = runPlacement(2, (q) => q.level <= 3, 9);
+  for (const [s, v] of Object.entries(result)) assert.ok(v >= 2.5 && v <= 4.5, `${s}: ${v}`);
+});
+
+test('placement: התקדמות עולה מ-0 ל-1', () => {
+  const t = createPlacement({ bank, startLevel: 2, rng: seeded(4) });
+  assert.equal(t.progress(), 0);
+  let last = 0;
+  for (let q; (q = t.next()); ) { t.record(q, true); assert.ok(t.progress() >= 0); last = t.progress(); }
+  assert.equal(last, 1);
+});

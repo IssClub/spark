@@ -1,0 +1,210 @@
+[
+ {
+  "id": "a",
+  "upper": "A",
+  "lower": "a",
+  "hintHe": "אֶ",
+  "word": "apple",
+  "say": "A. aeh. aeh. apple."
+ },
+ {
+  "id": "b",
+  "upper": "B",
+  "lower": "b",
+  "hintHe": "ב",
+  "word": "ball",
+  "say": "B. buh. buh. ball."
+ },
+ {
+  "id": "c",
+  "upper": "C",
+  "lower": "c",
+  "hintHe": "ק",
+  "word": "cat",
+  "say": "C. kuh. kuh. cat."
+ },
+ {
+  "id": "d",
+  "upper": "D",
+  "lower": "d",
+  "hintHe": "ד",
+  "word": "dog",
+  "say": "D. duh. duh. dog."
+ },
+ {
+  "id": "e",
+  "upper": "E",
+  "lower": "e",
+  "hintHe": "אֶ",
+  "word": "egg",
+  "say": "E. eh. eh. egg."
+ },
+ {
+  "id": "f",
+  "upper": "F",
+  "lower": "f",
+  "hintHe": "פ",
+  "word": "fish",
+  "say": "F. fff. fff. fish."
+ },
+ {
+  "id": "g",
+  "upper": "G",
+  "lower": "g",
+  "hintHe": "ג",
+  "word": "grapes",
+  "say": "G. guh. guh. grapes."
+ },
+ {
+  "id": "h",
+  "upper": "H",
+  "lower": "h",
+  "hintHe": "ה",
+  "word": "house",
+  "say": "H. huh. huh. house."
+ },
+ {
+  "id": "i",
+  "upper": "I",
+  "lower": "i",
+  "hintHe": "אִ",
+  "word": "insect",
+  "say": "I. ih. ih. insect."
+ },
+ {
+  "id": "j",
+  "upper": "J",
+  "lower": "j",
+  "hintHe": "ג'",
+  "word": "juice",
+  "say": "J. juh. juh. juice."
+ },
+ {
+  "id": "k",
+  "upper": "K",
+  "lower": "k",
+  "hintHe": "ק",
+  "word": "key",
+  "say": "K. kuh. kuh. key."
+ },
+ {
+  "id": "l",
+  "upper": "L",
+  "lower": "l",
+  "hintHe": "ל",
+  "word": "lion",
+  "say": "L. lll. lll. lion."
+ },
+ {
+  "id": "m",
+  "upper": "M",
+  "lower": "m",
+  "hintHe": "מ",
+  "word": "milk",
+  "say": "M. mmm. mmm. milk."
+ },
+ {
+  "id": "n",
+  "upper": "N",
+  "lower": "n",
+  "hintHe": "נ",
+  "word": "nose",
+  "say": "N. nnn. nnn. nose."
+ },
+ {
+  "id": "o",
+  "upper": "O",
+  "lower": "o",
+  "hintHe": "אוֹ",
+  "word": "orange",
+  "say": "O. ah. ah. orange."
+ },
+ {
+  "id": "p",
+  "upper": "P",
+  "lower": "p",
+  "hintHe": "פּ",
+  "word": "pig",
+  "say": "P. puh. puh. pig."
+ },
+ {
+  "id": "q",
+  "upper": "Q",
+  "lower": "q",
+  "hintHe": "קוו",
+  "word": "queen",
+  "say": "Q. kwuh. kwuh. queen."
+ },
+ {
+  "id": "r",
+  "upper": "R",
+  "lower": "r",
+  "hintHe": "ר",
+  "word": "rabbit",
+  "say": "R. rrr. rrr. rabbit."
+ },
+ {
+  "id": "s",
+  "upper": "S",
+  "lower": "s",
+  "hintHe": "ס",
+  "word": "sun",
+  "say": "S. sss. sss. sun."
+ },
+ {
+  "id": "t",
+  "upper": "T",
+  "lower": "t",
+  "hintHe": "ט",
+  "word": "tree",
+  "say": "T. tuh. tuh. tree."
+ },
+ {
+  "id": "u",
+  "upper": "U",
+  "lower": "u",
+  "hintHe": "אַ",
+  "word": "umbrella",
+  "say": "U. uh. uh. umbrella."
+ },
+ {
+  "id": "v",
+  "upper": "V",
+  "lower": "v",
+  "hintHe": "ו",
+  "word": "violin",
+  "say": "V. vvv. vvv. violin."
+ },
+ {
+  "id": "w",
+  "upper": "W",
+  "lower": "w",
+  "hintHe": "וו",
+  "word": "watermelon",
+  "say": "W. wuh. wuh. watermelon."
+ },
+ {
+  "id": "x",
+  "upper": "X",
+  "lower": "x",
+  "hintHe": "קס",
+  "word": "x_ray",
+  "say": "X. ks. ks. X-ray."
+ },
+ {
+  "id": "y",
+  "upper": "Y",
+  "lower": "y",
+  "hintHe": "י",
+  "word": "yo_yo",
+  "say": "Y. yuh. yuh. yo-yo."
+ },
+ {
+  "id": "z",
+  "upper": "Z",
+  "lower": "z",
+  "hintHe": "ז",
+  "word": "zebra",
+  "say": "Z. zzz. zzz. zebra."
+ }
+]

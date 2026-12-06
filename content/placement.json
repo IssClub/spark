@@ -1,0 +1,823 @@
+[
+ {
+  "id": "ph1a",
+  "skill": "phonics",
+  "level": 1,
+  "ask": "איזו תמונה מתחילה בצליל B?",
+  "say": "B. buh. buh.",
+  "options": [
+   {
+    "img": "sun"
+   },
+   {
+    "img": "cat"
+   },
+   {
+    "img": "ball"
+   }
+  ],
+  "answer": 2
+ },
+ {
+  "id": "ph1b",
+  "skill": "phonics",
+  "level": 1,
+  "ask": "מהי האות הגדולה של האות הקטנה הזו?",
+  "prompt": "m",
+  "say": "m. mmm.",
+  "options": [
+   "M",
+   "N",
+   "W"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "ph2a",
+  "skill": "phonics",
+  "level": 2,
+  "ask": "איזו מילה מתחרזת עם cat?",
+  "prompt": "cat",
+  "say": "cat",
+  "options": [
+   "hat",
+   "sun",
+   "dog"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "ph2b",
+  "skill": "phonics",
+  "level": 2,
+  "ask": "איזו מילה מתחילה בצליל sh, כמו ב-ship?",
+  "say": "ship",
+  "options": [
+   "sun",
+   "shoe",
+   "chair"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "ph3a",
+  "skill": "phonics",
+  "level": 3,
+  "ask": "באיזו מילה יש את אותו צליל תנועה כמו ב-cake?",
+  "prompt": "cake",
+  "say": "cake",
+  "options": [
+   "hot",
+   "rain",
+   "cat"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "ph3b",
+  "skill": "phonics",
+  "level": 3,
+  "ask": "שמעת מילה. איך היא נכתבת?",
+  "say": "night",
+  "options": [
+   "nigt",
+   "night",
+   "nite"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "ph4a",
+  "skill": "phonics",
+  "level": 4,
+  "ask": "כמה הברות יש במילה beautiful?",
+  "prompt": "beautiful",
+  "say": "beautiful",
+  "options": [
+   "2",
+   "4",
+   "3"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "ph4b",
+  "skill": "phonics",
+  "level": 4,
+  "ask": "באיזו מילה האות b לא נשמעת?",
+  "options": [
+   "lamb",
+   "bell",
+   "baby"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "ph5a",
+  "skill": "phonics",
+  "level": 5,
+  "ask": "איזו מילה מודגשת בהברה הראשונה?",
+  "options": [
+   "happy",
+   "begin",
+   "repeat"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "ph5b",
+  "skill": "phonics",
+  "level": 5,
+  "ask": "איזו מילה מתחרזת עם though?",
+  "prompt": "though",
+  "say": "though",
+  "options": [
+   "go",
+   "rough",
+   "cough"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "vo1a",
+  "skill": "vocabulary",
+  "level": 1,
+  "ask": "מה זה?",
+  "image": "dog",
+  "options": [
+   "pig",
+   "dog",
+   "cat"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "vo1b",
+  "skill": "vocabulary",
+  "level": 1,
+  "ask": "מה זה?",
+  "image": "sun",
+  "options": [
+   "sun",
+   "star",
+   "moon"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "vo2a",
+  "skill": "vocabulary",
+  "level": 2,
+  "ask": "מה פירוש המילה?",
+  "prompt": "happy",
+  "say": "happy",
+  "options": [
+   "עצוב",
+   "שמח",
+   "גדול"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "vo2b",
+  "skill": "vocabulary",
+  "level": 2,
+  "ask": "מה פירוש המילה?",
+  "prompt": "window",
+  "say": "window",
+  "options": [
+   "דלת",
+   "חלון",
+   "שולחן"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "vo3a",
+  "skill": "vocabulary",
+  "level": 3,
+  "ask": "מה פירוש המילה?",
+  "prompt": "ticket",
+  "say": "ticket",
+  "options": [
+   "מפתח",
+   "כרטיס",
+   "תיק"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "vo3b",
+  "skill": "vocabulary",
+  "level": 3,
+  "ask": "מה פירוש המילה?",
+  "prompt": "borrow",
+  "say": "borrow",
+  "options": [
+   "לשאול (לקחת לזמן קצר)",
+   "לקנות",
+   "להחזיר"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "vo4a",
+  "skill": "vocabulary",
+  "level": 4,
+  "ask": "מה פירוש המילה?",
+  "prompt": "achieve",
+  "say": "achieve",
+  "options": [
+   "להשיג",
+   "לשכוח",
+   "לעצור"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "vo4b",
+  "skill": "vocabulary",
+  "level": 4,
+  "ask": "מה פירוש המילה?",
+  "prompt": "rarely",
+  "say": "rarely",
+  "options": [
+   "לעיתים קרובות",
+   "תמיד",
+   "לעיתים רחוקות"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "vo5a",
+  "skill": "vocabulary",
+  "level": 5,
+  "ask": "מה פירוש המילה?",
+  "prompt": "reluctant",
+  "say": "reluctant",
+  "options": [
+   "עצבני",
+   "נלהב",
+   "מהסס, לא מרצון"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "vo5b",
+  "skill": "vocabulary",
+  "level": 5,
+  "ask": "מה פירוש המילה?",
+  "prompt": "inevitable",
+  "say": "inevitable",
+  "options": [
+   "בלתי אפשרי",
+   "בלתי נמנע",
+   "מפתיע"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "gr1a",
+  "skill": "grammar",
+  "level": 1,
+  "ask": "השלם את המשפט",
+  "prompt": "I ___ a boy.",
+  "options": [
+   "am",
+   "are",
+   "is"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "gr1b",
+  "skill": "grammar",
+  "level": 1,
+  "ask": "השלם את המשפט",
+  "prompt": "I eat ___ apple.",
+  "options": [
+   "an",
+   "the",
+   "a"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "gr2a",
+  "skill": "grammar",
+  "level": 2,
+  "ask": "השלם את המשפט",
+  "prompt": "He ___ football every day.",
+  "options": [
+   "playing",
+   "play",
+   "plays"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "gr2b",
+  "skill": "grammar",
+  "level": 2,
+  "ask": "השלם את המשפט",
+  "prompt": "There ___ two cats in the garden.",
+  "options": [
+   "am",
+   "are",
+   "is"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "gr3a",
+  "skill": "grammar",
+  "level": 3,
+  "ask": "השלם את המשפט",
+  "prompt": "Yesterday we ___ to the park.",
+  "options": [
+   "go",
+   "going",
+   "went"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "gr3b",
+  "skill": "grammar",
+  "level": 3,
+  "ask": "השלם את המשפט",
+  "prompt": "___ you like pizza?",
+  "options": [
+   "Do",
+   "Is",
+   "Does"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "gr4a",
+  "skill": "grammar",
+  "level": 4,
+  "ask": "השלם את המשפט",
+  "prompt": "I have lived here ___ 2015.",
+  "options": [
+   "for",
+   "since",
+   "from"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "gr4b",
+  "skill": "grammar",
+  "level": 4,
+  "ask": "השלם את המשפט",
+  "prompt": "If it rains, we ___ at home.",
+  "options": [
+   "will stay",
+   "stayed",
+   "stay"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "gr5a",
+  "skill": "grammar",
+  "level": 5,
+  "ask": "השלם את המשפט",
+  "prompt": "She said she ___ the report the day before.",
+  "options": [
+   "finishes",
+   "had finished",
+   "has finished"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "gr5b",
+  "skill": "grammar",
+  "level": 5,
+  "ask": "השלם את המשפט",
+  "prompt": "Not only ___ late, but he also forgot his keys.",
+  "options": [
+   "he was",
+   "was he",
+   "is he"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "re1a",
+  "skill": "reading",
+  "level": 1,
+  "ask": "קרא את המילה ובחר את התמונה",
+  "prompt": "sun",
+  "options": [
+   {
+    "img": "sun"
+   },
+   {
+    "img": "ball"
+   },
+   {
+    "img": "tree"
+   }
+  ],
+  "answer": 0
+ },
+ {
+  "id": "re1b",
+  "skill": "reading",
+  "level": 1,
+  "ask": "קרא את המילה ובחר את התמונה",
+  "prompt": "dog",
+  "options": [
+   {
+    "img": "dog"
+   },
+   {
+    "img": "fish"
+   },
+   {
+    "img": "pig"
+   }
+  ],
+  "answer": 0
+ },
+ {
+  "id": "re2a",
+  "skill": "reading",
+  "level": 2,
+  "ask": "קרא ובחר את התשובה",
+  "passage": "Tom has a dog. The dog is big. It likes to run in the park.",
+  "prompt": "What does the dog like to do?",
+  "options": [
+   "run",
+   "eat",
+   "sleep"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "re2b",
+  "skill": "reading",
+  "level": 2,
+  "ask": "קרא ובחר את התשובה",
+  "passage": "Dana is eight years old. She goes to school by bus.",
+  "prompt": "How does Dana go to school?",
+  "options": [
+   "By car",
+   "On foot",
+   "By bus"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "re3a",
+  "skill": "reading",
+  "level": 3,
+  "ask": "קרא ובחר את התשובה",
+  "passage": "Last Saturday, Maya went to the beach with her family. They swam in the sea and ate ice cream. It was a hot day, so they stayed at the beach until the evening.",
+  "prompt": "Why did they stay at the beach until the evening?",
+  "options": [
+   "It was raining.",
+   "They were hungry.",
+   "It was a hot day."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "re3b",
+  "skill": "reading",
+  "level": 3,
+  "ask": "קרא ובחר את התשובה",
+  "passage": "Ben wants to buy a new bicycle. It costs 200 shekels. He has 120 shekels, so he needs to save more.",
+  "prompt": "How much more money does Ben need?",
+  "options": [
+   "120 shekels",
+   "80 shekels",
+   "200 shekels"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "re4a",
+  "skill": "reading",
+  "level": 4,
+  "ask": "קרא ובחר את התשובה",
+  "passage": "Many people think that sharks are very dangerous, but most sharks are not interested in humans. In fact, you are more likely to be hurt by a dog than by a shark.",
+  "prompt": "What is the writer's main idea?",
+  "options": [
+   "Sharks eat only fish.",
+   "Sharks are not as dangerous as people think.",
+   "Dogs are dangerous animals."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "re4b",
+  "skill": "reading",
+  "level": 4,
+  "ask": "קרא ובחר את התשובה",
+  "passage": "The library closes at 6 p.m. on weekdays. On Fridays it closes two hours earlier because of the holiday.",
+  "prompt": "When does the library close on Fridays?",
+  "options": [
+   "At 6 p.m.",
+   "At 8 p.m.",
+   "At 4 p.m."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "re5a",
+  "skill": "reading",
+  "level": 5,
+  "ask": "קרא ובחר את התשובה",
+  "passage": "Although electric cars are often described as 'zero emission', the electricity they use may come from power stations that burn coal. As a result, their real impact on the environment depends on how that electricity is produced.",
+  "prompt": "What does the writer suggest?",
+  "options": [
+   "Electric cars are always better for the environment.",
+   "The effect of electric cars depends on how the electricity is produced.",
+   "Coal is no longer used to produce electricity."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "re5b",
+  "skill": "reading",
+  "level": 5,
+  "ask": "קרא ובחר את התשובה",
+  "passage": "The committee postponed its decision, citing the lack of reliable data. Critics argued that the delay would only make the problem worse.",
+  "prompt": "Why did the committee delay its decision?",
+  "options": [
+   "It did not have enough reliable information.",
+   "Critics asked for a delay.",
+   "The problem had been solved."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "li1a",
+  "skill": "listening",
+  "level": 1,
+  "ask": "מה שמעת?",
+  "say": "apple",
+  "options": [
+   {
+    "img": "apple"
+   },
+   {
+    "img": "ball"
+   },
+   {
+    "img": "fish"
+   }
+  ],
+  "answer": 0
+ },
+ {
+  "id": "li1b",
+  "skill": "listening",
+  "level": 1,
+  "ask": "מה שמעת?",
+  "say": "dog",
+  "options": [
+   {
+    "img": "pig"
+   },
+   {
+    "img": "cat"
+   },
+   {
+    "img": "dog"
+   }
+  ],
+  "answer": 2
+ },
+ {
+  "id": "li2a",
+  "skill": "listening",
+  "level": 2,
+  "ask": "איפה החתול?",
+  "say": "The cat is under the table.",
+  "options": [
+   "ליד הדלת",
+   "מתחת לשולחן",
+   "על השולחן"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "li2b",
+  "skill": "listening",
+  "level": 2,
+  "ask": "בן כמה אחיו של הדובר?",
+  "say": "My brother is seven years old.",
+  "options": [
+   "17",
+   "7",
+   "6"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "li3a",
+  "skill": "listening",
+  "level": 3,
+  "ask": "מה הם עשו?",
+  "say": "Yesterday I visited my grandmother and we baked a cake together.",
+  "options": [
+   "קנו עוגה",
+   "אפו עוגה",
+   "אכלו במסעדה"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "li3b",
+  "skill": "listening",
+  "level": 3,
+  "ask": "באיזו שעה יוצאת הרכבת?",
+  "say": "The train to Haifa leaves at half past three.",
+  "options": [
+   "2:30",
+   "3:15",
+   "3:30"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "li4a",
+  "skill": "listening",
+  "level": 4,
+  "ask": "מדוע הדובר לא התקשר?",
+  "say": "I was going to call you, but my phone battery died.",
+  "options": [
+   "הוא היה עסוק",
+   "הוא שכח את המספר",
+   "הסוללה של הטלפון התרוקנה"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "li4b",
+  "skill": "listening",
+  "level": 4,
+  "ask": "מה יקרה אם מזג האוויר יהיה נעים מחר?",
+  "say": "If the weather is nice tomorrow, we are going to have a picnic by the lake.",
+  "options": [
+   "ייסעו לים",
+   "יערכו פיקניק ליד האגם",
+   "יישארו בבית"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "li5a",
+  "skill": "listening",
+  "level": 5,
+  "ask": "מה קרה?",
+  "say": "Despite the heavy traffic, she managed to arrive at the meeting on time.",
+  "options": [
+   "הפגישה בוטלה",
+   "היא הגיעה בזמן למרות הפקק",
+   "היא איחרה בגלל הפקק"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "li5b",
+  "skill": "listening",
+  "level": 5,
+  "ask": "האם הוא הצטרף אליהם?",
+  "say": "He would have joined us if he hadn't been so tired.",
+  "options": [
+   "אי אפשר לדעת",
+   "לא, כי הוא היה עייף",
+   "כן, למרות שהיה עייף"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "wr1a",
+  "skill": "writing",
+  "level": 1,
+  "ask": "איך כותבים את המילה?",
+  "image": "cat",
+  "options": [
+   "kat",
+   "cet",
+   "cat"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "wr1b",
+  "skill": "writing",
+  "level": 1,
+  "ask": "איך כותבים את המילה?",
+  "image": "sun",
+  "options": [
+   "san",
+   "sun",
+   "son"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "wr2a",
+  "skill": "writing",
+  "level": 2,
+  "ask": "איזה משפט כתוב נכון?",
+  "options": [
+   "I eight years old am.",
+   "Am I eight old years.",
+   "I am eight years old."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "wr2b",
+  "skill": "writing",
+  "level": 2,
+  "ask": "איזה משפט כתוב נכון?",
+  "options": [
+   "She likes apples.",
+   "She like apples.",
+   "She liking apples."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "wr3a",
+  "skill": "writing",
+  "level": 3,
+  "ask": "איזה משפט כתוב נכון?",
+  "options": [
+   "Yesterday I go to the park.",
+   "Yesterday I going to park.",
+   "Yesterday I went to the park."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "wr3b",
+  "skill": "writing",
+  "level": 3,
+  "ask": "איזה משפט כתוב נכון?",
+  "options": [
+   "He don't like fish.",
+   "He doesn't likes fish.",
+   "He doesn't like fish."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "wr4a",
+  "skill": "writing",
+  "level": 4,
+  "ask": "איזה משפט כתוב נכון?",
+  "options": [
+   "I have been waiting for an hour.",
+   "I have been waiting since an hour.",
+   "I have been waiting from an hour."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "wr4b",
+  "skill": "writing",
+  "level": 4,
+  "ask": "איזה משפט כתוב נכון?",
+  "options": [
+   "If I had more time, I would travel.",
+   "If I would have more time, I would travel.",
+   "If I have more time, I would travel."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "wr5a",
+  "skill": "writing",
+  "level": 5,
+  "ask": "איזה משפט כתוב נכון?",
+  "options": [
+   "By the time we arrived, the film already started.",
+   "By the time we arrived, the film has already started.",
+   "By the time we arrived, the film had already started."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "wr5b",
+  "skill": "writing",
+  "level": 5,
+  "ask": "איזה משפט כתוב נכון?",
+  "options": [
+   "If I knew about the problem, I would have helped.",
+   "Had I knew about the problem, I would helped.",
+   "Had I known about the problem, I would have helped."
+  ],
+  "answer": 2
+ }
+]

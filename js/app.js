@@ -1,0 +1,62 @@
+// app.js — נקודת הכניסה: מחליט איזה מסך להציג.
+import { el, render, loadingScreen, friendlyError } from './ui.js';
+import { supabase } from './supabase.js';
+import { session, restoreSession, loadFamily, loadProfiles, getActiveProfile } from './auth.js';
+import { loginScreen } from './screens/login.js';
+import { createFamilyScreen } from './screens/create-family.js';
+import { profilesScreen } from './screens/profiles.js';
+import { pinScreen } from './screens/pin.js';
+import { addProfileScreen } from './screens/add-profile.js';
+import { homeScreen } from './screens/home.js';
+import { placementScreen } from './screens/placement.js';
+import { sessionScreen } from './screens/session.js';
+import { fxDemoScreen } from './screens/fx-demo.js';
+
+const screens = {
+  login: loginScreen,
+  createFamily: createFamilyScreen,
+  profiles: profilesScreen,
+  pin: pinScreen,
+  addProfile: addProfileScreen,
+  home: homeScreen,
+  placement: placementScreen,
+  session: sessionScreen,
+  fxDemo: fxDemoScreen,
+};
+
+/** ניווט: go('start') בודק את המצב ובוחר מסך; כל שם אחר מציג מסך ישירות. */
+function go(name, params) {
+  if (name === 'start') return start();
+  const screen = screens[name];
+  render(screen({ go }, params));
+}
+
+async function start() {
+  render(loadingScreen());
+  try {
+    await restoreSession();
+    if (!session.user) return go('login');
+    await loadFamily();
+    if (!session.member) return go('createFamily');
+    await loadProfiles();
+    go(getActiveProfile() ? 'home' : 'profiles');
+  } catch (e) {
+    render(el('div', { class: 'screen center', style: { gap: '16px' } },
+      el('h2', { class: 'h2' }, 'לא הצלחנו להתחבר'),
+      el('p', { class: 'muted' }, friendlyError(e)),
+      el('button', { class: 'btn btn-primary', onclick: start }, 'נסה שוב'),
+    ));
+  }
+}
+
+// אם ההתחברות פגה (למשל נמחקה מרחוק) חוזרים למסך הכניסה
+supabase.auth.onAuthStateChange((event) => {
+  if (event === 'SIGNED_OUT' && session.user) {
+    session.user = null;
+    go('login');
+  }
+});
+
+// #fx-demo: מסך בדיקה של שכבת החוויה, בלי התחברות
+if (location.hash === '#fx-demo') go('fxDemo');
+else start();

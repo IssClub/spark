@@ -1,0 +1,108 @@
+// ui.js — עזרים משותפים לכל המסכים: בניית אלמנטים, אייקונים, הודעות, הקראה.
+
+const appRoot = () => document.getElementById('app');
+
+/** יוצר אלמנט: el('div', {class:'card', onclick: fn}, 'טקסט', ילד...) */
+export function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(attrs || {})) {
+    if (value === false || value == null) continue;
+    if (key === 'class') node.className = value;
+    else if (key === 'style' && typeof value === 'object') Object.assign(node.style, value);
+    else if (key.startsWith('on') && typeof value === 'function') node.addEventListener(key.slice(2), value);
+    else if (key === 'html') node.innerHTML = value; // רק לתוכן מהקוד שלנו (אייקונים), לא מהמשתמש
+    else node.setAttribute(key, value === true ? '' : value);
+  }
+  for (const child of children.flat()) {
+    if (child == null || child === false) continue;
+    node.append(child.nodeType ? child : document.createTextNode(String(child)));
+  }
+  return node;
+}
+
+/** מחליף את תוכן האפליקציה במסך חדש. */
+export function render(screenNode, { beginner = false } = {}) {
+  const root = appRoot();
+  // מסך יכול לסמן את עצמו כ"מתחילים" (רקע ירוק) עם data-beginner="1"
+  root.classList.toggle('beginner', beginner || screenNode.dataset?.beginner === '1');
+  root.replaceChildren(screenNode);
+  window.scrollTo(0, 0);
+}
+
+/** מסך טעינה פשוט. */
+export function loadingScreen(text = 'רגע...') {
+  return el('div', { class: 'screen center' }, el('div', { class: 'spinner' }), el('p', { class: 'muted' }, text));
+}
+
+let toastTimer;
+export function toast(message, { error = false, ms = 3000 } = {}) {
+  document.querySelector('.toast')?.remove();
+  clearTimeout(toastTimer);
+  const node = el('div', { class: 'toast' + (error ? ' error' : ''), role: 'status' }, message);
+  document.body.append(node);
+  toastTimer = setTimeout(() => node.remove(), ms);
+}
+
+// ---------- אייקונים (SVG, בלי אימוג'י) ----------
+const svg = (size, body, extra = '') =>
+  `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true" ${extra}>${body}</svg>`;
+
+export const icons = {
+  spark: (size = 24, color = '#D93370') =>
+    svg(size, `<path d="M12 2 L14.5 9.5 L22 12 L14.5 14.5 L12 22 L9.5 14.5 L2 12 L9.5 9.5 Z" fill="${color}"/>`),
+  flame: (size = 20, color = '#F59F00') =>
+    svg(size, `<path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 5 1-2 1-5 0-9z" fill="${color}"/>`),
+  speaker: (size = 24) =>
+    svg(size, `<path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>`),
+  close: (size = 20) =>
+    svg(size, `<path d="M6 6l12 12M18 6L6 18" stroke="#2A1B4D" stroke-width="2.2" stroke-linecap="round"/>`),
+  // חץ "חזרה" בכיוון RTL (מצביע ימינה)
+  back: (size = 22) =>
+    svg(size, `<path d="M9 6l6 6-6 6" stroke="#2A1B4D" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`),
+  plus: (size = 40, color = '#6B6290') =>
+    svg(size, `<path d="M12 5v14M5 12h14" stroke="${color}" stroke-width="2.2" stroke-linecap="round"/>`),
+};
+
+// ---------- הקראה (Web Speech API) ----------
+/** מקריא טקסט באנגלית. rate: 0.85 רגיל, 0.75 למתחילים. לעולם לא זורק שגיאה. */
+export function speak(text, { rate = 0.85 } = {}) {
+  try {
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    u.rate = rate;
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(u);
+  } catch (e) {
+    /* אין הקראה במכשיר הזה — ממשיכים בשקט */
+  }
+}
+
+// ---------- עזרי טפסים ----------
+/** שדה עם תווית: field('שם', inputNode) */
+export function field(label, input, hint) {
+  return el('div', { class: 'field' }, el('label', {}, label), input, hint && el('div', { class: 'hint' }, hint));
+}
+
+/** מצב "עסוק" לכפתור בזמן פעולה אסינכרונית. מחזיר פונקציה שמחזירה את המצב. */
+export function setBusy(button, busy, busyText) {
+  if (busy) {
+    button.dataset.label = button.textContent;
+    button.textContent = busyText || 'רגע...';
+    button.disabled = true;
+  } else {
+    button.textContent = button.dataset.label || button.textContent;
+    button.disabled = false;
+  }
+}
+
+/** הופך שגיאה טכנית להודעה בעברית שאפשר להציג. */
+export function friendlyError(e) {
+  const msg = String(e?.message || e || '');
+  if (/invalid login credentials/i.test(msg)) return 'אימייל או סיסמה שגויים';
+  if (/email not confirmed/i.test(msg)) return 'האימייל עוד לא אומת';
+  if (/only the family admin/i.test(msg)) return 'רק מנהל המשפחה יכול לעשות את זה';
+  if (/already belongs to a family/i.test(msg)) return 'המשתמש הזה כבר שייך למשפחה';
+  if (/pin must be/i.test(msg)) return 'הקוד חייב להיות בדיוק 4 ספרות';
+  if (/failed to fetch|networkerror|load failed|network request failed/i.test(msg)) return 'אין חיבור לאינטרנט. בדוק את החיבור ונסה שוב';
+  return 'משהו השתבש. נסה שוב';
+}
