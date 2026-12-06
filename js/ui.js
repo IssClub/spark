@@ -23,7 +23,8 @@ export function el(tag, attrs = {}, ...children) {
 /** מחליף את תוכן האפליקציה במסך חדש. */
 export function render(screenNode, { beginner = false } = {}) {
   const root = appRoot();
-  root.classList.toggle('beginner', beginner);
+  // מסך יכול לסמן את עצמו כ"מתחילים" (רקע ירוק) עם data-beginner="1"
+  root.classList.toggle('beginner', beginner || screenNode.dataset?.beginner === '1');
   root.replaceChildren(screenNode);
   window.scrollTo(0, 0);
 }

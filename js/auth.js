@@ -9,7 +9,7 @@ export const session = {
   member: null,    // { family_id, role } או null אם אין משפחה
   familyName: '',
   profiles: [],    // פרופילים לא מאורכבים
-  levels: {},      // profile_id -> [רמות המיומנויות]
+  skills: {},      // profile_id -> { skill: רמה }
 };
 
 export async function restoreSession() {
@@ -31,7 +31,7 @@ export async function signOut() {
   session.member = null;
   session.familyName = '';
   session.profiles = [];
-  session.levels = {};
+  session.skills = {};
   localStorage.removeItem(ACTIVE_KEY);
 }
 
@@ -56,8 +56,8 @@ export async function loadProfiles() {
   );
   const levels = await run(supabase.from('skill_levels').select('profile_id, skill, level'));
   session.profiles = profiles;
-  session.levels = {};
-  for (const row of levels) (session.levels[row.profile_id] ||= []).push(Number(row.level));
+  session.skills = {};
+  for (const row of levels) (session.skills[row.profile_id] ||= {})[row.skill] = Number(row.level);
   return profiles;
 }
 
@@ -65,8 +65,8 @@ export const isAdmin = () => session.member?.role === 'admin';
 
 /** רמה כללית (מספר שלם 1–5) לתצוגה: ממוצע המיומנויות, מעוגל כלפי מטה. */
 export function overallLevel(profileId) {
-  const list = session.levels[profileId];
-  if (!list?.length) return 1;
+  const list = Object.values(session.skills[profileId] || {});
+  if (!list.length) return 1;
   const avg = list.reduce((a, b) => a + b, 0) / list.length;
   return Math.min(5, Math.max(1, Math.floor(avg)));
 }
