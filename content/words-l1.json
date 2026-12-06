@@ -40,14 +40,14 @@
   "exHe": "הפרה נותנת חלב."
  },
  {
-  "id": "hen",
-  "en": "hen",
+  "id": "chicken",
+  "en": "chicken",
   "he": "תרנגולת",
   "level": 1,
   "topic": "animals",
-  "img": "hen.svg",
-  "ex": "The hen has an egg.",
-  "exHe": "לתרנגולת יש ביצה."
+  "img": "chicken.svg",
+  "ex": "The chicken is on the farm.",
+  "exHe": "התרנגולת בחווה."
  },
  {
   "id": "duck",
