@@ -29,7 +29,8 @@ export async function runSession({ host, profile, setProgress, isAborted }) {
 
   const rate = overallLevel(profile.id) < 2 ? 0.75 : 0.85;
   const ctx = {
-    content, words: content.byKind('word'), rng: Math.random, state: { combo: 0 },
+    content, words: content.byKind('word'), pics: content.byKind('word').filter((w) => w.img),
+    skills, levelOf: (it) => skills[it.skill] ?? 1, rng: Math.random, state: { combo: 0 },
     speak: (text) => { if (!isAborted()) speak(text, { rate }); },
     setProgress: () => {},
   };

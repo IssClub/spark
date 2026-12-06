@@ -8,10 +8,10 @@ const initial = (w) => w.en[0].toLowerCase();
 
 async function ask({ stage, item, ctx, verdict, t0 }) {
   const letter = item.lower;
-  const starts = ctx.words.filter((w) => initial(w) === letter);
+  const starts = ctx.pics.filter((w) => initial(w) === letter);
   const right = starts.length ? starts[Math.floor(ctx.rng() * starts.length)] : ctx.content.byKey.get(item.wordKey);
   // שני מסיחים שמתחילים באותיות שונות, זו מזו ומהאות הנכונה
-  const others = shuffle(ctx.words.filter((w) => initial(w) !== letter), ctx.rng);
+  const others = shuffle(ctx.pics.filter((w) => initial(w) !== letter), ctx.rng);
   const wrong = [];
   for (const w of others) { if (wrong.length < 2 && !wrong.some((x) => initial(x) === initial(w))) wrong.push(w); }
   const opts = shuffle([right, ...wrong], ctx.rng);

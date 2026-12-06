@@ -199,3 +199,24 @@ test('placement: התקדמות עולה מ-0 ל-1', () => {
   for (let q; (q = t.next()); ) { t.record(q, true); assert.ok(t.progress() >= 0); last = t.progress(); }
   assert.equal(last, 1);
 });
+
+// ---------- תוכן ורמות ----------
+const l2 = JSON.parse(fs.readFileSync('content/words-l2.json', 'utf8')).map((w) => ({
+  key: `word:${w.id}`, kind: 'word', skill: 'vocabulary', level: w.level, topic: w.topic, pos: w.pos, en: w.en }));
+
+test('תוכן: מזהים ייחודיים בכל החבילות, ומילים ברמה 2 הן בלי תמונה', () => {
+  const all = [...JSON.parse(fs.readFileSync('content/words-l1.json', 'utf8')), ...JSON.parse(fs.readFileSync('content/words-l2.json', 'utf8'))];
+  assert.equal(new Set(all.map((w) => w.id)).size, all.length);
+  for (const w of all) assert.ok(w.en && w.he && w.ex && w.exHe, w.id);
+  for (const w of JSON.parse(fs.readFileSync('content/words-l2.json', 'utf8'))) assert.ok(!w.img && w.pos, w.id);
+});
+
+test('buildPlan: לומד ברמה 3 מקבל קודם מילים חדשות מהרמה הכי קרובה לו', () => {
+  const all = [...letters, ...words, ...l2];
+  const plan = buildPlan({ skills: { phonics: 2, vocabulary: 3 }, progress: new Map(), items: all, activities: ACTIVITIES, rng: seeded(8) });
+  const fresh = plan.steps.find((s) => s.type === 'learn').items.filter((i) => i.kind === 'word');
+  assert.equal(fresh.length, 4);
+  assert.ok(fresh.every((w) => w.level === 2), 'יש 56 מילים ברמה 2, אז אין סיבה לרדת לרמה 1');
+  const beginner = buildPlan({ skills: { phonics: 1, vocabulary: 1.2 }, progress: new Map(), items: all, activities: ACTIVITIES, rng: seeded(8) });
+  assert.ok(beginner.steps.find((s) => s.type === 'learn').items.filter((i) => i.kind === 'word').every((w) => w.level === 1));
+});

@@ -17,7 +17,8 @@ registerKind('word', (w) => ({
   he: w.he,
   ex: w.ex,
   exHe: w.exHe,
-  img: `content/img/${w.img}`,
+  pos: w.pos || 'noun',
+  img: w.img ? `content/img/${w.img}` : null, // מילים מופשטות (פעלים, תארים) בלי תמונה
 }));
 
 registerKind('letter', (l, i) => ({
@@ -65,7 +66,10 @@ export async function loadContent() {
  */
 export function pickDistractors(item, pool, n, { rng = Math.random, extraFilter } = {}) {
   const shuffle = (a) => a.map((v) => [rng(), v]).sort((x, y) => x[0] - y[0]).map((p) => p[1]);
-  const ok = pool.filter((c) => c.key !== item.key && c.kind === item.kind && (!extraFilter || extraFilter(c)));
+  let ok = pool.filter((c) => c.key !== item.key && c.kind === item.kind && (!extraFilter || extraFilter(c)));
+  // אותו חלק דיבר (פועל מול פועל): אחרת התשובה "מסתדרת" לבד. רק אם יש מספיק מסיחים כאלה.
+  const samePos = ok.filter((c) => (c.pos || 'noun') === (item.pos || 'noun'));
+  if (samePos.length >= n) ok = samePos;
   const same = shuffle(ok.filter((c) => item.topic && c.topic === item.topic));
   const other = shuffle(ok.filter((c) => !item.topic || c.topic !== item.topic));
   const out = [];

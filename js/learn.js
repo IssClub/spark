@@ -1,6 +1,7 @@
 // learn.js — כרטיסי לימוד לפריטים חדשים: מילה (עם תמונה ומשפט) ואות (עם צליל).
 import { el, icons } from './ui.js';
 import { fx } from './fx/index.js';
+import { POS_LABELS } from './constants.js';
 
 /** מציג כרטיס אחד אחרי השני. נפתר כשהילד עבר על כולם. */
 export async function showLearn({ host, items, ctx }) {
@@ -30,7 +31,9 @@ function wordCard(item, ctx, index, total) {
   return el('div', { class: 'stage', style: { animation: 'none', flex: 'initial' } },
     el('div', { class: 'eyebrow' }, `מילה חדשה · ${index + 1} מתוך ${total}`),
     el('div', { class: 'card big', style: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '14px', padding: '28px 20px' } },
-      el('img', { src: item.img, alt: '', width: 150, height: 150 }),
+      item.img
+        ? el('img', { src: item.img, alt: '', width: 150, height: 150 })
+        : el('span', { class: 'pos-chip' }, POS_LABELS[item.pos] || 'מילה'),
       el('div', { class: 'ltr', style: { display: 'flex', alignItems: 'center', gap: '12px' } },
         el('span', { class: 'word-big' }, item.en), speakBtn(() => ctx.speak(item.en))),
       el('div', { class: 'muted', style: { fontSize: '24px', fontWeight: 600 } }, item.he)),

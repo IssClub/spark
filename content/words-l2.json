@@ -1,0 +1,562 @@
+[
+ {
+  "id": "run",
+  "en": "run",
+  "he": "לרוץ",
+  "level": 2,
+  "topic": "verbs",
+  "pos": "verb",
+  "ex": "I run in the park.",
+  "exHe": "אני רץ בפארק."
+ },
+ {
+  "id": "walk",
+  "en": "walk",
+  "he": "ללכת ברגל",
+  "level": 2,
+  "topic": "verbs",
+  "pos": "verb",
+  "ex": "We walk to school.",
+  "exHe": "אנחנו הולכים ברגל לבית הספר."
+ },
+ {
+  "id": "jump",
+  "en": "jump",
+  "he": "לקפוץ",
+  "level": 2,
+  "topic": "verbs",
+  "pos": "verb",
+  "ex": "The frog can jump.",
+  "exHe": "הצפרדע יודעת לקפוץ."
+ },
+ {
+  "id": "eat",
+  "en": "eat",
+  "he": "לאכול",
+  "level": 2,
+  "topic": "verbs",
+  "pos": "verb",
+  "ex": "I eat breakfast at seven.",
+  "exHe": "אני אוכל ארוחת בוקר בשבע."
+ },
+ {
+  "id": "drink",
+  "en": "drink",
+  "he": "לשתות",
+  "level": 2,
+  "topic": "verbs",
+  "pos": "verb",
+  "ex": "She drinks water.",
+  "exHe": "היא שותה מים."
+ },
+ {
+  "id": "sleep",
+  "en": "sleep",
+  "he": "לישון",
+  "level": 2,
+  "topic": "verbs",
+  "pos": "verb",
+  "ex": "The baby sleeps at night.",
+  "exHe": "התינוק ישן בלילה."
+ },
+ {
+  "id": "read",
+  "en": "read",
+  "he": "לקרוא",
+  "level": 2,
+  "topic": "verbs",
+  "pos": "verb",
+  "ex": "I read a book every week.",
+  "exHe": "אני קורא ספר כל שבוע."
+ },
+ {
+  "id": "write",
+  "en": "write",
+  "he": "לכתוב",
+  "level": 2,
+  "topic": "verbs",
+  "pos": "verb",
+  "ex": "He writes in his notebook.",
+  "exHe": "הוא כותב במחברת שלו."
+ },
+ {
+  "id": "play",
+  "en": "play",
+  "he": "לשחק",
+  "level": 2,
+  "topic": "verbs",
+  "pos": "verb",
+  "ex": "They play in the garden.",
+  "exHe": "הם משחקים בגינה."
+ },
+ {
+  "id": "sing",
+  "en": "sing",
+  "he": "לשיר",
+  "level": 2,
+  "topic": "verbs",
+  "pos": "verb",
+  "ex": "She sings a beautiful song.",
+  "exHe": "היא שרה שיר יפה."
+ },
+ {
+  "id": "dance",
+  "en": "dance",
+  "he": "לרקוד",
+  "level": 2,
+  "topic": "verbs",
+  "pos": "verb",
+  "ex": "We dance at the party.",
+  "exHe": "אנחנו רוקדים במסיבה."
+ },
+ {
+  "id": "swim",
+  "en": "swim",
+  "he": "לשחות",
+  "level": 2,
+  "topic": "verbs",
+  "pos": "verb",
+  "ex": "I swim in the sea.",
+  "exHe": "אני שוחה בים."
+ },
+ {
+  "id": "open",
+  "en": "open",
+  "he": "לפתוח",
+  "level": 2,
+  "topic": "verbs",
+  "pos": "verb",
+  "ex": "I open the window.",
+  "exHe": "אני פותח את החלון."
+ },
+ {
+  "id": "close",
+  "en": "close",
+  "he": "לסגור",
+  "level": 2,
+  "topic": "verbs",
+  "pos": "verb",
+  "ex": "She closes the book.",
+  "exHe": "היא סוגרת את הספר."
+ },
+ {
+  "id": "give",
+  "en": "give",
+  "he": "לתת",
+  "level": 2,
+  "topic": "verbs",
+  "pos": "verb",
+  "ex": "I give my friend a gift.",
+  "exHe": "אני נותן מתנה לחבר שלי."
+ },
+ {
+  "id": "take",
+  "en": "take",
+  "he": "לקחת",
+  "level": 2,
+  "topic": "verbs",
+  "pos": "verb",
+  "ex": "He takes the bus to work.",
+  "exHe": "הוא לוקח אוטובוס לעבודה."
+ },
+ {
+  "id": "make",
+  "en": "make",
+  "he": "להכין",
+  "level": 2,
+  "topic": "verbs",
+  "pos": "verb",
+  "ex": "My mother makes dinner.",
+  "exHe": "אמא שלי מכינה ארוחת ערב."
+ },
+ {
+  "id": "see",
+  "en": "see",
+  "he": "לראות",
+  "level": 2,
+  "topic": "verbs",
+  "pos": "verb",
+  "ex": "I see a bird in the tree.",
+  "exHe": "אני רואה ציפור על העץ."
+ },
+ {
+  "id": "hear",
+  "en": "hear",
+  "he": "לשמוע",
+  "level": 2,
+  "topic": "verbs",
+  "pos": "verb",
+  "ex": "I hear music.",
+  "exHe": "אני שומע מוזיקה."
+ },
+ {
+  "id": "speak",
+  "en": "speak",
+  "he": "לדבר",
+  "level": 2,
+  "topic": "verbs",
+  "pos": "verb",
+  "ex": "She speaks English.",
+  "exHe": "היא מדברת אנגלית."
+ },
+ {
+  "id": "think",
+  "en": "think",
+  "he": "לחשוב",
+  "level": 2,
+  "topic": "verbs",
+  "pos": "verb",
+  "ex": "I think it is a good idea.",
+  "exHe": "אני חושב שזה רעיון טוב."
+ },
+ {
+  "id": "know",
+  "en": "know",
+  "he": "לדעת",
+  "level": 2,
+  "topic": "verbs",
+  "pos": "verb",
+  "ex": "I know the answer.",
+  "exHe": "אני יודע את התשובה."
+ },
+ {
+  "id": "want",
+  "en": "want",
+  "he": "לרצות",
+  "level": 2,
+  "topic": "verbs",
+  "pos": "verb",
+  "ex": "I want a glass of water.",
+  "exHe": "אני רוצה כוס מים."
+ },
+ {
+  "id": "help",
+  "en": "help",
+  "he": "לעזור",
+  "level": 2,
+  "topic": "verbs",
+  "pos": "verb",
+  "ex": "I help my mother.",
+  "exHe": "אני עוזר לאמא שלי."
+ },
+ {
+  "id": "come",
+  "en": "come",
+  "he": "לבוא",
+  "level": 2,
+  "topic": "verbs",
+  "pos": "verb",
+  "ex": "My friend comes to my house.",
+  "exHe": "החבר שלי בא אליי הביתה."
+ },
+ {
+  "id": "go",
+  "en": "go",
+  "he": "לנסוע",
+  "level": 2,
+  "topic": "verbs",
+  "pos": "verb",
+  "ex": "We go to the beach by car.",
+  "exHe": "אנחנו נוסעים לחוף במכונית."
+ },
+ {
+  "id": "sit",
+  "en": "sit",
+  "he": "לשבת",
+  "level": 2,
+  "topic": "verbs",
+  "pos": "verb",
+  "ex": "I sit on the sofa.",
+  "exHe": "אני יושב על הספה."
+ },
+ {
+  "id": "stand",
+  "en": "stand",
+  "he": "לעמוד",
+  "level": 2,
+  "topic": "verbs",
+  "pos": "verb",
+  "ex": "The students stand in line.",
+  "exHe": "התלמידים עומדים בתור."
+ },
+ {
+  "id": "buy",
+  "en": "buy",
+  "he": "לקנות",
+  "level": 2,
+  "topic": "verbs",
+  "pos": "verb",
+  "ex": "I buy milk at the shop.",
+  "exHe": "אני קונה חלב בחנות."
+ },
+ {
+  "id": "cook_v",
+  "en": "cook",
+  "he": "לבשל",
+  "level": 2,
+  "topic": "verbs",
+  "pos": "verb",
+  "ex": "My father cooks dinner.",
+  "exHe": "אבא שלי מבשל ארוחת ערב."
+ },
+ {
+  "id": "draw",
+  "en": "draw",
+  "he": "לצייר",
+  "level": 2,
+  "topic": "verbs",
+  "pos": "verb",
+  "ex": "I draw a picture.",
+  "exHe": "אני מצייר תמונה."
+ },
+ {
+  "id": "wait",
+  "en": "wait",
+  "he": "לחכות",
+  "level": 2,
+  "topic": "verbs",
+  "pos": "verb",
+  "ex": "I wait for the bus.",
+  "exHe": "אני מחכה לאוטובוס."
+ },
+ {
+  "id": "big",
+  "en": "big",
+  "he": "גדול",
+  "level": 2,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "The house is big.",
+  "exHe": "הבית גדול."
+ },
+ {
+  "id": "small",
+  "en": "small",
+  "he": "קטן",
+  "level": 2,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "This is a small box.",
+  "exHe": "זו קופסה קטנה."
+ },
+ {
+  "id": "long",
+  "en": "long",
+  "he": "ארוך",
+  "level": 2,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "The road is long.",
+  "exHe": "הכביש ארוך."
+ },
+ {
+  "id": "short",
+  "en": "short",
+  "he": "קצר",
+  "level": 2,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "The story is short.",
+  "exHe": "הסיפור קצר."
+ },
+ {
+  "id": "fast",
+  "en": "fast",
+  "he": "מהיר",
+  "level": 2,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "The train is fast.",
+  "exHe": "הרכבת מהירה."
+ },
+ {
+  "id": "slow",
+  "en": "slow",
+  "he": "איטי",
+  "level": 2,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "The turtle is slow.",
+  "exHe": "הצב איטי."
+ },
+ {
+  "id": "hot",
+  "en": "hot",
+  "he": "חם",
+  "level": 2,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "The soup is hot.",
+  "exHe": "המרק חם."
+ },
+ {
+  "id": "cold",
+  "en": "cold",
+  "he": "קר",
+  "level": 2,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "The water is cold.",
+  "exHe": "המים קרים."
+ },
+ {
+  "id": "new",
+  "en": "new",
+  "he": "חדש",
+  "level": 2,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "I have a new bag.",
+  "exHe": "יש לי תיק חדש."
+ },
+ {
+  "id": "old",
+  "en": "old",
+  "he": "זקן",
+  "level": 2,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "My grandfather is old.",
+  "exHe": "סבא שלי זקן."
+ },
+ {
+  "id": "happy",
+  "en": "happy",
+  "he": "שמח",
+  "level": 2,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "The children are happy.",
+  "exHe": "הילדים שמחים."
+ },
+ {
+  "id": "sad",
+  "en": "sad",
+  "he": "עצוב",
+  "level": 2,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "The dog is sad.",
+  "exHe": "הכלב עצוב."
+ },
+ {
+  "id": "tall",
+  "en": "tall",
+  "he": "גבוה",
+  "level": 2,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "My brother is tall.",
+  "exHe": "אחי גבוה."
+ },
+ {
+  "id": "heavy",
+  "en": "heavy",
+  "he": "כבד",
+  "level": 2,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "The box is heavy.",
+  "exHe": "הקופסה כבדה."
+ },
+ {
+  "id": "easy",
+  "en": "easy",
+  "he": "קל",
+  "level": 2,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "This game is easy.",
+  "exHe": "המשחק הזה קל."
+ },
+ {
+  "id": "difficult",
+  "en": "difficult",
+  "he": "קשה",
+  "level": 2,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "The test is difficult.",
+  "exHe": "המבחן קשה."
+ },
+ {
+  "id": "beautiful",
+  "en": "beautiful",
+  "he": "יפה",
+  "level": 2,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "The flower is beautiful.",
+  "exHe": "הפרח יפה."
+ },
+ {
+  "id": "clean",
+  "en": "clean",
+  "he": "נקי",
+  "level": 2,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "My room is clean.",
+  "exHe": "החדר שלי נקי."
+ },
+ {
+  "id": "dirty",
+  "en": "dirty",
+  "he": "מלוכלך",
+  "level": 2,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "The shoes are dirty.",
+  "exHe": "הנעליים מלוכלכות."
+ },
+ {
+  "id": "hungry",
+  "en": "hungry",
+  "he": "רעב",
+  "level": 2,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "I am hungry.",
+  "exHe": "אני רעב."
+ },
+ {
+  "id": "tired",
+  "en": "tired",
+  "he": "עייף",
+  "level": 2,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "He is tired after school.",
+  "exHe": "הוא עייף אחרי בית הספר."
+ },
+ {
+  "id": "strong",
+  "en": "strong",
+  "he": "חזק",
+  "level": 2,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "The bear is strong.",
+  "exHe": "הדוב חזק."
+ },
+ {
+  "id": "quiet",
+  "en": "quiet",
+  "he": "שקט",
+  "level": 2,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "The library is quiet.",
+  "exHe": "הספרייה שקטה."
+ },
+ {
+  "id": "loud",
+  "en": "loud",
+  "he": "רועש",
+  "level": 2,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "The music is loud.",
+  "exHe": "המוזיקה רועשת."
+ }
+]

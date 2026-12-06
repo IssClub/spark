@@ -6,7 +6,7 @@
 //   module:   הקובץ שמכיל את הפעילות (נטען רק כשצריך)
 export const ACTIVITIES = [
   { id: 'letter-sound', name: 'Letter Sound', kinds: ['letter'], minLevel: 1, maxLevel: 2, weight: 1, module: './letter-sound.js' },
-  { id: 'listen-pick', name: 'Listen & Pick', kinds: ['word'], minLevel: 1, maxLevel: 3, weight: 1, module: './listen-pick.js' },
+  { id: 'listen-pick', name: 'Listen & Pick', kinds: ['word'], minLevel: 1, maxLevel: 4, weight: 1, module: './listen-pick.js' },
   { id: 'word-match', name: 'Word Match', kinds: ['word'], minLevel: 1, maxLevel: 6, weight: 1, module: './word-match.js' },
   { id: 'spell-it', name: 'Spell It', kinds: ['word'], minLevel: 1.5, maxLevel: 6, weight: 1, module: './spell-it.js' },
 ];
