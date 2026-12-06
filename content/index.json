@@ -1,0 +1,7 @@
+{
+  "note": "רשימת חבילות התוכן. להוספת תוכן חדש: קובץ JSON בתיקייה הזו, ושורה כאן. kind קובע איך הקובץ מפוענח (js/content.js).",
+  "packs": [
+    { "file": "letters.json", "kind": "letter" },
+    { "file": "words-l1.json", "kind": "word" }
+  ]
+}
