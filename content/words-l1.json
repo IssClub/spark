@@ -378,5 +378,145 @@
   "img": "chocolate.svg",
   "ex": "I love chocolate.",
   "exHe": "אני אוהב שוקולד."
+ },
+ {
+  "id": "face",
+  "en": "face",
+  "he": "פנים",
+  "level": 1,
+  "topic": "body",
+  "img": "face.svg",
+  "ex": "I wash my face every morning.",
+  "exHe": "אני שוטף את הפנים שלי כל בוקר."
+ },
+ {
+  "id": "eye",
+  "en": "eye",
+  "he": "עין",
+  "level": 1,
+  "topic": "body",
+  "img": "eye.svg",
+  "ex": "My eyes are brown.",
+  "exHe": "העיניים שלי חומות."
+ },
+ {
+  "id": "ear",
+  "en": "ear",
+  "he": "אוזן",
+  "level": 1,
+  "topic": "body",
+  "img": "ear.svg",
+  "ex": "The rabbit has long ears.",
+  "exHe": "לארנב יש אוזניים ארוכות."
+ },
+ {
+  "id": "nose",
+  "en": "nose",
+  "he": "אף",
+  "level": 1,
+  "topic": "body",
+  "img": "nose.svg",
+  "ex": "I smell with my nose.",
+  "exHe": "אני מריח עם האף שלי."
+ },
+ {
+  "id": "mouth",
+  "en": "mouth",
+  "he": "פה",
+  "level": 1,
+  "topic": "body",
+  "img": "mouth.svg",
+  "ex": "I open my mouth.",
+  "exHe": "אני פותח את הפה שלי."
+ },
+ {
+  "id": "tongue",
+  "en": "tongue",
+  "he": "לשון",
+  "level": 1,
+  "topic": "body",
+  "img": "tongue.svg",
+  "ex": "The tongue is in my mouth.",
+  "exHe": "הלשון בתוך הפה שלי."
+ },
+ {
+  "id": "tooth",
+  "en": "tooth",
+  "he": "שן",
+  "level": 1,
+  "topic": "body",
+  "img": "tooth.svg",
+  "ex": "My tooth hurts.",
+  "exHe": "השן שלי כואבת."
+ },
+ {
+  "id": "hand",
+  "en": "hand",
+  "he": "יד",
+  "level": 1,
+  "topic": "body",
+  "img": "hand.svg",
+  "ex": "I have a pen in my hand.",
+  "exHe": "יש לי עט ביד."
+ },
+ {
+  "id": "finger",
+  "en": "finger",
+  "he": "אצבע",
+  "level": 1,
+  "topic": "body",
+  "img": "finger.svg",
+  "ex": "I have ten fingers.",
+  "exHe": "יש לי עשר אצבעות."
+ },
+ {
+  "id": "arm",
+  "en": "arm",
+  "he": "זרוע",
+  "level": 1,
+  "topic": "body",
+  "img": "arm.svg",
+  "ex": "My arm is strong.",
+  "exHe": "הזרוע שלי חזקה."
+ },
+ {
+  "id": "leg",
+  "en": "leg",
+  "he": "רגל",
+  "level": 1,
+  "topic": "body",
+  "img": "leg.svg",
+  "ex": "The table has four legs.",
+  "exHe": "לשולחן יש ארבע רגליים."
+ },
+ {
+  "id": "foot",
+  "en": "foot",
+  "he": "כף רגל",
+  "level": 1,
+  "topic": "body",
+  "img": "foot.svg",
+  "ex": "My foot is small.",
+  "exHe": "כף הרגל שלי קטנה."
+ },
+ {
+  "id": "heart",
+  "en": "heart",
+  "he": "לב",
+  "level": 1,
+  "topic": "body",
+  "img": "heart.svg",
+  "ex": "My heart is beating.",
+  "exHe": "הלב שלי פועם."
+ },
+ {
+  "id": "brain",
+  "en": "brain",
+  "he": "מוח",
+  "level": 1,
+  "topic": "body",
+  "img": "brain.svg",
+  "ex": "We think with the brain.",
+  "exHe": "אנחנו חושבים עם המוח."
  }
 ]
