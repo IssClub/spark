@@ -37,7 +37,7 @@ async function ask({ stage, item, ctx, verdict, t0 }) {
     anims[right].onfinish = () => resolve({ k: -1, how: 'miss' });
   });
   const ms = Date.now() - t0;
-  anims.forEach((a) => a.pause());
+  if (result.how === 'tap') anims.forEach((a) => a.pause()); // בהחמצה הכרטיסים כבר בתחתית
   const right = opts.findIndex((o) => o.key === item.key);
   const ok = result.how === 'tap' && result.k === right;
   cards.forEach((c, k) => { c.disabled = true; if (k === right) c.classList.add('ok'); else if (k === result.k) c.classList.add('bad'); });
