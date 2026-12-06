@@ -9,4 +9,19 @@ export const ACTIVITIES = [
   { id: 'listen-pick', name: 'Listen & Pick', kinds: ['word'], minLevel: 1, maxLevel: 4, weight: 1, module: './listen-pick.js' },
   { id: 'word-match', name: 'Word Match', kinds: ['word'], minLevel: 1, maxLevel: 6, weight: 1, module: './word-match.js' },
   { id: 'spell-it', name: 'Spell It', kinds: ['word'], minLevel: 1.5, maxLevel: 6, weight: 1, module: './spell-it.js' },
+  { id: 'sentence-builder', name: 'Sentence Builder', kinds: ['sentence'], minLevel: 1, maxLevel: 6, weight: 1, module: './sentence-builder.js' },
+  { id: 'fix-mistake', name: 'Fix the Mistake', kinds: ['mistake'], minLevel: 1, maxLevel: 6, weight: 1, module: './fix-mistake.js' },
+  { id: 'grammar-practice', name: 'Grammar', kinds: ['grammar'], minLevel: 1, maxLevel: 6, weight: 1, module: './grammar-practice.js' },
+  { id: 'read-answer', name: 'Read & Answer', kinds: ['passage'], minLevel: 1, maxLevel: 6, weight: 1, module: './read-answer.js' },
 ];
+
+// סוגי תוכן: האם יש כרטיס לימוד לפני התרגול, וכמה פריטים חדשים בסשן.
+// challenge:false = לא נכנס לאתגר המעורב (ארוך מדי).
+export const KINDS = {
+  letter:   { learn: true,  challenge: true },
+  word:     { learn: true,  challenge: true },
+  sentence: { learn: true,  challenge: true },
+  mistake:  { learn: false, challenge: true },
+  grammar:  { learn: true,  challenge: false },
+  passage:  { learn: false, challenge: false },
+};

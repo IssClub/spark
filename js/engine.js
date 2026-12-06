@@ -109,6 +109,16 @@ export function nextStreak({ last_active_date, current_streak, best_streak, stre
 // ---------- הרכבת סשן ----------
 export const PLAN_SIZES = { review: 6, newWords: 4, newLetters: 2, challenge: 6 };
 
+// מיומנויות נוספות שמתחלפות בין סשנים: בכל סשן נבחרת המיומנות החלשה שיש בה תוכן חדש.
+// כל שורה: [סוג תוכן, כמה פריטים חדשים]. הסדר קובע עדיפות בתוך המיומנות.
+export const EXTRA_SKILLS = {
+  writing: [['sentence', 3]],
+  grammar: [['grammar', 1], ['mistake', 3]],
+  reading: [['passage', 1]],
+};
+const CHALLENGE_KINDS = new Set(['letter', 'word', 'sentence', 'mistake']);
+const LEARN_KINDS = new Set(['letter', 'word', 'sentence', 'grammar']);
+
 const shuffled = (arr, rng) => arr.map((v) => [rng(), v]).sort((a, b) => a[0] - b[0]).map((p) => p[1]);
 
 /** בוחר פעילות מהקטלוג לפי סוג תוכן ורמה, ונמנע מחזרה על פעילויות שכבר נבחרו. */
@@ -123,7 +133,7 @@ export function pickActivity(activities, { kind, level, exclude = new Set(), rng
 }
 
 /**
- * מרכיב סשן של כ-10 דקות: ~40% חזרה, ~30% חדש, ~30% אתגר.
+ * מרכיב סשן של כ-10 דקות: חזרה, פריטים חדשים (אותיות, מילים, ועוד מיומנות אחת מתחלפת), ואתגר.
  *   skills:   { phonics: 1.2, vocabulary: 1.5, ... }  רמה לכל מיומנות
  *   progress: Map(key -> שורת item_progress)
  *   items:    כל פריטי התוכן (js/content.js)
@@ -131,6 +141,8 @@ export function pickActivity(activities, { kind, level, exclude = new Set(), rng
  */
 export function buildPlan({ skills, progress, items, activities, now = new Date(), rng = Math.random, sizes = PLAN_SIZES }) {
   const levelOf = (skill) => skills[skill] ?? 1;
+  const dist = (it) => Math.floor(levelOf(it.skill)) - it.level;
+  const unseen = (it) => !progress.has(it.key) && it.level <= Math.floor(levelOf(it.skill));
 
   // 1. חזרה: פריטים שהגיע זמנם, הכי מאוחרים קודם
   const review = items
@@ -138,13 +150,21 @@ export function buildPlan({ skills, progress, items, activities, now = new Date(
     .sort((a, b) => new Date(progress.get(a.key).due) - new Date(progress.get(b.key).due))
     .slice(0, sizes.review);
 
-  // 2. חדש: אותיות לפי סדר, מילים מנושאים שונים לגיוון
-  const unseen = (it) => !progress.has(it.key) && it.level <= Math.floor(levelOf(it.skill));
+  // 2. חדש: הכי קרוב לרמה של הלומד; יורדים לרמה נמוכה רק כשאין מספיק
+  const closest = (list, n, { mix = true } = {}) => {
+    const out = [];
+    for (const d of [...new Set(list.map(dist))].sort((x, y) => x - y)) {
+      const group = list.filter((x) => dist(x) === d);
+      out.push(...(mix ? shuffled(group, rng) : group));
+      if (out.length >= n) break;
+    }
+    return out.slice(0, n);
+  };
   const newLetters = levelOf('phonics') < 2
     ? items.filter((it) => it.kind === 'letter' && unseen(it)).sort((a, b) => a.order - b.order).slice(0, sizes.newLetters)
     : [];
-  // מילים חדשות: הכי קרובות לרמה של הלומד קודם. יורדים לרמה נמוכה יותר רק כשאין מספיק קרוב.
-  const dist = (it) => Math.floor(levelOf(it.skill)) - it.level;
+
+  // מילים: מנושאים שונים לגיוון
   const candidates = items.filter((x) => x.kind === 'word' && unseen(x));
   let near = [];
   for (const d of [...new Set(candidates.map(dist))].sort((a, b) => a - b)) {
@@ -161,15 +181,34 @@ export function buildPlan({ skills, progress, items, activities, now = new Date(
   for (let round = 0; newWords.length < sizes.newWords && queues.some((q) => q.length > round); round++) {
     for (const q of queues) { if (q[round] && newWords.length < sizes.newWords) newWords.push(q[round]); }
   }
-  const fresh = [...newLetters, ...newWords];
 
-  // 3. אתגר: תערובת של מה שחזר ומה שחדש, ואם חסר, פריטים שכבר מוכרים
-  let pool = [...new Set([...review, ...fresh])];
+  // מיומנות נוספת: החלשה ביותר מבין אלה שיש בהן תוכן חדש (משפטים, דקדוק, קריאה)
+  const extraOptions = Object.entries(EXTRA_SKILLS)
+    .map(([skill, kinds]) => ({ skill, kinds: kinds.map(([kind, n]) => ({ kind, n, list: items.filter((x) => x.kind === kind && unseen(x)) })).filter((k) => k.list.length) }))
+    .filter((o) => o.kinds.length);
+  let newExtra = [];
+  if (extraOptions.length) {
+    const lowest = Math.min(...extraOptions.map((o) => levelOf(o.skill)));
+    const pick = shuffled(extraOptions.filter((o) => levelOf(o.skill) === lowest), rng)[0];
+    // בדקדוק: שיעור חדש או שגיאות לאיתור, לסירוגין
+    let kinds = pick.kinds;
+    if (pick.skill === 'grammar' && kinds.length > 1 && rng() < 0.5) kinds = [kinds[1]];
+    else kinds = [kinds[0]];
+    newExtra = closest(kinds[0].list, kinds[0].n, { mix: kinds[0].kind !== 'grammar' && kinds[0].kind !== 'passage' });
+  }
+  const fresh = [...newLetters, ...newWords, ...newExtra];
+
+  // 3. אתגר: סוג תוכן אחד (הנפוץ ביותר) מתוך מה שחזר ומה שחדש, ואם חסר, פריטים מוכרים
+  const eligible = (it) => CHALLENGE_KINDS.has(it.kind);
+  let pool = [...new Set([...review, ...fresh])].filter(eligible);
   if (pool.length < sizes.challenge) {
-    const known = items.filter((it) => progress.has(it.key) && !pool.includes(it));
+    const known = items.filter((it) => progress.has(it.key) && eligible(it) && !pool.includes(it));
     pool = pool.concat(shuffled(known, rng).slice(0, sizes.challenge - pool.length));
   }
-  const challenge = shuffled(pool, rng).slice(0, sizes.challenge);
+  const counts = {};
+  for (const it of pool) counts[it.kind] = (counts[it.kind] || 0) + 1;
+  const mainKind = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0];
+  const challenge = shuffled(pool.filter((it) => it.kind === mainKind), rng).slice(0, sizes.challenge);
 
   // 4. צעדים: כל צעד משחק מכיל פריטים מסוג אחד
   const steps = [];
@@ -188,7 +227,8 @@ export function buildPlan({ skills, progress, items, activities, now = new Date(
       steps.push({ type: 'play', role, activity: activity.id, kind, items: group_ });
     }
   };
-  if (fresh.length) steps.push({ type: 'learn', items: fresh });
+  const learn = fresh.filter((it) => LEARN_KINDS.has(it.kind));
+  if (learn.length) steps.push({ type: 'learn', items: learn });
   if (review.length) addPlay('review', review);
   if (fresh.length) addPlay('new', fresh);
   if (challenge.length >= 2) addPlay('challenge', challenge);

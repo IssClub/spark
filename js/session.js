@@ -23,7 +23,12 @@ export async function runSession({ host, profile, setProgress, isAborted }) {
   if (plan.empty) return { empty: true };
 
   // משקל כל צעד בפס ההתקדמות
-  const weight = (s) => (s.type === 'learn' ? s.items.length * 0.6 : Math.min(8, Math.max(4, s.items.length)));
+  const weight = (s) => {
+    if (s.type === 'learn') return s.items.length * 0.6;
+    if (s.kind === 'passage') return s.items.reduce((n, p) => n + p.questions.length, 0);
+    if (s.kind === 'grammar') return s.items.length * 4;
+    return Math.min(8, Math.max(4, s.items.length));
+  };
   const total = plan.steps.reduce((sum, s) => sum + weight(s), 0);
   let before = 0;
 
@@ -76,10 +81,12 @@ export async function runSession({ host, profile, setProgress, isAborted }) {
   const now = new Date();
   const perItem = new Map();
   for (const r of stepResults) for (const a of r.answers) {
-    const e = perItem.get(a.key) || { correct: true, ms: [] };
-    e.correct = e.correct && a.correct; e.ms.push(a.ms);
+    const e = perItem.get(a.key) || { right: 0, total: 0, ms: [] };
+    e.right += a.correct ? 1 : 0; e.total += 1; e.ms.push(a.ms);
     perItem.set(a.key, e);
   }
+  // פריט נחשב "נכון" אם לפחות שני שלישים מהתשובות עליו נכונות (קטע קריאה עם כמה שאלות, מילה שנשאלה פעמיים)
+  for (const e of perItem.values()) e.correct = e.right / e.total >= 2 / 3;
   const itemRows = [...perItem.entries()].map(([key, e]) => {
     const item = content.byKey.get(key);
     const ms = e.ms.reduce((s, x) => s + x, 0) / e.ms.length;

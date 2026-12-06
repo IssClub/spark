@@ -1,0 +1,442 @@
+[
+ {
+  "id": "my_cat",
+  "title": "My cat",
+  "level": 1,
+  "text": "I have a cat. My cat is black. It likes milk.",
+  "questions": [
+   {
+    "q": "What color is the cat?",
+    "answer": "Black",
+    "wrong": [
+     "White",
+     "Brown"
+    ]
+   },
+   {
+    "q": "What does the cat like?",
+    "answer": "Milk",
+    "wrong": [
+     "Fish",
+     "Bread"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "at_the_park",
+  "title": "At the park",
+  "level": 1,
+  "text": "Dan is at the park. He plays with a ball. His friend is with him.",
+  "questions": [
+   {
+    "q": "Where is Dan?",
+    "answer": "At the park",
+    "wrong": [
+     "At school",
+     "At home"
+    ]
+   },
+   {
+    "q": "What does Dan play with?",
+    "answer": "A ball",
+    "wrong": [
+     "A book",
+     "A kite"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "my_family",
+  "title": "My family",
+  "level": 1,
+  "text": "I have a mother, a father and a sister. My sister is ten. We live in a small house.",
+  "questions": [
+   {
+    "q": "How old is the sister?",
+    "answer": "Ten",
+    "wrong": [
+     "Eight",
+     "Six"
+    ]
+   },
+   {
+    "q": "Where do they live?",
+    "answer": "In a small house",
+    "wrong": [
+     "In a big house",
+     "In a school"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "breakfast_story",
+  "title": "Breakfast",
+  "level": 1,
+  "text": "I eat breakfast at seven. I eat bread and cheese. I drink milk.",
+  "questions": [
+   {
+    "q": "When does he eat breakfast?",
+    "answer": "At seven",
+    "wrong": [
+     "At eight",
+     "At six"
+    ]
+   },
+   {
+    "q": "What does he drink?",
+    "answer": "Milk",
+    "wrong": [
+     "Water",
+     "Tea"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "school_day",
+  "title": "A school day",
+  "level": 2,
+  "text": "Noa goes to school by bus. Her first lesson is English. At ten o'clock she eats a sandwich with her friends. After school she does her homework.",
+  "questions": [
+   {
+    "q": "How does Noa go to school?",
+    "answer": "By bus",
+    "wrong": [
+     "By car",
+     "On foot"
+    ]
+   },
+   {
+    "q": "What is her first lesson?",
+    "answer": "English",
+    "wrong": [
+     "Math",
+     "Art"
+    ]
+   },
+   {
+    "q": "When does she do her homework?",
+    "answer": "After school",
+    "wrong": [
+     "In the morning",
+     "At ten o'clock"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "the_zoo",
+  "title": "The zoo",
+  "level": 2,
+  "text": "Every Saturday we go to the zoo. We see a big elephant and two monkeys. The monkeys eat bananas. My brother likes the lions.",
+  "questions": [
+   {
+    "q": "When do they go to the zoo?",
+    "answer": "Every Saturday",
+    "wrong": [
+     "Every Friday",
+     "Every day"
+    ]
+   },
+   {
+    "q": "What do the monkeys eat?",
+    "answer": "Bananas",
+    "wrong": [
+     "Apples",
+     "Bread"
+    ]
+   },
+   {
+    "q": "Who likes the lions?",
+    "answer": "The brother",
+    "wrong": [
+     "The mother",
+     "The sister"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "my_room",
+  "title": "My room",
+  "level": 2,
+  "text": "My room is small. There is a bed next to the window and a desk near the door. On the desk there are some books and a lamp.",
+  "questions": [
+   {
+    "q": "Where is the bed?",
+    "answer": "Next to the window",
+    "wrong": [
+     "Near the door",
+     "On the desk"
+    ]
+   },
+   {
+    "q": "What is on the desk?",
+    "answer": "Books and a lamp",
+    "wrong": [
+     "A bed and a window",
+     "A cat and a dog"
+    ]
+   },
+   {
+    "q": "Is the room big?",
+    "answer": "No, it is small",
+    "wrong": [
+     "Yes, it is big",
+     "The text does not say"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "four_seasons",
+  "title": "Summer and winter",
+  "level": 2,
+  "text": "In summer it is hot and sunny. We go to the beach every day. In winter it is cold and it rains. We stay at home and drink hot tea.",
+  "questions": [
+   {
+    "q": "What do they do in summer?",
+    "answer": "They go to the beach",
+    "wrong": [
+     "They stay at home",
+     "They drink tea"
+    ]
+   },
+   {
+    "q": "What is the weather in winter?",
+    "answer": "Cold and rainy",
+    "wrong": [
+     "Hot and sunny",
+     "Warm and windy"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "new_student",
+  "title": "A new student",
+  "level": 2,
+  "text": "Today there is a new student in our class. His name is Omer. He is from Haifa. He likes football and music.",
+  "questions": [
+   {
+    "q": "What is the new student's name?",
+    "answer": "Omer",
+    "wrong": [
+     "Dan",
+     "Amit"
+    ]
+   },
+   {
+    "q": "Where is he from?",
+    "answer": "Haifa",
+    "wrong": [
+     "Jerusalem",
+     "Tel Aviv"
+    ]
+   },
+   {
+    "q": "What does he like?",
+    "answer": "Football and music",
+    "wrong": [
+     "Math and art",
+     "Books and films"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "lost_key",
+  "title": "The lost key",
+  "level": 3,
+  "text": "Last Friday, Dana lost her key. She looked in her bag, under the bed and in the kitchen. Finally she found it in her coat pocket. She was very happy.",
+  "questions": [
+   {
+    "q": "When did Dana lose her key?",
+    "answer": "Last Friday",
+    "wrong": [
+     "Yesterday",
+     "Last month"
+    ]
+   },
+   {
+    "q": "Where did she find it?",
+    "answer": "In her coat pocket",
+    "wrong": [
+     "In the kitchen",
+     "Under the bed"
+    ]
+   },
+   {
+    "q": "How did she feel at the end?",
+    "answer": "Happy",
+    "wrong": [
+     "Sad",
+     "Angry"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "trip_to_the_sea",
+  "title": "A trip to the sea",
+  "level": 3,
+  "text": "Yesterday my family went to the sea. The water was warm and the sky was blue. My father swam, my mother read a book, and I played in the sand. We ate ice cream and came home late.",
+  "questions": [
+   {
+    "q": "When did they go to the sea?",
+    "answer": "Yesterday",
+    "wrong": [
+     "Last week",
+     "Tomorrow"
+    ]
+   },
+   {
+    "q": "What did the mother do?",
+    "answer": "She read a book",
+    "wrong": [
+     "She swam",
+     "She played in the sand"
+    ]
+   },
+   {
+    "q": "How was the water?",
+    "answer": "Warm",
+    "wrong": [
+     "Cold",
+     "Dirty"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "the_library",
+  "title": "The library",
+  "level": 3,
+  "text": "The city library is open every day except Saturday. You can borrow three books for two weeks. If you bring a book back late, you must pay a little money.",
+  "questions": [
+   {
+    "q": "When is the library closed?",
+    "answer": "On Saturday",
+    "wrong": [
+     "On Friday",
+     "On Sunday"
+    ]
+   },
+   {
+    "q": "How many books can you borrow?",
+    "answer": "Three",
+    "wrong": [
+     "Two",
+     "Five"
+    ]
+   },
+   {
+    "q": "What happens if you bring a book back late?",
+    "answer": "You pay a little money",
+    "wrong": [
+     "You cannot come again",
+     "Nothing happens"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "healthy_food",
+  "title": "Healthy food",
+  "level": 3,
+  "text": "Healthy food gives us energy. Fruit and vegetables are good for the body. Children should drink water and eat breakfast every morning. Too much sugar is bad for your teeth.",
+  "questions": [
+   {
+    "q": "What gives us energy?",
+    "answer": "Healthy food",
+    "wrong": [
+     "Too much sugar",
+     "Television"
+    ]
+   },
+   {
+    "q": "What should children eat every morning?",
+    "answer": "Breakfast",
+    "wrong": [
+     "Sweets",
+     "Nothing"
+    ]
+   },
+   {
+    "q": "What is bad for your teeth?",
+    "answer": "Too much sugar",
+    "wrong": [
+     "Water",
+     "Fruit"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "the_planet",
+  "title": "Space",
+  "level": 3,
+  "text": "The sun is a star. The Earth is a planet and it goes around the sun. The moon goes around the Earth. Some people travel to space in a rocket.",
+  "questions": [
+   {
+    "q": "What is the sun?",
+    "answer": "A star",
+    "wrong": [
+     "A planet",
+     "A moon"
+    ]
+   },
+   {
+    "q": "What goes around the Earth?",
+    "answer": "The moon",
+    "wrong": [
+     "The sun",
+     "A rocket"
+    ]
+   },
+   {
+    "q": "How do people travel to space?",
+    "answer": "In a rocket",
+    "wrong": [
+     "In a bus",
+     "In a ship"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "my_grandfather",
+  "title": "My grandfather",
+  "level": 3,
+  "text": "My grandfather was a farmer. He lived in a small village and worked in the field every day. He had many cows and chickens. Now he lives in the city and tells us stories.",
+  "questions": [
+   {
+    "q": "What was the grandfather's job?",
+    "answer": "A farmer",
+    "wrong": [
+     "A doctor",
+     "A teacher"
+    ]
+   },
+   {
+    "q": "Where does he live now?",
+    "answer": "In the city",
+    "wrong": [
+     "In a village",
+     "On a farm"
+    ]
+   },
+   {
+    "q": "What does he do now?",
+    "answer": "He tells stories",
+    "wrong": [
+     "He works in the field",
+     "He drives a tractor"
+    ]
+   }
+  ]
+ }
+]

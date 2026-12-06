@@ -1,0 +1,536 @@
+[
+ {
+  "id": "s1_01",
+  "en": "I see a cat.",
+  "he": "אני רואה חתול.",
+  "level": 1
+ },
+ {
+  "id": "s1_02",
+  "en": "The dog is big.",
+  "he": "הכלב גדול.",
+  "level": 1
+ },
+ {
+  "id": "s1_03",
+  "en": "I like apples.",
+  "he": "אני אוהב תפוחים.",
+  "level": 1
+ },
+ {
+  "id": "s1_04",
+  "en": "This is my house.",
+  "he": "זה הבית שלי.",
+  "level": 1
+ },
+ {
+  "id": "s1_05",
+  "en": "The sun is hot.",
+  "he": "השמש חמה.",
+  "level": 1
+ },
+ {
+  "id": "s1_06",
+  "en": "I have a ball.",
+  "he": "יש לי כדור.",
+  "level": 1
+ },
+ {
+  "id": "s1_07",
+  "en": "The fish is in the water.",
+  "he": "הדג בתוך המים.",
+  "level": 1
+ },
+ {
+  "id": "s1_08",
+  "en": "She has a red hat.",
+  "he": "יש לה כובע אדום.",
+  "level": 1
+ },
+ {
+  "id": "s1_09",
+  "en": "We eat bread.",
+  "he": "אנחנו אוכלים לחם.",
+  "level": 1
+ },
+ {
+  "id": "s1_10",
+  "en": "The bird can fly.",
+  "he": "הציפור יודעת לעוף.",
+  "level": 1
+ },
+ {
+  "id": "s1_11",
+  "en": "I drink milk.",
+  "he": "אני שותה חלב.",
+  "level": 1
+ },
+ {
+  "id": "s1_12",
+  "en": "The cow is brown.",
+  "he": "הפרה חומה.",
+  "level": 1
+ },
+ {
+  "id": "s1_13",
+  "en": "He has a new bag.",
+  "he": "יש לו תיק חדש.",
+  "level": 1
+ },
+ {
+  "id": "s1_14",
+  "en": "My cat is small.",
+  "he": "החתול שלי קטן.",
+  "level": 1
+ },
+ {
+  "id": "s1_15",
+  "en": "The car is red.",
+  "he": "המכונית אדומה.",
+  "level": 1
+ },
+ {
+  "id": "s1_16",
+  "en": "I see the moon.",
+  "he": "אני רואה את הירח.",
+  "level": 1
+ },
+ {
+  "id": "s1_17",
+  "en": "They play with a ball.",
+  "he": "הם משחקים בכדור.",
+  "level": 1
+ },
+ {
+  "id": "s1_18",
+  "en": "The tree is tall.",
+  "he": "העץ גבוה.",
+  "level": 1
+ },
+ {
+  "id": "s1_19",
+  "en": "I love my family.",
+  "he": "אני אוהב את המשפחה שלי.",
+  "level": 1
+ },
+ {
+  "id": "s1_20",
+  "en": "The pig is pink.",
+  "he": "החזיר ורוד.",
+  "level": 1
+ },
+ {
+  "id": "s2_01",
+  "en": "I wake up at seven.",
+  "he": "אני מתעורר בשבע.",
+  "level": 2
+ },
+ {
+  "id": "s2_02",
+  "en": "She goes to school by bus.",
+  "he": "היא נוסעת לבית הספר באוטובוס.",
+  "level": 2
+ },
+ {
+  "id": "s2_03",
+  "en": "We have lunch at twelve.",
+  "he": "אנחנו אוכלים ארוחת צהריים בשתים עשרה.",
+  "level": 2
+ },
+ {
+  "id": "s2_04",
+  "en": "My brother plays football every day.",
+  "he": "אחי משחק כדורגל כל יום.",
+  "level": 2
+ },
+ {
+  "id": "s2_05",
+  "en": "The children are in the garden.",
+  "he": "הילדים נמצאים בגינה.",
+  "level": 2
+ },
+ {
+  "id": "s2_06",
+  "en": "He reads a book in the evening.",
+  "he": "הוא קורא ספר בערב.",
+  "level": 2
+ },
+ {
+  "id": "s2_07",
+  "en": "There is a cat under the table.",
+  "he": "יש חתול מתחת לשולחן.",
+  "level": 2
+ },
+ {
+  "id": "s2_08",
+  "en": "I do my homework after school.",
+  "he": "אני עושה שיעורי בית אחרי בית הספר.",
+  "level": 2
+ },
+ {
+  "id": "s2_09",
+  "en": "Our teacher speaks English.",
+  "he": "המורה שלנו מדברת אנגלית.",
+  "level": 2
+ },
+ {
+  "id": "s2_10",
+  "en": "The library is next to the bank.",
+  "he": "הספרייה נמצאת ליד הבנק.",
+  "level": 2
+ },
+ {
+  "id": "s2_11",
+  "en": "My mother cooks dinner in the kitchen.",
+  "he": "אמא שלי מבשלת ארוחת ערב במטבח.",
+  "level": 2
+ },
+ {
+  "id": "s2_12",
+  "en": "I brush my teeth every morning.",
+  "he": "אני מצחצח שיניים כל בוקר.",
+  "level": 2
+ },
+ {
+  "id": "s2_13",
+  "en": "The shop opens at nine.",
+  "he": "החנות נפתחת בתשע.",
+  "level": 2
+ },
+ {
+  "id": "s2_14",
+  "en": "We go to the park on Saturday.",
+  "he": "אנחנו הולכים לפארק בשבת.",
+  "level": 2
+ },
+ {
+  "id": "s2_15",
+  "en": "She has two brothers and one sister.",
+  "he": "יש לה שני אחים ואחות אחת.",
+  "level": 2
+ },
+ {
+  "id": "s2_16",
+  "en": "The weather is sunny today.",
+  "he": "מזג האוויר שמשי היום.",
+  "level": 2
+ },
+ {
+  "id": "s2_17",
+  "en": "I like to swim in the sea.",
+  "he": "אני אוהב לשחות בים.",
+  "level": 2
+ },
+ {
+  "id": "s2_18",
+  "en": "Can you help me, please?",
+  "he": "אתה יכול לעזור לי, בבקשה?",
+  "level": 2
+ },
+ {
+  "id": "s2_19",
+  "en": "What is your name?",
+  "he": "מה שמך?",
+  "level": 2
+ },
+ {
+  "id": "s2_20",
+  "en": "Where do you live?",
+  "he": "איפה אתה גר?",
+  "level": 2
+ },
+ {
+  "id": "s2_21",
+  "en": "How old are you?",
+  "he": "בן כמה אתה?",
+  "level": 2
+ },
+ {
+  "id": "s2_22",
+  "en": "My favorite color is blue.",
+  "he": "הצבע האהוב עליי הוא כחול.",
+  "level": 2
+ },
+ {
+  "id": "s2_23",
+  "en": "The bus stops near my house.",
+  "he": "האוטובוס עוצר ליד הבית שלי.",
+  "level": 2
+ },
+ {
+  "id": "s2_24",
+  "en": "I do not like tomatoes.",
+  "he": "אני לא אוהב עגבניות.",
+  "level": 2
+ },
+ {
+  "id": "s2_25",
+  "en": "Do you have a pencil?",
+  "he": "יש לך עיפרון?",
+  "level": 2
+ },
+ {
+  "id": "s2_26",
+  "en": "He is not at home.",
+  "he": "הוא לא בבית.",
+  "level": 2
+ },
+ {
+  "id": "s2_27",
+  "en": "They are my friends.",
+  "he": "הם החברים שלי.",
+  "level": 2
+ },
+ {
+  "id": "s2_28",
+  "en": "We watch television in the evening.",
+  "he": "אנחנו צופים בטלוויזיה בערב.",
+  "level": 2
+ },
+ {
+  "id": "s2_29",
+  "en": "The baby sleeps in the bedroom.",
+  "he": "התינוק ישן בחדר השינה.",
+  "level": 2
+ },
+ {
+  "id": "s2_30",
+  "en": "I eat an apple every day.",
+  "he": "אני אוכל תפוח כל יום.",
+  "level": 2
+ },
+ {
+  "id": "s2_31",
+  "en": "It is cold in winter.",
+  "he": "קר בחורף.",
+  "level": 2
+ },
+ {
+  "id": "s2_32",
+  "en": "The cat sits on the sofa.",
+  "he": "החתול יושב על הספה.",
+  "level": 2
+ },
+ {
+  "id": "s2_33",
+  "en": "She wears a blue dress.",
+  "he": "היא לובשת שמלה כחולה.",
+  "level": 2
+ },
+ {
+  "id": "s2_34",
+  "en": "I walk to school with my friend.",
+  "he": "אני הולך לבית הספר עם החבר שלי.",
+  "level": 2
+ },
+ {
+  "id": "s2_35",
+  "en": "The students listen to the teacher.",
+  "he": "התלמידים מקשיבים למורה.",
+  "level": 2
+ },
+ {
+  "id": "s2_36",
+  "en": "My grandmother makes delicious soup.",
+  "he": "סבתא שלי מכינה מרק טעים.",
+  "level": 2
+ },
+ {
+  "id": "s2_37",
+  "en": "He drinks a glass of water.",
+  "he": "הוא שותה כוס מים.",
+  "level": 2
+ },
+ {
+  "id": "s2_38",
+  "en": "Please open the window.",
+  "he": "בבקשה פתח את החלון.",
+  "level": 2
+ },
+ {
+  "id": "s2_39",
+  "en": "I am eight years old.",
+  "he": "אני בן שמונה.",
+  "level": 2
+ },
+ {
+  "id": "s3_01",
+  "en": "Yesterday I visited my grandmother.",
+  "he": "אתמול ביקרתי את סבתא שלי.",
+  "level": 3
+ },
+ {
+  "id": "s3_02",
+  "en": "We went to the beach last summer.",
+  "he": "הלכנו לחוף בקיץ שעבר.",
+  "level": 3
+ },
+ {
+  "id": "s3_03",
+  "en": "She was very tired after the trip.",
+  "he": "היא הייתה עייפה מאוד אחרי הטיול.",
+  "level": 3
+ },
+ {
+  "id": "s3_04",
+  "en": "I did not see the film.",
+  "he": "לא ראיתי את הסרט.",
+  "level": 3
+ },
+ {
+  "id": "s3_05",
+  "en": "Did you finish your homework?",
+  "he": "סיימת את שיעורי הבית שלך?",
+  "level": 3
+ },
+ {
+  "id": "s3_06",
+  "en": "He bought a new bicycle.",
+  "he": "הוא קנה אופניים חדשים.",
+  "level": 3
+ },
+ {
+  "id": "s3_07",
+  "en": "They are going to travel to London.",
+  "he": "הם עומדים לנסוע ללונדון.",
+  "level": 3
+ },
+ {
+  "id": "s3_08",
+  "en": "I will call you tomorrow.",
+  "he": "אני אתקשר אליך מחר.",
+  "level": 3
+ },
+ {
+  "id": "s3_09",
+  "en": "This book is more interesting than that one.",
+  "he": "הספר הזה מעניין יותר מההוא.",
+  "level": 3
+ },
+ {
+  "id": "s3_10",
+  "en": "My brother is taller than me.",
+  "he": "אחי גבוה ממני.",
+  "level": 3
+ },
+ {
+  "id": "s3_11",
+  "en": "The weather was cold and rainy.",
+  "he": "מזג האוויר היה קר וגשום.",
+  "level": 3
+ },
+ {
+  "id": "s3_12",
+  "en": "We are waiting for the train.",
+  "he": "אנחנו מחכים לרכבת.",
+  "level": 3
+ },
+ {
+  "id": "s3_13",
+  "en": "She is reading a story to the children.",
+  "he": "היא קוראת סיפור לילדים.",
+  "level": 3
+ },
+ {
+  "id": "s3_14",
+  "en": "I have never been to Paris.",
+  "he": "מעולם לא הייתי בפריז.",
+  "level": 3
+ },
+ {
+  "id": "s3_15",
+  "en": "If it rains, we will stay at home.",
+  "he": "אם ירד גשם, נישאר בבית.",
+  "level": 3
+ },
+ {
+  "id": "s3_16",
+  "en": "He wants to become a doctor.",
+  "he": "הוא רוצה להיות רופא.",
+  "level": 3
+ },
+ {
+  "id": "s3_17",
+  "en": "My sister can speak three languages.",
+  "he": "אחותי יודעת לדבר שלוש שפות.",
+  "level": 3
+ },
+ {
+  "id": "s3_18",
+  "en": "We should drink more water.",
+  "he": "כדאי שנשתה יותר מים.",
+  "level": 3
+ },
+ {
+  "id": "s3_19",
+  "en": "The museum is open every day except Monday.",
+  "he": "המוזיאון פתוח כל יום חוץ מיום שני.",
+  "level": 3
+ },
+ {
+  "id": "s3_20",
+  "en": "I forgot my keys at home.",
+  "he": "שכחתי את המפתחות שלי בבית.",
+  "level": 3
+ },
+ {
+  "id": "s3_21",
+  "en": "They built a big house near the river.",
+  "he": "הם בנו בית גדול ליד הנהר.",
+  "level": 3
+ },
+ {
+  "id": "s3_22",
+  "en": "The teacher asked us a difficult question.",
+  "he": "המורה שאלה אותנו שאלה קשה.",
+  "level": 3
+ },
+ {
+  "id": "s3_23",
+  "en": "She has lived here for five years.",
+  "he": "היא גרה כאן חמש שנים.",
+  "level": 3
+ },
+ {
+  "id": "s3_24",
+  "en": "I was cooking when the telephone rang.",
+  "he": "בישלתי כשהטלפון צלצל.",
+  "level": 3
+ },
+ {
+  "id": "s3_25",
+  "en": "You must wear a helmet.",
+  "he": "חובה ללבוש קסדה.",
+  "level": 3
+ },
+ {
+  "id": "s3_26",
+  "en": "Because it was late, we went home.",
+  "he": "כי היה מאוחר, הלכנו הביתה.",
+  "level": 3
+ },
+ {
+  "id": "s3_27",
+  "en": "There were many people at the stadium.",
+  "he": "היו הרבה אנשים באצטדיון.",
+  "level": 3
+ },
+ {
+  "id": "s3_28",
+  "en": "He told us a funny story.",
+  "he": "הוא סיפר לנו סיפור מצחיק.",
+  "level": 3
+ },
+ {
+  "id": "s3_29",
+  "en": "She does not like cold weather.",
+  "he": "היא לא אוהבת מזג אוויר קר.",
+  "level": 3
+ },
+ {
+  "id": "s3_30",
+  "en": "I am sure that you will win.",
+  "he": "אני בטוח שתנצח.",
+  "level": 3
+ }
+]

@@ -1,0 +1,1267 @@
+[
+ {
+  "id": "to_be",
+  "title": "am, is, are",
+  "level": 1,
+  "explain": [
+   "הפועל to be (להיות) משתנה לפי מי שמדבר: I am, he/she/it is, we/you/they are.",
+   "זה פועל חשוב: משתמשים בו כדי לומר מי אנחנו, איך אנחנו ואיפה אנחנו."
+  ],
+  "examples": [
+   {
+    "en": "I am a student.",
+    "he": "אני תלמיד."
+   },
+   {
+    "en": "She is happy.",
+    "he": "היא שמחה."
+   },
+   {
+    "en": "They are at home.",
+    "he": "הם בבית."
+   }
+  ],
+  "exercises": [
+   {
+    "q": "I ___ eight years old.",
+    "answer": "am",
+    "wrong": [
+     "is",
+     "are"
+    ],
+    "why": "עם I משתמשים ב-am."
+   },
+   {
+    "q": "He ___ my brother.",
+    "answer": "is",
+    "wrong": [
+     "am",
+     "are"
+    ],
+    "why": "עם he משתמשים ב-is."
+   },
+   {
+    "q": "We ___ at school.",
+    "answer": "are",
+    "wrong": [
+     "is",
+     "am"
+    ],
+    "why": "עם we משתמשים ב-are."
+   },
+   {
+    "q": "The cat ___ small.",
+    "answer": "is",
+    "wrong": [
+     "are",
+     "am"
+    ],
+    "why": "cat הוא דבר אחד, ולכן is."
+   },
+   {
+    "q": "You ___ my friend.",
+    "answer": "are",
+    "wrong": [
+     "is",
+     "am"
+    ],
+    "why": "עם you משתמשים ב-are."
+   },
+   {
+    "q": "The books ___ on the table.",
+    "answer": "are",
+    "wrong": [
+     "is",
+     "am"
+    ],
+    "why": "books הוא רבים, ולכן are."
+   }
+  ]
+ },
+ {
+  "id": "a_an",
+  "title": "a או an",
+  "level": 1,
+  "explain": [
+   "לפני שם עצם אחד אומרים a או an.",
+   "לפני מילה שמתחילה בצליל של תנועה (a, e, i, o, u) אומרים an. לפני כל השאר אומרים a."
+  ],
+  "examples": [
+   {
+    "en": "a dog",
+    "he": "כלב"
+   },
+   {
+    "en": "an apple",
+    "he": "תפוח"
+   },
+   {
+    "en": "an egg",
+    "he": "ביצה"
+   }
+  ],
+  "exercises": [
+   {
+    "q": "I see ___ apple.",
+    "answer": "an",
+    "wrong": [
+     "a",
+     "the"
+    ],
+    "why": "apple מתחילה בתנועה, ולכן an."
+   },
+   {
+    "q": "She has ___ cat.",
+    "answer": "a",
+    "wrong": [
+     "an",
+     "the"
+    ],
+    "why": "cat מתחילה בעיצור, ולכן a."
+   },
+   {
+    "q": "He eats ___ egg.",
+    "answer": "an",
+    "wrong": [
+     "a",
+     "the"
+    ],
+    "why": "egg מתחילה בתנועה, ולכן an."
+   },
+   {
+    "q": "I have ___ book.",
+    "answer": "a",
+    "wrong": [
+     "an",
+     "the"
+    ],
+    "why": "book מתחילה בעיצור, ולכן a."
+   },
+   {
+    "q": "It is ___ orange.",
+    "answer": "an",
+    "wrong": [
+     "a",
+     "the"
+    ],
+    "why": "orange מתחילה בתנועה, ולכן an."
+   },
+   {
+    "q": "This is ___ house.",
+    "answer": "a",
+    "wrong": [
+     "an",
+     "the"
+    ],
+    "why": "house מתחילה בעיצור, ולכן a."
+   }
+  ]
+ },
+ {
+  "id": "plural",
+  "title": "רבים עם s",
+  "level": 1,
+  "explain": [
+   "כדי לדבר על יותר מדבר אחד מוסיפים s לסוף שם העצם: cat, cats.",
+   "אם המילה נגמרת ב-s, sh, ch או x מוסיפים es: box, boxes.",
+   "יש מילים מיוחדות: child, children. man, men."
+  ],
+  "examples": [
+   {
+    "en": "one cat, two cats",
+    "he": "חתול אחד, שני חתולים"
+   },
+   {
+    "en": "one box, three boxes",
+    "he": "קופסה אחת, שלוש קופסאות"
+   },
+   {
+    "en": "one child, two children",
+    "he": "ילד אחד, שני ילדים"
+   }
+  ],
+  "exercises": [
+   {
+    "q": "I have two ___.",
+    "answer": "cats",
+    "wrong": [
+     "cat",
+     "cates"
+    ],
+    "why": "אחרי שניים משתמשים ברבים: cats."
+   },
+   {
+    "q": "There are three ___.",
+    "answer": "boxes",
+    "wrong": [
+     "boxs",
+     "box"
+    ],
+    "why": "מילה שנגמרת ב-x מקבלת es."
+   },
+   {
+    "q": "The ___ are in the garden.",
+    "answer": "children",
+    "wrong": [
+     "childs",
+     "child"
+    ],
+    "why": "הרבים של child הוא children."
+   },
+   {
+    "q": "I see five ___.",
+    "answer": "birds",
+    "wrong": [
+     "bird",
+     "birdes"
+    ],
+    "why": "אחרי חמישה משתמשים ברבים: birds."
+   },
+   {
+    "q": "She has two ___.",
+    "answer": "sisters",
+    "wrong": [
+     "sister",
+     "sisteres"
+    ],
+    "why": "אחרי שניים משתמשים ברבים: sisters."
+   },
+   {
+    "q": "He has one ___.",
+    "answer": "dog",
+    "wrong": [
+     "dogs",
+     "doges"
+    ],
+    "why": "אחד: יחיד."
+   }
+  ]
+ },
+ {
+  "id": "present_simple",
+  "title": "הווה פשוט",
+  "level": 2,
+  "explain": [
+   "מדברים בהווה פשוט על הרגלים ועל דברים שתמיד נכונים: I eat, we play.",
+   "בגוף שלישי יחיד (he, she, it) מוסיפים s או es לפועל: he eats, she plays, it goes."
+  ],
+  "examples": [
+   {
+    "en": "I play football.",
+    "he": "אני משחק כדורגל."
+   },
+   {
+    "en": "She plays football.",
+    "he": "היא משחקת כדורגל."
+   },
+   {
+    "en": "He goes to school.",
+    "he": "הוא הולך לבית הספר."
+   }
+  ],
+  "exercises": [
+   {
+    "q": "She ___ English.",
+    "answer": "speaks",
+    "wrong": [
+     "speak",
+     "speaking"
+    ],
+    "why": "עם she מוסיפים s לפועל."
+   },
+   {
+    "q": "I ___ breakfast at seven.",
+    "answer": "eat",
+    "wrong": [
+     "eats",
+     "eating"
+    ],
+    "why": "עם I הפועל נשאר בלי s."
+   },
+   {
+    "q": "He ___ to school by bus.",
+    "answer": "goes",
+    "wrong": [
+     "go",
+     "going"
+    ],
+    "why": "עם he הפועל go הופך ל-goes."
+   },
+   {
+    "q": "They ___ in the park.",
+    "answer": "play",
+    "wrong": [
+     "plays",
+     "playing"
+    ],
+    "why": "עם they הפועל נשאר בלי s."
+   },
+   {
+    "q": "My mother ___ in a bank.",
+    "answer": "works",
+    "wrong": [
+     "work",
+     "working"
+    ],
+    "why": "my mother היא she, ולכן works."
+   },
+   {
+    "q": "We ___ pizza on Friday.",
+    "answer": "eat",
+    "wrong": [
+     "eats",
+     "eating"
+    ],
+    "why": "עם we הפועל נשאר בלי s."
+   }
+  ]
+ },
+ {
+  "id": "do_does",
+  "title": "שלילה ושאלה: do ו-does",
+  "level": 2,
+  "explain": [
+   "בהווה פשוט שוללים עם do not (או does not) ושואלים עם do (או does) בתחילת המשפט.",
+   "עם he, she ו-it משתמשים ב-does. אחרי do ו-does הפועל חוזר לצורתו הבסיסית, בלי s."
+  ],
+  "examples": [
+   {
+    "en": "I do not like fish.",
+    "he": "אני לא אוהב דגים."
+   },
+   {
+    "en": "She does not like fish.",
+    "he": "היא לא אוהבת דגים."
+   },
+   {
+    "en": "Do you play tennis?",
+    "he": "אתה משחק טניס?"
+   }
+  ],
+  "exercises": [
+   {
+    "q": "___ you like pizza?",
+    "answer": "Do",
+    "wrong": [
+     "Does",
+     "Are"
+    ],
+    "why": "עם you משתמשים ב-do."
+   },
+   {
+    "q": "She ___ not like milk.",
+    "answer": "does",
+    "wrong": [
+     "do",
+     "is"
+    ],
+    "why": "עם she משתמשים ב-does not."
+   },
+   {
+    "q": "___ he play football?",
+    "answer": "Does",
+    "wrong": [
+     "Do",
+     "Is"
+    ],
+    "why": "עם he שואלים עם does."
+   },
+   {
+    "q": "They do not ___ meat.",
+    "answer": "eat",
+    "wrong": [
+     "eats",
+     "eating"
+    ],
+    "why": "אחרי do not הפועל נשאר בצורתו הבסיסית."
+   },
+   {
+    "q": "He does not ___ English.",
+    "answer": "speak",
+    "wrong": [
+     "speaks",
+     "speaking"
+    ],
+    "why": "אחרי does not הפועל נשאר בצורתו הבסיסית."
+   },
+   {
+    "q": "___ your mother work here?",
+    "answer": "Does",
+    "wrong": [
+     "Do",
+     "Is"
+    ],
+    "why": "your mother היא she, ולכן does."
+   }
+  ]
+ },
+ {
+  "id": "there_is",
+  "title": "there is ו-there are",
+  "level": 2,
+  "explain": [
+   "משתמשים ב-there is כשמדברים על דבר אחד, וב-there are כשמדברים על כמה דברים.",
+   "אומרים איפה הדבר נמצא: There is a cat on the sofa. There are two books on the table."
+  ],
+  "examples": [
+   {
+    "en": "There is a book on the desk.",
+    "he": "יש ספר על השולחן."
+   },
+   {
+    "en": "There are three chairs.",
+    "he": "יש שלושה כיסאות."
+   },
+   {
+    "en": "Is there a bank here?",
+    "he": "יש כאן בנק?"
+   }
+  ],
+  "exercises": [
+   {
+    "q": "There ___ a cat in the garden.",
+    "answer": "is",
+    "wrong": [
+     "are",
+     "am"
+    ],
+    "why": "אחד: there is."
+   },
+   {
+    "q": "There ___ two dogs here.",
+    "answer": "are",
+    "wrong": [
+     "is",
+     "am"
+    ],
+    "why": "שניים: there are."
+   },
+   {
+    "q": "___ there a shop near here?",
+    "answer": "Is",
+    "wrong": [
+     "Are",
+     "Do"
+    ],
+    "why": "שואלים על דבר אחד: is there."
+   },
+   {
+    "q": "There ___ many people in the park.",
+    "answer": "are",
+    "wrong": [
+     "is",
+     "am"
+    ],
+    "why": "many people הוא רבים: are."
+   },
+   {
+    "q": "There ___ a pencil on the table.",
+    "answer": "is",
+    "wrong": [
+     "are",
+     "am"
+    ],
+    "why": "אחד: there is."
+   },
+   {
+    "q": "There ___ five students in the class.",
+    "answer": "are",
+    "wrong": [
+     "is",
+     "am"
+    ],
+    "why": "חמישה: there are."
+   }
+  ]
+ },
+ {
+  "id": "can",
+  "title": "can: לדעת ולהיות מסוגל",
+  "level": 2,
+  "explain": [
+   "can פירושו יכול או יודע.",
+   "אחרי can בא פועל בצורתו הבסיסית, בלי to ובלי s. לשלילה אומרים cannot או can't."
+  ],
+  "examples": [
+   {
+    "en": "I can swim.",
+    "he": "אני יודע לשחות."
+   },
+   {
+    "en": "She can sing.",
+    "he": "היא יודעת לשיר."
+   },
+   {
+    "en": "Can you help me?",
+    "he": "אתה יכול לעזור לי?"
+   }
+  ],
+  "exercises": [
+   {
+    "q": "She can ___ English.",
+    "answer": "speak",
+    "wrong": [
+     "speaks",
+     "to speak"
+    ],
+    "why": "אחרי can הפועל נשאר בצורתו הבסיסית."
+   },
+   {
+    "q": "I ___ swim.",
+    "answer": "can",
+    "wrong": [
+     "cans",
+     "am"
+    ],
+    "why": "can לא מקבל s."
+   },
+   {
+    "q": "___ you open the door?",
+    "answer": "Can",
+    "wrong": [
+     "Does",
+     "Are"
+    ],
+    "why": "שאלה עם can מתחילה ב-can."
+   },
+   {
+    "q": "He cannot ___ the answer.",
+    "answer": "find",
+    "wrong": [
+     "finds",
+     "to find"
+    ],
+    "why": "אחרי cannot הפועל נשאר בצורתו הבסיסית."
+   },
+   {
+    "q": "Birds can ___.",
+    "answer": "fly",
+    "wrong": [
+     "flies",
+     "to fly"
+    ],
+    "why": "אחרי can הפועל נשאר בצורתו הבסיסית."
+   },
+   {
+    "q": "My sister ___ dance well.",
+    "answer": "can",
+    "wrong": [
+     "cans",
+     "is"
+    ],
+    "why": "can לא משתנה עם she."
+   }
+  ]
+ },
+ {
+  "id": "has_have",
+  "title": "have ו-has",
+  "level": 2,
+  "explain": [
+   "have פירושו יש ל. עם I, you, we, they אומרים have. עם he, she, it אומרים has.",
+   "אומרים I have a dog, וגם She has a dog."
+  ],
+  "examples": [
+   {
+    "en": "I have a sister.",
+    "he": "יש לי אחות."
+   },
+   {
+    "en": "He has a new bag.",
+    "he": "יש לו תיק חדש."
+   },
+   {
+    "en": "We have two cats.",
+    "he": "יש לנו שני חתולים."
+   }
+  ],
+  "exercises": [
+   {
+    "q": "She ___ a red bag.",
+    "answer": "has",
+    "wrong": [
+     "have",
+     "is"
+    ],
+    "why": "עם she משתמשים ב-has."
+   },
+   {
+    "q": "They ___ a big house.",
+    "answer": "have",
+    "wrong": [
+     "has",
+     "is"
+    ],
+    "why": "עם they משתמשים ב-have."
+   },
+   {
+    "q": "I ___ two brothers.",
+    "answer": "have",
+    "wrong": [
+     "has",
+     "am"
+    ],
+    "why": "עם I משתמשים ב-have."
+   },
+   {
+    "q": "My father ___ a car.",
+    "answer": "has",
+    "wrong": [
+     "have",
+     "is"
+    ],
+    "why": "my father הוא he, ולכן has."
+   },
+   {
+    "q": "We ___ a new teacher.",
+    "answer": "have",
+    "wrong": [
+     "has",
+     "are"
+    ],
+    "why": "עם we משתמשים ב-have."
+   },
+   {
+    "q": "The dog ___ a long tail.",
+    "answer": "has",
+    "wrong": [
+     "have",
+     "is"
+    ],
+    "why": "the dog הוא it, ולכן has."
+   }
+  ]
+ },
+ {
+  "id": "possessive",
+  "title": "של מי זה? my, your, his, her",
+  "level": 2,
+  "explain": [
+   "my = שלי, your = שלך, his = שלו, her = שלה, our = שלנו, their = שלהם.",
+   "כדי לומר של מישהו מוסיפים 's לשם: Dan's bag (התיק של דן)."
+  ],
+  "examples": [
+   {
+    "en": "This is my book.",
+    "he": "זה הספר שלי."
+   },
+   {
+    "en": "Her dog is big.",
+    "he": "הכלב שלה גדול."
+   },
+   {
+    "en": "This is Dan's bag.",
+    "he": "זה התיק של דן."
+   }
+  ],
+  "exercises": [
+   {
+    "q": "This is ___ house. (שלנו)",
+    "answer": "our",
+    "wrong": [
+     "we",
+     "us"
+    ],
+    "why": "שלנו: our."
+   },
+   {
+    "q": "She likes ___ teacher. (שלה)",
+    "answer": "her",
+    "wrong": [
+     "his",
+     "she"
+    ],
+    "why": "שלה: her."
+   },
+   {
+    "q": "That is ___ bicycle. (שלי)",
+    "answer": "my",
+    "wrong": [
+     "me",
+     "I"
+    ],
+    "why": "שלי: my."
+   },
+   {
+    "q": "He loves ___ dog. (שלו)",
+    "answer": "his",
+    "wrong": [
+     "her",
+     "he"
+    ],
+    "why": "שלו: his."
+   },
+   {
+    "q": "These are ___ shoes. (שלהם)",
+    "answer": "their",
+    "wrong": [
+     "they",
+     "them"
+    ],
+    "why": "שלהם: their."
+   },
+   {
+    "q": "It is ___ bag.",
+    "answer": "Dan's",
+    "wrong": [
+     "Dan",
+     "Dans"
+    ],
+    "why": "של דן: Dan's."
+   }
+  ]
+ },
+ {
+  "id": "wh_questions",
+  "title": "מילות שאלה",
+  "level": 2,
+  "explain": [
+   "what = מה, where = איפה, when = מתי, why = למה, who = מי, how = איך.",
+   "מילת השאלה באה בתחילת המשפט, ואחריה do או does ועוד הנושא: Where do you live?"
+  ],
+  "examples": [
+   {
+    "en": "What is your name?",
+    "he": "מה שמך?"
+   },
+   {
+    "en": "Where do you live?",
+    "he": "איפה אתה גר?"
+   },
+   {
+    "en": "Why are you late?",
+    "he": "למה אתה מאחר?"
+   }
+  ],
+  "exercises": [
+   {
+    "q": "___ is your teacher?",
+    "answer": "Who",
+    "wrong": [
+     "Where",
+     "When"
+    ],
+    "why": "מי: who."
+   },
+   {
+    "q": "___ do you live?",
+    "answer": "Where",
+    "wrong": [
+     "Who",
+     "Why"
+    ],
+    "why": "איפה: where."
+   },
+   {
+    "q": "___ is your birthday?",
+    "answer": "When",
+    "wrong": [
+     "Where",
+     "Who"
+    ],
+    "why": "מתי: when."
+   },
+   {
+    "q": "___ do you go to school?",
+    "answer": "How",
+    "wrong": [
+     "Who",
+     "What"
+    ],
+    "why": "איך: how."
+   },
+   {
+    "q": "___ are you sad?",
+    "answer": "Why",
+    "wrong": [
+     "When",
+     "Who"
+    ],
+    "why": "למה: why."
+   },
+   {
+    "q": "___ is your favorite color?",
+    "answer": "What",
+    "wrong": [
+     "Who",
+     "Where"
+    ],
+    "why": "מה: what."
+   }
+  ]
+ },
+ {
+  "id": "past_simple",
+  "title": "עבר פשוט",
+  "level": 3,
+  "explain": [
+   "מדברים על דברים שקרו בעבר בעבר פשוט. בפעלים רגילים מוסיפים ed: play, played.",
+   "יש פעלים לא סדירים שמשתנים: go, went. see, saw. buy, bought. eat, ate."
+  ],
+  "examples": [
+   {
+    "en": "I played football yesterday.",
+    "he": "שיחקתי כדורגל אתמול."
+   },
+   {
+    "en": "We went to the beach.",
+    "he": "הלכנו לחוף."
+   },
+   {
+    "en": "She saw a big dog.",
+    "he": "היא ראתה כלב גדול."
+   }
+  ],
+  "exercises": [
+   {
+    "q": "Yesterday I ___ to the park.",
+    "answer": "went",
+    "wrong": [
+     "go",
+     "goed"
+    ],
+    "why": "go הוא פועל לא סדיר: went."
+   },
+   {
+    "q": "She ___ a new bag last week.",
+    "answer": "bought",
+    "wrong": [
+     "buyed",
+     "buy"
+    ],
+    "why": "buy הוא לא סדיר: bought."
+   },
+   {
+    "q": "We ___ football on Friday.",
+    "answer": "played",
+    "wrong": [
+     "play",
+     "plays"
+    ],
+    "why": "עבר: מוסיפים ed."
+   },
+   {
+    "q": "He ___ a big dog.",
+    "answer": "saw",
+    "wrong": [
+     "seen",
+     "sees"
+    ],
+    "why": "see הוא לא סדיר: saw."
+   },
+   {
+    "q": "I ___ pizza for dinner.",
+    "answer": "ate",
+    "wrong": [
+     "eated",
+     "eats"
+    ],
+    "why": "eat הוא לא סדיר: ate."
+   },
+   {
+    "q": "They ___ in the sea.",
+    "answer": "swam",
+    "wrong": [
+     "swimmed",
+     "swims"
+    ],
+    "why": "swim הוא לא סדיר: swam."
+   }
+  ]
+ },
+ {
+  "id": "was_were",
+  "title": "was ו-were",
+  "level": 3,
+  "explain": [
+   "was ו-were הם העבר של am, is, are.",
+   "עם I, he, she, it אומרים was. עם we, you, they אומרים were."
+  ],
+  "examples": [
+   {
+    "en": "I was tired.",
+    "he": "הייתי עייף."
+   },
+   {
+    "en": "They were at school.",
+    "he": "הם היו בבית הספר."
+   },
+   {
+    "en": "It was cold.",
+    "he": "היה קר."
+   }
+  ],
+  "exercises": [
+   {
+    "q": "She ___ at home yesterday.",
+    "answer": "was",
+    "wrong": [
+     "were",
+     "is"
+    ],
+    "why": "עם she משתמשים ב-was."
+   },
+   {
+    "q": "We ___ happy.",
+    "answer": "were",
+    "wrong": [
+     "was",
+     "are"
+    ],
+    "why": "עם we משתמשים ב-were."
+   },
+   {
+    "q": "The weather ___ rainy.",
+    "answer": "was",
+    "wrong": [
+     "were",
+     "is"
+    ],
+    "why": "weather הוא it, ולכן was."
+   },
+   {
+    "q": "They ___ in the garden.",
+    "answer": "were",
+    "wrong": [
+     "was",
+     "are"
+    ],
+    "why": "עם they משתמשים ב-were."
+   },
+   {
+    "q": "I ___ very hungry.",
+    "answer": "was",
+    "wrong": [
+     "were",
+     "am"
+    ],
+    "why": "עם I משתמשים ב-was."
+   },
+   {
+    "q": "The books ___ on the shelf.",
+    "answer": "were",
+    "wrong": [
+     "was",
+     "are"
+    ],
+    "why": "books הוא רבים, ולכן were."
+   }
+  ]
+ },
+ {
+  "id": "comparatives",
+  "title": "השוואה: bigger, more interesting",
+  "level": 3,
+  "explain": [
+   "כדי להשוות בין שניים מוסיפים er לשם תואר קצר: tall, taller. אחריו אומרים than.",
+   "בשם תואר ארוך משתמשים ב-more: interesting, more interesting. יש שם תואר מיוחד: good, better."
+  ],
+  "examples": [
+   {
+    "en": "My brother is taller than me.",
+    "he": "אחי גבוה ממני."
+   },
+   {
+    "en": "This film is more interesting than that one.",
+    "he": "הסרט הזה מעניין יותר מההוא."
+   },
+   {
+    "en": "This book is better.",
+    "he": "הספר הזה טוב יותר."
+   }
+  ],
+  "exercises": [
+   {
+    "q": "An elephant is ___ than a dog.",
+    "answer": "bigger",
+    "wrong": [
+     "more big",
+     "biggest"
+    ],
+    "why": "שם תואר קצר: er, כפול את האות: bigger."
+   },
+   {
+    "q": "This game is ___ than that game.",
+    "answer": "more interesting",
+    "wrong": [
+     "interestinger",
+     "most interesting"
+    ],
+    "why": "שם תואר ארוך: more."
+   },
+   {
+    "q": "My sister is ___ than me.",
+    "answer": "older",
+    "wrong": [
+     "more old",
+     "oldest"
+    ],
+    "why": "שם תואר קצר: er."
+   },
+   {
+    "q": "Today is ___ than yesterday.",
+    "answer": "better",
+    "wrong": [
+     "gooder",
+     "more good"
+    ],
+    "why": "good הופך ל-better."
+   },
+   {
+    "q": "A car is ___ than a bicycle.",
+    "answer": "faster",
+    "wrong": [
+     "more fast",
+     "fastest"
+    ],
+    "why": "שם תואר קצר: er."
+   },
+   {
+    "q": "This test is ___ than that test.",
+    "answer": "more difficult",
+    "wrong": [
+     "difficulter",
+     "most difficult"
+    ],
+    "why": "שם תואר ארוך: more."
+   }
+  ]
+ },
+ {
+  "id": "future",
+  "title": "will ו-going to",
+  "level": 3,
+  "explain": [
+   "מדברים על העתיד עם will ופועל בצורתו הבסיסית: I will call you.",
+   "אפשר גם עם going to: We are going to travel. לפני going to צריך am, is או are."
+  ],
+  "examples": [
+   {
+    "en": "I will call you tomorrow.",
+    "he": "אני אתקשר אליך מחר."
+   },
+   {
+    "en": "We are going to travel.",
+    "he": "אנחנו עומדים לנסוע."
+   },
+   {
+    "en": "It will rain tomorrow.",
+    "he": "מחר ירד גשם."
+   }
+  ],
+  "exercises": [
+   {
+    "q": "Tomorrow I ___ visit my grandmother.",
+    "answer": "will",
+    "wrong": [
+     "am",
+     "did"
+    ],
+    "why": "עתיד: will."
+   },
+   {
+    "q": "We ___ going to play football.",
+    "answer": "are",
+    "wrong": [
+     "is",
+     "will"
+    ],
+    "why": "עם we: are going to."
+   },
+   {
+    "q": "She is going ___ swim.",
+    "answer": "to",
+    "wrong": [
+     "will",
+     "for"
+    ],
+    "why": "אומרים going to."
+   },
+   {
+    "q": "It ___ rain tomorrow.",
+    "answer": "will",
+    "wrong": [
+     "did",
+     "was"
+    ],
+    "why": "עתיד: will."
+   },
+   {
+    "q": "They ___ going to travel next week.",
+    "answer": "are",
+    "wrong": [
+     "is",
+     "will"
+    ],
+    "why": "עם they: are going to."
+   },
+   {
+    "q": "I will ___ you later.",
+    "answer": "call",
+    "wrong": [
+     "calls",
+     "called"
+    ],
+    "why": "אחרי will הפועל נשאר בצורתו הבסיסית."
+   }
+  ]
+ },
+ {
+  "id": "present_continuous",
+  "title": "הווה ממושך",
+  "level": 3,
+  "explain": [
+   "הווה ממושך מתאר משהו שקורה עכשיו: am/is/are + הפועל עם ing.",
+   "I am reading. She is playing. They are eating."
+  ],
+  "examples": [
+   {
+    "en": "I am reading a book.",
+    "he": "אני קורא ספר עכשיו."
+   },
+   {
+    "en": "She is playing in the garden.",
+    "he": "היא משחקת בגינה עכשיו."
+   },
+   {
+    "en": "They are eating lunch.",
+    "he": "הם אוכלים ארוחת צהריים עכשיו."
+   }
+  ],
+  "exercises": [
+   {
+    "q": "He ___ reading now.",
+    "answer": "is",
+    "wrong": [
+     "are",
+     "am"
+    ],
+    "why": "עם he: is."
+   },
+   {
+    "q": "We are ___ TV.",
+    "answer": "watching",
+    "wrong": [
+     "watch",
+     "watches"
+    ],
+    "why": "אחרי are בא פועל עם ing."
+   },
+   {
+    "q": "I ___ writing a letter.",
+    "answer": "am",
+    "wrong": [
+     "is",
+     "are"
+    ],
+    "why": "עם I: am."
+   },
+   {
+    "q": "They ___ playing football.",
+    "answer": "are",
+    "wrong": [
+     "is",
+     "am"
+    ],
+    "why": "עם they: are."
+   },
+   {
+    "q": "She is ___ a song.",
+    "answer": "singing",
+    "wrong": [
+     "sing",
+     "sings"
+    ],
+    "why": "אחרי is בא פועל עם ing."
+   },
+   {
+    "q": "The baby is ___.",
+    "answer": "sleeping",
+    "wrong": [
+     "sleep",
+     "sleeps"
+    ],
+    "why": "אחרי is בא פועל עם ing."
+   }
+  ]
+ },
+ {
+  "id": "must_should",
+  "title": "must ו-should",
+  "level": 3,
+  "explain": [
+   "must פירושו חייב, ו-should פירושו כדאי.",
+   "אחרי must ו-should בא פועל בצורתו הבסיסית, בלי to."
+  ],
+  "examples": [
+   {
+    "en": "You must wear a helmet.",
+    "he": "אתה חייב ללבוש קסדה."
+   },
+   {
+    "en": "We should drink water.",
+    "he": "כדאי שנשתה מים."
+   },
+   {
+    "en": "You should not shout.",
+    "he": "כדאי שלא תצעק."
+   }
+  ],
+  "exercises": [
+   {
+    "q": "You ___ stop at a red light.",
+    "answer": "must",
+    "wrong": [
+     "can",
+     "are"
+    ],
+    "why": "חייבים לעצור באדום: must."
+   },
+   {
+    "q": "We should ___ more water.",
+    "answer": "drink",
+    "wrong": [
+     "to drink",
+     "drinks"
+    ],
+    "why": "אחרי should הפועל נשאר בצורתו הבסיסית."
+   },
+   {
+    "q": "She must ___ her homework.",
+    "answer": "do",
+    "wrong": [
+     "does",
+     "to do"
+    ],
+    "why": "אחרי must הפועל נשאר בצורתו הבסיסית."
+   },
+   {
+    "q": "You ___ eat fruit every day.",
+    "answer": "should",
+    "wrong": [
+     "are",
+     "do"
+    ],
+    "why": "כדאי: should."
+   },
+   {
+    "q": "Children ___ go to bed early.",
+    "answer": "should",
+    "wrong": [
+     "are",
+     "does"
+    ],
+    "why": "כדאי: should."
+   },
+   {
+    "q": "We must not ___ in the library.",
+    "answer": "shout",
+    "wrong": [
+     "shouts",
+     "to shout"
+    ],
+    "why": "אחרי must not הפועל נשאר בצורתו הבסיסית."
+   }
+  ]
+ }
+]
