@@ -198,5 +198,185 @@
   "img": "snake.svg",
   "ex": "The snake is long.",
   "exHe": "הנחש ארוך."
+ },
+ {
+  "id": "apple",
+  "en": "apple",
+  "he": "תפוח",
+  "level": 1,
+  "topic": "food",
+  "img": "apple.svg",
+  "ex": "I eat an apple every day.",
+  "exHe": "אני אוכל תפוח כל יום."
+ },
+ {
+  "id": "banana",
+  "en": "banana",
+  "he": "בננה",
+  "level": 1,
+  "topic": "food",
+  "img": "banana.svg",
+  "ex": "The banana is yellow.",
+  "exHe": "הבננה צהובה."
+ },
+ {
+  "id": "orange",
+  "en": "orange",
+  "he": "תפוז",
+  "level": 1,
+  "topic": "food",
+  "img": "orange.svg",
+  "ex": "The orange is sweet.",
+  "exHe": "התפוז מתוק."
+ },
+ {
+  "id": "strawberry",
+  "en": "strawberry",
+  "he": "תות",
+  "level": 1,
+  "topic": "food",
+  "img": "strawberry.svg",
+  "ex": "The strawberry is red.",
+  "exHe": "התות אדום."
+ },
+ {
+  "id": "grapes",
+  "en": "grapes",
+  "he": "ענבים",
+  "level": 1,
+  "topic": "food",
+  "img": "grapes.svg",
+  "ex": "The grapes are sweet.",
+  "exHe": "הענבים מתוקים."
+ },
+ {
+  "id": "lemon",
+  "en": "lemon",
+  "he": "לימון",
+  "level": 1,
+  "topic": "food",
+  "img": "lemon.svg",
+  "ex": "The lemon is sour.",
+  "exHe": "הלימון חמוץ."
+ },
+ {
+  "id": "tomato",
+  "en": "tomato",
+  "he": "עגבנייה",
+  "level": 1,
+  "topic": "food",
+  "img": "tomato.svg",
+  "ex": "The tomato is round.",
+  "exHe": "העגבנייה עגולה."
+ },
+ {
+  "id": "carrot",
+  "en": "carrot",
+  "he": "גזר",
+  "level": 1,
+  "topic": "food",
+  "img": "carrot.svg",
+  "ex": "Rabbits like carrots.",
+  "exHe": "ארנבים אוהבים גזר."
+ },
+ {
+  "id": "potato",
+  "en": "potato",
+  "he": "תפוח אדמה",
+  "level": 1,
+  "topic": "food",
+  "img": "potato.svg",
+  "ex": "He eats a potato.",
+  "exHe": "הוא אוכל תפוח אדמה."
+ },
+ {
+  "id": "bread",
+  "en": "bread",
+  "he": "לחם",
+  "level": 1,
+  "topic": "food",
+  "img": "bread.svg",
+  "ex": "We buy bread every day.",
+  "exHe": "אנחנו קונים לחם כל יום."
+ },
+ {
+  "id": "cheese",
+  "en": "cheese",
+  "he": "גבינה",
+  "level": 1,
+  "topic": "food",
+  "img": "cheese.svg",
+  "ex": "I want cheese on my bread.",
+  "exHe": "אני רוצה גבינה על הלחם שלי."
+ },
+ {
+  "id": "egg",
+  "en": "egg",
+  "he": "ביצה",
+  "level": 1,
+  "topic": "food",
+  "img": "egg.svg",
+  "ex": "I eat an egg for breakfast.",
+  "exHe": "אני אוכל ביצה בארוחת בוקר."
+ },
+ {
+  "id": "milk",
+  "en": "milk",
+  "he": "חלב",
+  "level": 1,
+  "topic": "food",
+  "img": "milk.svg",
+  "ex": "I drink milk in the morning.",
+  "exHe": "אני שותה חלב בבוקר."
+ },
+ {
+  "id": "water",
+  "en": "water",
+  "he": "מים",
+  "level": 1,
+  "topic": "food",
+  "img": "water.svg",
+  "ex": "I drink water.",
+  "exHe": "אני שותה מים."
+ },
+ {
+  "id": "rice",
+  "en": "rice",
+  "he": "אורז",
+  "level": 1,
+  "topic": "food",
+  "img": "rice.svg",
+  "ex": "We eat rice for dinner.",
+  "exHe": "אנחנו אוכלים אורז בארוחת ערב."
+ },
+ {
+  "id": "soup",
+  "en": "soup",
+  "he": "מרק",
+  "level": 1,
+  "topic": "food",
+  "img": "soup.svg",
+  "ex": "The soup is hot.",
+  "exHe": "המרק חם."
+ },
+ {
+  "id": "cake",
+  "en": "cake",
+  "he": "עוגה",
+  "level": 1,
+  "topic": "food",
+  "img": "cake.svg",
+  "ex": "The cake is for my birthday.",
+  "exHe": "העוגה ליום ההולדת שלי."
+ },
+ {
+  "id": "chocolate",
+  "en": "chocolate",
+  "he": "שוקולד",
+  "level": 1,
+  "topic": "food",
+  "img": "chocolate.svg",
+  "ex": "I love chocolate.",
+  "exHe": "אני אוהב שוקולד."
  }
 ]
