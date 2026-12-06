@@ -233,3 +233,53 @@ test('buildPlan: לומד ברמה 3 מקבל קודם מילים חדשות מ�
   const beginner = buildPlan({ skills: { phonics: 1, vocabulary: 1.2 }, progress: new Map(), items: all, activities: ACTIVITIES, rng: seeded(8) });
   assert.ok(beginner.steps.find((s) => s.type === 'learn').items.filter((i) => i.kind === 'word').every((w) => w.level === 1));
 });
+
+// ---------- משפטים, שגיאות, דקדוק וקריאה ----------
+const readJson = (f) => JSON.parse(fs.readFileSync(`content/${f}`, 'utf8'));
+const extraItems = [
+  ...readJson('sentences.json').map((x) => ({ key: `sentence:${x.id}`, kind: 'sentence', skill: 'writing', level: x.level, topic: 'sentences' })),
+  ...readJson('mistakes.json').map((x) => ({ key: `mistake:${x.id}`, kind: 'mistake', skill: 'grammar', level: x.level, topic: 'mistakes' })),
+  ...readJson('grammar.json').map((x) => ({ key: `grammar:${x.id}`, kind: 'grammar', skill: 'grammar', level: x.level, topic: 'lessons' })),
+  ...readJson('passages.json').map((x) => ({ key: `passage:${x.id}`, kind: 'passage', skill: 'reading', level: x.level, topic: 'passages', questions: x.questions })),
+];
+
+test('תוכן חדש: שגיאות עם מילה שגויה אחת מזוהה, שיעורים עם תרגילים תקינים, קטעים עם שאלות', () => {
+  for (const m of readJson('mistakes.json')) {
+    const good = m.en.split(' '), bad = m.wrong.split(' ');
+    assert.ok(bad.findIndex((w, i) => w !== good[i]) >= 0, m.id);
+    assert.ok(m.why, m.id);
+  }
+  for (const g of readJson('grammar.json')) {
+    assert.ok(g.explain.length && g.examples.length && g.exercises.length >= 4, g.id);
+    for (const e of g.exercises) assert.ok(e.q.includes('___') && !e.wrong.includes(e.answer) && e.why, `${g.id}: ${e.q}`);
+  }
+  for (const p of readJson('passages.json')) {
+    assert.ok(p.text && p.questions.length >= 2, p.id);
+    for (const q of p.questions) assert.ok(!q.wrong.includes(q.answer) && q.wrong.length >= 2, `${p.id}: ${q.q}`);
+  }
+  for (const x of readJson('sentences.json')) assert.ok(x.en.split(' ').length >= 3 && x.en.split(' ').length <= 9, x.en);
+});
+
+test('buildPlan: מיומנות נוספת אחת בסשן, החלשה ביותר, ובלי שיעורים וקטעים באתגר', () => {
+  const all = [...letters, ...words, ...l2, ...l3, ...extraItems];
+  const skills = { phonics: 2, vocabulary: 3, writing: 1, grammar: 3, reading: 3 };
+  const plan = buildPlan({ skills, progress: new Map(), items: all, activities: ACTIVITIES, rng: seeded(4) });
+  const fresh = plan.steps.filter((s) => s.role === 'new').flatMap((s) => s.items);
+  const extra = fresh.filter((i) => ['sentence', 'mistake', 'grammar', 'passage'].includes(i.kind));
+  assert.ok(extra.length > 0 && new Set(extra.map((i) => i.skill)).size === 1, 'מיומנות נוספת אחת');
+  assert.equal(extra[0].skill, 'writing', 'החלשה ביותר');
+  assert.equal(extra.filter((i) => i.kind === 'sentence').length, 3);
+  for (const s of plan.steps.filter((x) => x.role === 'challenge')) assert.ok(['letter', 'word', 'sentence', 'mistake'].includes(s.kind));
+  assert.ok(plan.steps.filter((s) => s.role === 'challenge').length <= 1, 'אתגר מסוג אחד');
+});
+
+test('buildPlan: כשכתיבה ודקדוק חזקות, מתרגלים קריאה; שיעור דקדוק מתחיל מהקל', () => {
+  const all = [...letters, ...words, ...l2, ...l3, ...extraItems];
+  const reading = buildPlan({ skills: { phonics: 2, vocabulary: 3, writing: 3, grammar: 3, reading: 1.5 }, progress: new Map(), items: all, activities: ACTIVITIES, rng: seeded(2) });
+  const r = reading.steps.filter((s) => s.role === 'new').flatMap((s) => s.items).filter((i) => i.skill === 'reading');
+  assert.equal(r.length, 1);
+  assert.ok(r[0].level <= 1);
+  const gram = buildPlan({ skills: { phonics: 2, vocabulary: 3, writing: 3, grammar: 1, reading: 3 }, progress: new Map(), items: all, activities: ACTIVITIES, rng: seeded(11) });
+  const g = gram.steps.filter((s) => s.role === 'new').flatMap((s) => s.items).filter((i) => i.skill === 'grammar');
+  assert.ok(g.every((i) => i.level === 1));
+});

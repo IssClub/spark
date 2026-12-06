@@ -34,6 +34,31 @@ registerKind('letter', (l, i) => ({
   wordKey: `word:${l.word}`,
 }));
 
+registerKind('sentence', (x) => ({
+  key: `sentence:${x.id}`, kind: 'sentence', skill: 'writing', level: x.level, topic: 'sentences',
+  en: x.en, he: x.he, tokens: x.en.split(' '),
+}));
+
+registerKind('mistake', (x) => {
+  const good = x.en.split(' ');
+  const bad = x.wrong.split(' ');
+  const badIndex = bad.findIndex((w, i) => w !== good[i]);
+  return {
+    key: `mistake:${x.id}`, kind: 'mistake', skill: 'grammar', level: x.level, topic: 'mistakes',
+    en: x.en, wrong: x.wrong, why: x.why, tokens: bad, badIndex,
+  };
+});
+
+registerKind('grammar', (x) => ({
+  key: `grammar:${x.id}`, kind: 'grammar', skill: 'grammar', level: x.level, topic: 'lessons',
+  title: x.title, explain: x.explain, examples: x.examples, exercises: x.exercises,
+}));
+
+registerKind('passage', (x) => ({
+  key: `passage:${x.id}`, kind: 'passage', skill: 'reading', level: x.level, topic: 'passages',
+  title: x.title, text: x.text, questions: x.questions,
+}));
+
 let cache = null;
 
 async function fetchJson(path) {

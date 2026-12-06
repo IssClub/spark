@@ -16,6 +16,22 @@
     {
       "file": "words-l3.json",
       "kind": "word"
+    },
+    {
+      "file": "sentences.json",
+      "kind": "sentence"
+    },
+    {
+      "file": "mistakes.json",
+      "kind": "mistake"
+    },
+    {
+      "file": "grammar.json",
+      "kind": "grammar"
+    },
+    {
+      "file": "passages.json",
+      "kind": "passage"
     }
   ]
 }

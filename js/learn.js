@@ -17,11 +17,18 @@ function showCard({ host, item, index, total, ctx }) {
     const next = el('button', { class: 'btn btn-primary lg', type: 'button', style: { marginTop: 'auto' }, onclick: () => { fx.tap(); resolve(); } },
       'הבנתי, הלאה');
     const stage = el('div', { class: 'stage' },
-      item.kind === 'letter' ? letterCard(item, ctx, index, total) : wordCard(item, ctx, index, total),
+      cardFor(item, ctx, index, total),
       next);
     host.replaceChildren(stage);
-    setTimeout(() => ctx.speak(item.kind === 'letter' ? item.say : item.en), 300);
+    if (item.kind !== 'grammar') setTimeout(() => ctx.speak(item.kind === 'letter' ? item.say : item.en), 300);
   });
+}
+
+function cardFor(item, ctx, index, total) {
+  if (item.kind === 'letter') return letterCard(item, ctx, index, total);
+  if (item.kind === 'sentence') return sentenceCard(item, ctx, index, total);
+  if (item.kind === 'grammar') return lessonCard(item, ctx, index, total);
+  return wordCard(item, ctx, index, total);
 }
 
 const speakBtn = (onclick, size = 24) =>
@@ -56,4 +63,24 @@ function letterCard(item, ctx, index, total) {
         'הצליל של ', el('b', { class: 'ltr' }, item.upper), ' הוא כמו ', el('b', {}, item.hintHe),
         ' — כמו בהתחלה של ', el('b', { class: 'ltr' }, word.en)),
       speakBtn(() => ctx.speak(word.en))));
+}
+
+function sentenceCard(item, ctx, index, total) {
+  return el('div', { class: 'stage', style: { animation: 'none', flex: 'initial' } },
+    el('div', { class: 'eyebrow' }, `משפט חדש · ${index + 1} מתוך ${total}`),
+    el('div', { class: 'card big', style: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '16px', padding: '28px 20px', textAlign: 'center' } },
+      el('div', { class: 'ltr', style: { display: 'flex', alignItems: 'center', gap: '12px' } },
+        el('span', { style: { fontSize: '28px', fontWeight: 700, lineHeight: 1.3 } }, item.en), speakBtn(() => ctx.speak(item.en))),
+      el('div', { class: 'muted', style: { fontSize: '22px', fontWeight: 600 } }, item.he)));
+}
+
+function lessonCard(item, ctx, index, total) {
+  return el('div', { class: 'stage', style: { animation: 'none', flex: 'initial' } },
+    el('div', { class: 'eyebrow' }, `שיעור דקדוק · ${index + 1} מתוך ${total}`),
+    el('div', { class: 'card big lesson-card' },
+      el('h2', { class: 'h2 ltr', style: { marginBottom: '10px' } }, item.title),
+      ...item.explain.map((t) => el('p', {}, t)),
+      ...item.examples.map((x) => el('div', { class: 'lesson-ex' },
+        speakBtn(() => ctx.speak(x.en), 20),
+        el('div', {}, el('div', { class: 'en ltr', style: { fontWeight: 600 } }, x.en), el('div', { class: 'muted small' }, x.he))))));
 }

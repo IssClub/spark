@@ -1,0 +1,401 @@
+[
+ {
+  "id": "m1_01",
+  "en": "I am a boy.",
+  "wrong": "I is a boy.",
+  "why": "עם I משתמשים ב-am.",
+  "level": 1
+ },
+ {
+  "id": "m1_02",
+  "en": "She is happy.",
+  "wrong": "She are happy.",
+  "why": "עם she משתמשים ב-is.",
+  "level": 1
+ },
+ {
+  "id": "m1_03",
+  "en": "They are friends.",
+  "wrong": "They is friends.",
+  "why": "עם they משתמשים ב-are.",
+  "level": 1
+ },
+ {
+  "id": "m1_04",
+  "en": "I eat an apple.",
+  "wrong": "I eat a apple.",
+  "why": "לפני מילה שמתחילה בתנועה (a, e, i, o, u) משתמשים ב-an.",
+  "level": 1
+ },
+ {
+  "id": "m1_05",
+  "en": "Two cats are here.",
+  "wrong": "Two cat are here.",
+  "why": "ברבים מוסיפים s לשם העצם.",
+  "level": 1
+ },
+ {
+  "id": "m1_06",
+  "en": "He has a dog.",
+  "wrong": "He have a dog.",
+  "why": "עם he, she ו-it משתמשים ב-has.",
+  "level": 1
+ },
+ {
+  "id": "m1_07",
+  "en": "This is my bag.",
+  "wrong": "This is me bag.",
+  "why": "my פירושו שלי, ו-me פירושו אותי.",
+  "level": 1
+ },
+ {
+  "id": "m1_08",
+  "en": "We are happy.",
+  "wrong": "We is happy.",
+  "why": "עם we משתמשים ב-are.",
+  "level": 1
+ },
+ {
+  "id": "m1_09",
+  "en": "I see three birds.",
+  "wrong": "I see three bird.",
+  "why": "אחרי מספר גדול מ-1 השם הוא ברבים: birds.",
+  "level": 1
+ },
+ {
+  "id": "m1_10",
+  "en": "The cat is on the table.",
+  "wrong": "The cat is in the table.",
+  "why": "אומרים on the table: על השולחן.",
+  "level": 1
+ },
+ {
+  "id": "m2_01",
+  "en": "She likes apples.",
+  "wrong": "She like apples.",
+  "why": "בגוף שלישי יחיד (he, she, it) מוסיפים s לפועל.",
+  "level": 2
+ },
+ {
+  "id": "m2_02",
+  "en": "He goes to school.",
+  "wrong": "He go to school.",
+  "why": "בגוף שלישי יחיד מוסיפים es או s לפועל: goes.",
+  "level": 2
+ },
+ {
+  "id": "m2_03",
+  "en": "I do not like fish.",
+  "wrong": "I does not like fish.",
+  "why": "עם I משתמשים ב-do not.",
+  "level": 2
+ },
+ {
+  "id": "m2_04",
+  "en": "Does she play tennis?",
+  "wrong": "Do she play tennis?",
+  "why": "עם she, he ו-it שואלים עם does.",
+  "level": 2
+ },
+ {
+  "id": "m2_05",
+  "en": "There are two books.",
+  "wrong": "There is two books.",
+  "why": "ברבים אומרים there are.",
+  "level": 2
+ },
+ {
+  "id": "m2_06",
+  "en": "I can swim.",
+  "wrong": "I can swims.",
+  "why": "אחרי can הפועל נשאר בצורתו הבסיסית, בלי s.",
+  "level": 2
+ },
+ {
+  "id": "m2_07",
+  "en": "My brother plays football.",
+  "wrong": "My brother play football.",
+  "why": "my brother הוא הוא, ולכן הפועל מקבל s.",
+  "level": 2
+ },
+ {
+  "id": "m2_08",
+  "en": "She is eight years old.",
+  "wrong": "She has eight years old.",
+  "why": "גיל אומרים עם is, am או are, לא עם have.",
+  "level": 2
+ },
+ {
+  "id": "m2_09",
+  "en": "I am hungry.",
+  "wrong": "I have hungry.",
+  "why": "אומרים I am hungry, כלומר רעב עם am.",
+  "level": 2
+ },
+ {
+  "id": "m2_10",
+  "en": "They do not like pizza.",
+  "wrong": "They does not like pizza.",
+  "why": "עם they משתמשים ב-do not.",
+  "level": 2
+ },
+ {
+  "id": "m2_11",
+  "en": "He does not eat meat.",
+  "wrong": "He do not eat meat.",
+  "why": "עם he משתמשים ב-does not.",
+  "level": 2
+ },
+ {
+  "id": "m2_12",
+  "en": "What is your name?",
+  "wrong": "What are your name?",
+  "why": "name הוא יחיד, ולכן is.",
+  "level": 2
+ },
+ {
+  "id": "m2_13",
+  "en": "Where do you live?",
+  "wrong": "Where does you live?",
+  "why": "עם you משתמשים ב-do.",
+  "level": 2
+ },
+ {
+  "id": "m2_14",
+  "en": "I like to read.",
+  "wrong": "I like to reads.",
+  "why": "אחרי to הפועל נשאר בצורתו הבסיסית, בלי s.",
+  "level": 2
+ },
+ {
+  "id": "m2_15",
+  "en": "She wears a hat.",
+  "wrong": "She wear a hat.",
+  "why": "בגוף שלישי יחיד מוסיפים s לפועל.",
+  "level": 2
+ },
+ {
+  "id": "m2_16",
+  "en": "There is a cat under the table.",
+  "wrong": "There are a cat under the table.",
+  "why": "כשיש דבר אחד אומרים there is.",
+  "level": 2
+ },
+ {
+  "id": "m2_17",
+  "en": "My friends are kind.",
+  "wrong": "My friends is kind.",
+  "why": "friends הוא רבים, ולכן are.",
+  "level": 2
+ },
+ {
+  "id": "m2_18",
+  "en": "I have two sisters.",
+  "wrong": "I have two sister.",
+  "why": "אחרי שניים ויותר השם ברבים: sisters.",
+  "level": 2
+ },
+ {
+  "id": "m2_19",
+  "en": "We play in the garden.",
+  "wrong": "We plays in the garden.",
+  "why": "עם we הפועל נשאר בלי s.",
+  "level": 2
+ },
+ {
+  "id": "m2_20",
+  "en": "The children are happy.",
+  "wrong": "The childs are happy.",
+  "why": "הרבים של child הוא children, צורה מיוחדת.",
+  "level": 2
+ },
+ {
+  "id": "m2_21",
+  "en": "She has a red car.",
+  "wrong": "She have a red car.",
+  "why": "עם she משתמשים ב-has.",
+  "level": 2
+ },
+ {
+  "id": "m2_22",
+  "en": "I am from Israel.",
+  "wrong": "I am from the Israel.",
+  "why": "לפני שמות של רוב המדינות לא משתמשים ב-the.",
+  "level": 2
+ },
+ {
+  "id": "m3_01",
+  "en": "Yesterday I went to the park.",
+  "wrong": "Yesterday I go to the park.",
+  "why": "כשמדברים על העבר משתמשים בצורת עבר: went.",
+  "level": 3
+ },
+ {
+  "id": "m3_02",
+  "en": "She was tired.",
+  "wrong": "She were tired.",
+  "why": "עם she משתמשים ב-was בעבר.",
+  "level": 3
+ },
+ {
+  "id": "m3_03",
+  "en": "They were at school.",
+  "wrong": "They was at school.",
+  "why": "עם they משתמשים ב-were בעבר.",
+  "level": 3
+ },
+ {
+  "id": "m3_04",
+  "en": "I did not see him.",
+  "wrong": "I did not saw him.",
+  "why": "אחרי did not הפועל חוזר לצורתו הבסיסית: see.",
+  "level": 3
+ },
+ {
+  "id": "m3_05",
+  "en": "Did you finish your homework?",
+  "wrong": "Did you finished your homework?",
+  "why": "אחרי did הפועל חוזר לצורתו הבסיסית: finish.",
+  "level": 3
+ },
+ {
+  "id": "m3_06",
+  "en": "He bought a new bicycle.",
+  "wrong": "He buyed a new bicycle.",
+  "why": "buy הוא פועל לא סדיר, והעבר שלו הוא bought.",
+  "level": 3
+ },
+ {
+  "id": "m3_07",
+  "en": "I saw a big dog.",
+  "wrong": "I seen a big dog.",
+  "why": "העבר של see הוא saw.",
+  "level": 3
+ },
+ {
+  "id": "m3_08",
+  "en": "My brother is taller than me.",
+  "wrong": "My brother is more tall than me.",
+  "why": "בשם תואר קצר מוסיפים er: taller.",
+  "level": 3
+ },
+ {
+  "id": "m3_09",
+  "en": "This film is more interesting than that one.",
+  "wrong": "This film is interestinger than that one.",
+  "why": "בשם תואר ארוך משתמשים ב-more.",
+  "level": 3
+ },
+ {
+  "id": "m3_10",
+  "en": "We are going to travel tomorrow.",
+  "wrong": "We is going to travel tomorrow.",
+  "why": "עם we משתמשים ב-are.",
+  "level": 3
+ },
+ {
+  "id": "m3_11",
+  "en": "I will call you tomorrow.",
+  "wrong": "I will to call you tomorrow.",
+  "why": "אחרי will בא פועל בלי to.",
+  "level": 3
+ },
+ {
+  "id": "m3_12",
+  "en": "She is reading a book now.",
+  "wrong": "She are reading a book now.",
+  "why": "עם she משתמשים ב-is.",
+  "level": 3
+ },
+ {
+  "id": "m3_13",
+  "en": "If it rains, we will stay at home.",
+  "wrong": "If it will rain, we will stay at home.",
+  "why": "אחרי if משתמשים בהווה פשוט.",
+  "level": 3
+ },
+ {
+  "id": "m3_14",
+  "en": "I have lived here for five years.",
+  "wrong": "I have lived here since five years.",
+  "why": "לאורך זמן אומרים for, ומאז נקודת זמן אומרים since.",
+  "level": 3
+ },
+ {
+  "id": "m3_15",
+  "en": "You must wear a helmet.",
+  "wrong": "You must to wear a helmet.",
+  "why": "אחרי must בא פועל בלי to.",
+  "level": 3
+ },
+ {
+  "id": "m3_16",
+  "en": "I was cooking when she called.",
+  "wrong": "I were cooking when she called.",
+  "why": "עם I משתמשים ב-was.",
+  "level": 3
+ },
+ {
+  "id": "m3_17",
+  "en": "He told us a story.",
+  "wrong": "He said us a story.",
+  "why": "משתמשים ב-tell עם אדם, וב-say בלי אדם.",
+  "level": 3
+ },
+ {
+  "id": "m3_18",
+  "en": "I have never been to Paris.",
+  "wrong": "I have never be to Paris.",
+  "why": "אחרי have בא been, לא be.",
+  "level": 3
+ },
+ {
+  "id": "m3_19",
+  "en": "We should drink more water.",
+  "wrong": "We should to drink more water.",
+  "why": "אחרי should בא פועל בלי to.",
+  "level": 3
+ },
+ {
+  "id": "m3_20",
+  "en": "I am afraid of spiders.",
+  "wrong": "I am afraid from spiders.",
+  "why": "אומרים afraid of.",
+  "level": 3
+ },
+ {
+  "id": "m3_21",
+  "en": "She is good at math.",
+  "wrong": "She is good in math.",
+  "why": "אומרים good at.",
+  "level": 3
+ },
+ {
+  "id": "m3_22",
+  "en": "He listens to music.",
+  "wrong": "He listens at music.",
+  "why": "אומרים listen to.",
+  "level": 3
+ },
+ {
+  "id": "m3_23",
+  "en": "We arrived at the airport.",
+  "wrong": "We arrived to the airport.",
+  "why": "אומרים arrive at.",
+  "level": 3
+ },
+ {
+  "id": "m3_24",
+  "en": "I am interested in science.",
+  "wrong": "I am interested on science.",
+  "why": "אומרים interested in.",
+  "level": 3
+ },
+ {
+  "id": "m3_25",
+  "en": "This is the best day.",
+  "wrong": "This is the most good day.",
+  "why": "הצורה של good ברמה העליונה היא best.",
+  "level": 3
+ }
+]
