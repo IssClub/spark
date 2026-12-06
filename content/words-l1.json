@@ -1,0 +1,202 @@
+[
+ {
+  "id": "cat",
+  "en": "cat",
+  "he": "חתול",
+  "level": 1,
+  "topic": "animals",
+  "img": "cat.svg",
+  "ex": "The cat is sleeping.",
+  "exHe": "החתול ישן."
+ },
+ {
+  "id": "dog",
+  "en": "dog",
+  "he": "כלב",
+  "level": 1,
+  "topic": "animals",
+  "img": "dog.svg",
+  "ex": "The dog runs fast.",
+  "exHe": "הכלב רץ מהר."
+ },
+ {
+  "id": "pig",
+  "en": "pig",
+  "he": "חזיר",
+  "level": 1,
+  "topic": "animals",
+  "img": "pig.svg",
+  "ex": "The pig is pink.",
+  "exHe": "החזיר ורוד."
+ },
+ {
+  "id": "cow",
+  "en": "cow",
+  "he": "פרה",
+  "level": 1,
+  "topic": "animals",
+  "img": "cow.svg",
+  "ex": "The cow gives milk.",
+  "exHe": "הפרה נותנת חלב."
+ },
+ {
+  "id": "hen",
+  "en": "hen",
+  "he": "תרנגולת",
+  "level": 1,
+  "topic": "animals",
+  "img": "hen.svg",
+  "ex": "The hen has an egg.",
+  "exHe": "לתרנגולת יש ביצה."
+ },
+ {
+  "id": "duck",
+  "en": "duck",
+  "he": "ברווז",
+  "level": 1,
+  "topic": "animals",
+  "img": "duck.svg",
+  "ex": "The duck can swim.",
+  "exHe": "הברווז יודע לשחות."
+ },
+ {
+  "id": "fish",
+  "en": "fish",
+  "he": "דג",
+  "level": 1,
+  "topic": "animals",
+  "img": "fish.svg",
+  "ex": "The fish is in the water.",
+  "exHe": "הדג בתוך המים."
+ },
+ {
+  "id": "bird",
+  "en": "bird",
+  "he": "ציפור",
+  "level": 1,
+  "topic": "animals",
+  "img": "bird.svg",
+  "ex": "The bird can fly.",
+  "exHe": "הציפור יודעת לעוף."
+ },
+ {
+  "id": "frog",
+  "en": "frog",
+  "he": "צפרדע",
+  "level": 1,
+  "topic": "animals",
+  "img": "frog.svg",
+  "ex": "The frog jumps.",
+  "exHe": "הצפרדע קופצת."
+ },
+ {
+  "id": "bee",
+  "en": "bee",
+  "he": "דבורה",
+  "level": 1,
+  "topic": "animals",
+  "img": "bee.svg",
+  "ex": "The bee likes flowers.",
+  "exHe": "הדבורה אוהבת פרחים."
+ },
+ {
+  "id": "rabbit",
+  "en": "rabbit",
+  "he": "ארנב",
+  "level": 1,
+  "topic": "animals",
+  "img": "rabbit.svg",
+  "ex": "The rabbit eats a carrot.",
+  "exHe": "הארנב אוכל גזר."
+ },
+ {
+  "id": "lion",
+  "en": "lion",
+  "he": "אריה",
+  "level": 1,
+  "topic": "animals",
+  "img": "lion.svg",
+  "ex": "The lion is big.",
+  "exHe": "האריה גדול."
+ },
+ {
+  "id": "monkey",
+  "en": "monkey",
+  "he": "קוף",
+  "level": 1,
+  "topic": "animals",
+  "img": "monkey.svg",
+  "ex": "The monkey eats a banana.",
+  "exHe": "הקוף אוכל בננה."
+ },
+ {
+  "id": "horse",
+  "en": "horse",
+  "he": "סוס",
+  "level": 1,
+  "topic": "animals",
+  "img": "horse.svg",
+  "ex": "I see a horse.",
+  "exHe": "אני רואה סוס."
+ },
+ {
+  "id": "sheep",
+  "en": "sheep",
+  "he": "כבשה",
+  "level": 1,
+  "topic": "animals",
+  "img": "sheep.svg",
+  "ex": "The sheep is white.",
+  "exHe": "הכבשה לבנה."
+ },
+ {
+  "id": "mouse",
+  "en": "mouse",
+  "he": "עכבר",
+  "level": 1,
+  "topic": "animals",
+  "img": "mouse.svg",
+  "ex": "The mouse is small.",
+  "exHe": "העכבר קטן."
+ },
+ {
+  "id": "bear",
+  "en": "bear",
+  "he": "דוב",
+  "level": 1,
+  "topic": "animals",
+  "img": "bear.svg",
+  "ex": "The bear is strong.",
+  "exHe": "הדוב חזק."
+ },
+ {
+  "id": "elephant",
+  "en": "elephant",
+  "he": "פיל",
+  "level": 1,
+  "topic": "animals",
+  "img": "elephant.svg",
+  "ex": "The elephant is very big.",
+  "exHe": "הפיל גדול מאוד."
+ },
+ {
+  "id": "fox",
+  "en": "fox",
+  "he": "שועל",
+  "level": 1,
+  "topic": "animals",
+  "img": "fox.svg",
+  "ex": "The fox is orange.",
+  "exHe": "השועל כתום."
+ },
+ {
+  "id": "snake",
+  "en": "snake",
+  "he": "נחש",
+  "level": 1,
+  "topic": "animals",
+  "img": "snake.svg",
+  "ex": "The snake is long.",
+  "exHe": "הנחש ארוך."
+ }
+]
