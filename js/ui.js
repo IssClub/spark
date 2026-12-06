@@ -75,3 +75,33 @@ export function speak(text, { rate = 0.85 } = {}) {
     /* אין הקראה במכשיר הזה — ממשיכים בשקט */
   }
 }
+
+// ---------- עזרי טפסים ----------
+/** שדה עם תווית: field('שם', inputNode) */
+export function field(label, input, hint) {
+  return el('div', { class: 'field' }, el('label', {}, label), input, hint && el('div', { class: 'hint' }, hint));
+}
+
+/** מצב "עסוק" לכפתור בזמן פעולה אסינכרונית. מחזיר פונקציה שמחזירה את המצב. */
+export function setBusy(button, busy, busyText) {
+  if (busy) {
+    button.dataset.label = button.textContent;
+    button.textContent = busyText || 'רגע...';
+    button.disabled = true;
+  } else {
+    button.textContent = button.dataset.label || button.textContent;
+    button.disabled = false;
+  }
+}
+
+/** הופך שגיאה טכנית להודעה בעברית שאפשר להציג. */
+export function friendlyError(e) {
+  const msg = String(e?.message || e || '');
+  if (/invalid login credentials/i.test(msg)) return 'אימייל או סיסמה שגויים';
+  if (/email not confirmed/i.test(msg)) return 'האימייל עוד לא אומת';
+  if (/only the family admin/i.test(msg)) return 'רק מנהל המשפחה יכול לעשות את זה';
+  if (/already belongs to a family/i.test(msg)) return 'המשתמש הזה כבר שייך למשפחה';
+  if (/pin must be/i.test(msg)) return 'הקוד חייב להיות בדיוק 4 ספרות';
+  if (/failed to fetch|networkerror|load failed|network request failed/i.test(msg)) return 'אין חיבור לאינטרנט. בדוק את החיבור ונסה שוב';
+  return 'משהו השתבש. נסה שוב';
+}

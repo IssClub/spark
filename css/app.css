@@ -247,3 +247,50 @@ h1, h2, h3, p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* ---------- טפסים ---------- */
+.form { display: flex; flex-direction: column; gap: 16px; }
+.form-error { min-height: 20px; font-size: 14px; font-weight: 600; color: var(--red-ink); }
+.hint { font-size: 12px; color: var(--ink-2); }
+.top-row { display: flex; align-items: center; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 8px; font-size: 24px; font-weight: 700; letter-spacing: -0.5px; }
+.link-btn { background: none; border: 0; padding: 10px; font-size: 14px; font-weight: 500; color: var(--ink-2); text-decoration: underline; }
+
+/* ---------- בחירת פרופיל ---------- */
+.profile-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.profile-card {
+  background: #fff; border: 0; border-radius: 32px; padding: 22px 12px;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  box-shadow: var(--soft-shadow);
+}
+.profile-card .name { font-size: 19px; font-weight: 600; }
+.profile-card.add {
+  background: transparent; border: 2px dashed #C2B0F2; box-shadow: none;
+  justify-content: center; color: var(--ink-2); font-size: 15px; font-weight: 500;
+}
+
+/* ---------- PIN ---------- */
+.pin-dots { display: flex; gap: 16px; direction: ltr; margin: 8px 0 4px; }
+.pin-dot { width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid var(--ink); transition: background 0.1s; }
+.pin-dot.on { background: var(--ink); }
+.pin-dots.shake { animation: shake 0.4s; }
+@keyframes shake { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+.keypad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; width: 100%; direction: ltr; }
+.key {
+  height: 68px; border: 0; border-radius: 999px; background: #fff;
+  font-size: 26px; font-weight: 600; color: var(--ink); box-shadow: var(--soft-shadow);
+}
+.key.small { font-size: 16px; }
+.key:active:not(:disabled) { transform: translateY(2px); }
+.key:disabled { opacity: 0.6; }
+
+/* ---------- בורר (ילד/הורה, צבע אווטאר) ---------- */
+.seg { display: flex; gap: 8px; }
+.seg button {
+  flex: 1; min-height: 48px; border: 2px solid var(--line); border-radius: 999px;
+  background: #fff; font-size: 16px; font-weight: 600;
+}
+.seg button.on { border-color: var(--primary); background: var(--lilac); color: var(--primary); }
+.swatches { display: flex; gap: 12px; flex-wrap: wrap; }
+.swatch { width: 44px; height: 44px; border-radius: 50%; border: 3px solid transparent; outline: 0; padding: 0; }
+.swatch.on { border-color: var(--ink); box-shadow: 0 0 0 3px #fff inset; }
