@@ -802,9 +802,9 @@
   "level": 5,
   "ask": "איזה משפט כתוב נכון?",
   "options": [
-   "The number of students have increased.",
-   "The number of students are increased.",
-   "The number of students has increased."
+   "By the time we arrived, the film already started.",
+   "By the time we arrived, the film has already started.",
+   "By the time we arrived, the film had already started."
   ],
   "answer": 2
  },
