@@ -518,5 +518,2145 @@
   "img": "brain.svg",
   "ex": "We think with the brain.",
   "exHe": "אנחנו חושבים עם המוח."
+ },
+ {
+  "id": "turtle",
+  "en": "turtle",
+  "he": "צב",
+  "level": 1,
+  "topic": "animals",
+  "img": "turtle.svg",
+  "ex": "The turtle is slow.",
+  "exHe": "הצב איטי."
+ },
+ {
+  "id": "butterfly",
+  "en": "butterfly",
+  "he": "פרפר",
+  "level": 1,
+  "topic": "animals",
+  "img": "butterfly.svg",
+  "ex": "The butterfly is beautiful.",
+  "exHe": "הפרפר יפה."
+ },
+ {
+  "id": "spider",
+  "en": "spider",
+  "he": "עכביש",
+  "level": 1,
+  "topic": "animals",
+  "img": "spider.svg",
+  "ex": "The spider has eight legs.",
+  "exHe": "לעכביש יש שמונה רגליים."
+ },
+ {
+  "id": "ant",
+  "en": "ant",
+  "he": "נמלה",
+  "level": 1,
+  "topic": "animals",
+  "img": "ant.svg",
+  "ex": "The ant is very small.",
+  "exHe": "הנמלה קטנה מאוד."
+ },
+ {
+  "id": "owl",
+  "en": "owl",
+  "he": "ינשוף",
+  "level": 1,
+  "topic": "animals",
+  "img": "owl.svg",
+  "ex": "The owl sleeps in the day.",
+  "exHe": "הינשוף ישן ביום."
+ },
+ {
+  "id": "tiger",
+  "en": "tiger",
+  "he": "נמר",
+  "level": 1,
+  "topic": "animals",
+  "img": "tiger.svg",
+  "ex": "The tiger is strong.",
+  "exHe": "הנמר חזק."
+ },
+ {
+  "id": "giraffe",
+  "en": "giraffe",
+  "he": "ג'ירפה",
+  "level": 1,
+  "topic": "animals",
+  "img": "giraffe.svg",
+  "ex": "The giraffe has a long neck.",
+  "exHe": "לג'ירפה יש צוואר ארוך."
+ },
+ {
+  "id": "zebra",
+  "en": "zebra",
+  "he": "זברה",
+  "level": 1,
+  "topic": "animals",
+  "img": "zebra.svg",
+  "ex": "The zebra has black and white stripes.",
+  "exHe": "לזברה יש פסים שחורים ולבנים."
+ },
+ {
+  "id": "kangaroo",
+  "en": "kangaroo",
+  "he": "קנגורו",
+  "level": 1,
+  "topic": "animals",
+  "img": "kangaroo.svg",
+  "ex": "The kangaroo can jump high.",
+  "exHe": "הקנגורו יודע לקפוץ גבוה."
+ },
+ {
+  "id": "panda",
+  "en": "panda",
+  "he": "פנדה",
+  "level": 1,
+  "topic": "animals",
+  "img": "panda.svg",
+  "ex": "The panda eats bamboo.",
+  "exHe": "הפנדה אוכלת במבוק."
+ },
+ {
+  "id": "dolphin",
+  "en": "dolphin",
+  "he": "דולפין",
+  "level": 1,
+  "topic": "animals",
+  "img": "dolphin.svg",
+  "ex": "The dolphin is smart.",
+  "exHe": "הדולפין חכם."
+ },
+ {
+  "id": "whale",
+  "en": "whale",
+  "he": "לוויתן",
+  "level": 1,
+  "topic": "animals",
+  "img": "whale.svg",
+  "ex": "The whale lives in the sea.",
+  "exHe": "הלוויתן חי בים."
+ },
+ {
+  "id": "shark",
+  "en": "shark",
+  "he": "כריש",
+  "level": 1,
+  "topic": "animals",
+  "img": "shark.svg",
+  "ex": "The shark has sharp teeth.",
+  "exHe": "לכריש יש שיניים חדות."
+ },
+ {
+  "id": "octopus",
+  "en": "octopus",
+  "he": "תמנון",
+  "level": 1,
+  "topic": "animals",
+  "img": "octopus.svg",
+  "ex": "The octopus has eight arms.",
+  "exHe": "לתמנון יש שמונה זרועות."
+ },
+ {
+  "id": "crab",
+  "en": "crab",
+  "he": "סרטן",
+  "level": 1,
+  "topic": "animals",
+  "img": "crab.svg",
+  "ex": "The crab walks on the sand.",
+  "exHe": "הסרטן הולך על החול."
+ },
+ {
+  "id": "penguin",
+  "en": "penguin",
+  "he": "פינגווין",
+  "level": 1,
+  "topic": "animals",
+  "img": "penguin.svg",
+  "ex": "The penguin lives in the cold.",
+  "exHe": "הפינגווין חי בקור."
+ },
+ {
+  "id": "eagle",
+  "en": "eagle",
+  "he": "עיט",
+  "level": 1,
+  "topic": "animals",
+  "img": "eagle.svg",
+  "ex": "The eagle flies high.",
+  "exHe": "העיט עף גבוה."
+ },
+ {
+  "id": "parrot",
+  "en": "parrot",
+  "he": "תוכי",
+  "level": 1,
+  "topic": "animals",
+  "img": "parrot.svg",
+  "ex": "The parrot can talk.",
+  "exHe": "התוכי יודע לדבר."
+ },
+ {
+  "id": "camel",
+  "en": "camel",
+  "he": "גמל",
+  "level": 1,
+  "topic": "animals",
+  "img": "camel.svg",
+  "ex": "The camel lives in the desert.",
+  "exHe": "הגמל חי במדבר."
+ },
+ {
+  "id": "wolf",
+  "en": "wolf",
+  "he": "זאב",
+  "level": 1,
+  "topic": "animals",
+  "img": "wolf.svg",
+  "ex": "The wolf howls at night.",
+  "exHe": "הזאב מיילל בלילה."
+ },
+ {
+  "id": "deer",
+  "en": "deer",
+  "he": "אייל",
+  "level": 1,
+  "topic": "animals",
+  "img": "deer.svg",
+  "ex": "The deer runs in the forest.",
+  "exHe": "האייל רץ ביער."
+ },
+ {
+  "id": "squirrel",
+  "en": "squirrel",
+  "he": "סנאי",
+  "level": 1,
+  "topic": "animals",
+  "img": "squirrel.svg",
+  "ex": "The squirrel eats nuts.",
+  "exHe": "הסנאי אוכל אגוזים."
+ },
+ {
+  "id": "crocodile",
+  "en": "crocodile",
+  "he": "תנין",
+  "level": 1,
+  "topic": "animals",
+  "img": "crocodile.svg",
+  "ex": "The crocodile lives in the river.",
+  "exHe": "התנין חי בנהר."
+ },
+ {
+  "id": "dinosaur",
+  "en": "dinosaur",
+  "he": "דינוזאור",
+  "level": 1,
+  "topic": "animals",
+  "img": "dinosaur.svg",
+  "ex": "The dinosaur is very old.",
+  "exHe": "הדינוזאור עתיק מאוד."
+ },
+ {
+  "id": "goat",
+  "en": "goat",
+  "he": "עז",
+  "level": 1,
+  "topic": "animals",
+  "img": "goat.svg",
+  "ex": "The goat eats grass.",
+  "exHe": "העז אוכלת עשב."
+ },
+ {
+  "id": "snail",
+  "en": "snail",
+  "he": "חילזון",
+  "level": 1,
+  "topic": "animals",
+  "img": "snail.svg",
+  "ex": "The snail has a house on its back.",
+  "exHe": "לחילזון יש בית על הגב."
+ },
+ {
+  "id": "ladybug",
+  "en": "ladybug",
+  "he": "פרת משה רבנו",
+  "level": 1,
+  "topic": "animals",
+  "img": "ladybug.svg",
+  "ex": "The ladybug is red with black dots.",
+  "exHe": "פרת משה רבנו אדומה עם נקודות שחורות."
+ },
+ {
+  "id": "swan",
+  "en": "swan",
+  "he": "ברבור",
+  "level": 1,
+  "topic": "animals",
+  "img": "swan.svg",
+  "ex": "The swan is white.",
+  "exHe": "הברבור לבן."
+ },
+ {
+  "id": "peacock",
+  "en": "peacock",
+  "he": "טווס",
+  "level": 1,
+  "topic": "animals",
+  "img": "peacock.svg",
+  "ex": "The peacock has beautiful feathers.",
+  "exHe": "לטווס יש נוצות יפות."
+ },
+ {
+  "id": "bat",
+  "en": "bat",
+  "he": "עטלף",
+  "level": 1,
+  "topic": "animals",
+  "img": "bat.svg",
+  "ex": "The bat sleeps in a cave.",
+  "exHe": "העטלף ישן במערה."
+ },
+ {
+  "id": "pizza",
+  "en": "pizza",
+  "he": "פיצה",
+  "level": 1,
+  "topic": "food",
+  "img": "pizza.svg",
+  "ex": "We eat pizza on Friday.",
+  "exHe": "אנחנו אוכלים פיצה ביום שישי."
+ },
+ {
+  "id": "sandwich",
+  "en": "sandwich",
+  "he": "כריך",
+  "level": 1,
+  "topic": "food",
+  "img": "sandwich.svg",
+  "ex": "I eat a sandwich at school.",
+  "exHe": "אני אוכל כריך בבית הספר."
+ },
+ {
+  "id": "hamburger",
+  "en": "hamburger",
+  "he": "המבורגר",
+  "level": 1,
+  "topic": "food",
+  "img": "hamburger.svg",
+  "ex": "He wants a hamburger.",
+  "exHe": "הוא רוצה המבורגר."
+ },
+ {
+  "id": "cookie",
+  "en": "cookie",
+  "he": "עוגייה",
+  "level": 1,
+  "topic": "food",
+  "img": "cookie.svg",
+  "ex": "I like cookies.",
+  "exHe": "אני אוהב עוגיות."
+ },
+ {
+  "id": "ice_cream",
+  "en": "ice cream",
+  "he": "גלידה",
+  "level": 1,
+  "topic": "food",
+  "img": "ice_cream.svg",
+  "ex": "I like ice cream in summer.",
+  "exHe": "אני אוהב גלידה בקיץ."
+ },
+ {
+  "id": "candy",
+  "en": "candy",
+  "he": "סוכרייה",
+  "level": 1,
+  "topic": "food",
+  "img": "candy.svg",
+  "ex": "The candy is sweet.",
+  "exHe": "הסוכרייה מתוקה."
+ },
+ {
+  "id": "pear",
+  "en": "pear",
+  "he": "אגס",
+  "level": 1,
+  "topic": "food",
+  "img": "pear.svg",
+  "ex": "The pear is green.",
+  "exHe": "האגס ירוק."
+ },
+ {
+  "id": "watermelon",
+  "en": "watermelon",
+  "he": "אבטיח",
+  "level": 1,
+  "topic": "food",
+  "img": "watermelon.svg",
+  "ex": "We eat watermelon in summer.",
+  "exHe": "אנחנו אוכלים אבטיח בקיץ."
+ },
+ {
+  "id": "pineapple",
+  "en": "pineapple",
+  "he": "אננס",
+  "level": 1,
+  "topic": "food",
+  "img": "pineapple.svg",
+  "ex": "The pineapple is sweet.",
+  "exHe": "האננס מתוק."
+ },
+ {
+  "id": "peach",
+  "en": "peach",
+  "he": "אפרסק",
+  "level": 1,
+  "topic": "food",
+  "img": "peach.svg",
+  "ex": "The peach is soft.",
+  "exHe": "האפרסק רך."
+ },
+ {
+  "id": "cherries",
+  "en": "cherries",
+  "he": "דובדבנים",
+  "level": 1,
+  "topic": "food",
+  "img": "cherries.svg",
+  "ex": "The cherries are red.",
+  "exHe": "הדובדבנים אדומים."
+ },
+ {
+  "id": "corn",
+  "en": "corn",
+  "he": "תירס",
+  "level": 1,
+  "topic": "food",
+  "img": "corn.svg",
+  "ex": "The corn is yellow.",
+  "exHe": "התירס צהוב."
+ },
+ {
+  "id": "cucumber",
+  "en": "cucumber",
+  "he": "מלפפון",
+  "level": 1,
+  "topic": "food",
+  "img": "cucumber.svg",
+  "ex": "I put a cucumber in the salad.",
+  "exHe": "אני שם מלפפון בסלט."
+ },
+ {
+  "id": "broccoli",
+  "en": "broccoli",
+  "he": "ברוקולי",
+  "level": 1,
+  "topic": "food",
+  "img": "broccoli.svg",
+  "ex": "Broccoli is healthy.",
+  "exHe": "ברוקולי בריא."
+ },
+ {
+  "id": "onion",
+  "en": "onion",
+  "he": "בצל",
+  "level": 1,
+  "topic": "food",
+  "img": "onion.svg",
+  "ex": "The onion is in the soup.",
+  "exHe": "הבצל במרק."
+ },
+ {
+  "id": "honey",
+  "en": "honey",
+  "he": "דבש",
+  "level": 1,
+  "topic": "food",
+  "img": "honey.svg",
+  "ex": "Bees make honey.",
+  "exHe": "דבורים מייצרות דבש."
+ },
+ {
+  "id": "butter",
+  "en": "butter",
+  "he": "חמאה",
+  "level": 1,
+  "topic": "food",
+  "img": "butter.svg",
+  "ex": "I put butter on the bread.",
+  "exHe": "אני שם חמאה על הלחם."
+ },
+ {
+  "id": "tea",
+  "en": "tea",
+  "he": "תה",
+  "level": 1,
+  "topic": "food",
+  "img": "tea.svg",
+  "ex": "My grandmother drinks tea.",
+  "exHe": "סבתא שלי שותה תה."
+ },
+ {
+  "id": "coffee",
+  "en": "coffee",
+  "he": "קפה",
+  "level": 1,
+  "topic": "food",
+  "img": "coffee.svg",
+  "ex": "My father drinks coffee.",
+  "exHe": "אבא שלי שותה קפה."
+ },
+ {
+  "id": "juice",
+  "en": "juice",
+  "he": "מיץ",
+  "level": 1,
+  "topic": "food",
+  "img": "juice.svg",
+  "ex": "I drink juice at lunch.",
+  "exHe": "אני שותה מיץ בארוחת צהריים."
+ },
+ {
+  "id": "salad",
+  "en": "salad",
+  "he": "סלט",
+  "level": 1,
+  "topic": "food",
+  "img": "salad.svg",
+  "ex": "We eat salad every day.",
+  "exHe": "אנחנו אוכלים סלט כל יום."
+ },
+ {
+  "id": "spaghetti",
+  "en": "spaghetti",
+  "he": "ספגטי",
+  "level": 1,
+  "topic": "food",
+  "img": "spaghetti.svg",
+  "ex": "I like spaghetti with cheese.",
+  "exHe": "אני אוהב ספגטי עם גבינה."
+ },
+ {
+  "id": "pancake",
+  "en": "pancake",
+  "he": "פנקייק",
+  "level": 1,
+  "topic": "food",
+  "img": "pancake.svg",
+  "ex": "I eat a pancake with honey.",
+  "exHe": "אני אוכל פנקייק עם דבש."
+ },
+ {
+  "id": "popcorn",
+  "en": "popcorn",
+  "he": "פופקורן",
+  "level": 1,
+  "topic": "food",
+  "img": "popcorn.svg",
+  "ex": "We eat popcorn at the movies.",
+  "exHe": "אנחנו אוכלים פופקורן בקולנוע."
+ },
+ {
+  "id": "mango",
+  "en": "mango",
+  "he": "מנגו",
+  "level": 1,
+  "topic": "food",
+  "img": "mango.svg",
+  "ex": "The mango is sweet.",
+  "exHe": "המנגו מתוק."
+ },
+ {
+  "id": "avocado",
+  "en": "avocado",
+  "he": "אבוקדו",
+  "level": 1,
+  "topic": "food",
+  "img": "avocado.svg",
+  "ex": "The avocado is green.",
+  "exHe": "האבוקדו ירוק."
+ },
+ {
+  "id": "coconut",
+  "en": "coconut",
+  "he": "קוקוס",
+  "level": 1,
+  "topic": "food",
+  "img": "coconut.svg",
+  "ex": "The coconut is hard.",
+  "exHe": "הקוקוס קשה."
+ },
+ {
+  "id": "peanut",
+  "en": "peanut",
+  "he": "בוטן",
+  "level": 1,
+  "topic": "food",
+  "img": "peanut.svg",
+  "ex": "The monkey likes peanuts.",
+  "exHe": "הקוף אוהב בוטנים."
+ },
+ {
+  "id": "meat",
+  "en": "meat",
+  "he": "בשר",
+  "level": 1,
+  "topic": "food",
+  "img": "meat.svg",
+  "ex": "We eat meat on Saturday.",
+  "exHe": "אנחנו אוכלים בשר בשבת."
+ },
+ {
+  "id": "pepper",
+  "en": "pepper",
+  "he": "פלפל",
+  "level": 1,
+  "topic": "food",
+  "img": "pepper.svg",
+  "ex": "The pepper is red.",
+  "exHe": "הפלפל אדום."
+ },
+ {
+  "id": "spoon",
+  "en": "spoon",
+  "he": "כף",
+  "level": 1,
+  "topic": "food",
+  "img": "spoon.svg",
+  "ex": "I eat soup with a spoon.",
+  "exHe": "אני אוכל מרק עם כף."
+ },
+ {
+  "id": "cup",
+  "en": "cup",
+  "he": "כוס",
+  "level": 1,
+  "topic": "food",
+  "img": "cup.svg",
+  "ex": "I have a cup of water.",
+  "exHe": "יש לי כוס מים."
+ },
+ {
+  "id": "plate",
+  "en": "plate",
+  "he": "צלחת",
+  "level": 1,
+  "topic": "food",
+  "img": "plate.svg",
+  "ex": "The plate is on the table.",
+  "exHe": "הצלחת על השולחן."
+ },
+ {
+  "id": "house",
+  "en": "house",
+  "he": "בית",
+  "level": 1,
+  "topic": "home",
+  "img": "house.svg",
+  "ex": "Our house is big.",
+  "exHe": "הבית שלנו גדול."
+ },
+ {
+  "id": "door",
+  "en": "door",
+  "he": "דלת",
+  "level": 1,
+  "topic": "home",
+  "img": "door.svg",
+  "ex": "The door is open.",
+  "exHe": "הדלת פתוחה."
+ },
+ {
+  "id": "window",
+  "en": "window",
+  "he": "חלון",
+  "level": 1,
+  "topic": "home",
+  "img": "window.svg",
+  "ex": "I look out of the window.",
+  "exHe": "אני מסתכל מהחלון."
+ },
+ {
+  "id": "bed",
+  "en": "bed",
+  "he": "מיטה",
+  "level": 1,
+  "topic": "home",
+  "img": "bed.svg",
+  "ex": "The cat is on the bed.",
+  "exHe": "החתול על המיטה."
+ },
+ {
+  "id": "chair",
+  "en": "chair",
+  "he": "כיסא",
+  "level": 1,
+  "topic": "home",
+  "img": "chair.svg",
+  "ex": "The chair is brown.",
+  "exHe": "הכיסא חום."
+ },
+ {
+  "id": "sofa",
+  "en": "sofa",
+  "he": "ספה",
+  "level": 1,
+  "topic": "home",
+  "img": "sofa.svg",
+  "ex": "We sit on the sofa.",
+  "exHe": "אנחנו יושבים על הספה."
+ },
+ {
+  "id": "light_bulb",
+  "en": "light bulb",
+  "he": "נורה",
+  "level": 1,
+  "topic": "home",
+  "img": "light_bulb.svg",
+  "ex": "The light bulb is on.",
+  "exHe": "הנורה דולקת."
+ },
+ {
+  "id": "key",
+  "en": "key",
+  "he": "מפתח",
+  "level": 1,
+  "topic": "home",
+  "img": "key.svg",
+  "ex": "I have a key.",
+  "exHe": "יש לי מפתח."
+ },
+ {
+  "id": "clock",
+  "en": "clock",
+  "he": "שעון",
+  "level": 1,
+  "topic": "home",
+  "img": "clock.svg",
+  "ex": "The clock is on the wall.",
+  "exHe": "השעון על הקיר."
+ },
+ {
+  "id": "bathtub",
+  "en": "bathtub",
+  "he": "אמבטיה",
+  "level": 1,
+  "topic": "home",
+  "img": "bathtub.svg",
+  "ex": "I take a bath at night.",
+  "exHe": "אני רוחץ באמבטיה בלילה."
+ },
+ {
+  "id": "shower",
+  "en": "shower",
+  "he": "מקלחת",
+  "level": 1,
+  "topic": "home",
+  "img": "shower.svg",
+  "ex": "I take a shower in the morning.",
+  "exHe": "אני מתקלח במקלחת בבוקר."
+ },
+ {
+  "id": "broom",
+  "en": "broom",
+  "he": "מטאטא",
+  "level": 1,
+  "topic": "home",
+  "img": "broom.svg",
+  "ex": "She sweeps with a broom.",
+  "exHe": "היא מטאטאת עם מטאטא."
+ },
+ {
+  "id": "soap",
+  "en": "soap",
+  "he": "סבון",
+  "level": 1,
+  "topic": "home",
+  "img": "soap.svg",
+  "ex": "I wash my hands with soap.",
+  "exHe": "אני שוטף ידיים עם סבון."
+ },
+ {
+  "id": "toothbrush",
+  "en": "toothbrush",
+  "he": "מברשת שיניים",
+  "level": 1,
+  "topic": "home",
+  "img": "toothbrush.svg",
+  "ex": "I use a toothbrush every day.",
+  "exHe": "אני משתמש במברשת שיניים כל יום."
+ },
+ {
+  "id": "candle",
+  "en": "candle",
+  "he": "נר",
+  "level": 1,
+  "topic": "home",
+  "img": "candle.svg",
+  "ex": "The candle is on the cake.",
+  "exHe": "הנר על העוגה."
+ },
+ {
+  "id": "television",
+  "en": "television",
+  "he": "טלוויזיה",
+  "level": 1,
+  "topic": "home",
+  "img": "television.svg",
+  "ex": "We watch television at night.",
+  "exHe": "אנחנו צופים בטלוויזיה בערב."
+ },
+ {
+  "id": "telephone",
+  "en": "telephone",
+  "he": "טלפון",
+  "level": 1,
+  "topic": "home",
+  "img": "telephone.svg",
+  "ex": "The telephone is ringing.",
+  "exHe": "הטלפון מצלצל."
+ },
+ {
+  "id": "computer",
+  "en": "computer",
+  "he": "מחשב",
+  "level": 1,
+  "topic": "home",
+  "img": "computer.svg",
+  "ex": "I work on the computer.",
+  "exHe": "אני עובד על המחשב."
+ },
+ {
+  "id": "camera",
+  "en": "camera",
+  "he": "מצלמה",
+  "level": 1,
+  "topic": "home",
+  "img": "camera.svg",
+  "ex": "The camera takes pictures.",
+  "exHe": "המצלמה מצלמת תמונות."
+ },
+ {
+  "id": "radio",
+  "en": "radio",
+  "he": "רדיו",
+  "level": 1,
+  "topic": "home",
+  "img": "radio.svg",
+  "ex": "We listen to the radio.",
+  "exHe": "אנחנו מקשיבים לרדיו."
+ },
+ {
+  "id": "umbrella",
+  "en": "umbrella",
+  "he": "מטרייה",
+  "level": 1,
+  "topic": "home",
+  "img": "umbrella.svg",
+  "ex": "I take an umbrella when it rains.",
+  "exHe": "אני לוקח מטרייה כשיורד גשם."
+ },
+ {
+  "id": "box",
+  "en": "box",
+  "he": "קופסה",
+  "level": 1,
+  "topic": "home",
+  "img": "box.svg",
+  "ex": "The box is big.",
+  "exHe": "הקופסה גדולה."
+ },
+ {
+  "id": "gift",
+  "en": "gift",
+  "he": "מתנה",
+  "level": 1,
+  "topic": "home",
+  "img": "gift.svg",
+  "ex": "This gift is for you.",
+  "exHe": "המתנה הזאת בשבילך."
+ },
+ {
+  "id": "mirror",
+  "en": "mirror",
+  "he": "מראה",
+  "level": 1,
+  "topic": "home",
+  "img": "mirror.svg",
+  "ex": "I look in the mirror.",
+  "exHe": "אני מסתכל במראה."
+ },
+ {
+  "id": "bucket",
+  "en": "bucket",
+  "he": "דלי",
+  "level": 1,
+  "topic": "home",
+  "img": "bucket.svg",
+  "ex": "The bucket is full of water.",
+  "exHe": "הדלי מלא מים."
+ },
+ {
+  "id": "garden",
+  "en": "garden",
+  "he": "גינה",
+  "level": 1,
+  "topic": "home",
+  "img": "garden.svg",
+  "ex": "We play in the garden.",
+  "exHe": "אנחנו משחקים בגינה."
+ },
+ {
+  "id": "flashlight",
+  "en": "flashlight",
+  "he": "פנס",
+  "level": 1,
+  "topic": "home",
+  "img": "flashlight.svg",
+  "ex": "I use a flashlight in the dark.",
+  "exHe": "אני משתמש בפנס בחושך."
+ },
+ {
+  "id": "ladder",
+  "en": "ladder",
+  "he": "סולם",
+  "level": 1,
+  "topic": "home",
+  "img": "ladder.svg",
+  "ex": "The ladder is tall.",
+  "exHe": "הסולם גבוה."
+ },
+ {
+  "id": "hammer",
+  "en": "hammer",
+  "he": "פטיש",
+  "level": 1,
+  "topic": "home",
+  "img": "hammer.svg",
+  "ex": "He uses a hammer.",
+  "exHe": "הוא משתמש בפטיש."
+ },
+ {
+  "id": "money",
+  "en": "money",
+  "he": "כסף",
+  "level": 1,
+  "topic": "home",
+  "img": "money.svg",
+  "ex": "I have money in my bag.",
+  "exHe": "יש לי כסף בתיק."
+ },
+ {
+  "id": "coin",
+  "en": "coin",
+  "he": "מטבע",
+  "level": 1,
+  "topic": "home",
+  "img": "coin.svg",
+  "ex": "I have one coin.",
+  "exHe": "יש לי מטבע אחד."
+ },
+ {
+  "id": "ball",
+  "en": "ball",
+  "he": "כדור",
+  "level": 1,
+  "topic": "toys",
+  "img": "ball.svg",
+  "ex": "He kicks the ball.",
+  "exHe": "הוא בועט בכדור."
+ },
+ {
+  "id": "balloon",
+  "en": "balloon",
+  "he": "בלון",
+  "level": 1,
+  "topic": "toys",
+  "img": "balloon.svg",
+  "ex": "I have a red balloon.",
+  "exHe": "יש לי בלון אדום."
+ },
+ {
+  "id": "kite",
+  "en": "kite",
+  "he": "עפיפון",
+  "level": 1,
+  "topic": "toys",
+  "img": "kite.svg",
+  "ex": "The kite flies in the wind.",
+  "exHe": "העפיפון עף ברוח."
+ },
+ {
+  "id": "teddy_bear",
+  "en": "teddy bear",
+  "he": "דובי",
+  "level": 1,
+  "topic": "toys",
+  "img": "teddy_bear.svg",
+  "ex": "I sleep with my teddy bear.",
+  "exHe": "אני ישן עם הדובי שלי."
+ },
+ {
+  "id": "drum",
+  "en": "drum",
+  "he": "תוף",
+  "level": 1,
+  "topic": "toys",
+  "img": "drum.svg",
+  "ex": "He plays the drum.",
+  "exHe": "הוא מנגן בתוף."
+ },
+ {
+  "id": "guitar",
+  "en": "guitar",
+  "he": "גיטרה",
+  "level": 1,
+  "topic": "toys",
+  "img": "guitar.svg",
+  "ex": "She plays the guitar.",
+  "exHe": "היא מנגנת בגיטרה."
+ },
+ {
+  "id": "piano",
+  "en": "piano",
+  "he": "פסנתר",
+  "level": 1,
+  "topic": "toys",
+  "img": "piano.svg",
+  "ex": "The piano is big.",
+  "exHe": "הפסנתר גדול."
+ },
+ {
+  "id": "violin",
+  "en": "violin",
+  "he": "כינור",
+  "level": 1,
+  "topic": "toys",
+  "img": "violin.svg",
+  "ex": "The violin is beautiful.",
+  "exHe": "הכינור יפה."
+ },
+ {
+  "id": "trumpet",
+  "en": "trumpet",
+  "he": "חצוצרה",
+  "level": 1,
+  "topic": "toys",
+  "img": "trumpet.svg",
+  "ex": "He plays the trumpet.",
+  "exHe": "הוא מנגן בחצוצרה."
+ },
+ {
+  "id": "puzzle",
+  "en": "puzzle",
+  "he": "פאזל",
+  "level": 1,
+  "topic": "toys",
+  "img": "puzzle.svg",
+  "ex": "I like to do a puzzle.",
+  "exHe": "אני אוהב להרכיב פאזל."
+ },
+ {
+  "id": "game",
+  "en": "game",
+  "he": "משחק",
+  "level": 1,
+  "topic": "toys",
+  "img": "game.svg",
+  "ex": "This game is fun.",
+  "exHe": "המשחק הזה כיפי."
+ },
+ {
+  "id": "trophy",
+  "en": "trophy",
+  "he": "גביע",
+  "level": 1,
+  "topic": "toys",
+  "img": "trophy.svg",
+  "ex": "The winner gets a trophy.",
+  "exHe": "המנצח מקבל גביע."
+ },
+ {
+  "id": "medal",
+  "en": "medal",
+  "he": "מדליה",
+  "level": 1,
+  "topic": "toys",
+  "img": "medal.svg",
+  "ex": "She won a medal.",
+  "exHe": "היא זכתה במדליה."
+ },
+ {
+  "id": "basketball",
+  "en": "basketball",
+  "he": "כדורסל",
+  "level": 1,
+  "topic": "toys",
+  "img": "basketball.svg",
+  "ex": "He plays basketball.",
+  "exHe": "הוא משחק כדורסל."
+ },
+ {
+  "id": "tennis",
+  "en": "tennis",
+  "he": "טניס",
+  "level": 1,
+  "topic": "toys",
+  "img": "tennis.svg",
+  "ex": "My sister plays tennis.",
+  "exHe": "אחותי משחקת טניס."
+ },
+ {
+  "id": "music",
+  "en": "music",
+  "he": "מוזיקה",
+  "level": 1,
+  "topic": "toys",
+  "img": "music.svg",
+  "ex": "I love music.",
+  "exHe": "אני אוהב מוזיקה."
+ },
+ {
+  "id": "microphone",
+  "en": "microphone",
+  "he": "מיקרופון",
+  "level": 1,
+  "topic": "toys",
+  "img": "microphone.svg",
+  "ex": "The singer has a microphone.",
+  "exHe": "לזמר יש מיקרופון."
+ },
+ {
+  "id": "movie",
+  "en": "movie",
+  "he": "סרט",
+  "level": 1,
+  "topic": "toys",
+  "img": "movie.svg",
+  "ex": "We watch a movie.",
+  "exHe": "אנחנו צופים בסרט."
+ },
+ {
+  "id": "book",
+  "en": "book",
+  "he": "ספר",
+  "level": 1,
+  "topic": "school",
+  "img": "book.svg",
+  "ex": "This book is new.",
+  "exHe": "הספר הזה חדש."
+ },
+ {
+  "id": "notebook",
+  "en": "notebook",
+  "he": "מחברת",
+  "level": 1,
+  "topic": "school",
+  "img": "notebook.svg",
+  "ex": "I write in my notebook.",
+  "exHe": "אני כותב במחברת שלי."
+ },
+ {
+  "id": "pencil",
+  "en": "pencil",
+  "he": "עיפרון",
+  "level": 1,
+  "topic": "school",
+  "img": "pencil.svg",
+  "ex": "I write with a pencil.",
+  "exHe": "אני כותב בעיפרון."
+ },
+ {
+  "id": "pen",
+  "en": "pen",
+  "he": "עט",
+  "level": 1,
+  "topic": "school",
+  "img": "pen.svg",
+  "ex": "The pen is blue.",
+  "exHe": "העט כחול."
+ },
+ {
+  "id": "scissors",
+  "en": "scissors",
+  "he": "מספריים",
+  "level": 1,
+  "topic": "school",
+  "img": "scissors.svg",
+  "ex": "I cut paper with scissors.",
+  "exHe": "אני גוזר נייר במספריים."
+ },
+ {
+  "id": "ruler",
+  "en": "ruler",
+  "he": "סרגל",
+  "level": 1,
+  "topic": "school",
+  "img": "ruler.svg",
+  "ex": "The ruler is long.",
+  "exHe": "הסרגל ארוך."
+ },
+ {
+  "id": "backpack",
+  "en": "backpack",
+  "he": "תיק גב",
+  "level": 1,
+  "topic": "school",
+  "img": "backpack.svg",
+  "ex": "My backpack is heavy.",
+  "exHe": "תיק הגב שלי כבד."
+ },
+ {
+  "id": "globe",
+  "en": "globe",
+  "he": "גלובוס",
+  "level": 1,
+  "topic": "school",
+  "img": "globe.svg",
+  "ex": "The globe is round.",
+  "exHe": "הגלובוס עגול."
+ },
+ {
+  "id": "school",
+  "en": "school",
+  "he": "בית ספר",
+  "level": 1,
+  "topic": "school",
+  "img": "school.svg",
+  "ex": "I go to school every day.",
+  "exHe": "אני הולך לבית הספר כל יום."
+ },
+ {
+  "id": "magnifying_glass",
+  "en": "magnifying glass",
+  "he": "זכוכית מגדלת",
+  "level": 1,
+  "topic": "school",
+  "img": "magnifying_glass.svg",
+  "ex": "I look with a magnifying glass.",
+  "exHe": "אני מסתכל בזכוכית מגדלת."
+ },
+ {
+  "id": "envelope",
+  "en": "envelope",
+  "he": "מעטפה",
+  "level": 1,
+  "topic": "school",
+  "img": "envelope.svg",
+  "ex": "I put a letter in the envelope.",
+  "exHe": "אני שם מכתב במעטפה."
+ },
+ {
+  "id": "newspaper",
+  "en": "newspaper",
+  "he": "עיתון",
+  "level": 1,
+  "topic": "school",
+  "img": "newspaper.svg",
+  "ex": "My grandfather reads the newspaper.",
+  "exHe": "סבא שלי קורא עיתון."
+ },
+ {
+  "id": "map",
+  "en": "map",
+  "he": "מפה",
+  "level": 1,
+  "topic": "school",
+  "img": "map.svg",
+  "ex": "The map shows the way.",
+  "exHe": "המפה מראה את הדרך."
+ },
+ {
+  "id": "bell",
+  "en": "bell",
+  "he": "פעמון",
+  "level": 1,
+  "topic": "school",
+  "img": "bell.svg",
+  "ex": "The school bell rings.",
+  "exHe": "פעמון בית הספר מצלצל."
+ },
+ {
+  "id": "calendar",
+  "en": "calendar",
+  "he": "לוח שנה",
+  "level": 1,
+  "topic": "school",
+  "img": "calendar.svg",
+  "ex": "The calendar is on the wall.",
+  "exHe": "לוח השנה על הקיר."
+ },
+ {
+  "id": "paper",
+  "en": "paper",
+  "he": "נייר",
+  "level": 1,
+  "topic": "school",
+  "img": "paper.svg",
+  "ex": "The paper is white.",
+  "exHe": "הנייר לבן."
+ },
+ {
+  "id": "microscope",
+  "en": "microscope",
+  "he": "מיקרוסקופ",
+  "level": 1,
+  "topic": "school",
+  "img": "microscope.svg",
+  "ex": "The scientist has a microscope.",
+  "exHe": "למדען יש מיקרוסקופ."
+ },
+ {
+  "id": "telescope",
+  "en": "telescope",
+  "he": "טלסקופ",
+  "level": 1,
+  "topic": "school",
+  "img": "telescope.svg",
+  "ex": "I see the stars with a telescope.",
+  "exHe": "אני רואה כוכבים בטלסקופ."
+ },
+ {
+  "id": "sun",
+  "en": "sun",
+  "he": "שמש",
+  "level": 1,
+  "topic": "nature",
+  "img": "sun.svg",
+  "ex": "The sun is hot today.",
+  "exHe": "השמש חמה היום."
+ },
+ {
+  "id": "moon",
+  "en": "moon",
+  "he": "ירח",
+  "level": 1,
+  "topic": "nature",
+  "img": "moon.svg",
+  "ex": "The moon is in the sky.",
+  "exHe": "הירח בשמיים."
+ },
+ {
+  "id": "star",
+  "en": "star",
+  "he": "כוכב",
+  "level": 1,
+  "topic": "nature",
+  "img": "star.svg",
+  "ex": "I see a star in the sky.",
+  "exHe": "אני רואה כוכב בשמיים."
+ },
+ {
+  "id": "cloud",
+  "en": "cloud",
+  "he": "ענן",
+  "level": 1,
+  "topic": "nature",
+  "img": "cloud.svg",
+  "ex": "The cloud is white.",
+  "exHe": "הענן לבן."
+ },
+ {
+  "id": "rain",
+  "en": "rain",
+  "he": "גשם",
+  "level": 1,
+  "topic": "nature",
+  "img": "rain.svg",
+  "ex": "It rains in winter.",
+  "exHe": "יורד גשם בחורף."
+ },
+ {
+  "id": "snow",
+  "en": "snow",
+  "he": "שלג",
+  "level": 1,
+  "topic": "nature",
+  "img": "snow.svg",
+  "ex": "It snows on the mountain.",
+  "exHe": "יורד שלג בהר."
+ },
+ {
+  "id": "wind",
+  "en": "wind",
+  "he": "רוח",
+  "level": 1,
+  "topic": "nature",
+  "img": "wind.svg",
+  "ex": "The wind is strong today.",
+  "exHe": "הרוח חזקה היום."
+ },
+ {
+  "id": "rainbow",
+  "en": "rainbow",
+  "he": "קשת",
+  "level": 1,
+  "topic": "nature",
+  "img": "rainbow.svg",
+  "ex": "I see a rainbow after the rain.",
+  "exHe": "אני רואה קשת אחרי הגשם."
+ },
+ {
+  "id": "fire",
+  "en": "fire",
+  "he": "אש",
+  "level": 1,
+  "topic": "nature",
+  "img": "fire.svg",
+  "ex": "The fire is hot.",
+  "exHe": "האש חמה."
+ },
+ {
+  "id": "tree",
+  "en": "tree",
+  "he": "עץ",
+  "level": 1,
+  "topic": "nature",
+  "img": "tree.svg",
+  "ex": "A bird is in the tree.",
+  "exHe": "ציפור על העץ."
+ },
+ {
+  "id": "flower",
+  "en": "flower",
+  "he": "פרח",
+  "level": 1,
+  "topic": "nature",
+  "img": "flower.svg",
+  "ex": "The flower smells good.",
+  "exHe": "הפרח מריח טוב."
+ },
+ {
+  "id": "leaf",
+  "en": "leaf",
+  "he": "עלה",
+  "level": 1,
+  "topic": "nature",
+  "img": "leaf.svg",
+  "ex": "The leaf is green.",
+  "exHe": "העלה ירוק."
+ },
+ {
+  "id": "mountain",
+  "en": "mountain",
+  "he": "הר",
+  "level": 1,
+  "topic": "nature",
+  "img": "mountain.svg",
+  "ex": "The mountain is very high.",
+  "exHe": "ההר גבוה מאוד."
+ },
+ {
+  "id": "wave",
+  "en": "wave",
+  "he": "גל",
+  "level": 1,
+  "topic": "nature",
+  "img": "wave.svg",
+  "ex": "The wave is big.",
+  "exHe": "הגל גדול."
+ },
+ {
+  "id": "volcano",
+  "en": "volcano",
+  "he": "הר געש",
+  "level": 1,
+  "topic": "nature",
+  "img": "volcano.svg",
+  "ex": "The volcano is very hot.",
+  "exHe": "הר הגעש חם מאוד."
+ },
+ {
+  "id": "island",
+  "en": "island",
+  "he": "אי",
+  "level": 1,
+  "topic": "nature",
+  "img": "island.svg",
+  "ex": "The island is in the sea.",
+  "exHe": "האי בים."
+ },
+ {
+  "id": "desert",
+  "en": "desert",
+  "he": "מדבר",
+  "level": 1,
+  "topic": "nature",
+  "img": "desert.svg",
+  "ex": "The desert is dry.",
+  "exHe": "המדבר יבש."
+ },
+ {
+  "id": "earth",
+  "en": "earth",
+  "he": "כדור הארץ",
+  "level": 1,
+  "topic": "nature",
+  "img": "earth.svg",
+  "ex": "We live on the earth.",
+  "exHe": "אנחנו חיים על כדור הארץ."
+ },
+ {
+  "id": "lightning",
+  "en": "lightning",
+  "he": "ברק",
+  "level": 1,
+  "topic": "nature",
+  "img": "lightning.svg",
+  "ex": "I see lightning in the sky.",
+  "exHe": "אני רואה ברק בשמיים."
+ },
+ {
+  "id": "ice",
+  "en": "ice",
+  "he": "קרח",
+  "level": 1,
+  "topic": "nature",
+  "img": "ice.svg",
+  "ex": "The ice is cold.",
+  "exHe": "הקרח קר."
+ },
+ {
+  "id": "rock",
+  "en": "rock",
+  "he": "סלע",
+  "level": 1,
+  "topic": "nature",
+  "img": "rock.svg",
+  "ex": "The rock is heavy.",
+  "exHe": "הסלע כבד."
+ },
+ {
+  "id": "mushroom",
+  "en": "mushroom",
+  "he": "פטרייה",
+  "level": 1,
+  "topic": "nature",
+  "img": "mushroom.svg",
+  "ex": "The mushroom grows in the forest.",
+  "exHe": "הפטרייה גדלה ביער."
+ },
+ {
+  "id": "cactus",
+  "en": "cactus",
+  "he": "קקטוס",
+  "level": 1,
+  "topic": "nature",
+  "img": "cactus.svg",
+  "ex": "The cactus has thorns.",
+  "exHe": "לקקטוס יש קוצים."
+ },
+ {
+  "id": "palm_tree",
+  "en": "palm tree",
+  "he": "דקל",
+  "level": 1,
+  "topic": "nature",
+  "img": "palm_tree.svg",
+  "ex": "The palm tree is tall.",
+  "exHe": "הדקל גבוה."
+ },
+ {
+  "id": "beach",
+  "en": "beach",
+  "he": "חוף",
+  "level": 1,
+  "topic": "nature",
+  "img": "beach.svg",
+  "ex": "We swim at the beach.",
+  "exHe": "אנחנו שוחים בחוף."
+ },
+ {
+  "id": "rose",
+  "en": "rose",
+  "he": "ורד",
+  "level": 1,
+  "topic": "nature",
+  "img": "rose.svg",
+  "ex": "The rose is red.",
+  "exHe": "הוורד אדום."
+ },
+ {
+  "id": "sunflower",
+  "en": "sunflower",
+  "he": "חמנייה",
+  "level": 1,
+  "topic": "nature",
+  "img": "sunflower.svg",
+  "ex": "The sunflower is yellow.",
+  "exHe": "החמנייה צהובה."
+ },
+ {
+  "id": "plant",
+  "en": "plant",
+  "he": "צמח",
+  "level": 1,
+  "topic": "nature",
+  "img": "plant.svg",
+  "ex": "The plant needs water.",
+  "exHe": "הצמח צריך מים."
+ },
+ {
+  "id": "snowman",
+  "en": "snowman",
+  "he": "איש שלג",
+  "level": 1,
+  "topic": "nature",
+  "img": "snowman.svg",
+  "ex": "We make a snowman in winter.",
+  "exHe": "אנחנו בונים איש שלג בחורף."
+ },
+ {
+  "id": "car",
+  "en": "car",
+  "he": "מכונית",
+  "level": 1,
+  "topic": "transport",
+  "img": "car.svg",
+  "ex": "The car is red.",
+  "exHe": "המכונית אדומה."
+ },
+ {
+  "id": "bus",
+  "en": "bus",
+  "he": "אוטובוס",
+  "level": 1,
+  "topic": "transport",
+  "img": "bus.svg",
+  "ex": "The bus goes to school.",
+  "exHe": "האוטובוס נוסע לבית הספר."
+ },
+ {
+  "id": "train",
+  "en": "train",
+  "he": "רכבת",
+  "level": 1,
+  "topic": "transport",
+  "img": "train.svg",
+  "ex": "The train is fast.",
+  "exHe": "הרכבת מהירה."
+ },
+ {
+  "id": "airplane",
+  "en": "airplane",
+  "he": "מטוס",
+  "level": 1,
+  "topic": "transport",
+  "img": "airplane.svg",
+  "ex": "The airplane flies high.",
+  "exHe": "המטוס עף גבוה."
+ },
+ {
+  "id": "helicopter",
+  "en": "helicopter",
+  "he": "מסוק",
+  "level": 1,
+  "topic": "transport",
+  "img": "helicopter.svg",
+  "ex": "The helicopter flies over the city.",
+  "exHe": "המסוק עף מעל העיר."
+ },
+ {
+  "id": "ship",
+  "en": "ship",
+  "he": "אונייה",
+  "level": 1,
+  "topic": "transport",
+  "img": "ship.svg",
+  "ex": "The ship is in the sea.",
+  "exHe": "האונייה בים."
+ },
+ {
+  "id": "boat",
+  "en": "boat",
+  "he": "סירה",
+  "level": 1,
+  "topic": "transport",
+  "img": "boat.svg",
+  "ex": "We sail in a boat.",
+  "exHe": "אנחנו שטים בסירה."
+ },
+ {
+  "id": "bicycle",
+  "en": "bicycle",
+  "he": "אופניים",
+  "level": 1,
+  "topic": "transport",
+  "img": "bicycle.svg",
+  "ex": "I ride my bicycle.",
+  "exHe": "אני רוכב על האופניים שלי."
+ },
+ {
+  "id": "motorcycle",
+  "en": "motorcycle",
+  "he": "אופנוע",
+  "level": 1,
+  "topic": "transport",
+  "img": "motorcycle.svg",
+  "ex": "The motorcycle is loud.",
+  "exHe": "האופנוע רועש."
+ },
+ {
+  "id": "truck",
+  "en": "truck",
+  "he": "משאית",
+  "level": 1,
+  "topic": "transport",
+  "img": "truck.svg",
+  "ex": "The truck carries boxes.",
+  "exHe": "המשאית מובילה קופסאות."
+ },
+ {
+  "id": "tractor",
+  "en": "tractor",
+  "he": "טרקטור",
+  "level": 1,
+  "topic": "transport",
+  "img": "tractor.svg",
+  "ex": "The farmer has a tractor.",
+  "exHe": "לחקלאי יש טרקטור."
+ },
+ {
+  "id": "taxi",
+  "en": "taxi",
+  "he": "מונית",
+  "level": 1,
+  "topic": "transport",
+  "img": "taxi.svg",
+  "ex": "We take a taxi to the airport.",
+  "exHe": "אנחנו לוקחים מונית לשדה התעופה."
+ },
+ {
+  "id": "ambulance",
+  "en": "ambulance",
+  "he": "אמבולנס",
+  "level": 1,
+  "topic": "transport",
+  "img": "ambulance.svg",
+  "ex": "The ambulance is fast.",
+  "exHe": "האמבולנס מהיר."
+ },
+ {
+  "id": "rocket",
+  "en": "rocket",
+  "he": "רקטה",
+  "level": 1,
+  "topic": "transport",
+  "img": "rocket.svg",
+  "ex": "The rocket flies to space.",
+  "exHe": "הרקטה עפה לחלל."
+ },
+ {
+  "id": "road",
+  "en": "road",
+  "he": "כביש",
+  "level": 1,
+  "topic": "transport",
+  "img": "road.svg",
+  "ex": "The road is long.",
+  "exHe": "הכביש ארוך."
+ },
+ {
+  "id": "bridge",
+  "en": "bridge",
+  "he": "גשר",
+  "level": 1,
+  "topic": "transport",
+  "img": "bridge.svg",
+  "ex": "The bridge is over the river.",
+  "exHe": "הגשר מעל הנהר."
+ },
+ {
+  "id": "traffic_light",
+  "en": "traffic light",
+  "he": "רמזור",
+  "level": 1,
+  "topic": "transport",
+  "img": "traffic_light.svg",
+  "ex": "The traffic light is green.",
+  "exHe": "הרמזור ירוק."
+ },
+ {
+  "id": "shirt",
+  "en": "shirt",
+  "he": "חולצה",
+  "level": 1,
+  "topic": "clothes",
+  "img": "shirt.svg",
+  "ex": "My shirt is blue.",
+  "exHe": "החולצה שלי כחולה."
+ },
+ {
+  "id": "pants",
+  "en": "pants",
+  "he": "מכנסיים",
+  "level": 1,
+  "topic": "clothes",
+  "img": "pants.svg",
+  "ex": "These pants are new.",
+  "exHe": "המכנסיים האלה חדשים."
+ },
+ {
+  "id": "dress",
+  "en": "dress",
+  "he": "שמלה",
+  "level": 1,
+  "topic": "clothes",
+  "img": "dress.svg",
+  "ex": "She wears a pink dress.",
+  "exHe": "היא לובשת שמלה ורודה."
+ },
+ {
+  "id": "shoe",
+  "en": "shoe",
+  "he": "נעל",
+  "level": 1,
+  "topic": "clothes",
+  "img": "shoe.svg",
+  "ex": "I have new shoes.",
+  "exHe": "יש לי נעליים חדשות."
+ },
+ {
+  "id": "boot",
+  "en": "boot",
+  "he": "מגף",
+  "level": 1,
+  "topic": "clothes",
+  "img": "boot.svg",
+  "ex": "I wear boots in the rain.",
+  "exHe": "אני נועל מגפיים בגשם."
+ },
+ {
+  "id": "sock",
+  "en": "sock",
+  "he": "גרב",
+  "level": 1,
+  "topic": "clothes",
+  "img": "sock.svg",
+  "ex": "I have one red sock.",
+  "exHe": "יש לי גרב אדומה אחת."
+ },
+ {
+  "id": "hat",
+  "en": "hat",
+  "he": "כובע",
+  "level": 1,
+  "topic": "clothes",
+  "img": "hat.svg",
+  "ex": "She wears a hat in the sun.",
+  "exHe": "היא חובשת כובע בשמש."
+ },
+ {
+  "id": "coat",
+  "en": "coat",
+  "he": "מעיל",
+  "level": 1,
+  "topic": "clothes",
+  "img": "coat.svg",
+  "ex": "I wear a coat in winter.",
+  "exHe": "אני לובש מעיל בחורף."
+ },
+ {
+  "id": "scarf",
+  "en": "scarf",
+  "he": "צעיף",
+  "level": 1,
+  "topic": "clothes",
+  "img": "scarf.svg",
+  "ex": "The scarf is warm.",
+  "exHe": "הצעיף חם."
+ },
+ {
+  "id": "gloves",
+  "en": "gloves",
+  "he": "כפפות",
+  "level": 1,
+  "topic": "clothes",
+  "img": "gloves.svg",
+  "ex": "I wear gloves in the snow.",
+  "exHe": "אני לובש כפפות בשלג."
+ },
+ {
+  "id": "glasses",
+  "en": "glasses",
+  "he": "משקפיים",
+  "level": 1,
+  "topic": "clothes",
+  "img": "glasses.svg",
+  "ex": "My grandfather wears glasses.",
+  "exHe": "סבא שלי מרכיב משקפיים."
+ },
+ {
+  "id": "ring",
+  "en": "ring",
+  "he": "טבעת",
+  "level": 1,
+  "topic": "clothes",
+  "img": "ring.svg",
+  "ex": "The ring is gold.",
+  "exHe": "הטבעת עשויה זהב."
+ },
+ {
+  "id": "crown",
+  "en": "crown",
+  "he": "כתר",
+  "level": 1,
+  "topic": "clothes",
+  "img": "crown.svg",
+  "ex": "The king has a crown.",
+  "exHe": "למלך יש כתר."
+ },
+ {
+  "id": "handbag",
+  "en": "handbag",
+  "he": "תיק יד",
+  "level": 1,
+  "topic": "clothes",
+  "img": "handbag.svg",
+  "ex": "Her handbag is red.",
+  "exHe": "תיק היד שלה אדום."
+ },
+ {
+  "id": "watch",
+  "en": "watch",
+  "he": "שעון יד",
+  "level": 1,
+  "topic": "clothes",
+  "img": "watch.svg",
+  "ex": "I look at my watch.",
+  "exHe": "אני מסתכל בשעון היד שלי."
+ },
+ {
+  "id": "boy",
+  "en": "boy",
+  "he": "ילד",
+  "level": 1,
+  "topic": "people",
+  "img": "boy.svg",
+  "ex": "The boy plays with a ball.",
+  "exHe": "הילד משחק בכדור."
+ },
+ {
+  "id": "girl",
+  "en": "girl",
+  "he": "ילדה",
+  "level": 1,
+  "topic": "people",
+  "img": "girl.svg",
+  "ex": "The girl reads a book.",
+  "exHe": "הילדה קוראת ספר."
+ },
+ {
+  "id": "man",
+  "en": "man",
+  "he": "גבר",
+  "level": 1,
+  "topic": "people",
+  "img": "man.svg",
+  "ex": "The man is tall.",
+  "exHe": "הגבר גבוה."
+ },
+ {
+  "id": "woman",
+  "en": "woman",
+  "he": "אישה",
+  "level": 1,
+  "topic": "people",
+  "img": "woman.svg",
+  "ex": "The woman has a bag.",
+  "exHe": "לאישה יש תיק."
+ },
+ {
+  "id": "baby",
+  "en": "baby",
+  "he": "תינוק",
+  "level": 1,
+  "topic": "people",
+  "img": "baby.svg",
+  "ex": "The baby is sleeping.",
+  "exHe": "התינוק ישן."
+ },
+ {
+  "id": "family",
+  "en": "family",
+  "he": "משפחה",
+  "level": 1,
+  "topic": "people",
+  "img": "family.svg",
+  "ex": "I love my family.",
+  "exHe": "אני אוהב את המשפחה שלי."
+ },
+ {
+  "id": "grandmother",
+  "en": "grandmother",
+  "he": "סבתא",
+  "level": 1,
+  "topic": "people",
+  "img": "grandmother.svg",
+  "ex": "My grandmother makes soup.",
+  "exHe": "סבתא שלי מכינה מרק."
+ },
+ {
+  "id": "grandfather",
+  "en": "grandfather",
+  "he": "סבא",
+  "level": 1,
+  "topic": "people",
+  "img": "grandfather.svg",
+  "ex": "My grandfather reads the newspaper.",
+  "exHe": "סבא שלי קורא עיתון."
+ },
+ {
+  "id": "teacher",
+  "en": "teacher",
+  "he": "מורה",
+  "level": 1,
+  "topic": "people",
+  "img": "teacher.svg",
+  "ex": "The teacher is in the classroom.",
+  "exHe": "המורה בכיתה."
+ },
+ {
+  "id": "doctor",
+  "en": "doctor",
+  "he": "רופא",
+  "level": 1,
+  "topic": "people",
+  "img": "doctor.svg",
+  "ex": "The doctor helps sick people.",
+  "exHe": "הרופא עוזר לאנשים חולים."
+ },
+ {
+  "id": "farmer",
+  "en": "farmer",
+  "he": "חקלאי",
+  "level": 1,
+  "topic": "people",
+  "img": "farmer.svg",
+  "ex": "The farmer has a cow.",
+  "exHe": "לחקלאי יש פרה."
+ },
+ {
+  "id": "cook",
+  "en": "cook",
+  "he": "טבח",
+  "level": 1,
+  "topic": "people",
+  "img": "cook.svg",
+  "ex": "The cook makes soup.",
+  "exHe": "הטבח מכין מרק."
+ },
+ {
+  "id": "police_officer",
+  "en": "police officer",
+  "he": "שוטר",
+  "level": 1,
+  "topic": "people",
+  "img": "police_officer.svg",
+  "ex": "The police officer helps people.",
+  "exHe": "השוטר עוזר לאנשים."
+ },
+ {
+  "id": "firefighter",
+  "en": "firefighter",
+  "he": "כבאי",
+  "level": 1,
+  "topic": "people",
+  "img": "firefighter.svg",
+  "ex": "The firefighter has a red truck.",
+  "exHe": "לכבאי יש משאית אדומה."
+ },
+ {
+  "id": "astronaut",
+  "en": "astronaut",
+  "he": "אסטרונאוט",
+  "level": 1,
+  "topic": "people",
+  "img": "astronaut.svg",
+  "ex": "The astronaut is in space.",
+  "exHe": "האסטרונאוט בחלל."
+ },
+ {
+  "id": "prince",
+  "en": "prince",
+  "he": "נסיך",
+  "level": 1,
+  "topic": "people",
+  "img": "prince.svg",
+  "ex": "The prince lives in a castle.",
+  "exHe": "הנסיך גר בטירה."
+ },
+ {
+  "id": "princess",
+  "en": "princess",
+  "he": "נסיכה",
+  "level": 1,
+  "topic": "people",
+  "img": "princess.svg",
+  "ex": "The princess has a crown.",
+  "exHe": "לנסיכה יש כתר."
+ },
+ {
+  "id": "castle",
+  "en": "castle",
+  "he": "טירה",
+  "level": 1,
+  "topic": "people",
+  "img": "castle.svg",
+  "ex": "The castle is old.",
+  "exHe": "הטירה עתיקה."
+ },
+ {
+  "id": "friends",
+  "en": "friends",
+  "he": "חברים",
+  "level": 1,
+  "topic": "people",
+  "img": "friends.svg",
+  "ex": "We are friends.",
+  "exHe": "אנחנו חברים."
+ },
+ {
+  "id": "insect",
+  "en": "insect",
+  "he": "חרק",
+  "level": 1,
+  "topic": "animals",
+  "img": "insect.svg",
+  "ex": "The insect is on the leaf.",
+  "exHe": "החרק על העלה."
+ },
+ {
+  "id": "queen",
+  "en": "queen",
+  "he": "מלכה",
+  "level": 1,
+  "topic": "people",
+  "img": "queen.svg",
+  "ex": "The queen lives in a castle.",
+  "exHe": "המלכה גרה בטירה."
+ },
+ {
+  "id": "x_ray",
+  "en": "X-ray",
+  "he": "צילום רנטגן",
+  "level": 1,
+  "topic": "school",
+  "img": "x_ray.svg",
+  "ex": "The doctor looks at the X-ray.",
+  "exHe": "הרופא מסתכל בצילום הרנטגן."
+ },
+ {
+  "id": "yo_yo",
+  "en": "yo-yo",
+  "he": "יו-יו",
+  "level": 1,
+  "topic": "toys",
+  "img": "yo_yo.svg",
+  "ex": "The yo-yo goes up and down.",
+  "exHe": "היו-יו עולה ויורד."
  }
 ]
