@@ -6,7 +6,7 @@ import { session, getActiveProfile, clearActiveProfile, overallLevel } from '../
 import { XP_PER_RANK } from '../constants.js';
 
 // מתהפך ל-true כשהמסך המתאים נבנה (מבחן מיקום: שלב 6, סשן: שלב 5)
-const READY = { placement: false, session: true };
+const READY = { placement: true, session: true };
 
 export function homeScreen({ go }) {
   const profile = getActiveProfile();
@@ -38,7 +38,6 @@ export function homeScreen({ go }) {
   );
 
   const step = (n, text) => el('div', { class: 'step' }, el('span', { class: 'step-num' }, n), text);
-  // עד שיש מבחן מיקום (שלב 6), מי שעוד לא עשה אחד מתרגל ישר
   const needsPlacement = !profile.placement_done && READY.placement;
   const ready = needsPlacement ? READY.placement : READY.session;
 
@@ -65,6 +64,7 @@ export function homeScreen({ go }) {
     header,
     xpCard,
     practice,
+    needsPlacement && el('button', { class: 'link-btn', style: { alignSelf: 'center' }, onclick: () => go('session') }, 'לדלג למבחן ולהתחיל לתרגל'),
     el('div', { style: { marginTop: 'auto', textAlign: 'center' } },
       el('button', { class: 'link-btn', onclick: () => { clearActiveProfile(); go('profiles'); } }, 'החלפת פרופיל'),
     ),

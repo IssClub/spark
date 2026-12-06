@@ -8,6 +8,7 @@ import { profilesScreen } from './screens/profiles.js';
 import { pinScreen } from './screens/pin.js';
 import { addProfileScreen } from './screens/add-profile.js';
 import { homeScreen } from './screens/home.js';
+import { placementScreen } from './screens/placement.js';
 import { sessionScreen } from './screens/session.js';
 import { fxDemoScreen } from './screens/fx-demo.js';
 
@@ -18,6 +19,7 @@ const screens = {
   pin: pinScreen,
   addProfile: addProfileScreen,
   home: homeScreen,
+  placement: placementScreen,
   session: sessionScreen,
   fxDemo: fxDemoScreen,
 };

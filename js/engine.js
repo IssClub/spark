@@ -191,3 +191,66 @@ export function buildPlan({ skills, progress, items, activities, now = new Date(
     empty: steps.length === 0,
   };
 }
+
+// ---------- מבחן מיקום אדפטיבי ----------
+/** רמת פתיחה לפי גיל: עד 9 → 1, 10–11 → 2, 12 ומעלה → 3. */
+export function startLevelForAge(age) {
+  if (age <= 9) return 1;
+  if (age <= 11) return 2;
+  return 3;
+}
+
+const PLACEMENT_STEPS = [1, 1, 0.5]; // גודל הצעד אחרי כל תשובה: גדול בהתחלה, קטן אחר כך
+
+/**
+ * מבחן מיקום: לכל מיומנות "חוקרים" רמה. תשובה נכונה מעלה את השאלה הבאה, טעות מורידה.
+ *   bank: שאלות { id, skill, level 1–5, ... }
+ * next() מחזיר את השאלה הבאה (או null כשנגמר); record(q, correct) מעדכן; result() מחזיר רמה לכל מיומנות.
+ * שלוש שאלות לכל מיומנות. שאלה רביעית רק אם כל התשובות היו נכונות או כולן שגויות (עוד לא "מצאנו" את הרמה).
+ */
+export function createPlacement({ bank, startLevel, rng = Math.random, base = 3, max = 4 }) {
+  const skills = [...new Set(bank.map((q) => q.skill))];
+  const order = skills.map((s) => [rng(), s]).sort((a, b) => a[0] - b[0]).map((p) => p[1]);
+  const st = Object.fromEntries(skills.map((s) => [s, { probe: startLevel, count: 0, correct: 0, asked: new Set() }]));
+
+  const needsMore = (s) => {
+    const x = st[s];
+    if (x.count < base) return true;
+    if (x.count >= max) return false;
+    return (x.correct === x.count && x.probe < 5.5) || (x.correct === 0 && x.probe > 1);
+  };
+
+  function questionFor(skill) {
+    const x = st[skill];
+    const target = Math.min(5, Math.max(1, Math.round(x.probe)));
+    return bank
+      .filter((q) => q.skill === skill && !x.asked.has(q.id))
+      .sort((a, b) => Math.abs(a.level - target) - Math.abs(b.level - target) || a.level - b.level)[0] || null;
+  }
+
+  return {
+    next() {
+      const pending = order.filter((s) => needsMore(s) && questionFor(s));
+      if (!pending.length) return null;
+      const fewest = Math.min(...pending.map((s) => st[s].count));
+      return questionFor(pending.find((s) => st[s].count === fewest));
+    },
+    record(q, correct) {
+      const x = st[q.skill];
+      const step = PLACEMENT_STEPS[Math.min(x.count, PLACEMENT_STEPS.length - 1)];
+      x.asked.add(q.id);
+      x.count += 1;
+      if (correct) x.correct += 1;
+      x.probe = Math.round((x.probe + (correct ? step : -step)) * 100) / 100;
+    },
+    result() {
+      return Object.fromEntries(skills.map((s) => [s, clampLevel(st[s].probe)]));
+    },
+    /** 0..1, לפס ההתקדמות (מניח את המינימום, ומתעדכן כשנוספות שאלות). */
+    progress() {
+      const done = skills.reduce((n, s) => n + st[s].count, 0);
+      const expected = skills.reduce((n, s) => n + Math.max(st[s].count, base) + (st[s].count >= base && needsMore(s) ? 1 : 0), 0);
+      return expected ? done / expected : 1;
+    },
+  };
+}

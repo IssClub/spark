@@ -78,3 +78,16 @@ export async function saveSession(payload) {
     saved.profile = true;
   }
 }
+
+/** שומר תוצאות מבחן מיקום: רמה לכל מיומנות, ו-placement_done = true. בטוח לקריאה חוזרת. */
+export async function savePlacement(profileId, levels) {
+  const fam = familyId();
+  const rows = Object.entries(levels).map(([skill, level]) => ({
+    profile_id: profileId, family_id: fam, skill, level: Math.round(level * 100) / 100, confidence: 0.5,
+  }));
+  await run(supabase.from('skill_levels').upsert(rows, { onConflict: 'profile_id,skill' }));
+  await run(supabase.from('profiles').update({ placement_done: true }).eq('id', profileId));
+  const local = session.profiles.find((p) => p.id === profileId);
+  if (local) local.placement_done = true;
+  session.skills[profileId] = { ...levels };
+}

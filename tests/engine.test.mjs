@@ -144,3 +144,58 @@ test('ratingMessage: ההסבר תלוי בדירוג וגם בביצועים ב
   assert.match(ratingMessage('ok', adjustLevel(2, { correct: 7, total: 10, selfRating: 'ok' })), /הרמה הנכונה/);
   assert.match(ratingMessage('ok', adjustLevel(2, { correct: 4, total: 10, selfRating: 'ok' })), /נחזק/);
 });
+
+// ---------- מבחן מיקום ----------
+import { createPlacement, startLevelForAge } from '../js/engine.js';
+const bank = JSON.parse(fs.readFileSync('content/placement.json', 'utf8'));
+
+function runPlacement(startLevel, answerFn, seed = 1) {
+  const t = createPlacement({ bank, startLevel, rng: seeded(seed) });
+  const asked = [];
+  for (let q; (q = t.next()); ) { asked.push(q); t.record(q, answerFn(q)); }
+  return { asked, result: t.result() };
+}
+
+test('בנק המבחן: 60 שאלות, 2 בכל רמה בכל מיומנות, תשובה תקינה', () => {
+  assert.equal(bank.length, 60);
+  for (const q of bank) {
+    assert.ok(q.answer >= 0 && q.answer < q.options.length, q.id);
+    assert.ok(q.ask && q.level >= 1 && q.level <= 5, q.id);
+  }
+  assert.equal(new Set(bank.map((q) => q.id)).size, 60);
+  const cells = new Set(bank.map((q) => `${q.skill}${q.level}`));
+  assert.equal(cells.size, 30);
+});
+
+test('startLevelForAge', () => {
+  assert.deepEqual([8, 9, 10, 11, 12, 15].map(startLevelForAge), [1, 1, 2, 2, 3, 3]);
+});
+
+test('placement: מי שיודע הכול מגיע גבוה, ומי שלא יודע כלום יורד לרמה 1', () => {
+  const top = runPlacement(3, () => true).result;
+  const bottom = runPlacement(3, () => false).result;
+  for (const s of Object.keys(top)) { assert.ok(top[s] >= 5, `${s} ${top[s]}`); assert.equal(bottom[s], 1); }
+});
+
+test('placement: כל מיומנות מקבלת 3 עד 4 שאלות, בלי חזרות, ומתחלפות בין מיומנויות', () => {
+  const { asked } = runPlacement(2, (q) => q.level <= 3);
+  const per = {};
+  for (const q of asked) per[q.skill] = (per[q.skill] || 0) + 1;
+  for (const n of Object.values(per)) assert.ok(n >= 3 && n <= 4, JSON.stringify(per));
+  assert.equal(new Set(asked.map((q) => q.id)).size, asked.length);
+  assert.ok(asked.length >= 18 && asked.length <= 24);
+  assert.notEqual(asked[0].skill, asked[1].skill);
+});
+
+test('placement: לומד ברמה 3 מקבל הערכה קרובה לרמה האמיתית שלו', () => {
+  const { result } = runPlacement(2, (q) => q.level <= 3, 9);
+  for (const [s, v] of Object.entries(result)) assert.ok(v >= 2.5 && v <= 4.5, `${s}: ${v}`);
+});
+
+test('placement: התקדמות עולה מ-0 ל-1', () => {
+  const t = createPlacement({ bank, startLevel: 2, rng: seeded(4) });
+  assert.equal(t.progress(), 0);
+  let last = 0;
+  for (let q; (q = t.next()); ) { t.record(q, true); assert.ok(t.progress() >= 0); last = t.progress(); }
+  assert.equal(last, 1);
+});

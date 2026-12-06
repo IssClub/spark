@@ -376,3 +376,4 @@ h1, h2, h3, p { margin: 0; }
 .rate-btn span.sub { font-size: 13px; color: var(--ink-2); }
 .chips-row { display: flex; gap: 8px; flex-wrap: wrap; direction: ltr; justify-content: flex-end; }
 .chip-word { background: var(--bg); border-radius: 999px; padding: 6px 14px; font-size: 16px; font-weight: 600; }
+.opt.long { border-radius: 28px; font-size: 17px; padding: 14px 18px; line-height: 1.35; text-align: start; min-height: 56px; }
