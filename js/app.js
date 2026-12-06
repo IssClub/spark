@@ -8,6 +8,7 @@ import { profilesScreen } from './screens/profiles.js';
 import { pinScreen } from './screens/pin.js';
 import { addProfileScreen } from './screens/add-profile.js';
 import { homeScreen } from './screens/home.js';
+import { fxDemoScreen } from './screens/fx-demo.js';
 
 const screens = {
   login: loginScreen,
@@ -16,6 +17,7 @@ const screens = {
   pin: pinScreen,
   addProfile: addProfileScreen,
   home: homeScreen,
+  fxDemo: fxDemoScreen,
 };
 
 /** ניווט: go('start') בודק את המצב ובוחר מסך; כל שם אחר מציג מסך ישירות. */
@@ -51,4 +53,6 @@ supabase.auth.onAuthStateChange((event) => {
   }
 });
 
-start();
+// #fx-demo: מסך בדיקה של שכבת החוויה, בלי התחברות
+if (location.hash === '#fx-demo') go('fxDemo');
+else start();
