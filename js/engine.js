@@ -143,8 +143,16 @@ export function buildPlan({ skills, progress, items, activities, now = new Date(
   const newLetters = levelOf('phonics') < 2
     ? items.filter((it) => it.kind === 'letter' && unseen(it)).sort((a, b) => a.order - b.order).slice(0, sizes.newLetters)
     : [];
+  // מילים חדשות: הכי קרובות לרמה של הלומד קודם. יורדים לרמה נמוכה יותר רק כשאין מספיק קרוב.
+  const dist = (it) => Math.floor(levelOf(it.skill)) - it.level;
+  const candidates = items.filter((x) => x.kind === 'word' && unseen(x));
+  let near = [];
+  for (const d of [...new Set(candidates.map(dist))].sort((a, b) => a - b)) {
+    near = near.concat(candidates.filter((x) => dist(x) === d));
+    if (near.length >= sizes.newWords * 3) break;
+  }
   const byTopic = new Map();
-  for (const it of items.filter((x) => x.kind === 'word' && unseen(x))) {
+  for (const it of near) {
     if (!byTopic.has(it.topic)) byTopic.set(it.topic, []);
     byTopic.get(it.topic).push(it);
   }

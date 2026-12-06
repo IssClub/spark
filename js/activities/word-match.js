@@ -1,19 +1,44 @@
-// Word Match — רואים תמונה ובוחרים את המילה באנגלית.
-import { el } from '../ui.js';
+// Word Match — תמונה ← מילה, מילה ← תרגום, או תרגום ← מילה. מילים בלי תמונה עובדות בשני האחרונים.
+import { el, icons } from '../ui.js';
 import { pickDistractors } from '../content.js';
 import { runQuiz, shuffle, waitForChoice, picture } from './kit.js';
 
 export const play = ({ host, ctx, items }) => runQuiz({ host, ctx, items, ask });
 
+/** בחירת סוג השאלה: תמונה (אם יש), או תרגום לכאן ולכאן. ברמות גבוהות פחות תמונה ויותר שליפה מהזיכרון. */
+export function modeFor(item, ctx) {
+  const level = ctx.levelOf ? ctx.levelOf(item) : 1;
+  if (item.img && (level < 2 || ctx.rng() < 0.5)) return 'pic';
+  const toHebrew = ctx.rng() < (level < 2.5 ? 0.65 : 0.45);
+  return toHebrew ? 'en2he' : 'he2en';
+}
+
 async function ask({ stage, item, ctx, verdict, t0 }) {
-  const opts = shuffle([item, ...pickDistractors(item, ctx.words, 3, { rng: ctx.rng })], ctx.rng);
-  const buttons = opts.map((o) => el('button', { class: 'opt ltr', type: 'button' }, o.en));
-  stage.append(
-    el('div', { class: 'eyebrow', style: { color: 'var(--pink)' } }, 'Word Match'),
-    el('h2', { class: 'h2' }, 'איזו מילה מתאימה לתמונה?'),
-    picture(item),
-    el('div', { class: 'opt-grid' }, buttons),
-  );
+  const mode = modeFor(item, ctx);
+  const pool = mode === 'pic' ? (ctx.pics || ctx.words) : ctx.words;
+  const opts = shuffle([item, ...pickDistractors(item, pool, 3, { rng: ctx.rng, preferSame: mode === 'pic' ? 1 : 2 })], ctx.rng);
+  const label = (o) => (mode === 'en2he' ? o.he : o.en);
+  const buttons = opts.map((o) => el('button', {
+    class: 'opt' + (mode === 'en2he' ? ' he' : ' ltr') + (label(o).length > 12 ? ' long' : ''), type: 'button',
+    style: mode === 'en2he' ? { unicodeBidi: 'plaintext' } : {},
+  }, label(o)));
+
+  const speak = () => ctx.speak(item.en);
+  const question = {
+    pic: [el('h2', { class: 'h2' }, 'איזו מילה מתאימה לתמונה?'), picture(item)],
+    en2he: [el('h2', { class: 'h2' }, 'מה פירוש המילה?'),
+      el('div', { class: 'prompt-card' },
+        el('div', { class: 'ltr', style: { display: 'flex', alignItems: 'center', gap: '12px' } },
+          el('span', { class: 'word-big' }, item.en),
+          el('button', { class: 'icon-btn lilac', type: 'button', 'aria-label': 'השמע', style: { width: '48px', height: '48px' }, onclick: speak, html: icons.speaker(24) })))],
+    he2en: [el('h2', { class: 'h2' }, 'איך אומרים באנגלית?'),
+      el('div', { class: 'prompt-card' }, el('span', { class: 'he-big' }, item.he))],
+  }[mode];
+
+  stage.append(el('div', { class: 'eyebrow', style: { color: 'var(--pink)' } }, 'Word Match'), ...question,
+    el('div', { class: 'opt-grid' }, buttons));
+  if (mode === 'en2he') setTimeout(speak, 300);
+
   const i = await waitForChoice(buttons);
   const ms = Date.now() - t0;
   const ok = opts[i].key === item.key;
