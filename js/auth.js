@@ -50,7 +50,7 @@ export async function loadFamily() {
 export async function loadProfiles() {
   const profiles = await run(
     supabase.from('profiles')
-      .select('id, display_name, birth_year, avatar, kind, xp, current_streak, placement_done')
+      .select('id, display_name, birth_year, avatar, kind, xp, current_streak, best_streak, streak_freezes, last_active_date, placement_done')
       .eq('archived', false)
       .order('created_at'),
   );

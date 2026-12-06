@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
 import {
-  adjustLevel, createSrs, buildPlan, nextStreak, xpFor, pickActivity, localDate,
+  adjustLevel, createSrs, buildPlan, nextStreak, xpFor, pickActivity, localDate, ratingMessage,
 } from '../js/engine.js';
 import { ACTIVITIES } from '../js/activities/catalog.js';
 
@@ -134,4 +134,13 @@ test('pickActivity: מכבד סוג תוכן ורמה, ונמנע מחזרה', (
   const second = pickActivity(ACTIVITIES, { kind: 'word', level: 2, exclude: new Set([first.id]), rng });
   assert.notEqual(first.id, second.id);
   for (let i = 0; i < 30; i++) assert.notEqual(pickActivity(ACTIVITIES, { kind: 'word', level: 1, rng }).id, 'spell-it');
+});
+
+test('ratingMessage: ההסבר תלוי בדירוג וגם בביצועים בפועל', () => {
+  const conflict = ratingMessage('easy', adjustLevel(2, { correct: 4, total: 10, selfRating: 'easy' }));
+  assert.match(conflict, /טעויות/);
+  assert.match(ratingMessage('easy', adjustLevel(2, { correct: 10, total: 10, selfRating: 'easy' })), /נעלה/);
+  assert.match(ratingMessage('hard', adjustLevel(2, { correct: 9, total: 10, selfRating: 'hard' })), /נוריד/);
+  assert.match(ratingMessage('ok', adjustLevel(2, { correct: 7, total: 10, selfRating: 'ok' })), /הרמה הנכונה/);
+  assert.match(ratingMessage('ok', adjustLevel(2, { correct: 4, total: 10, selfRating: 'ok' })), /נחזק/);
 });

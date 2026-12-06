@@ -23,6 +23,19 @@ export function adjustLevel(level, { correct, total, selfRating }) {
   return { level: next, delta: next - level, outcome: delta > 0 ? 'up' : delta < 0 ? 'down' : 'stay', conflict };
 }
 
+/** ההסבר שהילד רואה אחרי הדירוג העצמי, לפי הביצועים בפועל (שני סיגנלים). */
+export function ratingMessage(selfRating, { outcome, conflict }) {
+  if (selfRating === 'hard') return 'קיבלתי. נחזור על המילים האלה מחר ונוריד קצת את הקצב, עד שזה ירגיש טבעי.';
+  if (selfRating === 'easy') {
+    if (conflict) return 'אמרת שהיה קל, אבל היו כמה טעויות. נחזור עליהן מחר, ובינתיים לא נעלה רמה.';
+    if (outcome === 'up') return 'מעולה! הצלחת בהכול וגם הרגשת שזה קל. מחר נעלה קצת את הרמה.';
+    return 'שמעתי שהיה קל. נמשיך ונראה אם אפשר להעלות רמה בקרוב.';
+  }
+  if (outcome === 'up') return 'הלך לך מצוין! מחר נתקדם קצת.';
+  if (outcome === 'down') return 'נחזק מחר את המילים שהיו קשות, בלי לחץ.';
+  return 'יופי! זו בדיוק הרמה הנכונה, ממשיכים בקצב הזה.';
+}
+
 export const confidenceAfter = (conf, answers) => Math.min(1, Math.round((conf + 0.02 * answers) * 100) / 100);
 
 // ---------- XP ----------

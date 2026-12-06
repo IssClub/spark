@@ -24,17 +24,9 @@ export async function loadSkills(profileId) {
   return Object.fromEntries(rows.map((r) => [r.skill, { level: Number(r.level), confidence: Number(r.confidence) }]));
 }
 
-/** פותח שורת סשן ומחזיר את ה-id שלה. */
-export async function startSession(profileId) {
-  const row = await run(
-    supabase.from('sessions').insert({ profile_id: profileId, family_id: familyId() }).select('id').single(),
-  );
-  return row.id;
-}
-
 /**
  * שומר סשן שהסתיים. payload:
- *   sessionId, profileId, xpEarned, summary,
+ *   profileId, startedAt, xpEarned, summary,
  *   results[]   { activity_type, skill, level_at_time, items_total, items_correct, avg_response_ms, self_rating, details }
  *   itemRows[]  { item_id, skill, ...שדות ts-fsrs }
  *   skills[]    { skill, level, confidence }
@@ -45,6 +37,12 @@ export async function saveSession(payload) {
   const saved = (payload.saved ||= {});
   const fam = familyId();
   const pid = payload.profileId;
+
+  if (!payload.sessionId) {
+    const row = await run(supabase.from('sessions')
+      .insert({ profile_id: pid, family_id: fam, started_at: payload.startedAt }).select('id').single());
+    payload.sessionId = row.id;
+  }
 
   if (!saved.items && payload.itemRows.length) {
     await run(supabase.from('item_progress').upsert(

@@ -1,0 +1,56 @@
+// learn.js — כרטיסי לימוד לפריטים חדשים: מילה (עם תמונה ומשפט) ואות (עם צליל).
+import { el, icons } from './ui.js';
+import { fx } from './fx/index.js';
+
+/** מציג כרטיס אחד אחרי השני. נפתר כשהילד עבר על כולם. */
+export async function showLearn({ host, items, ctx }) {
+  for (let i = 0; i < items.length; i++) {
+    ctx.setProgress(i / items.length);
+    await showCard({ host, item: items[i], index: i, total: items.length, ctx });
+  }
+  ctx.setProgress(1);
+}
+
+function showCard({ host, item, index, total, ctx }) {
+  return new Promise((resolve) => {
+    const next = el('button', { class: 'btn btn-primary lg', type: 'button', style: { marginTop: 'auto' }, onclick: () => { fx.tap(); resolve(); } },
+      'הבנתי, הלאה');
+    const stage = el('div', { class: 'stage' },
+      item.kind === 'letter' ? letterCard(item, ctx, index, total) : wordCard(item, ctx, index, total),
+      next);
+    host.replaceChildren(stage);
+    setTimeout(() => ctx.speak(item.kind === 'letter' ? item.say : item.en), 300);
+  });
+}
+
+const speakBtn = (onclick, size = 24) =>
+  el('button', { class: 'icon-btn lilac', type: 'button', 'aria-label': 'השמע', style: { width: '48px', height: '48px' }, onclick, html: icons.speaker(size) });
+
+function wordCard(item, ctx, index, total) {
+  return el('div', { class: 'stage', style: { animation: 'none', flex: 'initial' } },
+    el('div', { class: 'eyebrow' }, `מילה חדשה · ${index + 1} מתוך ${total}`),
+    el('div', { class: 'card big', style: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '14px', padding: '28px 20px' } },
+      el('img', { src: item.img, alt: '', width: 150, height: 150 }),
+      el('div', { class: 'ltr', style: { display: 'flex', alignItems: 'center', gap: '12px' } },
+        el('span', { class: 'word-big' }, item.en), speakBtn(() => ctx.speak(item.en))),
+      el('div', { class: 'muted', style: { fontSize: '24px', fontWeight: 600 } }, item.he)),
+    el('div', { class: 'card', style: { display: 'flex', flexDirection: 'column', gap: '6px' } },
+      el('div', { class: 'ltr', style: { fontSize: '17px', fontWeight: 500, textAlign: 'left' } }, item.ex),
+      el('div', { class: 'muted', style: { fontSize: '14px' } }, item.exHe)));
+}
+
+function letterCard(item, ctx, index, total) {
+  const word = ctx.content.byKey.get(item.wordKey);
+  return el('div', { class: 'stage', style: { animation: 'none', flex: 'initial' } },
+    el('div', { class: 'eyebrow' }, `אות חדשה · ${index + 1} מתוך ${total}`),
+    el('div', { class: 'letter-card' },
+      el('div', { class: 'ltr', style: { display: 'flex', alignItems: 'baseline', gap: '14px' } },
+        el('span', { class: 'big' }, item.upper), el('span', { class: 'small-l' }, item.lower)),
+      el('button', { class: 'speak-btn', type: 'button', 'aria-label': 'השמע את הצליל', onclick: () => ctx.speak(item.say), html: icons.speaker(34) })),
+    word && el('div', { class: 'card', style: { display: 'flex', alignItems: 'center', gap: '14px' } },
+      el('img', { src: word.img, alt: '', width: 72, height: 72 }),
+      el('div', { style: { flex: 1, fontSize: '15px' } },
+        'הצליל של ', el('b', { class: 'ltr' }, item.upper), ' הוא כמו ', el('b', {}, item.hintHe),
+        ' — כמו בהתחלה של ', el('b', { class: 'ltr' }, word.en)),
+      speakBtn(() => ctx.speak(word.en))));
+}
