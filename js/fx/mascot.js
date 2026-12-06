@@ -26,7 +26,7 @@ const mouths = {
   smile: `<path d="M51 73 Q60 82 69 73" stroke="${INK}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
   open: `<path d="M49 71 Q60 92 71 71 Z" fill="#7A1B3D" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
          <path d="M54 80 Q60 76 66 80 Q60 86 54 80Z" fill="#FF8FB1"/>`,
-  soft: `<path d="M53 77 Q60 72 67 77" stroke="${INK}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
+  soft: `<path d="M53 76 Q60 79 67 76" stroke="${INK}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
   o: `<ellipse cx="60" cy="77" rx="4.5" ry="6" fill="#7A1B3D" stroke="${INK}" stroke-width="2.5"/>`,
 };
 const FACES = {
