@@ -2,7 +2,7 @@
 import { el } from '../ui.js';
 import { runQuiz, shuffle, waitForChoice } from './kit.js';
 
-export const play = ({ host, ctx, items }) => runQuiz({ host, ctx, items, ask, min: 4, max: 7 });
+export const play = ({ host, ctx, items }) => runQuiz({ host, ctx, items, ask, min: 4, max: 7, variants: (it) => (it.ppEx ? 2 : 1) });
 
 const regularized = (b) => (b.endsWith('e') ? `${b}d` : b.endsWith('y') && !/[aeiou]y$/.test(b) ? `${b.slice(0, -1)}ied` : `${b}ed`);
 
@@ -14,8 +14,9 @@ function buildOptions(item, answer, other) {
   return [answer, ...wrong.slice(0, 2)];
 }
 
-async function ask({ stage, item, ctx, verdict, t0 }) {
-  const useParticiple = !!item.ppEx && ctx.rng() < 0.4;
+async function ask({ stage, item, ctx, verdict, t0, avoid }) {
+  let useParticiple = !!item.ppEx && ctx.rng() < 0.4;
+  if (item.ppEx && avoid.has(useParticiple ? 'pp' : 'past')) useParticiple = !useParticiple; // הקשר אחר: עבר ↔ have/has
   const answer = useParticiple ? item.pp : item.past;
   const sentence = useParticiple ? item.ppEx : item.pastEx;
   const opts = shuffle(buildOptions(item, answer, useParticiple ? item.past : item.pp), ctx.rng);
@@ -40,5 +41,5 @@ async function ask({ stage, item, ctx, verdict, t0 }) {
     say: filled, slow: true,
     text: `${filled}\n${item.base} · ${item.past} · ${item.pp}\n${item.irregular ? 'פועל לא סדיר: צריך לזכור את הצורות' : 'פועל רגיל: מוסיפים סיומת'}`,
   });
-  return { correct: ok, ms };
+  return { correct: ok, ms, variant: useParticiple ? 'pp' : 'past' };
 }

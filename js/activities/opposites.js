@@ -2,10 +2,11 @@
 import { el, icons } from '../ui.js';
 import { runQuiz, shuffle, waitForChoice } from './kit.js';
 
-export const play = ({ host, ctx, items }) => runQuiz({ host, ctx, items, ask, min: 4, max: 7 });
+export const play = ({ host, ctx, items }) => runQuiz({ host, ctx, items, ask, min: 4, max: 7, variants: 2 });
 
-async function ask({ stage, item, ctx, verdict, t0 }) {
-  const reverse = ctx.rng() < 0.5;
+async function ask({ stage, item, ctx, verdict, t0, avoid }) {
+  let reverse = ctx.rng() < 0.5;
+  if (avoid.has(reverse ? 'rev' : 'fwd')) reverse = !reverse; // הקשר אחר: מהמילה השנייה בזוג
   const [word, he, answer, answerHe] = reverse ? [item.b, item.heB, item.a, item.heA] : [item.a, item.heA, item.b, item.heB];
   // מסיחים: מילים מזוגות אחרים (לא אחת משתי המילים של הזוג הנוכחי)
   const others = ctx.content.byKind('opposite').filter((x) => x.key !== item.key).flatMap((x) => [x.a, x.b]);
@@ -28,5 +29,5 @@ async function ask({ stage, item, ctx, verdict, t0 }) {
   const ok = opts[i] === answer;
   buttons.forEach((b, k) => { b.disabled = true; if (opts[k] === answer) b.classList.add('ok'); else if (k === i) b.classList.add('bad'); });
   await verdict(buttons[i], ok, { say: answer, text: `${word} (${he}) הפוך מ-${answer} (${answerHe})` });
-  return { correct: ok, ms };
+  return { correct: ok, ms, variant: reverse ? 'rev' : 'fwd' };
 }

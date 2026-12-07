@@ -9,15 +9,23 @@ export const shuffle = (arr, rng = Math.random) =>
 const OK_TITLES = ['מעולה!', 'יפה מאוד!', 'כל הכבוד!', 'בול!', 'נהדר!', 'יופי!'];
 const pick = (arr, rng) => arr[Math.floor(rng() * arr.length)];
 
-/** רשימת שאלות: חוזרת על הפריטים עד המינימום, בלי אותו פריט פעמיים ברצף. */
-export function buildQuestions(items, { min = 4, max = 8, rng = Math.random } = {}) {
-  const target = Math.min(max, Math.max(min, items.length));
+/**
+ * רשימת שאלות בלי חזרות: כל פריט נשאל לכל היותר כמספר צורות השאלה שלו (variants), ולא פעמיים ברצף.
+ * אם אין מספיק שאלות שונות, הרשימה קצרה יותר מהמינימום (עדיף סשן קצר מאותה שאלה שוב ושוב).
+ */
+export function buildQuestions(items, { min = 4, max = 8, rng = Math.random, variants = 1 } = {}) {
+  const vcount = typeof variants === 'function' ? variants : () => variants;
+  const capacity = items.reduce((s, it) => s + vcount(it), 0);
+  const target = Math.min(max, capacity, Math.max(min, items.length));
+  const asked = new Map();
   const list = [];
   let pool = [];
   while (list.length < target) {
-    if (!pool.length) pool = shuffle(items, rng);
+    if (!pool.length) pool = shuffle(items.filter((it) => (asked.get(it.key) || 0) < vcount(it)), rng);
+    if (!pool.length) break;
     let next = pool.shift();
     if (list.length && next.key === list[list.length - 1].key && pool.length) { pool.push(next); next = pool.shift(); }
+    asked.set(next.key, (asked.get(next.key) || 0) + 1);
     list.push(next);
   }
   return list;
@@ -45,10 +53,12 @@ export function makeVerdict(stage, ctx) {
 /**
  * מריץ סדרת שאלות. ask({stage, item, ctx, verdict, t0}) מציגה שאלה אחת ומחזירה {correct, ms}.
  * טעות מוחזרת פעם אחת בסוף, כדי שהילד יצליח בה, אבל לא נספרת בציון.
+ * variants: כמה צורות שאלה שונות יש לפריט (מספר או פונקציה). ask בוחרת צורה שאינה ב-avoid ומחזירה variant.
  * מחזיר { total, correct, avgMs, answers:[{key, correct, ms}] } לפי הניסיון הראשון.
  */
-export async function runQuiz({ host, ctx, items, ask, min = 4, max = 8, retry = true }) {
-  const queue = buildQuestions(items, { min, max, rng: ctx.rng }).map((item) => ({ item, counted: true }));
+export async function runQuiz({ host, ctx, items, ask, min = 4, max = 8, retry = true, variants = 1 }) {
+  const used = new Map(); // key -> צורות שאלה שכבר נשאלו על הפריט (ask מקבלת avoid ומחזירה variant)
+  const queue = buildQuestions(items, { min, max, rng: ctx.rng, variants }).map((item) => ({ item, counted: true }));
   const answers = [];
   const retried = new Set();
   let done = 0;
@@ -57,7 +67,9 @@ export async function runQuiz({ host, ctx, items, ask, min = 4, max = 8, retry =
     const stage = el('div', { class: 'stage' });
     host.replaceChildren(stage);
     ctx.setProgress(done / (done + queue.length + 1));
-    const r = await ask({ stage, item: q.item, ctx, verdict: makeVerdict(stage, ctx), t0: Date.now() });
+    const seen = used.get(q.item.key) || new Set();
+    const r = await ask({ stage, item: q.item, ctx, verdict: makeVerdict(stage, ctx), t0: Date.now(), avoid: seen });
+    if (r.variant !== undefined) used.set(q.item.key, seen.add(r.variant));
     done += 1;
     if (q.counted) {
       answers.push({ key: q.item.key, correct: !!r.correct, ms: r.ms });
