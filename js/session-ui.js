@@ -110,7 +110,7 @@ export const levelNote = (skill, from, to) =>
  * "רוצה עוד משחק אחד?" — הילד בוחר משחק מתוך כמה אפשרויות, או מדלג. נפתר עם האפשרות שנבחרה או null.
  * options: [{ activity: { he, icon }, items }]
  */
-export function bonusScreen({ host, options }) {
+export function bonusScreen({ host, options, again = false }) {
   return new Promise((resolve) => {
     const mascot = createMascot({ size: 96, mood: 'cheer' });
     const cards = options.map((o) => el('button', { class: 'bonus-card', type: 'button', onclick: () => { fx.tap(); resolve(o); } },
@@ -118,10 +118,10 @@ export function bonusScreen({ host, options }) {
       el('span', {}, o.activity.he)));
     host.replaceChildren(el('div', { class: 'stage', style: { paddingTop: '8px' } },
       mascot.el,
-      el('h2', { class: 'h1', style: { fontSize: '26px' } }, 'רוצה לשחק עוד משחק אחד?'),
-      el('p', { class: 'muted' }, 'בחר משחק לבונוס, או דלג וסיים.'),
+      el('h2', { class: 'h1', style: { fontSize: '26px' } }, again ? 'עוד משחק?' : 'רוצה לשחק עוד משחק?'),
+      el('p', { class: 'muted' }, again ? 'אפשר להמשיך לשחק כמה שרוצים, או לסיים.' : 'בחר משחק, ואפשר להמשיך לשחק כמה שרוצים. או לדלג ולסיים.'),
       el('div', { class: 'bonus-grid' }, cards),
-      el('button', { class: 'btn btn-ghost', type: 'button', style: { marginTop: 'auto' }, onclick: () => resolve(null) }, 'לא, תודה. נסיים')));
+      el('button', { class: 'btn btn-ghost', type: 'button', style: { marginTop: 'auto' }, onclick: () => resolve(null) }, again ? 'סיימתי, תודה' : 'לא, תודה. נסיים')));
     mascot.jump();
   });
 }
