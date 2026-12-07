@@ -68,6 +68,7 @@ export function homeScreen({ go }) {
     el('div', { style: { marginTop: 'auto', textAlign: 'center' } },
       el('button', { class: 'link-btn', onclick: () => { clearActiveProfile(); go('profiles'); } }, 'החלפת פרופיל'),
       el('button', { class: 'link-btn', onclick: () => go('voice') }, 'בחירת קול'),
+      el('button', { class: 'link-btn', onclick: () => go('parentGate') }, 'מסך הורה'),
     ),
   );
   if (level === 1) node.dataset.beginner = '1';

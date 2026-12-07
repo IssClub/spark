@@ -11,6 +11,8 @@ import { homeScreen } from './screens/home.js';
 import { placementScreen } from './screens/placement.js';
 import { sessionScreen } from './screens/session.js';
 import { voiceScreen } from './screens/voice.js';
+import { parentGateScreen } from './screens/parent-gate.js';
+import { parentScreen } from './screens/parent.js';
 import { fxDemoScreen } from './screens/fx-demo.js';
 
 const screens = {
@@ -23,6 +25,8 @@ const screens = {
   placement: placementScreen,
   session: sessionScreen,
   voice: voiceScreen,
+  parentGate: parentGateScreen,
+  parent: parentScreen,
   fxDemo: fxDemoScreen,
 };
 

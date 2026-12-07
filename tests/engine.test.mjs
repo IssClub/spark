@@ -483,3 +483,67 @@ test('קטלוג: לכל פעילות שם בעברית, איור קיים וכ�
     assert.ok(fs.existsSync(`content/img/${a.icon}.svg`), `${a.id}: חסר איור ${a.icon}`);
   }
 });
+
+// ---------- דוח הורה ----------
+import { buildReport, weekRange } from '../js/report.js';
+
+test('weekRange: השבוע מתחיל ביום ראשון', () => {
+  const r = weekRange(new Date(2026, 11, 9, 15, 0)); // רביעי 9.12.2026
+  assert.equal(r.start.getDay(), 0);
+  assert.equal(r.start.getDate(), 6);
+  assert.equal(r.label, '6.12 – 12.12');
+  assert.equal(weekRange(new Date(2026, 11, 6, 8, 0)).start.getDate(), 6); // יום ראשון עצמו
+});
+
+const NOW = new Date(2026, 11, 9, 15, 0);
+const at = (day, h = 10) => new Date(2026, 11, day, h, 0).toISOString();
+const base = { profile: { display_name: 'איתי' }, now: NOW, labelOf: (id) => id.replace(/^\w+:/, ''), skills: { phonics: 3.4, vocabulary: 2.4, grammar: 1.8, reading: 2.2, listening: 2.6, writing: 1.6 } };
+
+test('דוח: ימי תרגול, דקות (סשן ארוך נחתך), מילים חדשות והצלחה', () => {
+  const sessions = [
+    { started_at: at(6), ended_at: at(6, 10), xp_earned: 50 },
+    { started_at: new Date(2026, 11, 7, 9, 0).toISOString(), ended_at: new Date(2026, 11, 7, 9, 12).toISOString(), xp_earned: 80 },
+    { started_at: new Date(2026, 11, 7, 18, 0).toISOString(), ended_at: new Date(2026, 11, 7, 20, 0).toISOString(), xp_earned: 10 }, // נשכח פתוח: נחתך ל-30
+    { started_at: new Date(2026, 10, 20, 9, 0).toISOString(), ended_at: new Date(2026, 10, 20, 9, 10).toISOString(), xp_earned: 99 }, // שבוע קודם
+  ];
+  const progress = [
+    { item_id: 'word:apple', reps: 1, lapses: 0, difficulty: 3, last_review: at(7) },
+    { item_id: 'word:cat', reps: 1, lapses: 0, difficulty: 3, last_review: at(8) },
+    { item_id: 'word:old', reps: 1, lapses: 0, difficulty: 3, last_review: new Date(2026, 10, 20).toISOString() },
+    { item_id: 'word:dog', reps: 3, lapses: 0, difficulty: 3, last_review: at(8) },
+    { item_id: 'letter:a', reps: 1, lapses: 0, difficulty: 3, last_review: at(8) },
+  ];
+  const results = [{ skill: 'vocabulary', items_total: 10, items_correct: 9, self_rating: 'ok', created_at: at(7) }];
+  const r = buildReport({ ...base, sessions, progress, results });
+  assert.equal(r.days, 2);
+  assert.equal(r.minutes, 12 + 30);
+  assert.equal(r.newWords, 2);
+  assert.equal(r.xp, 140);
+  assert.equal(Math.round(r.accuracy * 100), 90);
+  assert.equal(r.skills.length, 6);
+  assert.equal(r.skills.find((s) => s.skill === 'phonics').tone, 'good');
+  assert.equal(r.skills.find((s) => s.skill === 'writing').tone, 'weak');
+  assert.equal(r.skills.find((s) => s.skill === 'writing').pct, 12);
+  assert.equal(r.insight.tone, 'good');
+});
+
+test('דוח: מילים קשות לפי כישלונות, תובנה על סתירה בין "קל" לביצועים, ושבוע בלי תרגול', () => {
+  const progress = [
+    { item_id: 'word:because', reps: 5, lapses: 3, difficulty: 8, last_review: at(7) },
+    { item_id: 'word:enough', reps: 5, lapses: 1, difficulty: 9, last_review: at(7) },
+    { item_id: 'word:tomorrow', reps: 5, lapses: 3, difficulty: 6, last_review: at(7) },
+    { item_id: 'word:easy', reps: 5, lapses: 0, difficulty: 2, last_review: at(7) },
+    { item_id: 'unknown:x', reps: 5, lapses: 9, difficulty: 9, last_review: at(7) },
+  ];
+  const conflict = [{ skill: 'grammar', items_total: 10, items_correct: 5, self_rating: 'easy', created_at: at(7) }];
+  const sessions = [{ started_at: at(7), ended_at: at(7, 11), xp_earned: 50 }];
+  const r = buildReport({ ...base, sessions, progress, results: conflict, labelOf: (id) => (id.startsWith('word:') ? id.slice(5) : null) });
+  assert.deepEqual(r.hardWords, ['because', 'tomorrow', 'enough']);
+  assert.match(r.insight.text, /דקדוק/);
+  assert.match(r.insight.text, /50%/);
+  const idle = buildReport({ ...base, sessions: [], progress: [], results: [] });
+  assert.equal(idle.days, 0);
+  assert.match(idle.insight.text, /לא היה תרגול/);
+  const weak = buildReport({ ...base, sessions, progress: [], results: [{ skill: 'vocabulary', items_total: 10, items_correct: 7, self_rating: 'ok', created_at: at(7) }] });
+  assert.match(weak.insight.text, /כתיבה/);
+});
