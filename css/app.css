@@ -464,3 +464,8 @@ h1, h2, h3, p { margin: 0; }
 .voice-row { display: flex; align-items: center; gap: 12px; background: #fff; border: 2px solid var(--line); border-radius: 24px; padding: 10px 14px; font: inherit; font-size: 16px; color: var(--ink); }
 .voice-row.on { border-color: var(--primary); background: var(--lilac); }
 .voice-check { width: 24px; color: var(--primary); font-weight: 700; font-size: 20px; text-align: center; }
+
+/* ---------- בחירת משחק בסוף התרגול ---------- */
+.bonus-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.bonus-card { background: #fff; border: 2px solid var(--line); border-radius: 26px; min-height: 108px; padding: 10px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; font: inherit; font-size: 16px; font-weight: 700; color: var(--ink); box-shadow: var(--soft-shadow); }
+.bonus-card:active { transform: translateY(2px); }

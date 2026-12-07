@@ -2,13 +2,13 @@
 import { loadContent } from './content.js';
 import { loadProgress, loadSkills, saveSession } from './data.js';
 import { overallLevel } from './auth.js';
-import { buildPlan, adjustLevel, confidenceAfter, ratingMessage, xpFor, nextStreak, localDate } from './engine.js';
+import { buildPlan, buildBonusOptions, adjustLevel, confidenceAfter, ratingMessage, xpFor, nextStreak, localDate } from './engine.js';
 import { srs } from './srs.js';
 import { ACTIVITIES } from './activities/catalog.js';
 import { speak } from './ui.js';
 import { itemLabel } from './constants.js';
 import { showLearn } from './learn.js';
-import { rateScreen, summaryScreen, levelNote } from './session-ui.js';
+import { rateScreen, summaryScreen, levelNote, bonusScreen } from './session-ui.js';
 
 const byId = Object.fromEntries(ACTIVITIES.map((a) => [a.id, a]));
 let pendingSpeech = null;
@@ -68,6 +68,33 @@ export async function runSession({ host, profile, setProgress, isAborted }) {
     }
     before += w;
     setProgress(before / total);
+  }
+  if (isAborted()) return { aborted: true };
+
+  // ---- בסוף התרגול: הילד יכול לבחור משחק אחד נוסף ----
+  setProgress(1);
+  const options = buildBonusOptions({
+    skills, progress, items: content.items, activities: ACTIVITIES,
+    exclude: new Set(stepResults.map((r) => r.activity)),
+  });
+  // התמונה האינטראקטיבית תמיד מוצעת כשהיא זמינה, ושאר המקומות (עד 8) מתחלפים בכל סשן
+  const scenePick = options.find((o) => o.activity.id === 'tap-name');
+  if (scenePick) options.splice(options.indexOf(scenePick), 1);
+  options.splice(scenePick ? 7 : 8);
+  if (scenePick) options.unshift(scenePick);
+  if (options.length) {
+    const choice = await bonusScreen({ host, options });
+    if (isAborted()) return { aborted: true };
+    if (choice) {
+      ctx.setProgress = () => {};
+      try {
+        const mod = await import(`./activities/${choice.activity.module.replace('./', '')}`);
+        const r = await mod.play({ host, ctx, items: choice.items });
+        stepResults.push({ step: { role: 'bonus', kind: choice.items[0].kind, items: choice.items }, activity: choice.activity.id, skill: choice.items[0].skill, level: skills[choice.items[0].skill] ?? 1, ...r });
+      } catch (e) {
+        console.error('bonus game failed', choice.activity.id, e);
+      }
+    }
   }
   if (isAborted()) return { aborted: true };
 

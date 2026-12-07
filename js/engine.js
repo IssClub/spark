@@ -120,6 +120,13 @@ export const EXTRA_SKILLS = {
 const CHALLENGE_KINDS = new Set(['letter', 'word', 'sentence', 'mistake', 'verbform', 'opposite', 'degree']);
 const LEARN_KINDS = new Set(['letter', 'word', 'sentence', 'grammar', 'verbform', 'opposite', 'degree']);
 
+/** בחירה אקראית לפי משקל: weighted(list, (x) => משקל, rng). */
+function weighted(list, weightOf, rng) {
+  let r = rng() * list.reduce((sum, x) => sum + weightOf(x), 0);
+  for (const x of list) { r -= weightOf(x); if (r <= 0) return x; }
+  return list[list.length - 1];
+}
+
 const shuffled = (arr, rng) => arr.map((v) => [rng(), v]).sort((a, b) => a[0] - b[0]).map((p) => p[1]);
 
 /** בוחר פעילות מהקטלוג לפי סוג תוכן ורמה, ונמנע מחזרה על פעילויות שכבר נבחרו. */
@@ -193,11 +200,12 @@ export function buildPlan({ skills, progress, items, activities, now = new Date(
     .filter((o) => o.kinds.length);
   let newExtra = [];
   if (extraOptions.length) {
+    // בחירה משוקללת: המיומנות החלשה נבחרת הכי הרבה, אבל גם האחרות מקבלות תור. כך כל סוגי התוכן מופיעים.
     const lowest = Math.min(...extraOptions.map((o) => levelOf(o.skill)));
-    const pick = shuffled(extraOptions.filter((o) => levelOf(o.skill) === lowest), rng)[0];
-    // בכמה סוגי תוכן באותה מיומנות (דקדוק: שיעור, שגיאות, צורות פועל) בוחרים אחד באקראי
-    const kinds = [shuffled(pick.kinds, rng)[0]];
-    newExtra = closest(kinds[0].list, kinds[0].n, { mix: kinds[0].kind !== 'grammar' && kinds[0].kind !== 'passage' && kinds[0].kind !== 'verbform' && kinds[0].kind !== 'degree' && kinds[0].kind !== 'opposite' && kinds[0].kind !== 'scene' });
+    const pick = weighted(extraOptions, (o) => 1 / (1 + 2 * (levelOf(o.skill) - lowest)), rng);
+    // כמה סוגי תוכן באותה מיומנות: בוחרים אחד (תמונה אינטראקטיבית נבחרת בעדיפות כפולה)
+    const chosen = weighted(pick.kinds, (k) => (k.kind === 'scene' ? 2 : 1), rng);
+    newExtra = closest(chosen.list, chosen.n, { mix: !['grammar', 'passage', 'verbform', 'degree', 'opposite', 'scene'].includes(chosen.kind) });
   }
   const fresh = [...newLetters, ...newWords, ...newExtra];
 
@@ -304,4 +312,29 @@ export function createPlacement({ bank, startLevel, rng = Math.random, base = 3,
       return expected ? done / expected : 1;
     },
   };
+}
+
+// ---------- משחק בחירה בסוף התרגול ----------
+/**
+ * אפשרויות למשחק בונוס: לכל פעילות שמתאימה לרמת הלומד, כמה פריטים (מועדפים: כאלה שכבר פגש).
+ * מחזיר [{ activity, items }] בסדר אקראי. exclude: פעילויות שכבר שוחקו בסשן.
+ */
+export function buildBonusOptions({ skills, progress, items, activities, rng = Math.random, exclude = new Set() }) {
+  const levelOf = (skill) => skills[skill] ?? 1;
+  const out = [];
+  for (const a of activities) {
+    if (exclude.has(a.id)) continue;
+    const want = a.bonus ?? 5;
+    const pool = items.filter((it) => a.kinds.includes(it.kind)
+      && levelOf(it.skill) >= a.minLevel && levelOf(it.skill) < a.maxLevel
+      && it.level <= Math.max(1, Math.ceil(levelOf(it.skill)))
+      && (!a.needs || a.needs(it)));
+    const min = Math.min(want, a.minItems ?? 3);
+    if (pool.length < min) continue;
+    const seen = shuffled(pool.filter((it) => progress.has(it.key)), rng);
+    const unseen = pool.filter((it) => !progress.has(it.key)).sort((x, y) => y.level - x.level);
+    const picked = [...seen, ...unseen].slice(0, want);
+    if (picked.length >= min) out.push({ activity: a, items: picked });
+  }
+  return shuffled(out, rng);
 }
