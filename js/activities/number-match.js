@@ -4,7 +4,7 @@ import { numberLabel } from '../constants.js';
 import { runQuiz, shuffle, waitForChoice } from './kit.js';
 
 export const play = ({ host, ctx, items }) =>
-  runQuiz({ host, ctx, items: items.filter((it) => it.value !== undefined), ask, min: 4, max: 7 });
+  runQuiz({ host, ctx, items: items.filter((it) => it.value !== undefined), ask, min: 4, max: 7, variants: 3 });
 
 const speakBtn = (onclick) =>
   el('button', { class: 'speak-btn', type: 'button', 'aria-label': 'השמע', onclick, html: icons.speaker(34) });
@@ -16,12 +16,14 @@ function numberWords(ctx) {
   return m;
 }
 
-function pickMode(item, ctx, byValue) {
+function pickMode(item, ctx, byValue, avoid) {
   const modes = ['digit2word', 'word2digit', 'hear2digit'];
   const canMath = !item.ordinal && item.value >= 2 && item.value <= 20 &&
     [...byValue.keys()].some((a) => a >= 1 && byValue.has(item.value - a) && item.value - a >= 1);
   if (canMath) modes.push('math', 'math');
-  return modes[Math.floor(ctx.rng() * modes.length)];
+  const fresh = modes.filter((m) => !avoid.has(m)); // קודם צורות שעוד לא נשאלו על המספר הזה
+  const from = fresh.length ? fresh : modes;
+  return from[Math.floor(ctx.rng() * from.length)];
 }
 
 /** מסיחים מספריים: הערכים הקרובים ביותר לערך הנכון. */
@@ -31,9 +33,9 @@ function nearDigits(item, ctx, byValue, n) {
     .sort(() => ctx.rng() - 0.5).slice(0, n);
 }
 
-async function ask({ stage, item, ctx, verdict, t0 }) {
+async function ask({ stage, item, ctx, verdict, t0, avoid }) {
   const byValue = numberWords(ctx);
-  const mode = pickMode(item, ctx, byValue);
+  const mode = pickMode(item, ctx, byValue, avoid);
   const label = numberLabel(item);
   let head;
   let options;     // [{ text, right }]
@@ -75,5 +77,5 @@ async function ask({ stage, item, ctx, verdict, t0 }) {
     say: item.en,
     text: ok ? `${label} = ${item.en}` : `התשובה הנכונה: ${label} = ${item.en}`,
   });
-  return { correct: ok, ms };
+  return { correct: ok, ms, variant: mode };
 }

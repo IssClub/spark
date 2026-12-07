@@ -3,7 +3,7 @@ import { el, icons } from '../ui.js';
 import { runQuiz, shuffle, waitForChoice } from './kit.js';
 
 export const play = ({ host, ctx, items }) =>
-  runQuiz({ host, ctx, items: items.filter((it) => it.topic === 'colors'), ask, min: 4, max: 7 });
+  runQuiz({ host, ctx, items: items.filter((it) => it.topic === 'colors'), ask, min: 4, max: 7, variants: 2 });
 
 // ערבובי צבעים: [צבע א, צבע ב, תוצאה]
 const MIXES = [['red', 'yellow', 'orange'], ['blue', 'yellow', 'green'], ['red', 'blue', 'purple'], ['red', 'white', 'pink'], ['black', 'white', 'gray']];
@@ -11,19 +11,21 @@ const MIXES = [['red', 'yellow', 'orange'], ['blue', 'yellow', 'green'], ['red',
 const colorName = (w) => w.en; // 'red', 'blue'...
 const dot = (w, size = 64) => el('img', { src: w.img, alt: '', width: size, height: size });
 
-function pickMode(item, ctx, objects) {
+function pickMode(item, ctx, objects, avoid) {
   const modes = ['hear', 'name'];
   if (objects.length) modes.push('object', 'paint', 'paint');
   if (MIXES.some((m) => m[2] === colorName(item))) modes.push('mix', 'mix');
-  return modes[Math.floor(ctx.rng() * modes.length)];
+  const fresh = modes.filter((m) => !avoid.has(m)); // קודם צורות שעוד לא נשאלו על הצבע הזה
+  const from = fresh.length ? fresh : modes;
+  return from[Math.floor(ctx.rng() * from.length)];
 }
 
-async function ask({ stage, item, ctx, verdict, t0 }) {
+async function ask({ stage, item, ctx, verdict, t0, avoid }) {
   const colors = ctx.words.filter((w) => w.topic === 'colors');
   const byName = new Map(colors.map((c) => [colorName(c), c]));
   const name = colorName(item);
   const objects = ctx.words.filter((w) => w.img && w.color === name);
-  const mode = pickMode(item, ctx, objects);
+  const mode = pickMode(item, ctx, objects, avoid);
   const others = shuffle(colors.filter((c) => c.key !== item.key), ctx.rng).slice(0, 3);
   const opts = shuffle([item, ...others], ctx.rng);
   const say = () => ctx.speak(name);
@@ -72,5 +74,5 @@ async function ask({ stage, item, ctx, verdict, t0 }) {
   });
   if (revealPic && ok) revealPic.classList.add('colored'); // התמונה "נצבעת"
   await verdict(buttons[i], ok, { say: name, text: ok ? `${name} = ${item.he}` : `הצבע הנכון: ${name} = ${item.he}` });
-  return { correct: ok, ms };
+  return { correct: ok, ms, variant: mode };
 }

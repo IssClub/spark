@@ -2,7 +2,7 @@
 import { el } from '../ui.js';
 import { runQuiz, shuffle, waitForChoice } from './kit.js';
 
-export const play = ({ host, ctx, items }) => runQuiz({ host, ctx, items, ask, min: 4, max: 7 });
+export const play = ({ host, ctx, items }) => runQuiz({ host, ctx, items, ask, min: 4, max: 7, variants: 2 });
 
 /** מסיחים אמינים לפי סוג שם התואר: קצר (bigger), ארוך (more beautiful) או לא סדיר (better). */
 function wrongForms(item, askSup) {
@@ -17,8 +17,9 @@ function wrongForms(item, askSup) {
   return w;
 }
 
-async function ask({ stage, item, ctx, verdict, t0 }) {
-  const askSup = ctx.rng() < 0.45;
+async function ask({ stage, item, ctx, verdict, t0, avoid }) {
+  let askSup = ctx.rng() < 0.45;
+  if (avoid.has(askSup ? 'sup' : 'comp')) askSup = !askSup; // הקשר אחר: יותר ↔ הכי
   const answer = askSup ? item.sup : item.comp;
   const sentence = askSup ? item.exSup : item.ex;
   const opts = shuffle([answer, ...wrongForms(item, askSup)], ctx.rng);
@@ -43,5 +44,5 @@ async function ask({ stage, item, ctx, verdict, t0 }) {
     say: filled, slow: true,
     text: `${filled}\n${item.base} · ${item.comp} · ${item.sup}\n${item.type === 'long' ? 'שם תואר ארוך: מוסיפים מילה לפניו' : item.type === 'irregular' ? 'שם תואר מיוחד: צריך לזכור' : 'שם תואר קצר: מוסיפים סיומת'}`,
   });
-  return { correct: ok, ms };
+  return { correct: ok, ms, variant: askSup ? 'sup' : 'comp' };
 }

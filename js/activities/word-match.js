@@ -5,14 +5,19 @@ import { runQuiz, shuffle, waitForChoice, picture } from './kit.js';
 
 /** rounds / retry: לאתגרים בין אחים (מספר שאלות קבוע, בלי ניסיון חוזר על טעויות). */
 export const play = ({ host, ctx, items, rounds, retry = true }) =>
-  runQuiz({ host, ctx, items, ask, retry, ...(rounds ? { min: rounds, max: rounds } : {}) });
+  runQuiz({ host, ctx, items, ask, retry, variants: (it) => (it.img ? 3 : 2), ...(rounds ? { min: rounds, max: rounds } : {}) });
 
 /** בחירת סוג השאלה: תמונה (אם יש), או תרגום לכאן ולכאן. ברמות גבוהות פחות תמונה ויותר שליפה מהזיכרון. */
-export function modeFor(item, ctx) {
+export function modeFor(item, ctx, avoid = new Set()) {
   const level = ctx.levelOf ? ctx.levelOf(item) : 1;
-  if (item.img && (level < 2 || ctx.rng() < 0.5)) return 'pic';
-  const toHebrew = ctx.rng() < (level < 2.5 ? 0.65 : 0.45);
-  return toHebrew ? 'en2he' : 'he2en';
+  let mode;
+  if (item.img && (level < 2 || ctx.rng() < 0.5)) mode = 'pic';
+  else mode = ctx.rng() < (level < 2.5 ? 0.65 : 0.45) ? 'en2he' : 'he2en';
+  if (avoid.has(mode)) { // כבר נשאלה בצורה הזו: עוברים לצורה אחרת (הקשר אחר)
+    const other = [...(item.img ? ['pic'] : []), 'en2he', 'he2en'].filter((m) => !avoid.has(m));
+    if (other.length) mode = other[Math.floor(ctx.rng() * other.length)];
+  }
+  return mode;
 }
 
 /** תוכן השאלה וצורת התשובות לפי הסוג. משותף ל-Word Match ול-Speed Round. */
@@ -36,8 +41,8 @@ export const optionButton = (mode, text) => el('button', {
   style: mode === 'en2he' ? { unicodeBidi: 'plaintext' } : {},
 }, text);
 
-async function ask({ stage, item, ctx, verdict, t0 }) {
-  const mode = modeFor(item, ctx);
+async function ask({ stage, item, ctx, verdict, t0, avoid }) {
+  const mode = modeFor(item, ctx, avoid);
   const pool = mode === 'pic' ? (ctx.pics || ctx.words) : ctx.words;
   const opts = shuffle([item, ...pickDistractors(item, pool, 3, { rng: ctx.rng, preferSame: mode === 'pic' ? 1 : 2 })], ctx.rng);
   const view = questionView(item, mode, ctx);
@@ -58,5 +63,5 @@ async function ask({ stage, item, ctx, verdict, t0 }) {
     say: item.en,
     text: ok ? `${item.en} = ${item.he}` : `התשובה הנכונה: ${item.en} = ${item.he}. נחזור על זה.`,
   });
-  return { correct: ok, ms };
+  return { correct: ok, ms, variant: mode };
 }
