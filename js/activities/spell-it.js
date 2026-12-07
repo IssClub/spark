@@ -45,6 +45,7 @@ async function ask({ stage, item, ctx, verdict, t0 }) {
         if (pos === letters.length) resolve();
       } else {
         mistakes += 1;
+        ctx.state.combo = 0;
         fx.wrong(t);
       }
     }));
