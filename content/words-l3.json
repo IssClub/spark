@@ -2687,5 +2687,195 @@
   "ex": "October is the tenth month.",
   "exHe": "אוקטובר הוא החודש העשירי.",
   "ordinal": true
+ },
+ {
+  "id": "round",
+  "en": "round",
+  "he": "עגול",
+  "level": 3,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "The ball is round.",
+  "exHe": "הכדור עגול."
+ },
+ {
+  "id": "square",
+  "en": "square",
+  "he": "מרובע",
+  "level": 3,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "The table is square.",
+  "exHe": "השולחן מרובע."
+ },
+ {
+  "id": "flat",
+  "en": "flat",
+  "he": "שטוח",
+  "level": 3,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "The road is flat.",
+  "exHe": "הכביש שטוח."
+ },
+ {
+  "id": "shiny",
+  "en": "shiny",
+  "he": "מבריק",
+  "level": 3,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "The coin is shiny.",
+  "exHe": "המטבע מבריק."
+ },
+ {
+  "id": "huge",
+  "en": "huge",
+  "he": "ענק",
+  "level": 3,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "The elephant is huge.",
+  "exHe": "הפיל ענק."
+ },
+ {
+  "id": "tiny",
+  "en": "tiny",
+  "he": "זעיר",
+  "level": 3,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "The ant is tiny.",
+  "exHe": "הנמלה זעירה."
+ },
+ {
+  "id": "smart",
+  "en": "smart",
+  "he": "חכם",
+  "level": 3,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "My sister is very smart.",
+  "exHe": "אחותי חכמה מאוד."
+ },
+ {
+  "id": "polite",
+  "en": "polite",
+  "he": "מנומס",
+  "level": 3,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "The boy is polite.",
+  "exHe": "הילד מנומס."
+ },
+ {
+  "id": "honest",
+  "en": "honest",
+  "he": "ישר",
+  "level": 3,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "She is an honest girl.",
+  "exHe": "היא ילדה ישרה."
+ },
+ {
+  "id": "lovely",
+  "en": "lovely",
+  "he": "מקסים",
+  "level": 3,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "What a lovely day.",
+  "exHe": "איזה יום מקסים."
+ },
+ {
+  "id": "wonderful",
+  "en": "wonderful",
+  "he": "נפלא",
+  "level": 3,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "The trip was wonderful.",
+  "exHe": "הטיול היה נפלא."
+ },
+ {
+  "id": "terrible",
+  "en": "terrible",
+  "he": "נורא",
+  "level": 3,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "The weather is terrible.",
+  "exHe": "מזג האוויר נורא."
+ },
+ {
+  "id": "excellent",
+  "en": "excellent",
+  "he": "מצוין",
+  "level": 3,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "Your work is excellent.",
+  "exHe": "העבודה שלך מצוינת."
+ },
+ {
+  "id": "perfect",
+  "en": "perfect",
+  "he": "מושלם",
+  "level": 3,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "The weather is perfect.",
+  "exHe": "מזג האוויר מושלם."
+ },
+ {
+  "id": "colorful",
+  "en": "colorful",
+  "he": "צבעוני",
+  "level": 3,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "The bird is colorful.",
+  "exHe": "הציפור צבעונית."
+ },
+ {
+  "id": "comfortable",
+  "en": "comfortable",
+  "he": "נוח",
+  "level": 3,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "The sofa is comfortable.",
+  "exHe": "הספה נוחה."
+ },
+ {
+  "id": "careful",
+  "en": "careful",
+  "he": "זהיר",
+  "level": 3,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "He is a careful driver.",
+  "exHe": "הוא נהג זהיר."
+ },
+ {
+  "id": "curious",
+  "en": "curious",
+  "he": "סקרן",
+  "level": 3,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "The cat is curious.",
+  "exHe": "החתול סקרן."
+ },
+ {
+  "id": "lucky",
+  "en": "lucky",
+  "he": "בר מזל",
+  "level": 3,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "I am lucky today.",
+  "exHe": "יש לי מזל היום."
  }
 ]

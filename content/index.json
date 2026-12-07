@@ -36,6 +36,14 @@
     {
       "file": "verbforms.json",
       "kind": "verbform"
+    },
+    {
+      "file": "opposites.json",
+      "kind": "opposite"
+    },
+    {
+      "file": "degrees.json",
+      "kind": "degree"
     }
   ]
 }

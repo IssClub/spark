@@ -18,6 +18,8 @@ export const ACTIVITIES = [
   { id: 'sentence-builder', name: 'Sentence Builder', kinds: ['sentence'], minLevel: 1, maxLevel: 6, weight: 1, module: './sentence-builder.js' },
   { id: 'fix-mistake', name: 'Fix the Mistake', kinds: ['mistake'], minLevel: 1, maxLevel: 6, weight: 1, module: './fix-mistake.js' },
   { id: 'verb-forms', name: 'Verb Forms', kinds: ['verbform'], minLevel: 1, maxLevel: 6, weight: 1, module: './verb-forms.js' },
+  { id: 'opposites', name: 'Opposites', kinds: ['opposite'], minLevel: 1, maxLevel: 6, weight: 1, module: './opposites.js' },
+  { id: 'degree-forms', name: 'Comparing', kinds: ['degree'], minLevel: 1, maxLevel: 6, weight: 1, module: './degree-forms.js' },
   { id: 'grammar-practice', name: 'Grammar', kinds: ['grammar'], minLevel: 1, maxLevel: 6, weight: 1, module: './grammar-practice.js' },
   { id: 'read-answer', name: 'Read & Answer', kinds: ['passage'], minLevel: 1, maxLevel: 6, weight: 1, module: './read-answer.js' },
 ];
@@ -31,5 +33,7 @@ export const KINDS = {
   mistake:  { learn: false, challenge: true },
   grammar:  { learn: true,  challenge: false },
   verbform: { learn: true,  challenge: true },
+  opposite: { learn: true,  challenge: true },
+  degree:   { learn: true,  challenge: true },
   passage:  { learn: false, challenge: false },
 };
