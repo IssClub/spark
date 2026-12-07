@@ -1,0 +1,1072 @@
+[
+ {
+  "id": "consequence",
+  "en": "consequence",
+  "he": "תוצאה / השלכה",
+  "level": 5,
+  "topic": "abstract5",
+  "pos": "noun",
+  "ex": "Missing the bus had an unexpected consequence.",
+  "exHe": "לפספס את האוטובוס הייתה השלכה לא צפויה."
+ },
+ {
+  "id": "approach",
+  "en": "approach",
+  "he": "גישה",
+  "level": 5,
+  "topic": "abstract5",
+  "pos": "noun",
+  "ex": "We need a new approach to this problem.",
+  "exHe": "אנחנו צריכים גישה חדשה לבעיה הזאת."
+ },
+ {
+  "id": "aspect",
+  "en": "aspect",
+  "he": "היבט",
+  "level": 5,
+  "topic": "abstract5",
+  "pos": "noun",
+  "ex": "Money is only one aspect of the story.",
+  "exHe": "כסף הוא רק היבט אחד של הסיפור."
+ },
+ {
+  "id": "assumption",
+  "en": "assumption",
+  "he": "הנחה",
+  "level": 5,
+  "topic": "abstract5",
+  "pos": "noun",
+  "ex": "You cannot make that assumption without evidence.",
+  "exHe": "אי אפשר להניח את ההנחה הזאת בלי ראיות."
+ },
+ {
+  "id": "evidence",
+  "en": "evidence",
+  "he": "ראיה",
+  "level": 5,
+  "topic": "abstract5",
+  "pos": "noun",
+  "ex": "There is no evidence that he was there.",
+  "exHe": "אין ראיה שהוא היה שם."
+ },
+ {
+  "id": "factor",
+  "en": "factor",
+  "he": "גורם",
+  "level": 5,
+  "topic": "abstract5",
+  "pos": "noun",
+  "ex": "Weather is an important factor in farming.",
+  "exHe": "מזג האוויר הוא גורם חשוב בחקלאות."
+ },
+ {
+  "id": "issue",
+  "en": "issue",
+  "he": "סוגיה",
+  "level": 5,
+  "topic": "abstract5",
+  "pos": "noun",
+  "ex": "Climate change is a serious issue.",
+  "exHe": "שינוי האקלים הוא סוגיה חמורה."
+ },
+ {
+  "id": "concept",
+  "en": "concept",
+  "he": "מושג",
+  "level": 5,
+  "topic": "abstract5",
+  "pos": "noun",
+  "ex": "The concept of time is hard to explain.",
+  "exHe": "את המושג זמן קשה להסביר."
+ },
+ {
+  "id": "trend",
+  "en": "trend",
+  "he": "מגמה",
+  "level": 5,
+  "topic": "abstract5",
+  "pos": "noun",
+  "ex": "There is a trend toward healthier food.",
+  "exHe": "יש מגמה לכיוון אוכל בריא יותר."
+ },
+ {
+  "id": "impact",
+  "en": "impact",
+  "he": "השפעה",
+  "level": 5,
+  "topic": "abstract5",
+  "pos": "noun",
+  "ex": "The new law had a big impact on schools.",
+  "exHe": "לחוק החדש הייתה השפעה גדולה על בתי הספר."
+ },
+ {
+  "id": "influence",
+  "en": "influence",
+  "he": "השפעה (על אדם)",
+  "level": 5,
+  "topic": "abstract5",
+  "pos": "noun",
+  "ex": "Friends have a strong influence on teenagers.",
+  "exHe": "לחברים יש השפעה חזקה על בני נוער."
+ },
+ {
+  "id": "perspective",
+  "en": "perspective",
+  "he": "נקודת מבט",
+  "level": 5,
+  "topic": "abstract5",
+  "pos": "noun",
+  "ex": "Try to see the problem from her perspective.",
+  "exHe": "נסה לראות את הבעיה מנקודת המבט שלה."
+ },
+ {
+  "id": "priority",
+  "en": "priority",
+  "he": "עדיפות",
+  "level": 5,
+  "topic": "abstract5",
+  "pos": "noun",
+  "ex": "Safety is our first priority.",
+  "exHe": "בטיחות היא העדיפות הראשונה שלנו."
+ },
+ {
+  "id": "responsibility",
+  "en": "responsibility",
+  "he": "אחריות",
+  "level": 5,
+  "topic": "abstract5",
+  "pos": "noun",
+  "ex": "Taking care of a pet is a big responsibility.",
+  "exHe": "לטפל בחיית מחמד זו אחריות גדולה."
+ },
+ {
+  "id": "pressure",
+  "en": "pressure",
+  "he": "לחץ",
+  "level": 5,
+  "topic": "abstract5",
+  "pos": "noun",
+  "ex": "Students feel pressure before final exams.",
+  "exHe": "תלמידים חשים לחץ לפני בחינות הגמר."
+ },
+ {
+  "id": "challenge",
+  "en": "challenge",
+  "he": "אתגר",
+  "level": 5,
+  "topic": "abstract5",
+  "pos": "noun",
+  "ex": "Learning a new language is a challenge.",
+  "exHe": "ללמוד שפה חדשה זה אתגר."
+ },
+ {
+  "id": "achievement",
+  "en": "achievement",
+  "he": "הישג",
+  "level": 5,
+  "topic": "abstract5",
+  "pos": "noun",
+  "ex": "Finishing the marathon was a great achievement.",
+  "exHe": "לסיים את המרתון היה הישג גדול."
+ },
+ {
+  "id": "ability",
+  "en": "ability",
+  "he": "יכולת",
+  "level": 5,
+  "topic": "abstract5",
+  "pos": "noun",
+  "ex": "She has the ability to solve difficult problems.",
+  "exHe": "יש לה יכולת לפתור בעיות קשות."
+ },
+ {
+  "id": "solution",
+  "en": "solution",
+  "he": "פתרון",
+  "level": 5,
+  "topic": "abstract5",
+  "pos": "noun",
+  "ex": "We finally found a solution.",
+  "exHe": "לבסוף מצאנו פתרון."
+ },
+ {
+  "id": "attitude",
+  "en": "attitude",
+  "he": "גישה / יחס",
+  "level": 5,
+  "topic": "abstract5",
+  "pos": "noun",
+  "ex": "A positive attitude helps you learn.",
+  "exHe": "גישה חיובית עוזרת לך ללמוד."
+ },
+ {
+  "id": "behavior",
+  "en": "behavior",
+  "he": "התנהגות",
+  "level": 5,
+  "topic": "abstract5",
+  "pos": "noun",
+  "ex": "The teacher praised the students' behavior.",
+  "exHe": "המורה שיבחה את התנהגות התלמידים."
+ },
+ {
+  "id": "relationship",
+  "en": "relationship",
+  "he": "קשר / יחסים",
+  "level": 5,
+  "topic": "abstract5",
+  "pos": "noun",
+  "ex": "They have a good relationship with their neighbors.",
+  "exHe": "יש להם יחסים טובים עם השכנים."
+ },
+ {
+  "id": "generation",
+  "en": "generation",
+  "he": "דור",
+  "level": 5,
+  "topic": "abstract5",
+  "pos": "noun",
+  "ex": "Each generation has its own music.",
+  "exHe": "לכל דור יש מוזיקה משלו."
+ },
+ {
+  "id": "population",
+  "en": "population",
+  "he": "אוכלוסייה",
+  "level": 5,
+  "topic": "abstract5",
+  "pos": "noun",
+  "ex": "The population of the city is growing.",
+  "exHe": "אוכלוסיית העיר גדלה."
+ },
+ {
+  "id": "majority",
+  "en": "majority",
+  "he": "רוב",
+  "level": 5,
+  "topic": "abstract5",
+  "pos": "noun",
+  "ex": "The majority of students voted for the trip.",
+  "exHe": "רוב התלמידים הצביעו בעד הטיול."
+ },
+ {
+  "id": "minority",
+  "en": "minority",
+  "he": "מיעוט",
+  "level": 5,
+  "topic": "abstract5",
+  "pos": "noun",
+  "ex": "Only a small minority disagreed.",
+  "exHe": "רק מיעוט קטן לא הסכים."
+ },
+ {
+  "id": "benefit",
+  "en": "benefit",
+  "he": "תועלת",
+  "level": 5,
+  "topic": "abstract5",
+  "pos": "noun",
+  "ex": "Exercise has many health benefits.",
+  "exHe": "לפעילות גופנית יש הרבה יתרונות בריאותיים."
+ },
+ {
+  "id": "risk",
+  "en": "risk",
+  "he": "סיכון",
+  "level": 5,
+  "topic": "abstract5",
+  "pos": "noun",
+  "ex": "Swimming in the dark is a big risk.",
+  "exHe": "לשחות בחושך זה סיכון גדול."
+ },
+ {
+  "id": "threat",
+  "en": "threat",
+  "he": "איום",
+  "level": 5,
+  "topic": "abstract5",
+  "pos": "noun",
+  "ex": "Pollution is a threat to wildlife.",
+  "exHe": "זיהום הוא איום על חיות הבר."
+ },
+ {
+  "id": "background",
+  "en": "background",
+  "he": "רקע",
+  "level": 5,
+  "topic": "abstract5",
+  "pos": "noun",
+  "ex": "Tell me about your family background.",
+  "exHe": "ספר לי על הרקע המשפחתי שלך."
+ },
+ {
+  "id": "circumstances",
+  "en": "circumstances",
+  "he": "נסיבות",
+  "level": 5,
+  "topic": "abstract5",
+  "pos": "noun",
+  "ex": "Under these circumstances, we must wait.",
+  "exHe": "בנסיבות האלה, אנחנו חייבים לחכות."
+ },
+ {
+  "id": "tendency",
+  "en": "tendency",
+  "he": "נטייה",
+  "level": 5,
+  "topic": "abstract5",
+  "pos": "noun",
+  "ex": "He has a tendency to arrive late.",
+  "exHe": "יש לו נטייה להגיע באיחור."
+ },
+ {
+  "id": "improvement",
+  "en": "improvement",
+  "he": "שיפור",
+  "level": 5,
+  "topic": "abstract5",
+  "pos": "noun",
+  "ex": "There has been a big improvement in your writing.",
+  "exHe": "חל שיפור גדול בכתיבה שלך."
+ },
+ {
+  "id": "decline",
+  "en": "decline",
+  "he": "ירידה",
+  "level": 5,
+  "topic": "abstract5",
+  "pos": "noun",
+  "ex": "The decline in birds worries scientists.",
+  "exHe": "הירידה במספר הציפורים מדאיגה מדענים."
+ },
+ {
+  "id": "growth",
+  "en": "growth",
+  "he": "גידול / צמיחה",
+  "level": 5,
+  "topic": "abstract5",
+  "pos": "noun",
+  "ex": "The growth of the city was very fast.",
+  "exHe": "צמיחת העיר הייתה מהירה מאוד."
+ },
+ {
+  "id": "shortage",
+  "en": "shortage",
+  "he": "מחסור",
+  "level": 5,
+  "topic": "abstract5",
+  "pos": "noun",
+  "ex": "There is a shortage of water in summer.",
+  "exHe": "יש מחסור במים בקיץ."
+ },
+ {
+  "id": "income",
+  "en": "income",
+  "he": "הכנסה",
+  "level": 5,
+  "topic": "abstract5",
+  "pos": "noun",
+  "ex": "Their income is not very high.",
+  "exHe": "ההכנסה שלהם לא גבוהה מאוד."
+ },
+ {
+  "id": "budget",
+  "en": "budget",
+  "he": "תקציב",
+  "level": 5,
+  "topic": "abstract5",
+  "pos": "noun",
+  "ex": "We have a small budget for the party.",
+  "exHe": "יש לנו תקציב קטן למסיבה."
+ },
+ {
+  "id": "economy",
+  "en": "economy",
+  "he": "כלכלה",
+  "level": 5,
+  "topic": "abstract5",
+  "pos": "noun",
+  "ex": "The economy grew last year.",
+  "exHe": "הכלכלה צמחה בשנה שעברה."
+ },
+ {
+  "id": "industry",
+  "en": "industry",
+  "he": "תעשייה",
+  "level": 5,
+  "topic": "abstract5",
+  "pos": "noun",
+  "ex": "Tourism is an important industry.",
+  "exHe": "תיירות היא תעשייה חשובה."
+ },
+ {
+  "id": "agriculture",
+  "en": "agriculture",
+  "he": "חקלאות",
+  "level": 5,
+  "topic": "abstract5",
+  "pos": "noun",
+  "ex": "Agriculture needs a lot of water.",
+  "exHe": "חקלאות צריכה הרבה מים."
+ },
+ {
+  "id": "research",
+  "en": "research",
+  "he": "מחקר",
+  "level": 5,
+  "topic": "abstract5",
+  "pos": "noun",
+  "ex": "Scientists do research in the laboratory.",
+  "exHe": "מדענים עורכים מחקר במעבדה."
+ },
+ {
+  "id": "experiment",
+  "en": "experiment",
+  "he": "ניסוי",
+  "level": 5,
+  "topic": "abstract5",
+  "pos": "noun",
+  "ex": "We did an experiment in science class.",
+  "exHe": "עשינו ניסוי בשיעור מדעים."
+ },
+ {
+  "id": "theory",
+  "en": "theory",
+  "he": "תיאוריה",
+  "level": 5,
+  "topic": "abstract5",
+  "pos": "noun",
+  "ex": "This theory explains why the sky is blue.",
+  "exHe": "התיאוריה הזאת מסבירה למה השמיים כחולים."
+ },
+ {
+  "id": "survey",
+  "en": "survey",
+  "he": "סקר",
+  "level": 5,
+  "topic": "abstract5",
+  "pos": "noun",
+  "ex": "The survey shows that most people like music.",
+  "exHe": "הסקר מראה שרוב האנשים אוהבים מוזיקה."
+ },
+ {
+  "id": "opinion",
+  "en": "opinion",
+  "he": "דעה",
+  "level": 5,
+  "topic": "abstract5",
+  "pos": "noun",
+  "ex": "In my opinion, the film was too long.",
+  "exHe": "לדעתי, הסרט היה ארוך מדי."
+ },
+ {
+  "id": "argument",
+  "en": "argument",
+  "he": "טיעון / ויכוח",
+  "level": 5,
+  "topic": "abstract5",
+  "pos": "noun",
+  "ex": "She gave a strong argument for the change.",
+  "exHe": "היא הציגה טיעון חזק בעד השינוי."
+ },
+ {
+  "id": "criticism",
+  "en": "criticism",
+  "he": "ביקורת",
+  "level": 5,
+  "topic": "abstract5",
+  "pos": "noun",
+  "ex": "He accepted the criticism calmly.",
+  "exHe": "הוא קיבל את הביקורת ברוגע."
+ },
+ {
+  "id": "conclusion",
+  "en": "conclusion",
+  "he": "מסקנה / סיום",
+  "level": 5,
+  "topic": "abstract5",
+  "pos": "noun",
+  "ex": "In conclusion, reading is good for everyone.",
+  "exHe": "לסיכום, קריאה טובה לכולם."
+ },
+ {
+  "id": "achieve",
+  "en": "achieve",
+  "he": "להשיג",
+  "level": 5,
+  "topic": "verbs5",
+  "pos": "verb",
+  "ex": "You can achieve your goals with hard work.",
+  "exHe": "אפשר להשיג מטרות בעבודה קשה."
+ },
+ {
+  "id": "affect",
+  "en": "affect",
+  "he": "להשפיע על",
+  "level": 5,
+  "topic": "verbs5",
+  "pos": "verb",
+  "ex": "Sleep affects how we learn.",
+  "exHe": "שינה משפיעה על האופן שבו אנחנו לומדים."
+ },
+ {
+  "id": "contribute",
+  "en": "contribute",
+  "he": "לתרום",
+  "level": 5,
+  "topic": "verbs5",
+  "pos": "verb",
+  "ex": "Every student can contribute to the project.",
+  "exHe": "כל תלמיד יכול לתרום לפרויקט."
+ },
+ {
+  "id": "involve",
+  "en": "involve",
+  "he": "לערב / לכלול",
+  "level": 5,
+  "topic": "verbs5",
+  "pos": "verb",
+  "ex": "The job involves a lot of travel.",
+  "exHe": "העבודה כוללת הרבה נסיעות."
+ },
+ {
+  "id": "consider",
+  "en": "consider",
+  "he": "לשקול",
+  "level": 5,
+  "topic": "verbs5",
+  "pos": "verb",
+  "ex": "Please consider my offer.",
+  "exHe": "בבקשה שקול את ההצעה שלי."
+ },
+ {
+  "id": "estimate",
+  "en": "estimate",
+  "he": "להעריך",
+  "level": 5,
+  "topic": "verbs5",
+  "pos": "verb",
+  "ex": "Experts estimate that the trip will take three hours.",
+  "exHe": "מומחים מעריכים שהנסיעה תיקח שלוש שעות."
+ },
+ {
+  "id": "ensure",
+  "en": "ensure",
+  "he": "להבטיח",
+  "level": 5,
+  "topic": "verbs5",
+  "pos": "verb",
+  "ex": "Please ensure that the door is locked.",
+  "exHe": "בבקשה הבטח שהדלת נעולה."
+ },
+ {
+  "id": "maintain",
+  "en": "maintain",
+  "he": "לתחזק / לשמור על",
+  "level": 5,
+  "topic": "verbs5",
+  "pos": "verb",
+  "ex": "It is important to maintain a healthy lifestyle.",
+  "exHe": "חשוב לשמור על אורח חיים בריא."
+ },
+ {
+  "id": "obtain",
+  "en": "obtain",
+  "he": "להשיג / לקבל",
+  "level": 5,
+  "topic": "verbs5",
+  "pos": "verb",
+  "ex": "You can obtain a ticket at the entrance.",
+  "exHe": "אפשר להשיג כרטיס בכניסה."
+ },
+ {
+  "id": "establish",
+  "en": "establish",
+  "he": "להקים",
+  "level": 5,
+  "topic": "verbs5",
+  "pos": "verb",
+  "ex": "They established a school in the village.",
+  "exHe": "הם הקימו בית ספר בכפר."
+ },
+ {
+  "id": "predict",
+  "en": "predict",
+  "he": "לחזות",
+  "level": 5,
+  "topic": "verbs5",
+  "pos": "verb",
+  "ex": "Nobody can predict the future.",
+  "exHe": "אף אחד לא יכול לחזות את העתיד."
+ },
+ {
+  "id": "criticize",
+  "en": "criticize",
+  "he": "לבקר",
+  "level": 5,
+  "topic": "verbs5",
+  "pos": "verb",
+  "ex": "It is easy to criticize but hard to help.",
+  "exHe": "קל לבקר וקשה לעזור."
+ },
+ {
+  "id": "persuade",
+  "en": "persuade",
+  "he": "לשכנע",
+  "level": 5,
+  "topic": "verbs5",
+  "pos": "verb",
+  "ex": "I persuaded my parents to let me go.",
+  "exHe": "שכנעתי את ההורים שלי לתת לי ללכת."
+ },
+ {
+  "id": "admit",
+  "en": "admit",
+  "he": "להודות",
+  "level": 5,
+  "topic": "verbs5",
+  "pos": "verb",
+  "ex": "He admitted that he made a mistake.",
+  "exHe": "הוא הודה שעשה טעות."
+ },
+ {
+  "id": "deny",
+  "en": "deny",
+  "he": "להכחיש",
+  "level": 5,
+  "topic": "verbs5",
+  "pos": "verb",
+  "ex": "She denied taking the money.",
+  "exHe": "היא הכחישה שלקחה את הכסף."
+ },
+ {
+  "id": "insist",
+  "en": "insist",
+  "he": "להתעקש",
+  "level": 5,
+  "topic": "verbs5",
+  "pos": "verb",
+  "ex": "My father insisted on driving us home.",
+  "exHe": "אבא שלי התעקש להסיע אותנו הביתה."
+ },
+ {
+  "id": "struggle",
+  "en": "struggle",
+  "he": "להיאבק",
+  "level": 5,
+  "topic": "verbs5",
+  "pos": "verb",
+  "ex": "Many families struggle to pay their bills.",
+  "exHe": "משפחות רבות נאבקות לשלם את החשבונות."
+ },
+ {
+  "id": "overcome",
+  "en": "overcome",
+  "he": "להתגבר",
+  "level": 5,
+  "topic": "verbs5",
+  "pos": "verb",
+  "ex": "She overcame her fear of speaking.",
+  "exHe": "היא התגברה על הפחד שלה מדיבור."
+ },
+ {
+  "id": "reveal",
+  "en": "reveal",
+  "he": "לחשוף",
+  "level": 5,
+  "topic": "verbs5",
+  "pos": "verb",
+  "ex": "The report revealed a serious problem.",
+  "exHe": "הדוח חשף בעיה חמורה."
+ },
+ {
+  "id": "ignore",
+  "en": "ignore",
+  "he": "להתעלם",
+  "level": 5,
+  "topic": "verbs5",
+  "pos": "verb",
+  "ex": "Do not ignore the warning signs.",
+  "exHe": "אל תתעלם מסימני האזהרה."
+ },
+ {
+  "id": "rely",
+  "en": "rely",
+  "he": "להסתמך",
+  "level": 5,
+  "topic": "verbs5",
+  "pos": "verb",
+  "ex": "You can rely on me.",
+  "exHe": "אפשר לסמוך עליי."
+ },
+ {
+  "id": "adapt",
+  "en": "adapt",
+  "he": "להסתגל",
+  "level": 5,
+  "topic": "verbs5",
+  "pos": "verb",
+  "ex": "It takes time to adapt to a new school.",
+  "exHe": "לוקח זמן להסתגל לבית ספר חדש."
+ },
+ {
+  "id": "abandon",
+  "en": "abandon",
+  "he": "לנטוש",
+  "level": 5,
+  "topic": "verbs5",
+  "pos": "verb",
+  "ex": "They abandoned the old house.",
+  "exHe": "הם נטשו את הבית הישן."
+ },
+ {
+  "id": "emphasize",
+  "en": "emphasize",
+  "he": "להדגיש",
+  "level": 5,
+  "topic": "verbs5",
+  "pos": "verb",
+  "ex": "The teacher emphasized the importance of reading.",
+  "exHe": "המורה הדגישה את חשיבות הקריאה."
+ },
+ {
+  "id": "distinguish",
+  "en": "distinguish",
+  "he": "להבחין",
+  "level": 5,
+  "topic": "verbs5",
+  "pos": "verb",
+  "ex": "It is hard to distinguish between the twins.",
+  "exHe": "קשה להבחין בין התאומים."
+ },
+ {
+  "id": "significant",
+  "en": "significant",
+  "he": "משמעותי",
+  "level": 5,
+  "topic": "adj5",
+  "pos": "adjective",
+  "ex": "There was a significant change in the weather.",
+  "exHe": "חל שינוי משמעותי במזג האוויר."
+ },
+ {
+  "id": "essential",
+  "en": "essential",
+  "he": "חיוני",
+  "level": 5,
+  "topic": "adj5",
+  "pos": "adjective",
+  "ex": "Water is essential for life.",
+  "exHe": "מים חיוניים לחיים."
+ },
+ {
+  "id": "obvious",
+  "en": "obvious",
+  "he": "ברור",
+  "level": 5,
+  "topic": "adj5",
+  "pos": "adjective",
+  "ex": "It was obvious that she was tired.",
+  "exHe": "היה ברור שהיא עייפה."
+ },
+ {
+  "id": "reasonable",
+  "en": "reasonable",
+  "he": "סביר",
+  "level": 5,
+  "topic": "adj5",
+  "pos": "adjective",
+  "ex": "The price is reasonable.",
+  "exHe": "המחיר סביר."
+ },
+ {
+  "id": "efficient",
+  "en": "efficient",
+  "he": "יעיל",
+  "level": 5,
+  "topic": "adj5",
+  "pos": "adjective",
+  "ex": "A bicycle is an efficient way to travel in the city.",
+  "exHe": "אופניים הם דרך יעילה לנסוע בעיר."
+ },
+ {
+  "id": "flexible",
+  "en": "flexible",
+  "he": "גמיש",
+  "level": 5,
+  "topic": "adj5",
+  "pos": "adjective",
+  "ex": "My timetable is flexible this week.",
+  "exHe": "לוח הזמנים שלי גמיש השבוע."
+ },
+ {
+  "id": "valuable",
+  "en": "valuable",
+  "he": "יקר ערך",
+  "level": 5,
+  "topic": "adj5",
+  "pos": "adjective",
+  "ex": "Time is more valuable than money.",
+  "exHe": "זמן יקר יותר מכסף."
+ },
+ {
+  "id": "remarkable",
+  "en": "remarkable",
+  "he": "יוצא מן הכלל",
+  "level": 5,
+  "topic": "adj5",
+  "pos": "adjective",
+  "ex": "She made remarkable progress this year.",
+  "exHe": "היא עשתה התקדמות יוצאת מן הכלל השנה."
+ },
+ {
+  "id": "ridiculous",
+  "en": "ridiculous",
+  "he": "מגוחך",
+  "level": 5,
+  "topic": "adj5",
+  "pos": "adjective",
+  "ex": "That idea is ridiculous.",
+  "exHe": "הרעיון הזה מגוחך."
+ },
+ {
+  "id": "genuine",
+  "en": "genuine",
+  "he": "אמיתי",
+  "level": 5,
+  "topic": "adj5",
+  "pos": "adjective",
+  "ex": "This is a genuine leather bag.",
+  "exHe": "זה תיק עור אמיתי."
+ },
+ {
+  "id": "vulnerable",
+  "en": "vulnerable",
+  "he": "פגיע",
+  "level": 5,
+  "topic": "adj5",
+  "pos": "adjective",
+  "ex": "Small animals are vulnerable to cold.",
+  "exHe": "בעלי חיים קטנים פגיעים לקור."
+ },
+ {
+  "id": "independent",
+  "en": "independent",
+  "he": "עצמאי",
+  "level": 5,
+  "topic": "adj5",
+  "pos": "adjective",
+  "ex": "She is very independent for her age.",
+  "exHe": "היא עצמאית מאוד לגילה."
+ },
+ {
+  "id": "sufficient",
+  "en": "sufficient",
+  "he": "מספיק",
+  "level": 5,
+  "topic": "adj5",
+  "pos": "adjective",
+  "ex": "We do not have sufficient time.",
+  "exHe": "אין לנו מספיק זמן."
+ },
+ {
+  "id": "appropriate",
+  "en": "appropriate",
+  "he": "מתאים",
+  "level": 5,
+  "topic": "adj5",
+  "pos": "adjective",
+  "ex": "Is this dress appropriate for the party?",
+  "exHe": "האם השמלה הזאת מתאימה למסיבה?"
+ },
+ {
+  "id": "aware",
+  "en": "aware",
+  "he": "מודע",
+  "level": 5,
+  "topic": "adj5",
+  "pos": "adjective",
+  "ex": "Are you aware of the problem?",
+  "exHe": "האם אתה מודע לבעיה?"
+ },
+ {
+  "id": "current",
+  "en": "current",
+  "he": "נוכחי",
+  "level": 5,
+  "topic": "adj5",
+  "pos": "adjective",
+  "ex": "What is your current address?",
+  "exHe": "מהי הכתובת הנוכחית שלך?"
+ },
+ {
+  "id": "potential",
+  "en": "potential",
+  "he": "פוטנציאלי",
+  "level": 5,
+  "topic": "adj5",
+  "pos": "adjective",
+  "ex": "He is a potential champion.",
+  "exHe": "הוא אלוף פוטנציאלי."
+ },
+ {
+  "id": "global",
+  "en": "global",
+  "he": "עולמי",
+  "level": 5,
+  "topic": "adj5",
+  "pos": "adjective",
+  "ex": "Global warming is a worldwide problem.",
+  "exHe": "התחממות כדור הארץ היא בעיה עולמית."
+ },
+ {
+  "id": "severe",
+  "en": "severe",
+  "he": "חמור",
+  "level": 5,
+  "topic": "adj5",
+  "pos": "adjective",
+  "ex": "There was a severe storm last night.",
+  "exHe": "הייתה סערה חזקה אתמול בלילה."
+ },
+ {
+  "id": "fair",
+  "en": "fair",
+  "he": "הוגן",
+  "level": 5,
+  "topic": "adj5",
+  "pos": "adjective",
+  "ex": "The teacher is always fair.",
+  "exHe": "המורה תמיד הוגנת."
+ },
+ {
+  "id": "mature",
+  "en": "mature",
+  "he": "בוגר",
+  "level": 5,
+  "topic": "adj5",
+  "pos": "adjective",
+  "ex": "He is very mature for his age.",
+  "exHe": "הוא בוגר מאוד לגילו."
+ },
+ {
+  "id": "furthermore",
+  "en": "furthermore",
+  "he": "יתרה מזו",
+  "level": 5,
+  "topic": "linkers5",
+  "pos": "conjunction",
+  "ex": "The plan is cheap. Furthermore, it is safe.",
+  "exHe": "התוכנית זולה. יתרה מזו, היא בטוחה."
+ },
+ {
+  "id": "nevertheless",
+  "en": "nevertheless",
+  "he": "אף על פי כן",
+  "level": 5,
+  "topic": "linkers5",
+  "pos": "conjunction",
+  "ex": "It was raining. Nevertheless, we went out.",
+  "exHe": "ירד גשם. אף על פי כן יצאנו."
+ },
+ {
+  "id": "whereas",
+  "en": "whereas",
+  "he": "בעוד ש",
+  "level": 5,
+  "topic": "linkers5",
+  "pos": "conjunction",
+  "ex": "I like coffee, whereas my sister likes tea.",
+  "exHe": "אני אוהב קפה, בעוד שאחותי אוהבת תה."
+ },
+ {
+  "id": "otherwise",
+  "en": "otherwise",
+  "he": "אחרת",
+  "level": 5,
+  "topic": "linkers5",
+  "pos": "adverb",
+  "ex": "Hurry up, otherwise we will miss the train.",
+  "exHe": "מהר, אחרת נפספס את הרכבת."
+ },
+ {
+  "id": "consequently",
+  "en": "consequently",
+  "he": "כתוצאה מכך",
+  "level": 5,
+  "topic": "linkers5",
+  "pos": "adverb",
+  "ex": "He studied hard. Consequently, he passed the exam.",
+  "exHe": "הוא למד קשה. כתוצאה מכך הוא עבר את המבחן."
+ },
+ {
+  "id": "meanwhile",
+  "en": "meanwhile",
+  "he": "בינתיים",
+  "level": 5,
+  "topic": "linkers5",
+  "pos": "adverb",
+  "ex": "I cooked dinner. Meanwhile, he set the table.",
+  "exHe": "בישלתי ארוחת ערב. בינתיים הוא ערך את השולחן."
+ },
+ {
+  "id": "despite",
+  "en": "despite",
+  "he": "למרות",
+  "level": 5,
+  "topic": "linkers5",
+  "pos": "preposition",
+  "ex": "Despite the rain, we had a great day.",
+  "exHe": "למרות הגשם, היה לנו יום נהדר."
+ },
+ {
+  "id": "regarding",
+  "en": "regarding",
+  "he": "בנוגע ל",
+  "level": 5,
+  "topic": "linkers5",
+  "pos": "preposition",
+  "ex": "I have a question regarding the homework.",
+  "exHe": "יש לי שאלה בנוגע לשיעורי הבית."
+ },
+ {
+  "id": "apparently",
+  "en": "apparently",
+  "he": "כנראה / לפי הנראה",
+  "level": 5,
+  "topic": "linkers5",
+  "pos": "adverb",
+  "ex": "Apparently, the film starts at eight.",
+  "exHe": "לפי הנראה, הסרט מתחיל בשמונה."
+ },
+ {
+  "id": "obviously",
+  "en": "obviously",
+  "he": "כמובן",
+  "level": 5,
+  "topic": "linkers5",
+  "pos": "adverb",
+  "ex": "Obviously, you cannot come without a ticket.",
+  "exHe": "כמובן, אי אפשר לבוא בלי כרטיס."
+ },
+ {
+  "id": "hardly",
+  "en": "hardly",
+  "he": "בקושי",
+  "level": 5,
+  "topic": "linkers5",
+  "pos": "adverb",
+  "ex": "I can hardly hear you.",
+  "exHe": "אני בקושי שומע אותך."
+ },
+ {
+  "id": "likely",
+  "en": "likely",
+  "he": "סביר שיקרה",
+  "level": 5,
+  "topic": "linkers5",
+  "pos": "adjective",
+  "ex": "It is likely to rain tomorrow.",
+  "exHe": "סביר שירד גשם מחר."
+ }
+]

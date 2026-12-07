@@ -397,5 +397,278 @@
   "wrong": "This is the most good day.",
   "why": "הצורה של good ברמה העליונה היא best.",
   "level": 3
+ },
+ {
+  "id": "m4_01",
+  "en": "I have lived here for ten years.",
+  "wrong": "I have lived here since ten years.",
+  "why": "לאורך זמן (עשר שנים) אומרים for, ו-since מתאים לנקודת זמן.",
+  "level": 4
+ },
+ {
+  "id": "m4_02",
+  "en": "She has already finished.",
+  "wrong": "She already has finished.",
+  "why": "already בא בין has לבין הצורה השלישית של הפועל.",
+  "level": 4
+ },
+ {
+  "id": "m4_03",
+  "en": "If I had a car, I would drive to work.",
+  "wrong": "If I would have a car, I would drive to work.",
+  "why": "בתנאי שני אחרי if משתמשים בעבר פשוט, בלי would.",
+  "level": 4
+ },
+ {
+  "id": "m4_04",
+  "en": "The window was broken by the ball.",
+  "wrong": "The window was broke by the ball.",
+  "why": "במשפט סביל הפועל בצורה השלישית: broken.",
+  "level": 4
+ },
+ {
+  "id": "m4_05",
+  "en": "This is the girl who lives next door.",
+  "wrong": "This is the girl which lives next door.",
+  "why": "כשמדברים על אדם משתמשים ב-who.",
+  "level": 4
+ },
+ {
+  "id": "m4_06",
+  "en": "He said that he was tired.",
+  "wrong": "He said me that he was tired.",
+  "why": "אחרי say לא בא אדם. עם אדם אומרים tell.",
+  "level": 4
+ },
+ {
+  "id": "m4_07",
+  "en": "I am looking forward to seeing you.",
+  "wrong": "I am looking forward to see you.",
+  "why": "אחרי look forward to בא פועל עם ing.",
+  "level": 4
+ },
+ {
+  "id": "m4_08",
+  "en": "We used to play outside.",
+  "wrong": "We use to play outside.",
+  "why": "להרגל בעבר אומרים used to.",
+  "level": 4
+ },
+ {
+  "id": "m4_09",
+  "en": "I enjoy reading books.",
+  "wrong": "I enjoy to read books.",
+  "why": "אחרי enjoy בא פועל עם ing.",
+  "level": 4
+ },
+ {
+  "id": "m4_10",
+  "en": "He suggested going to the beach.",
+  "wrong": "He suggested to go to the beach.",
+  "why": "אחרי suggest בא פועל עם ing.",
+  "level": 4
+ },
+ {
+  "id": "m4_11",
+  "en": "There is too much noise.",
+  "wrong": "There is too many noise.",
+  "why": "noise אי אפשר לספור, ולכן much.",
+  "level": 4
+ },
+ {
+  "id": "m4_12",
+  "en": "How many people came?",
+  "wrong": "How much people came?",
+  "why": "people אפשר לספור, ולכן how many.",
+  "level": 4
+ },
+ {
+  "id": "m4_13",
+  "en": "I have never seen snow.",
+  "wrong": "I have never saw snow.",
+  "why": "אחרי have בא הצורה השלישית: seen.",
+  "level": 4
+ },
+ {
+  "id": "m4_14",
+  "en": "He is old enough to drive.",
+  "wrong": "He is enough old to drive.",
+  "why": "enough בא אחרי שם התואר.",
+  "level": 4
+ },
+ {
+  "id": "m4_15",
+  "en": "I am not as tall as him.",
+  "wrong": "I am not as tall than him.",
+  "why": "בהשוואה של שוויון אומרים as ... as.",
+  "level": 4
+ },
+ {
+  "id": "m4_16",
+  "en": "She asked me where I lived.",
+  "wrong": "She asked me where did I live.",
+  "why": "בשאלה עקיפה אין היפוך ואין did.",
+  "level": 4
+ },
+ {
+  "id": "m4_17",
+  "en": "My phone is made in China.",
+  "wrong": "My phone is make in China.",
+  "why": "במשפט סביל הפועל בצורה השלישית: made.",
+  "level": 4
+ },
+ {
+  "id": "m4_18",
+  "en": "If you heat ice, it melts.",
+  "wrong": "If you will heat ice, it melts.",
+  "why": "אחרי if משתמשים בהווה פשוט, בלי will.",
+  "level": 4
+ },
+ {
+  "id": "m4_19",
+  "en": "I am used to getting up early.",
+  "wrong": "I am used to get up early.",
+  "why": "אחרי be used to בא פועל עם ing.",
+  "level": 4
+ },
+ {
+  "id": "m4_20",
+  "en": "They have been waiting for two hours.",
+  "wrong": "They have been wait for two hours.",
+  "why": "אחרי have been בא פועל עם ing.",
+  "level": 4
+ },
+ {
+  "id": "m5_01",
+  "en": "If I had known, I would have helped.",
+  "wrong": "If I would have known, I would have helped.",
+  "why": "בתנאי שלישי אחרי if משתמשים ב-had ובצורה השלישית, בלי would.",
+  "level": 5
+ },
+ {
+  "id": "m5_02",
+  "en": "By the time we arrived, the film had started.",
+  "wrong": "By the time we arrived, the film has started.",
+  "why": "כשמדברים על דבר שקרה לפני עבר אחר משתמשים ב-had.",
+  "level": 5
+ },
+ {
+  "id": "m5_03",
+  "en": "I wish I had more time.",
+  "wrong": "I wish I have more time.",
+  "why": "אחרי wish משתמשים בעבר פשוט כדי לבטא משאלה להווה.",
+  "level": 5
+ },
+ {
+  "id": "m5_04",
+  "en": "The report was written by students.",
+  "wrong": "The report was wrote by students.",
+  "why": "במשפט סביל הפועל בצורה השלישית: written.",
+  "level": 5
+ },
+ {
+  "id": "m5_05",
+  "en": "Not only is it cheap, but it is also fast.",
+  "wrong": "Not only it is cheap, but it is also fast.",
+  "why": "אחרי Not only הפועל בא לפני הנושא.",
+  "level": 5
+ },
+ {
+  "id": "m5_06",
+  "en": "I would rather stay at home.",
+  "wrong": "I would rather to stay at home.",
+  "why": "אחרי would rather בא פועל בצורתו הבסיסית.",
+  "level": 5
+ },
+ {
+  "id": "m5_07",
+  "en": "The more you practice, the better you become.",
+  "wrong": "The more you practice, the more better you become.",
+  "why": "better כבר הצורה המושווה, ולכן לא מוסיפים more.",
+  "level": 5
+ },
+ {
+  "id": "m5_08",
+  "en": "Despite being tired, she finished.",
+  "wrong": "Despite of being tired, she finished.",
+  "why": "אחרי despite לא מוסיפים of.",
+  "level": 5
+ },
+ {
+  "id": "m5_09",
+  "en": "Had I seen the sign, I would have stopped.",
+  "wrong": "Had I saw the sign, I would have stopped.",
+  "why": "אחרי had בא הצורה השלישית: seen.",
+  "level": 5
+ },
+ {
+  "id": "m5_10",
+  "en": "He is said to be rich.",
+  "wrong": "He is said being rich.",
+  "why": "אחרי is said בא to ועוד פועל.",
+  "level": 5
+ },
+ {
+  "id": "m5_11",
+  "en": "We discussed the problem.",
+  "wrong": "We discussed about the problem.",
+  "why": "אחרי discuss לא מוסיפים about.",
+  "level": 5
+ },
+ {
+  "id": "m5_12",
+  "en": "He has been working here since 2010.",
+  "wrong": "He has been working here for 2010.",
+  "why": "מאז נקודת זמן אומרים since.",
+  "level": 5
+ },
+ {
+  "id": "m5_13",
+  "en": "She apologized for being late.",
+  "wrong": "She apologized to be late.",
+  "why": "אחרי apologize for בא פועל עם ing.",
+  "level": 5
+ },
+ {
+  "id": "m5_14",
+  "en": "The news is good.",
+  "wrong": "The news are good.",
+  "why": "news הוא שם עצם ביחיד.",
+  "level": 5
+ },
+ {
+  "id": "m5_15",
+  "en": "Whoever wins will get a prize.",
+  "wrong": "Whoever win will get a prize.",
+  "why": "whoever הוא יחיד, ולכן wins.",
+  "level": 5
+ },
+ {
+  "id": "m5_16",
+  "en": "He denied taking the money.",
+  "wrong": "He denied to take the money.",
+  "why": "אחרי deny בא פועל עם ing.",
+  "level": 5
+ },
+ {
+  "id": "m5_17",
+  "en": "The people who live here are friendly.",
+  "wrong": "The people who lives here are friendly.",
+  "why": "people הוא רבים, ולכן live.",
+  "level": 5
+ },
+ {
+  "id": "m5_18",
+  "en": "She is the person whose car was stolen.",
+  "wrong": "She is the person who's car was stolen.",
+  "why": "שייכות אומרים whose.",
+  "level": 5
+ },
+ {
+  "id": "m5_19",
+  "en": "Unless you hurry, you will miss the bus.",
+  "wrong": "Unless you do not hurry, you will miss the bus.",
+  "why": "unless כבר מביע שלילה, ולכן לא מוסיפים not.",
+  "level": 5
  }
 ]

@@ -209,7 +209,7 @@ const l3 = asItems(readWords('words-l3.json'));
 
 test('תוכן: מזהים ייחודיים, שדות מלאים, חלק דיבר תקין, ותמונה אחת לכל מילה', () => {
   const POS = new Set(['noun', 'verb', 'adjective', 'adverb', 'preposition', 'pronoun', 'number', 'conjunction', 'question']);
-  const all = [...readWords('words-l1.json'), ...readWords('words-l2.json'), ...readWords('words-l3.json')];
+  const all = [...readWords('words-l1.json'), ...readWords('words-l2.json'), ...readWords('words-l3.json'), ...readWords('words-l4.json'), ...readWords('words-l5.json')];
   assert.equal(new Set(all.map((w) => w.id)).size, all.length, 'מזהים כפולים');
   for (const w of all) {
     assert.ok(w.en && w.he && w.ex && w.exHe && w.topic, w.id);
@@ -219,7 +219,8 @@ test('תוכן: מזהים ייחודיים, שדות מלאים, חלק דיב�
   const imgs = all.filter((w) => w.img).map((w) => fs.readFileSync(`content/img/${w.img}`, 'utf8'));
   assert.equal(new Set(imgs).size, imgs.length, 'שתי מילים עם אותה תמונה בדיוק');
   assert.ok(readWords('words-l2.json').every((w) => w.level === 2) && readWords('words-l3.json').every((w) => w.level === 3));
-  assert.ok(all.length >= 800);
+  assert.ok(all.length >= 1000);
+  assert.ok(readWords('words-l4.json').every((w) => w.level === 4) && readWords('words-l5.json').every((w) => w.level === 5));
 });
 
 test('buildPlan: לומד ברמה 3 מקבל קודם מילים חדשות מהרמה הכי קרובה לו', () => {
@@ -257,7 +258,7 @@ test('תוכן חדש: שגיאות עם מילה שגויה אחת מזוהה, 
     assert.ok(p.text && p.questions.length >= 2, p.id);
     for (const q of p.questions) assert.ok(!q.wrong.includes(q.answer) && q.wrong.length >= 2, `${p.id}: ${q.q}`);
   }
-  for (const x of readJson('sentences.json')) assert.ok(x.en.split(' ').length >= 3 && x.en.split(' ').length <= 9, x.en);
+  for (const x of readJson('sentences.json')) assert.ok(x.en.split(' ').length >= 3 && x.en.split(' ').length <= 10, x.en);
 });
 
 test('buildPlan: מיומנות נוספת אחת בסשן, החלשה ביותר, ובלי שיעורים וקטעים באתגר', () => {
@@ -406,4 +407,33 @@ test('itemLabel: לכל סוג תוכן יש תווית קצרה', async () => {
   assert.equal(itemLabel({ kind: 'verbform', base: 'go' }), 'go');
   assert.equal(itemLabel({ kind: 'grammar', title: 'a או an' }), 'a או an');
   assert.equal(itemLabel({ kind: 'scene', title: 'At the beach' }), 'At the beach');
+});
+
+// ---------- רמות 4–5 ----------
+test('רמות 4–5: לומד ברמה 4 או 5 מקבל מילים חדשות מהרמה שלו, ושיעורי דקדוק וקריאה ברמה שלו', () => {
+  const l4 = asItems(readWords('words-l4.json')), l5 = asItems(readWords('words-l5.json'));
+  const gr = readJson('grammar.json').map((x) => ({ key: `grammar:${x.id}`, kind: 'grammar', skill: 'grammar', level: x.level, topic: 'lessons' }));
+  const ps = readJson('passages.json').map((x) => ({ key: `passage:${x.id}`, kind: 'passage', skill: 'reading', level: x.level, topic: 'passages' }));
+  const all = [...letters, ...words, ...l2, ...l3, ...l4, ...l5, ...gr, ...ps];
+  for (const lv of [4, 5]) {
+    const plan = buildPlan({ skills: { phonics: 2, vocabulary: lv, grammar: lv, reading: lv, writing: 9 }, progress: new Map(), items: all, activities: ACTIVITIES, rng: seeded(lv) });
+    const fresh = plan.steps.filter((s) => s.role === 'new').flatMap((s) => s.items);
+    assert.ok(fresh.filter((i) => i.kind === 'word').every((w) => w.level === lv), `מילים ברמה ${lv}`);
+    assert.ok(fresh.filter((i) => ['grammar', 'passage'].includes(i.kind)).every((i) => i.level === lv));
+  }
+});
+
+test('תוכן רמות 4–5: מילים עם משפט שמכיל את המילה, ושיעורי דקדוק מלאים', () => {
+  for (const f of ['words-l4.json', 'words-l5.json']) {
+    const ws = readWords(f);
+    assert.ok(ws.length >= 100, f);
+    for (const w of ws) {
+      assert.ok(w.en && w.he && w.ex && w.exHe && w.pos && w.topic, w.id);
+      const stem = w.en.toLowerCase().replace(/[^a-z]/g, '').slice(0, Math.max(3, w.en.length - 3));
+      assert.ok(w.ex.toLowerCase().replace(/[^a-z]/g, '').includes(stem), `${w.id}: המשפט לא מכיל את המילה`);
+    }
+  }
+  const gr = readJson('grammar.json');
+  assert.ok(gr.filter((g) => g.level === 4).length >= 8 && gr.filter((g) => g.level === 5).length >= 5);
+  assert.ok(readJson('passages.json').filter((p) => p.level >= 4).length >= 8);
 });

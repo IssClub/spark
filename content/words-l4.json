@@ -1,0 +1,1602 @@
+[
+ {
+  "id": "advantage",
+  "en": "advantage",
+  "he": "יתרון",
+  "level": 4,
+  "topic": "society",
+  "pos": "noun",
+  "ex": "One advantage of living near school is that you can walk.",
+  "exHe": "יתרון אחד של מגורים ליד בית הספר הוא שאפשר ללכת ברגל."
+ },
+ {
+  "id": "disadvantage",
+  "en": "disadvantage",
+  "he": "חיסרון",
+  "level": 4,
+  "topic": "society",
+  "pos": "noun",
+  "ex": "The main disadvantage of the car is the high price.",
+  "exHe": "החיסרון העיקרי של המכונית הוא המחיר הגבוה."
+ },
+ {
+  "id": "opportunity",
+  "en": "opportunity",
+  "he": "הזדמנות",
+  "level": 4,
+  "topic": "society",
+  "pos": "noun",
+  "ex": "This trip is a great opportunity to practice English.",
+  "exHe": "הטיול הזה הוא הזדמנות מצוינת לתרגל אנגלית."
+ },
+ {
+  "id": "experience",
+  "en": "experience",
+  "he": "ניסיון / חוויה",
+  "level": 4,
+  "topic": "society",
+  "pos": "noun",
+  "ex": "Living abroad was a wonderful experience.",
+  "exHe": "לגור בחו\"ל הייתה חוויה נפלאה."
+ },
+ {
+  "id": "environment",
+  "en": "environment",
+  "he": "סביבה",
+  "level": 4,
+  "topic": "environment",
+  "pos": "noun",
+  "ex": "We must protect the environment for future generations.",
+  "exHe": "אנחנו חייבים להגן על הסביבה למען הדורות הבאים."
+ },
+ {
+  "id": "pollution",
+  "en": "pollution",
+  "he": "זיהום",
+  "level": 4,
+  "topic": "environment",
+  "pos": "noun",
+  "ex": "Air pollution is a big problem in many cities.",
+  "exHe": "זיהום אוויר הוא בעיה גדולה בערים רבות."
+ },
+ {
+  "id": "recycling",
+  "en": "recycling",
+  "he": "מיחזור",
+  "level": 4,
+  "topic": "environment",
+  "pos": "noun",
+  "ex": "Recycling helps to reduce waste.",
+  "exHe": "מיחזור עוזר להפחית פסולת."
+ },
+ {
+  "id": "waste",
+  "en": "waste",
+  "he": "פסולת",
+  "level": 4,
+  "topic": "environment",
+  "pos": "noun",
+  "ex": "We produce too much waste every day.",
+  "exHe": "אנחנו מייצרים יותר מדי פסולת בכל יום."
+ },
+ {
+  "id": "energy",
+  "en": "energy",
+  "he": "אנרגיה",
+  "level": 4,
+  "topic": "environment",
+  "pos": "noun",
+  "ex": "Solar energy comes from the sun.",
+  "exHe": "אנרגיה סולארית מגיעה מהשמש."
+ },
+ {
+  "id": "electricity",
+  "en": "electricity",
+  "he": "חשמל",
+  "level": 4,
+  "topic": "environment",
+  "pos": "noun",
+  "ex": "The village does not have electricity at night.",
+  "exHe": "בכפר אין חשמל בלילה."
+ },
+ {
+  "id": "resource",
+  "en": "resource",
+  "he": "משאב",
+  "level": 4,
+  "topic": "environment",
+  "pos": "noun",
+  "ex": "Water is an important natural resource.",
+  "exHe": "מים הם משאב טבע חשוב."
+ },
+ {
+  "id": "climate",
+  "en": "climate",
+  "he": "אקלים",
+  "level": 4,
+  "topic": "environment",
+  "pos": "noun",
+  "ex": "The climate in Israel is warm and dry.",
+  "exHe": "האקלים בישראל חם ויבש."
+ },
+ {
+  "id": "earthquake",
+  "en": "earthquake",
+  "he": "רעידת אדמה",
+  "level": 4,
+  "topic": "environment",
+  "pos": "noun",
+  "ex": "The earthquake damaged many buildings.",
+  "exHe": "רעידת האדמה פגעה בבניינים רבים."
+ },
+ {
+  "id": "drought",
+  "en": "drought",
+  "he": "בצורת",
+  "level": 4,
+  "topic": "environment",
+  "pos": "noun",
+  "ex": "The drought lasted for three years.",
+  "exHe": "הבצורת נמשכה שלוש שנים."
+ },
+ {
+  "id": "species",
+  "en": "species",
+  "he": "מין (בעלי חיים)",
+  "level": 4,
+  "topic": "environment",
+  "pos": "noun",
+  "ex": "Many species are in danger of disappearing.",
+  "exHe": "מינים רבים בסכנת הכחדה."
+ },
+ {
+  "id": "wildlife",
+  "en": "wildlife",
+  "he": "חיות בר",
+  "level": 4,
+  "topic": "environment",
+  "pos": "noun",
+  "ex": "The national park is full of wildlife.",
+  "exHe": "הפארק הלאומי מלא בחיות בר."
+ },
+ {
+  "id": "government",
+  "en": "government",
+  "he": "ממשלה",
+  "level": 4,
+  "topic": "society",
+  "pos": "noun",
+  "ex": "The government announced a new law.",
+  "exHe": "הממשלה הודיעה על חוק חדש."
+ },
+ {
+  "id": "law",
+  "en": "law",
+  "he": "חוק",
+  "level": 4,
+  "topic": "society",
+  "pos": "noun",
+  "ex": "It is against the law to drive without a license.",
+  "exHe": "זה נגד החוק לנהוג בלי רישיון."
+ },
+ {
+  "id": "rule",
+  "en": "rule",
+  "he": "כלל",
+  "level": 4,
+  "topic": "society",
+  "pos": "noun",
+  "ex": "The first rule of the game is to be fair.",
+  "exHe": "הכלל הראשון במשחק הוא להיות הוגן."
+ },
+ {
+  "id": "society",
+  "en": "society",
+  "he": "חברה",
+  "level": 4,
+  "topic": "society",
+  "pos": "noun",
+  "ex": "Education is important for every society.",
+  "exHe": "חינוך חשוב לכל חברה."
+ },
+ {
+  "id": "community",
+  "en": "community",
+  "he": "קהילה",
+  "level": 4,
+  "topic": "society",
+  "pos": "noun",
+  "ex": "Our community organizes a clean-up day every year.",
+  "exHe": "הקהילה שלנו מארגנת יום ניקיון בכל שנה."
+ },
+ {
+  "id": "culture",
+  "en": "culture",
+  "he": "תרבות",
+  "level": 4,
+  "topic": "society",
+  "pos": "noun",
+  "ex": "I am interested in the culture of other countries.",
+  "exHe": "אני מתעניין בתרבות של מדינות אחרות."
+ },
+ {
+  "id": "tradition",
+  "en": "tradition",
+  "he": "מסורת",
+  "level": 4,
+  "topic": "society",
+  "pos": "noun",
+  "ex": "Lighting candles on Friday is a family tradition.",
+  "exHe": "הדלקת נרות ביום שישי היא מסורת משפחתית."
+ },
+ {
+  "id": "freedom",
+  "en": "freedom",
+  "he": "חופש",
+  "level": 4,
+  "topic": "society",
+  "pos": "noun",
+  "ex": "Freedom of speech is very important.",
+  "exHe": "חופש הביטוי חשוב מאוד."
+ },
+ {
+  "id": "peace",
+  "en": "peace",
+  "he": "שלום",
+  "level": 4,
+  "topic": "society",
+  "pos": "noun",
+  "ex": "Everyone hopes for peace.",
+  "exHe": "כולם מקווים לשלום."
+ },
+ {
+  "id": "war",
+  "en": "war",
+  "he": "מלחמה",
+  "level": 4,
+  "topic": "society",
+  "pos": "noun",
+  "ex": "The war ended after many years.",
+  "exHe": "המלחמה הסתיימה אחרי שנים רבות."
+ },
+ {
+  "id": "danger",
+  "en": "danger",
+  "he": "סכנה",
+  "level": 4,
+  "topic": "society",
+  "pos": "noun",
+  "ex": "There is danger on the road after the rain.",
+  "exHe": "יש סכנה בכביש אחרי הגשם."
+ },
+ {
+  "id": "safety",
+  "en": "safety",
+  "he": "בטיחות",
+  "level": 4,
+  "topic": "society",
+  "pos": "noun",
+  "ex": "Safety comes first when we ride a bicycle.",
+  "exHe": "בטיחות קודמת לכול כשרוכבים על אופניים."
+ },
+ {
+  "id": "crime",
+  "en": "crime",
+  "he": "פשע",
+  "level": 4,
+  "topic": "society",
+  "pos": "noun",
+  "ex": "Crime has decreased in our town.",
+  "exHe": "הפשיעה ירדה בעיר שלנו."
+ },
+ {
+  "id": "career",
+  "en": "career",
+  "he": "קריירה",
+  "level": 4,
+  "topic": "work",
+  "pos": "noun",
+  "ex": "She wants a career in medicine.",
+  "exHe": "היא רוצה קריירה ברפואה."
+ },
+ {
+  "id": "employee",
+  "en": "employee",
+  "he": "עובד",
+  "level": 4,
+  "topic": "work",
+  "pos": "noun",
+  "ex": "The company has two hundred employees.",
+  "exHe": "בחברה יש מאתיים עובדים."
+ },
+ {
+  "id": "salary",
+  "en": "salary",
+  "he": "משכורת",
+  "level": 4,
+  "topic": "work",
+  "pos": "noun",
+  "ex": "He gets his salary at the end of the month.",
+  "exHe": "הוא מקבל את המשכורת בסוף החודש."
+ },
+ {
+  "id": "interview",
+  "en": "interview",
+  "he": "ראיון עבודה",
+  "level": 4,
+  "topic": "work",
+  "pos": "noun",
+  "ex": "I have a job interview tomorrow morning.",
+  "exHe": "יש לי מחר בבוקר ראיון עבודה."
+ },
+ {
+  "id": "university",
+  "en": "university",
+  "he": "אוניברסיטה",
+  "level": 4,
+  "topic": "work",
+  "pos": "noun",
+  "ex": "My cousin studies physics at the university.",
+  "exHe": "בן דוד שלי לומד פיזיקה באוניברסיטה."
+ },
+ {
+  "id": "knowledge",
+  "en": "knowledge",
+  "he": "ידע",
+  "level": 4,
+  "topic": "work",
+  "pos": "noun",
+  "ex": "Reading gives you a lot of knowledge.",
+  "exHe": "קריאה נותנת לך הרבה ידע."
+ },
+ {
+  "id": "skill",
+  "en": "skill",
+  "he": "מיומנות",
+  "level": 4,
+  "topic": "work",
+  "pos": "noun",
+  "ex": "Typing is a useful skill.",
+  "exHe": "הקלדה היא מיומנות שימושית."
+ },
+ {
+  "id": "talent",
+  "en": "talent",
+  "he": "כישרון",
+  "level": 4,
+  "topic": "work",
+  "pos": "noun",
+  "ex": "She has a talent for music.",
+  "exHe": "יש לה כישרון למוזיקה."
+ },
+ {
+  "id": "effort",
+  "en": "effort",
+  "he": "מאמץ",
+  "level": 4,
+  "topic": "work",
+  "pos": "noun",
+  "ex": "With a little effort you can improve your English.",
+  "exHe": "עם קצת מאמץ אפשר לשפר את האנגלית."
+ },
+ {
+  "id": "result",
+  "en": "result",
+  "he": "תוצאה",
+  "level": 4,
+  "topic": "work",
+  "pos": "noun",
+  "ex": "The test results will be ready on Monday.",
+  "exHe": "תוצאות המבחן יהיו מוכנות ביום שני."
+ },
+ {
+  "id": "plan",
+  "en": "plan",
+  "he": "תוכנית",
+  "level": 4,
+  "topic": "work",
+  "pos": "noun",
+  "ex": "Do you have a plan for the weekend?",
+  "exHe": "יש לך תוכנית לסוף השבוע?"
+ },
+ {
+  "id": "project",
+  "en": "project",
+  "he": "פרויקט",
+  "level": 4,
+  "topic": "work",
+  "pos": "noun",
+  "ex": "We are working on a science project.",
+  "exHe": "אנחנו עובדים על פרויקט במדעים."
+ },
+ {
+  "id": "leader",
+  "en": "leader",
+  "he": "מנהיג",
+  "level": 4,
+  "topic": "work",
+  "pos": "noun",
+  "ex": "A good leader listens to other people.",
+  "exHe": "מנהיג טוב מקשיב לאנשים אחרים."
+ },
+ {
+  "id": "manager",
+  "en": "manager",
+  "he": "מנהל",
+  "level": 4,
+  "topic": "work",
+  "pos": "noun",
+  "ex": "The manager of the shop is very friendly.",
+  "exHe": "מנהל החנות ידידותי מאוד."
+ },
+ {
+  "id": "customer",
+  "en": "customer",
+  "he": "לקוח",
+  "level": 4,
+  "topic": "work",
+  "pos": "noun",
+  "ex": "The customer asked for a different size.",
+  "exHe": "הלקוח ביקש מידה אחרת."
+ },
+ {
+  "id": "service",
+  "en": "service",
+  "he": "שירות",
+  "level": 4,
+  "topic": "work",
+  "pos": "noun",
+  "ex": "The service in this restaurant is excellent.",
+  "exHe": "השירות במסעדה הזאת מצוין."
+ },
+ {
+  "id": "product",
+  "en": "product",
+  "he": "מוצר",
+  "level": 4,
+  "topic": "work",
+  "pos": "noun",
+  "ex": "This product is made in Israel.",
+  "exHe": "המוצר הזה מיוצר בישראל."
+ },
+ {
+  "id": "business",
+  "en": "business",
+  "he": "עסק",
+  "level": 4,
+  "topic": "work",
+  "pos": "noun",
+  "ex": "My uncle started a small business.",
+  "exHe": "הדוד שלי פתח עסק קטן."
+ },
+ {
+  "id": "company",
+  "en": "company",
+  "he": "חברה (עסקית)",
+  "level": 4,
+  "topic": "work",
+  "pos": "noun",
+  "ex": "She works for a large technology company.",
+  "exHe": "היא עובדת בחברת טכנולוגיה גדולה."
+ },
+ {
+  "id": "market",
+  "en": "market",
+  "he": "שוק",
+  "level": 4,
+  "topic": "work",
+  "pos": "noun",
+  "ex": "We buy fresh vegetables at the market.",
+  "exHe": "אנחנו קונים ירקות טריים בשוק."
+ },
+ {
+  "id": "price",
+  "en": "price",
+  "he": "מחיר",
+  "level": 4,
+  "topic": "work",
+  "pos": "noun",
+  "ex": "The price of bread went up.",
+  "exHe": "מחיר הלחם עלה."
+ },
+ {
+  "id": "cost",
+  "en": "cost",
+  "he": "עלות",
+  "level": 4,
+  "topic": "work",
+  "pos": "noun",
+  "ex": "The cost of the trip is five hundred shekels.",
+  "exHe": "עלות הטיול היא חמש מאות שקלים."
+ },
+ {
+  "id": "disease",
+  "en": "disease",
+  "he": "מחלה",
+  "level": 4,
+  "topic": "health",
+  "pos": "noun",
+  "ex": "Doctors are looking for a cure for this disease.",
+  "exHe": "רופאים מחפשים תרופה למחלה הזאת."
+ },
+ {
+  "id": "treatment",
+  "en": "treatment",
+  "he": "טיפול",
+  "level": 4,
+  "topic": "health",
+  "pos": "noun",
+  "ex": "The treatment lasted two weeks.",
+  "exHe": "הטיפול נמשך שבועיים."
+ },
+ {
+  "id": "patient",
+  "en": "patient",
+  "he": "מטופל",
+  "level": 4,
+  "topic": "health",
+  "pos": "noun",
+  "ex": "The doctor spoke kindly to the patient.",
+  "exHe": "הרופא דיבר יפה אל המטופל."
+ },
+ {
+  "id": "injury",
+  "en": "injury",
+  "he": "פציעה",
+  "level": 4,
+  "topic": "health",
+  "pos": "noun",
+  "ex": "He missed the game because of an injury.",
+  "exHe": "הוא החמיץ את המשחק בגלל פציעה."
+ },
+ {
+  "id": "exercise",
+  "en": "exercise",
+  "he": "פעילות גופנית",
+  "level": 4,
+  "topic": "health",
+  "pos": "noun",
+  "ex": "Regular exercise keeps you healthy.",
+  "exHe": "פעילות גופנית סדירה שומרת על הבריאות."
+ },
+ {
+  "id": "diet",
+  "en": "diet",
+  "he": "תזונה",
+  "level": 4,
+  "topic": "health",
+  "pos": "noun",
+  "ex": "A healthy diet includes fruit and vegetables.",
+  "exHe": "תזונה בריאה כוללת פירות וירקות."
+ },
+ {
+  "id": "stress",
+  "en": "stress",
+  "he": "לחץ",
+  "level": 4,
+  "topic": "health",
+  "pos": "noun",
+  "ex": "Exams can cause a lot of stress.",
+  "exHe": "מבחנים יכולים לגרום להרבה לחץ."
+ },
+ {
+  "id": "habit",
+  "en": "habit",
+  "he": "הרגל",
+  "level": 4,
+  "topic": "health",
+  "pos": "noun",
+  "ex": "Brushing your teeth is a good habit.",
+  "exHe": "צחצוח שיניים הוא הרגל טוב."
+ },
+ {
+  "id": "advertisement",
+  "en": "advertisement",
+  "he": "פרסומת",
+  "level": 4,
+  "topic": "media",
+  "pos": "noun",
+  "ex": "I saw an advertisement for a new telephone.",
+  "exHe": "ראיתי פרסומת לטלפון חדש."
+ },
+ {
+  "id": "article",
+  "en": "article",
+  "he": "כתבה",
+  "level": 4,
+  "topic": "media",
+  "pos": "noun",
+  "ex": "I read an interesting article about space.",
+  "exHe": "קראתי כתבה מעניינת על החלל."
+ },
+ {
+  "id": "headline",
+  "en": "headline",
+  "he": "כותרת",
+  "level": 4,
+  "topic": "media",
+  "pos": "noun",
+  "ex": "The headline says that the team won.",
+  "exHe": "הכותרת אומרת שהקבוצה ניצחה."
+ },
+ {
+  "id": "media",
+  "en": "media",
+  "he": "תקשורת",
+  "level": 4,
+  "topic": "media",
+  "pos": "noun",
+  "ex": "The media reported the news quickly.",
+  "exHe": "התקשורת דיווחה על החדשות במהירות."
+ },
+ {
+  "id": "device",
+  "en": "device",
+  "he": "מכשיר",
+  "level": 4,
+  "topic": "media",
+  "pos": "noun",
+  "ex": "Every student needs a device for the lesson.",
+  "exHe": "כל תלמיד צריך מכשיר לשיעור."
+ },
+ {
+  "id": "software",
+  "en": "software",
+  "he": "תוכנה",
+  "level": 4,
+  "topic": "media",
+  "pos": "noun",
+  "ex": "You need new software to open this file.",
+  "exHe": "צריך תוכנה חדשה כדי לפתוח את הקובץ הזה."
+ },
+ {
+  "id": "confident",
+  "en": "confident",
+  "he": "בטוח בעצמו",
+  "level": 4,
+  "topic": "character",
+  "pos": "adjective",
+  "ex": "She felt confident before the speech.",
+  "exHe": "היא הרגישה בטוחה בעצמה לפני הנאום."
+ },
+ {
+  "id": "jealous",
+  "en": "jealous",
+  "he": "קנאי",
+  "level": 4,
+  "topic": "character",
+  "pos": "adjective",
+  "ex": "He was jealous of his brother's new bicycle.",
+  "exHe": "הוא קינא באופניים החדשים של אחיו."
+ },
+ {
+  "id": "generous",
+  "en": "generous",
+  "he": "נדיב",
+  "level": 4,
+  "topic": "character",
+  "pos": "adjective",
+  "ex": "My grandfather is very generous with his time.",
+  "exHe": "סבא שלי נדיב מאוד בזמן שלו."
+ },
+ {
+  "id": "stubborn",
+  "en": "stubborn",
+  "he": "עקשן",
+  "level": 4,
+  "topic": "character",
+  "pos": "adjective",
+  "ex": "My brother is too stubborn to listen.",
+  "exHe": "אחי עקשן מכדי להקשיב."
+ },
+ {
+  "id": "patient_adj",
+  "en": "patient",
+  "he": "סבלני",
+  "level": 4,
+  "topic": "character",
+  "pos": "adjective",
+  "ex": "A good teacher must be patient.",
+  "exHe": "מורה טוב חייב להיות סבלני."
+ },
+ {
+  "id": "ambitious",
+  "en": "ambitious",
+  "he": "שאפתן",
+  "level": 4,
+  "topic": "character",
+  "pos": "adjective",
+  "ex": "She is an ambitious student who wants to be a doctor.",
+  "exHe": "היא תלמידה שאפתנית שרוצה להיות רופאה."
+ },
+ {
+  "id": "creative",
+  "en": "creative",
+  "he": "יצירתי",
+  "level": 4,
+  "topic": "character",
+  "pos": "adjective",
+  "ex": "He is very creative and loves to draw.",
+  "exHe": "הוא יצירתי מאוד ואוהב לצייר."
+ },
+ {
+  "id": "responsible",
+  "en": "responsible",
+  "he": "אחראי",
+  "level": 4,
+  "topic": "character",
+  "pos": "adjective",
+  "ex": "You are old enough to be responsible for your dog.",
+  "exHe": "אתה מבוגר מספיק כדי להיות אחראי על הכלב שלך."
+ },
+ {
+  "id": "reliable",
+  "en": "reliable",
+  "he": "אמין",
+  "level": 4,
+  "topic": "character",
+  "pos": "adjective",
+  "ex": "She is a reliable friend who always helps.",
+  "exHe": "היא חברה אמינה שתמיד עוזרת."
+ },
+ {
+  "id": "selfish",
+  "en": "selfish",
+  "he": "אנוכי",
+  "level": 4,
+  "topic": "character",
+  "pos": "adjective",
+  "ex": "It is selfish to take all the cake.",
+  "exHe": "זה אנוכי לקחת את כל העוגה."
+ },
+ {
+  "id": "lonely",
+  "en": "lonely",
+  "he": "בודד",
+  "level": 4,
+  "topic": "character",
+  "pos": "adjective",
+  "ex": "He felt lonely in the new city.",
+  "exHe": "הוא הרגיש בודד בעיר החדשה."
+ },
+ {
+  "id": "anxious",
+  "en": "anxious",
+  "he": "חרד",
+  "level": 4,
+  "topic": "character",
+  "pos": "adjective",
+  "ex": "She was anxious before the exam.",
+  "exHe": "היא הייתה חרדה לפני המבחן."
+ },
+ {
+  "id": "grateful",
+  "en": "grateful",
+  "he": "אסיר תודה",
+  "level": 4,
+  "topic": "character",
+  "pos": "adjective",
+  "ex": "I am grateful for your help.",
+  "exHe": "אני אסיר תודה על העזרה שלך."
+ },
+ {
+  "id": "disappointed",
+  "en": "disappointed",
+  "he": "מאוכזב",
+  "level": 4,
+  "topic": "character",
+  "pos": "adjective",
+  "ex": "We were disappointed with the result.",
+  "exHe": "התאכזבנו מהתוצאה."
+ },
+ {
+  "id": "improve",
+  "en": "improve",
+  "he": "לשפר",
+  "level": 4,
+  "topic": "verbs4",
+  "pos": "verb",
+  "ex": "I want to improve my English this year.",
+  "exHe": "אני רוצה לשפר את האנגלית שלי השנה."
+ },
+ {
+  "id": "increase",
+  "en": "increase",
+  "he": "לעלות / להגדיל",
+  "level": 4,
+  "topic": "verbs4",
+  "pos": "verb",
+  "ex": "Prices increase every year.",
+  "exHe": "המחירים עולים בכל שנה."
+ },
+ {
+  "id": "decrease",
+  "en": "decrease",
+  "he": "לרדת / להקטין",
+  "level": 4,
+  "topic": "verbs4",
+  "pos": "verb",
+  "ex": "The number of accidents decreased.",
+  "exHe": "מספר התאונות ירד."
+ },
+ {
+  "id": "reduce",
+  "en": "reduce",
+  "he": "להפחית",
+  "level": 4,
+  "topic": "verbs4",
+  "pos": "verb",
+  "ex": "We should reduce the use of plastic.",
+  "exHe": "כדאי שנפחית את השימוש בפלסטיק."
+ },
+ {
+  "id": "avoid",
+  "en": "avoid",
+  "he": "להימנע",
+  "level": 4,
+  "topic": "verbs4",
+  "pos": "verb",
+  "ex": "Try to avoid eating too much sugar.",
+  "exHe": "נסה להימנע מאכילת יותר מדי סוכר."
+ },
+ {
+  "id": "prevent",
+  "en": "prevent",
+  "he": "למנוע",
+  "level": 4,
+  "topic": "verbs4",
+  "pos": "verb",
+  "ex": "A helmet can prevent serious injuries.",
+  "exHe": "קסדה יכולה למנוע פציעות קשות."
+ },
+ {
+  "id": "protect",
+  "en": "protect",
+  "he": "להגן",
+  "level": 4,
+  "topic": "verbs4",
+  "pos": "verb",
+  "ex": "Sunscreen protects your skin.",
+  "exHe": "קרם הגנה מגן על העור."
+ },
+ {
+  "id": "solve",
+  "en": "solve",
+  "he": "לפתור",
+  "level": 4,
+  "topic": "verbs4",
+  "pos": "verb",
+  "ex": "Can you solve this problem?",
+  "exHe": "אתה יכול לפתור את הבעיה הזאת?"
+ },
+ {
+  "id": "discover",
+  "en": "discover",
+  "he": "לגלות",
+  "level": 4,
+  "topic": "verbs4",
+  "pos": "verb",
+  "ex": "Scientists discovered a new planet.",
+  "exHe": "מדענים גילו כוכב לכת חדש."
+ },
+ {
+  "id": "invent",
+  "en": "invent",
+  "he": "להמציא",
+  "level": 4,
+  "topic": "verbs4",
+  "pos": "verb",
+  "ex": "Who invented the telephone?",
+  "exHe": "מי המציא את הטלפון?"
+ },
+ {
+  "id": "create",
+  "en": "create",
+  "he": "ליצור",
+  "level": 4,
+  "topic": "verbs4",
+  "pos": "verb",
+  "ex": "Artists create beautiful things.",
+  "exHe": "אמנים יוצרים דברים יפים."
+ },
+ {
+  "id": "develop",
+  "en": "develop",
+  "he": "לפתח",
+  "level": 4,
+  "topic": "verbs4",
+  "pos": "verb",
+  "ex": "The company develops new games.",
+  "exHe": "החברה מפתחת משחקים חדשים."
+ },
+ {
+  "id": "offer",
+  "en": "offer",
+  "he": "להציע",
+  "level": 4,
+  "topic": "verbs4",
+  "pos": "verb",
+  "ex": "They offered me a job.",
+  "exHe": "הם הציעו לי עבודה."
+ },
+ {
+  "id": "suggest",
+  "en": "suggest",
+  "he": "להציע (רעיון)",
+  "level": 4,
+  "topic": "verbs4",
+  "pos": "verb",
+  "ex": "I suggest that we meet at five.",
+  "exHe": "אני מציע שניפגש בחמש."
+ },
+ {
+  "id": "recommend",
+  "en": "recommend",
+  "he": "להמליץ",
+  "level": 4,
+  "topic": "verbs4",
+  "pos": "verb",
+  "ex": "Can you recommend a good book?",
+  "exHe": "אתה יכול להמליץ על ספר טוב?"
+ },
+ {
+  "id": "explain",
+  "en": "explain",
+  "he": "להסביר",
+  "level": 4,
+  "topic": "verbs4",
+  "pos": "verb",
+  "ex": "The teacher explained the lesson again.",
+  "exHe": "המורה הסבירה את השיעור שוב."
+ },
+ {
+  "id": "describe",
+  "en": "describe",
+  "he": "לתאר",
+  "level": 4,
+  "topic": "verbs4",
+  "pos": "verb",
+  "ex": "Describe your best friend to me.",
+  "exHe": "תאר לי את החבר הכי טוב שלך."
+ },
+ {
+  "id": "compare",
+  "en": "compare",
+  "he": "להשוות",
+  "level": 4,
+  "topic": "verbs4",
+  "pos": "verb",
+  "ex": "Compare the two pictures and find the differences.",
+  "exHe": "השווה בין שתי התמונות ומצא את ההבדלים."
+ },
+ {
+  "id": "decide",
+  "en": "decide",
+  "he": "להחליט",
+  "level": 4,
+  "topic": "verbs4",
+  "pos": "verb",
+  "ex": "We decided to stay at home.",
+  "exHe": "החלטנו להישאר בבית."
+ },
+ {
+  "id": "depend",
+  "en": "depend",
+  "he": "להיות תלוי",
+  "level": 4,
+  "topic": "verbs4",
+  "pos": "verb",
+  "ex": "It depends on the weather.",
+  "exHe": "זה תלוי במזג האוויר."
+ },
+ {
+  "id": "belong",
+  "en": "belong",
+  "he": "להשתייך",
+  "level": 4,
+  "topic": "verbs4",
+  "pos": "verb",
+  "ex": "This bag belongs to my sister.",
+  "exHe": "התיק הזה שייך לאחותי."
+ },
+ {
+  "id": "believe",
+  "en": "believe",
+  "he": "להאמין",
+  "level": 4,
+  "topic": "verbs4",
+  "pos": "verb",
+  "ex": "I believe that you can do it.",
+  "exHe": "אני מאמין שאתה יכול."
+ },
+ {
+  "id": "expect",
+  "en": "expect",
+  "he": "לצפות",
+  "level": 4,
+  "topic": "verbs4",
+  "pos": "verb",
+  "ex": "I expect good results in the exam.",
+  "exHe": "אני מצפה לתוצאות טובות במבחן."
+ },
+ {
+  "id": "hope",
+  "en": "hope",
+  "he": "לקוות",
+  "level": 4,
+  "topic": "verbs4",
+  "pos": "verb",
+  "ex": "I hope it will not rain tomorrow.",
+  "exHe": "אני מקווה שלא ירד גשם מחר."
+ },
+ {
+  "id": "realize",
+  "en": "realize",
+  "he": "להבין / להבחין",
+  "level": 4,
+  "topic": "verbs4",
+  "pos": "verb",
+  "ex": "I realized that I had forgotten my keys.",
+  "exHe": "הבנתי ששכחתי את המפתחות."
+ },
+ {
+  "id": "notice",
+  "en": "notice",
+  "he": "לשים לב",
+  "level": 4,
+  "topic": "verbs4",
+  "pos": "verb",
+  "ex": "Did you notice the new sign?",
+  "exHe": "שמת לב לשלט החדש?"
+ },
+ {
+  "id": "succeed",
+  "en": "succeed",
+  "he": "להצליח",
+  "level": 4,
+  "topic": "verbs4",
+  "pos": "verb",
+  "ex": "If you work hard, you will succeed.",
+  "exHe": "אם תעבוד קשה, תצליח."
+ },
+ {
+  "id": "fail",
+  "en": "fail",
+  "he": "להיכשל",
+  "level": 4,
+  "topic": "verbs4",
+  "pos": "verb",
+  "ex": "He did not fail the test.",
+  "exHe": "הוא לא נכשל במבחן."
+ },
+ {
+  "id": "prepare",
+  "en": "prepare",
+  "he": "להתכונן",
+  "level": 4,
+  "topic": "verbs4",
+  "pos": "verb",
+  "ex": "We prepare for the exam together.",
+  "exHe": "אנחנו מתכוננים למבחן ביחד."
+ },
+ {
+  "id": "arrange",
+  "en": "arrange",
+  "he": "לארגן / לסדר",
+  "level": 4,
+  "topic": "verbs4",
+  "pos": "verb",
+  "ex": "She arranged a party for her friend.",
+  "exHe": "היא ארגנה מסיבה לחברה שלה."
+ },
+ {
+  "id": "support",
+  "en": "support",
+  "he": "לתמוך",
+  "level": 4,
+  "topic": "verbs4",
+  "pos": "verb",
+  "ex": "My family supports me.",
+  "exHe": "המשפחה שלי תומכת בי."
+ },
+ {
+  "id": "encourage",
+  "en": "encourage",
+  "he": "לעודד",
+  "level": 4,
+  "topic": "verbs4",
+  "pos": "verb",
+  "ex": "The coach encouraged the players.",
+  "exHe": "המאמן עודד את השחקנים."
+ },
+ {
+  "id": "include",
+  "en": "include",
+  "he": "לכלול",
+  "level": 4,
+  "topic": "verbs4",
+  "pos": "verb",
+  "ex": "The price includes breakfast.",
+  "exHe": "המחיר כולל ארוחת בוקר."
+ },
+ {
+  "id": "provide",
+  "en": "provide",
+  "he": "לספק",
+  "level": 4,
+  "topic": "verbs4",
+  "pos": "verb",
+  "ex": "The school provides books for all students.",
+  "exHe": "בית הספר מספק ספרים לכל התלמידים."
+ },
+ {
+  "id": "require",
+  "en": "require",
+  "he": "לדרוש",
+  "level": 4,
+  "topic": "verbs4",
+  "pos": "verb",
+  "ex": "This job requires good English.",
+  "exHe": "העבודה הזאת דורשת אנגלית טובה."
+ },
+ {
+  "id": "replace",
+  "en": "replace",
+  "he": "להחליף",
+  "level": 4,
+  "topic": "verbs4",
+  "pos": "verb",
+  "ex": "We need to replace the old battery.",
+  "exHe": "אנחנו צריכים להחליף את הסוללה הישנה."
+ },
+ {
+  "id": "repair",
+  "en": "repair",
+  "he": "לתקן",
+  "level": 4,
+  "topic": "verbs4",
+  "pos": "verb",
+  "ex": "The mechanic repaired our car.",
+  "exHe": "המכונאי תיקן את המכונית שלנו."
+ },
+ {
+  "id": "damage",
+  "en": "damage",
+  "he": "לגרום נזק",
+  "level": 4,
+  "topic": "verbs4",
+  "pos": "verb",
+  "ex": "The storm damaged the roof.",
+  "exHe": "הסערה גרמה נזק לגג."
+ },
+ {
+  "id": "destroy",
+  "en": "destroy",
+  "he": "להרוס",
+  "level": 4,
+  "topic": "verbs4",
+  "pos": "verb",
+  "ex": "The fire destroyed the old house.",
+  "exHe": "האש הרסה את הבית הישן."
+ },
+ {
+  "id": "invite",
+  "en": "invite",
+  "he": "להזמין",
+  "level": 4,
+  "topic": "verbs4",
+  "pos": "verb",
+  "ex": "I invited my friends to my birthday party.",
+  "exHe": "הזמנתי את החברים שלי ליום ההולדת."
+ },
+ {
+  "id": "refuse",
+  "en": "refuse",
+  "he": "לסרב",
+  "level": 4,
+  "topic": "verbs4",
+  "pos": "verb",
+  "ex": "He refused to give me the answer.",
+  "exHe": "הוא סירב לתת לי את התשובה."
+ },
+ {
+  "id": "accept",
+  "en": "accept",
+  "he": "לקבל / להסכים",
+  "level": 4,
+  "topic": "verbs4",
+  "pos": "verb",
+  "ex": "She accepted the invitation.",
+  "exHe": "היא קיבלה את ההזמנה."
+ },
+ {
+  "id": "complain",
+  "en": "complain",
+  "he": "להתלונן",
+  "level": 4,
+  "topic": "verbs4",
+  "pos": "verb",
+  "ex": "Customers complained about the noise.",
+  "exHe": "לקוחות התלוננו על הרעש."
+ },
+ {
+  "id": "apologize",
+  "en": "apologize",
+  "he": "להתנצל",
+  "level": 4,
+  "topic": "verbs4",
+  "pos": "verb",
+  "ex": "He apologized for being late.",
+  "exHe": "הוא התנצל על האיחור."
+ },
+ {
+  "id": "argue",
+  "en": "argue",
+  "he": "להתווכח",
+  "level": 4,
+  "topic": "verbs4",
+  "pos": "verb",
+  "ex": "My brother and I argue about television.",
+  "exHe": "אחי ואני מתווכחים על הטלוויזיה."
+ },
+ {
+  "id": "borrow",
+  "en": "borrow",
+  "he": "ללוות / לשאול",
+  "level": 4,
+  "topic": "verbs4",
+  "pos": "verb",
+  "ex": "Can I borrow your pencil, please?",
+  "exHe": "אפשר לשאול את העיפרון שלך, בבקשה?"
+ },
+ {
+  "id": "lend",
+  "en": "lend",
+  "he": "להלוות",
+  "level": 4,
+  "topic": "verbs4",
+  "pos": "verb",
+  "ex": "I can lend you some money.",
+  "exHe": "אני יכול להלוות לך קצת כסף."
+ },
+ {
+  "id": "available",
+  "en": "available",
+  "he": "זמין",
+  "level": 4,
+  "topic": "adj4",
+  "pos": "adjective",
+  "ex": "The doctor is not available today.",
+  "exHe": "הרופא לא זמין היום."
+ },
+ {
+  "id": "necessary",
+  "en": "necessary",
+  "he": "הכרחי",
+  "level": 4,
+  "topic": "adj4",
+  "pos": "adjective",
+  "ex": "It is necessary to wear a seat belt.",
+  "exHe": "חובה לחגור חגורת בטיחות."
+ },
+ {
+  "id": "common",
+  "en": "common",
+  "he": "נפוץ",
+  "level": 4,
+  "topic": "adj4",
+  "pos": "adjective",
+  "ex": "Smith is a very common name.",
+  "exHe": "סמית הוא שם נפוץ מאוד."
+ },
+ {
+  "id": "rare",
+  "en": "rare",
+  "he": "נדיר",
+  "level": 4,
+  "topic": "adj4",
+  "pos": "adjective",
+  "ex": "This bird is very rare.",
+  "exHe": "הציפור הזאת נדירה מאוד."
+ },
+ {
+  "id": "typical",
+  "en": "typical",
+  "he": "אופייני",
+  "level": 4,
+  "topic": "adj4",
+  "pos": "adjective",
+  "ex": "It was a typical day at school.",
+  "exHe": "זה היה יום אופייני בבית הספר."
+ },
+ {
+  "id": "unusual",
+  "en": "unusual",
+  "he": "יוצא דופן",
+  "level": 4,
+  "topic": "adj4",
+  "pos": "adjective",
+  "ex": "What an unusual idea!",
+  "exHe": "איזה רעיון יוצא דופן!"
+ },
+ {
+  "id": "effective",
+  "en": "effective",
+  "he": "יעיל",
+  "level": 4,
+  "topic": "adj4",
+  "pos": "adjective",
+  "ex": "This is an effective way to learn words.",
+  "exHe": "זו דרך יעילה ללמוד מילים."
+ },
+ {
+  "id": "successful",
+  "en": "successful",
+  "he": "מצליח",
+  "level": 4,
+  "topic": "adj4",
+  "pos": "adjective",
+  "ex": "She is a successful writer.",
+  "exHe": "היא סופרת מצליחה."
+ },
+ {
+  "id": "serious",
+  "en": "serious",
+  "he": "רציני",
+  "level": 4,
+  "topic": "adj4",
+  "pos": "adjective",
+  "ex": "This is a serious problem.",
+  "exHe": "זו בעיה רצינית."
+ },
+ {
+  "id": "ordinary",
+  "en": "ordinary",
+  "he": "רגיל",
+  "level": 4,
+  "topic": "adj4",
+  "pos": "adjective",
+  "ex": "It was an ordinary morning.",
+  "exHe": "זה היה בוקר רגיל."
+ },
+ {
+  "id": "modern",
+  "en": "modern",
+  "he": "מודרני",
+  "level": 4,
+  "topic": "adj4",
+  "pos": "adjective",
+  "ex": "The museum has a modern building.",
+  "exHe": "למוזיאון יש בניין מודרני."
+ },
+ {
+  "id": "ancient",
+  "en": "ancient",
+  "he": "עתיק",
+  "level": 4,
+  "topic": "adj4",
+  "pos": "adjective",
+  "ex": "We visited an ancient city.",
+  "exHe": "ביקרנו בעיר עתיקה."
+ },
+ {
+  "id": "local",
+  "en": "local",
+  "he": "מקומי",
+  "level": 4,
+  "topic": "adj4",
+  "pos": "adjective",
+  "ex": "We ate at a local restaurant.",
+  "exHe": "אכלנו במסעדה מקומית."
+ },
+ {
+  "id": "foreign",
+  "en": "foreign",
+  "he": "זר / חוץ",
+  "level": 4,
+  "topic": "adj4",
+  "pos": "adjective",
+  "ex": "She speaks three foreign languages.",
+  "exHe": "היא מדברת שלוש שפות זרות."
+ },
+ {
+  "id": "public",
+  "en": "public",
+  "he": "ציבורי",
+  "level": 4,
+  "topic": "adj4",
+  "pos": "adjective",
+  "ex": "We went by public transport.",
+  "exHe": "נסענו בתחבורה ציבורית."
+ },
+ {
+  "id": "private",
+  "en": "private",
+  "he": "פרטי",
+  "level": 4,
+  "topic": "adj4",
+  "pos": "adjective",
+  "ex": "This is a private beach.",
+  "exHe": "זה חוף פרטי."
+ },
+ {
+  "id": "similar",
+  "en": "similar",
+  "he": "דומה",
+  "level": 4,
+  "topic": "adj4",
+  "pos": "adjective",
+  "ex": "The two brothers look very similar.",
+  "exHe": "שני האחים נראים דומים מאוד."
+ },
+ {
+  "id": "equal",
+  "en": "equal",
+  "he": "שווה",
+  "level": 4,
+  "topic": "adj4",
+  "pos": "adjective",
+  "ex": "Everyone should have equal rights.",
+  "exHe": "לכולם צריכות להיות זכויות שוות."
+ },
+ {
+  "id": "various",
+  "en": "various",
+  "he": "מגוון",
+  "level": 4,
+  "topic": "adj4",
+  "pos": "adjective",
+  "ex": "The shop sells various kinds of cheese.",
+  "exHe": "החנות מוכרת סוגים שונים של גבינה."
+ },
+ {
+  "id": "whole",
+  "en": "whole",
+  "he": "שלם",
+  "level": 4,
+  "topic": "adj4",
+  "pos": "adjective",
+  "ex": "He ate the whole cake.",
+  "exHe": "הוא אכל את כל העוגה."
+ },
+ {
+  "id": "average",
+  "en": "average",
+  "he": "ממוצע",
+  "level": 4,
+  "topic": "adj4",
+  "pos": "adjective",
+  "ex": "The average age in the class is twelve.",
+  "exHe": "הגיל הממוצע בכיתה הוא שתים עשרה."
+ },
+ {
+  "id": "main",
+  "en": "main",
+  "he": "עיקרי",
+  "level": 4,
+  "topic": "adj4",
+  "pos": "adjective",
+  "ex": "The main road is closed.",
+  "exHe": "הכביש הראשי סגור."
+ },
+ {
+  "id": "therefore",
+  "en": "therefore",
+  "he": "לכן",
+  "level": 4,
+  "topic": "linkers4",
+  "pos": "conjunction",
+  "ex": "It was raining, therefore we stayed at home.",
+  "exHe": "ירד גשם, לכן נשארנו בבית."
+ },
+ {
+  "id": "moreover",
+  "en": "moreover",
+  "he": "יתר על כן",
+  "level": 4,
+  "topic": "linkers4",
+  "pos": "conjunction",
+  "ex": "The hotel is cheap. Moreover, it is near the sea.",
+  "exHe": "המלון זול. יתר על כן, הוא קרוב לים."
+ },
+ {
+  "id": "unless",
+  "en": "unless",
+  "he": "אלא אם כן",
+  "level": 4,
+  "topic": "linkers4",
+  "pos": "conjunction",
+  "ex": "We will go to the beach unless it rains.",
+  "exHe": "נלך לחוף אלא אם כן ירד גשם."
+ },
+ {
+  "id": "instead",
+  "en": "instead",
+  "he": "במקום זה",
+  "level": 4,
+  "topic": "linkers4",
+  "pos": "adverb",
+  "ex": "There was no bus, so we walked instead.",
+  "exHe": "לא היה אוטובוס, אז הלכנו ברגל במקום."
+ },
+ {
+  "id": "perhaps",
+  "en": "perhaps",
+  "he": "אולי",
+  "level": 4,
+  "topic": "linkers4",
+  "pos": "adverb",
+  "ex": "Perhaps we can meet on Sunday.",
+  "exHe": "אולי נוכל להיפגש ביום ראשון."
+ },
+ {
+  "id": "probably",
+  "en": "probably",
+  "he": "כנראה",
+  "level": 4,
+  "topic": "linkers4",
+  "pos": "adverb",
+  "ex": "It will probably rain tomorrow.",
+  "exHe": "כנראה ירד גשם מחר."
+ },
+ {
+  "id": "definitely",
+  "en": "definitely",
+  "he": "בהחלט",
+  "level": 4,
+  "topic": "linkers4",
+  "pos": "adverb",
+  "ex": "I will definitely come to your party.",
+  "exHe": "אני בהחלט אבוא למסיבה שלך."
+ },
+ {
+  "id": "actually",
+  "en": "actually",
+  "he": "למעשה",
+  "level": 4,
+  "topic": "linkers4",
+  "pos": "adverb",
+  "ex": "Actually, I do not like coffee.",
+  "exHe": "למעשה, אני לא אוהב קפה."
+ },
+ {
+  "id": "recently",
+  "en": "recently",
+  "he": "לאחרונה",
+  "level": 4,
+  "topic": "linkers4",
+  "pos": "adverb",
+  "ex": "I have recently started a new hobby.",
+  "exHe": "לאחרונה התחלתי תחביב חדש."
+ },
+ {
+  "id": "nowadays",
+  "en": "nowadays",
+  "he": "בימינו",
+  "level": 4,
+  "topic": "linkers4",
+  "pos": "adverb",
+  "ex": "Nowadays many people work from home.",
+  "exHe": "בימינו אנשים רבים עובדים מהבית."
+ },
+ {
+  "id": "eventually",
+  "en": "eventually",
+  "he": "בסופו של דבר",
+  "level": 4,
+  "topic": "linkers4",
+  "pos": "adverb",
+  "ex": "Eventually, we found the right road.",
+  "exHe": "בסופו של דבר מצאנו את הדרך הנכונה."
+ },
+ {
+  "id": "immediately",
+  "en": "immediately",
+  "he": "מיד",
+  "level": 4,
+  "topic": "linkers4",
+  "pos": "adverb",
+  "ex": "Call me immediately if you need help.",
+  "exHe": "התקשר אליי מיד אם אתה צריך עזרה."
+ }
+]

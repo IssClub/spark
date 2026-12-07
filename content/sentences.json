@@ -532,5 +532,305 @@
   "en": "I am sure that you will win.",
   "he": "אני בטוח שתנצח.",
   "level": 3
+ },
+ {
+  "id": "s4_01",
+  "en": "I have lived in this city since 2015.",
+  "he": "אני גר בעיר הזאת מאז 2015.",
+  "level": 4
+ },
+ {
+  "id": "s4_02",
+  "en": "If I had time, I would learn the piano.",
+  "he": "אם היה לי זמן, הייתי לומד פסנתר.",
+  "level": 4
+ },
+ {
+  "id": "s4_03",
+  "en": "She has already finished her homework.",
+  "he": "היא כבר סיימה את שיעורי הבית.",
+  "level": 4
+ },
+ {
+  "id": "s4_04",
+  "en": "The film was so boring that I fell asleep.",
+  "he": "הסרט היה כל כך משעמם שנרדמתי.",
+  "level": 4
+ },
+ {
+  "id": "s4_05",
+  "en": "He told me that he was tired.",
+  "he": "הוא אמר לי שהוא עייף.",
+  "level": 4
+ },
+ {
+  "id": "s4_06",
+  "en": "This is the book that I told you about.",
+  "he": "זה הספר שסיפרתי לך עליו.",
+  "level": 4
+ },
+ {
+  "id": "s4_07",
+  "en": "You should not eat too much sugar.",
+  "he": "לא כדאי לאכול יותר מדי סוכר.",
+  "level": 4
+ },
+ {
+  "id": "s4_08",
+  "en": "My phone was made in China.",
+  "he": "הטלפון שלי יוצר בסין.",
+  "level": 4
+ },
+ {
+  "id": "s4_09",
+  "en": "We used to play football every afternoon.",
+  "he": "נהגנו לשחק כדורגל בכל אחר צהריים.",
+  "level": 4
+ },
+ {
+  "id": "s4_10",
+  "en": "I am looking forward to the summer holiday.",
+  "he": "אני מצפה לחופשת הקיץ.",
+  "level": 4
+ },
+ {
+  "id": "s4_11",
+  "en": "Have you ever been to London?",
+  "he": "היית פעם בלונדון?",
+  "level": 4
+ },
+ {
+  "id": "s4_12",
+  "en": "The bridge is being repaired this month.",
+  "he": "הגשר מתוקן החודש.",
+  "level": 4
+ },
+ {
+  "id": "s4_13",
+  "en": "I would like to ask you a question.",
+  "he": "הייתי רוצה לשאול אותך שאלה.",
+  "level": 4
+ },
+ {
+  "id": "s4_14",
+  "en": "She is the girl who won the competition.",
+  "he": "היא הילדה שניצחה בתחרות.",
+  "level": 4
+ },
+ {
+  "id": "s4_15",
+  "en": "He is old enough to drive a car.",
+  "he": "הוא מבוגר מספיק כדי לנהוג במכונית.",
+  "level": 4
+ },
+ {
+  "id": "s4_16",
+  "en": "It took me an hour to finish the report.",
+  "he": "לקח לי שעה לסיים את הדוח.",
+  "level": 4
+ },
+ {
+  "id": "s4_17",
+  "en": "I do not mind waiting for a few minutes.",
+  "he": "לא אכפת לי לחכות כמה דקות.",
+  "level": 4
+ },
+ {
+  "id": "s4_18",
+  "en": "They have been waiting for two hours.",
+  "he": "הם מחכים כבר שעתיים.",
+  "level": 4
+ },
+ {
+  "id": "s4_19",
+  "en": "Although it was cold, we went swimming.",
+  "he": "למרות שהיה קר, הלכנו לשחות.",
+  "level": 4
+ },
+ {
+  "id": "s4_20",
+  "en": "She asked me where I lived.",
+  "he": "היא שאלה אותי איפה אני גר.",
+  "level": 4
+ },
+ {
+  "id": "s4_21",
+  "en": "If you heat ice, it melts.",
+  "he": "אם מחממים קרח, הוא נמס.",
+  "level": 4
+ },
+ {
+  "id": "s4_22",
+  "en": "You might need an umbrella today.",
+  "he": "אולי תצטרך מטרייה היום.",
+  "level": 4
+ },
+ {
+  "id": "s4_23",
+  "en": "I am not as tall as my brother.",
+  "he": "אני לא גבוה כמו אחי.",
+  "level": 4
+ },
+ {
+  "id": "s4_24",
+  "en": "There is too much noise in the classroom.",
+  "he": "יש יותר מדי רעש בכיתה.",
+  "level": 4
+ },
+ {
+  "id": "s4_25",
+  "en": "He has been learning English for five years.",
+  "he": "הוא לומד אנגלית כבר חמש שנים.",
+  "level": 4
+ },
+ {
+  "id": "s5_01",
+  "en": "If I had known, I would have helped you.",
+  "he": "אילו ידעתי, הייתי עוזר לך.",
+  "level": 5
+ },
+ {
+  "id": "s5_02",
+  "en": "By the time we arrived, the film had started.",
+  "he": "עד שהגענו, הסרט כבר התחיל.",
+  "level": 5
+ },
+ {
+  "id": "s5_03",
+  "en": "She wishes she had more free time.",
+  "he": "היא מאחלת לעצמה יותר זמן פנוי.",
+  "level": 5
+ },
+ {
+  "id": "s5_04",
+  "en": "The report was written by a group of students.",
+  "he": "הדוח נכתב על ידי קבוצת תלמידים.",
+  "level": 5
+ },
+ {
+  "id": "s5_05",
+  "en": "He said he would call me the next day.",
+  "he": "הוא אמר שיתקשר אליי למחרת.",
+  "level": 5
+ },
+ {
+  "id": "s5_06",
+  "en": "Not only is it cheap, but it is also fast.",
+  "he": "לא רק שזה זול, זה גם מהיר.",
+  "level": 5
+ },
+ {
+  "id": "s5_07",
+  "en": "I would rather stay at home tonight.",
+  "he": "אעדיף להישאר בבית הערב.",
+  "level": 5
+ },
+ {
+  "id": "s5_08",
+  "en": "The more you practice, the better you become.",
+  "he": "ככל שתתרגל יותר, כך תשתפר.",
+  "level": 5
+ },
+ {
+  "id": "s5_09",
+  "en": "Despite being tired, she finished the race.",
+  "he": "למרות העייפות, היא סיימה את המרוץ.",
+  "level": 5
+ },
+ {
+  "id": "s5_10",
+  "en": "Had I seen the sign, I would have stopped.",
+  "he": "אילו ראיתי את השלט, הייתי עוצר.",
+  "level": 5
+ },
+ {
+  "id": "s5_11",
+  "en": "It is essential that everyone arrives on time.",
+  "he": "חיוני שכולם יגיעו בזמן.",
+  "level": 5
+ },
+ {
+  "id": "s5_12",
+  "en": "She is said to be a brilliant scientist.",
+  "he": "אומרים שהיא מדענית מבריקה.",
+  "level": 5
+ },
+ {
+  "id": "s5_13",
+  "en": "I am used to waking up early.",
+  "he": "אני רגיל לקום מוקדם.",
+  "level": 5
+ },
+ {
+  "id": "s5_14",
+  "en": "The decision will have a significant impact on us.",
+  "he": "להחלטה תהיה השפעה משמעותית עלינו.",
+  "level": 5
+ },
+ {
+  "id": "s5_15",
+  "en": "No sooner had we left than it rained.",
+  "he": "בקושי יצאנו וכבר ירד גשם.",
+  "level": 5
+ },
+ {
+  "id": "s5_16",
+  "en": "Unless you hurry, you will miss the bus.",
+  "he": "אם לא תמהר, תפספס את האוטובוס.",
+  "level": 5
+ },
+ {
+  "id": "s5_17",
+  "en": "He suggested that we should leave early.",
+  "he": "הוא הציע שנצא מוקדם.",
+  "level": 5
+ },
+ {
+  "id": "s5_18",
+  "en": "We have been friends ever since we were children.",
+  "he": "אנחנו חברים מאז שהיינו ילדים.",
+  "level": 5
+ },
+ {
+  "id": "s5_19",
+  "en": "In spite of the noise, I fell asleep.",
+  "he": "למרות הרעש, נרדמתי.",
+  "level": 5
+ },
+ {
+  "id": "s5_20",
+  "en": "The scientists are expected to publish their results.",
+  "he": "מצפים מהמדענים לפרסם את התוצאות.",
+  "level": 5
+ },
+ {
+  "id": "s5_21",
+  "en": "She could not help laughing at the joke.",
+  "he": "היא לא יכלה שלא לצחוק מהבדיחה.",
+  "level": 5
+ },
+ {
+  "id": "s5_22",
+  "en": "Whatever happens, I will always support you.",
+  "he": "מה שלא יקרה, תמיד אתמוך בך.",
+  "level": 5
+ },
+ {
+  "id": "s5_23",
+  "en": "It is not worth spending so much money.",
+  "he": "לא כדאי להוציא כל כך הרבה כסף.",
+  "level": 5
+ },
+ {
+  "id": "s5_24",
+  "en": "I regret not studying harder last year.",
+  "he": "אני מצטער שלא למדתי קשה יותר בשנה שעברה.",
+  "level": 5
+ },
+ {
+  "id": "s5_25",
+  "en": "Scarcely had he arrived when the phone rang.",
+  "he": "בקושי הגיע וכבר הטלפון צלצל.",
+  "level": 5
  }
 ]
