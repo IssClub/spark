@@ -48,6 +48,14 @@
     {
       "file": "scenes.json",
       "kind": "scene"
+    },
+    {
+      "file": "words-l4.json",
+      "kind": "word"
+    },
+    {
+      "file": "words-l5.json",
+      "kind": "word"
     }
   ]
 }

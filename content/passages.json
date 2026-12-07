@@ -438,5 +438,325 @@
     ]
    }
   ]
+ },
+ {
+  "id": "plastic_bags",
+  "title": "Plastic bags",
+  "level": 4,
+  "text": "Every year, people around the world use trillions of plastic bags. Most of them are used for only a few minutes, but they stay in nature for hundreds of years. Many countries now charge money for plastic bags, and the number of bags that people use has fallen a lot. Experts say that the best solution is to bring your own bag to the shop.",
+  "questions": [
+   {
+    "q": "What is the problem with plastic bags?",
+    "answer": "They stay in nature for a very long time",
+    "wrong": [
+     "They are too expensive",
+     "They are made of paper"
+    ]
+   },
+   {
+    "q": "What have many countries done?",
+    "answer": "They charge money for the bags",
+    "wrong": [
+     "They stopped selling bags",
+     "They gave bags to everyone"
+    ]
+   },
+   {
+    "q": "What do experts recommend?",
+    "answer": "Bringing your own bag",
+    "wrong": [
+     "Buying more bags",
+     "Using a bag only once"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "first_job",
+  "title": "My first job",
+  "level": 4,
+  "text": "When I was fifteen, I got my first job at a small ice cream shop. At first I was nervous because I had never worked before. I had to learn how to use the machines, and I made many mistakes in the first week. However, my manager was patient and helped me. After two months I felt confident, and now I am proud that I earned my own money.",
+  "questions": [
+   {
+    "q": "Why was the writer nervous at first?",
+    "answer": "Because he had never worked before",
+    "wrong": [
+     "Because the shop was far",
+     "Because the manager was angry"
+    ]
+   },
+   {
+    "q": "How did the manager behave?",
+    "answer": "She was patient and helped",
+    "wrong": [
+     "She was angry about the mistakes",
+     "She did not talk to him"
+    ]
+   },
+   {
+    "q": "How does the writer feel now?",
+    "answer": "Proud of earning his own money",
+    "wrong": [
+     "Still nervous",
+     "Tired of the job"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "city_bikes",
+  "title": "Bikes in the city",
+  "level": 4,
+  "text": "In many big cities, you can now rent a bicycle from a machine on the street. You pay a small amount of money, ride to your destination and leave the bike at another station. This system is cheaper than a taxi and better for the environment. Some people, however, say that it is dangerous to ride in heavy traffic, so the cities are building more bicycle roads.",
+  "questions": [
+   {
+    "q": "How do you get a bicycle in the city?",
+    "answer": "You rent it from a machine on the street",
+    "wrong": [
+     "You buy it in a shop",
+     "A friend gives it to you"
+    ]
+   },
+   {
+    "q": "Why do cities like this system?",
+    "answer": "It is cheaper and better for the environment",
+    "wrong": [
+     "It is faster than a plane",
+     "It is free for everyone"
+    ]
+   },
+   {
+    "q": "What are cities building?",
+    "answer": "More bicycle roads",
+    "wrong": [
+     "More parking places",
+     "More taxi stations"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sleep",
+  "title": "Why sleep matters",
+  "level": 4,
+  "text": "Scientists say that teenagers need about nine hours of sleep every night. When we sleep, the brain stores what we learned during the day. A student who sleeps well remembers more than a student who stays up all night. Unfortunately, many teenagers use their phones late at night, which makes it harder to fall asleep.",
+  "questions": [
+   {
+    "q": "How much sleep do teenagers need?",
+    "answer": "About nine hours",
+    "wrong": [
+     "About five hours",
+     "About twelve hours"
+    ]
+   },
+   {
+    "q": "What does the brain do while we sleep?",
+    "answer": "It stores what we learned",
+    "wrong": [
+     "It stops working",
+     "It forgets everything"
+    ]
+   },
+   {
+    "q": "What makes it hard to fall asleep?",
+    "answer": "Using phones late at night",
+    "wrong": [
+     "Drinking water",
+     "Reading a book"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "desert_festival",
+  "title": "A festival in the desert",
+  "level": 4,
+  "text": "Every autumn, thousands of people travel to the desert in the south to see a music festival. The concerts take place at night under the stars, and during the day visitors can walk, ride camels or learn about the local culture. Because the weather is hot, the organizers give free water to everyone. Many families return every year.",
+  "questions": [
+   {
+    "q": "When is the festival?",
+    "answer": "Every autumn",
+    "wrong": [
+     "Every spring",
+     "Every winter"
+    ]
+   },
+   {
+    "q": "What can visitors do during the day?",
+    "answer": "Walk, ride camels and learn about the culture",
+    "wrong": [
+     "Only listen to music",
+     "Swim in the sea"
+    ]
+   },
+   {
+    "q": "Why do the organizers give free water?",
+    "answer": "Because the weather is hot",
+    "wrong": [
+     "Because water is cheap",
+     "Because the festival is small"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "microplastics",
+  "title": "Tiny plastic, big problem",
+  "level": 5,
+  "text": "Scientists have recently discovered that tiny pieces of plastic, called microplastics, can be found almost everywhere: in the oceans, in the soil and even in the air we breathe. Although the effect on human health is not yet fully understood, researchers are worried that these particles may enter the food chain. As a result, several countries are considering banning products that contain them.",
+  "questions": [
+   {
+    "q": "What are microplastics?",
+    "answer": "Tiny pieces of plastic",
+    "wrong": [
+     "A type of fish",
+     "A new kind of paper"
+    ]
+   },
+   {
+    "q": "What worries the researchers?",
+    "answer": "The particles may enter the food chain",
+    "wrong": [
+     "The plastic is too expensive",
+     "There are too few particles"
+    ]
+   },
+   {
+    "q": "What are some countries considering?",
+    "answer": "Banning products that contain them",
+    "wrong": [
+     "Producing more plastic",
+     "Selling them abroad"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "remote_work",
+  "title": "Working from home",
+  "level": 5,
+  "text": "The number of people who work from home has risen dramatically over the past decade. Employees save time and money on travel, and many say they are more productive without the noise of an office. On the other hand, some workers feel isolated and find it difficult to separate work from family life. Experts therefore suggest that companies should offer flexible arrangements rather than a single rule for everyone.",
+  "questions": [
+   {
+    "q": "What is one advantage of working from home?",
+    "answer": "Employees save time and money on travel",
+    "wrong": [
+     "Employees earn more money",
+     "Offices become noisier"
+    ]
+   },
+   {
+    "q": "What problem do some workers have?",
+    "answer": "They feel isolated",
+    "wrong": [
+     "They work fewer hours",
+     "They travel too much"
+    ]
+   },
+   {
+    "q": "What do experts suggest?",
+    "answer": "Flexible arrangements for companies",
+    "wrong": [
+     "One rule for everyone",
+     "Closing all offices"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "social_media",
+  "title": "Social media and teenagers",
+  "level": 5,
+  "text": "Many teenagers spend more than three hours a day on social media. While these platforms help young people stay in touch with friends, studies suggest that they can also increase anxiety, especially when teenagers compare themselves with others. Parents are advised not to ban the apps completely but to talk openly about how they are used.",
+  "questions": [
+   {
+    "q": "How much time do many teenagers spend on social media?",
+    "answer": "More than three hours a day",
+    "wrong": [
+     "Less than one hour",
+     "About thirty minutes"
+    ]
+   },
+   {
+    "q": "What may social media increase?",
+    "answer": "Anxiety",
+    "wrong": [
+     "Sleep",
+     "Exercise"
+    ]
+   },
+   {
+    "q": "What are parents advised to do?",
+    "answer": "Talk openly about how the apps are used",
+    "wrong": [
+     "Ban the apps completely",
+     "Ignore the problem"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "inventor",
+  "title": "An unexpected invention",
+  "level": 5,
+  "text": "In 1945, an engineer noticed that the chocolate bar in his pocket had melted while he was working near a machine that produced microwaves. Curious about what had happened, he put popcorn near the machine, and it began to pop. Within a few years, the first microwave oven was sold. Had he ignored that small accident, the world might have waited much longer for this invention.",
+  "questions": [
+   {
+    "q": "What did the engineer notice?",
+    "answer": "His chocolate bar had melted",
+    "wrong": [
+     "His machine had stopped",
+     "His popcorn was missing"
+    ]
+   },
+   {
+    "q": "What did he do next?",
+    "answer": "He put popcorn near the machine",
+    "wrong": [
+     "He turned off the machine",
+     "He bought a new chocolate bar"
+    ]
+   },
+   {
+    "q": "What does the writer suggest at the end?",
+    "answer": "The invention might have come much later",
+    "wrong": [
+     "The invention was a mistake",
+     "The engineer was lucky to be rich"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "endangered",
+  "title": "Saving the tigers",
+  "level": 5,
+  "text": "A century ago there were about one hundred thousand wild tigers in the world. Today there are fewer than five thousand. The main reasons are the destruction of forests and illegal hunting. Conservation groups have managed to stop the decline in a few places by protecting large areas of land, but experts warn that without stronger action, the tiger could disappear within our lifetime.",
+  "questions": [
+   {
+    "q": "How many wild tigers are there today?",
+    "answer": "Fewer than five thousand",
+    "wrong": [
+     "About one hundred thousand",
+     "More than ten thousand"
+    ]
+   },
+   {
+    "q": "What are the main reasons for the decline?",
+    "answer": "Forest destruction and illegal hunting",
+    "wrong": [
+     "Cold weather and disease",
+     "Too many zoos"
+    ]
+   },
+   {
+    "q": "What do experts warn?",
+    "answer": "Tigers could disappear without stronger action",
+    "wrong": [
+     "Tigers are no longer in danger",
+     "Tigers need more food"
+    ]
+   }
+  ]
  }
 ]

@@ -1263,5 +1263,1269 @@
     "why": "אחרי must not הפועל נשאר בצורתו הבסיסית."
    }
   ]
+ },
+ {
+  "id": "present_perfect",
+  "title": "Present Perfect: have / has + צורה שלישית",
+  "level": 4,
+  "explain": [
+   "משתמשים בו כדי לדבר על משהו שקרה בעבר ויש לו קשר להווה, או על ניסיון בחיים: I have visited London.",
+   "בונים אותו עם have או has ועוד הצורה השלישית של הפועל. עם he, she ו-it אומרים has."
+  ],
+  "examples": [
+   {
+    "en": "I have lived here for five years.",
+    "he": "אני גר כאן כבר חמש שנים."
+   },
+   {
+    "en": "She has finished her homework.",
+    "he": "היא סיימה את שיעורי הבית."
+   },
+   {
+    "en": "Have you ever eaten sushi?",
+    "he": "אכלת פעם סושי?"
+   }
+  ],
+  "exercises": [
+   {
+    "q": "She ___ already finished.",
+    "answer": "has",
+    "wrong": [
+     "have",
+     "is"
+    ],
+    "why": "עם she משתמשים ב-has."
+   },
+   {
+    "q": "I have never ___ to Paris.",
+    "answer": "been",
+    "wrong": [
+     "be",
+     "was"
+    ],
+    "why": "אחרי have בא הצורה השלישית: been."
+   },
+   {
+    "q": "They ___ lived here since 2010.",
+    "answer": "have",
+    "wrong": [
+     "has",
+     "are"
+    ],
+    "why": "עם they משתמשים ב-have."
+   },
+   {
+    "q": "Have you ever ___ a horse?",
+    "answer": "ridden",
+    "wrong": [
+     "rode",
+     "ride"
+    ],
+    "why": "הצורה השלישית של ride היא ridden."
+   },
+   {
+    "q": "He has just ___ the door.",
+    "answer": "closed",
+    "wrong": [
+     "close",
+     "closing"
+    ],
+    "why": "אחרי has בא הצורה השלישית."
+   },
+   {
+    "q": "We have ___ this film twice.",
+    "answer": "seen",
+    "wrong": [
+     "saw",
+     "see"
+    ],
+    "why": "הצורה השלישית של see היא seen."
+   }
+  ]
+ },
+ {
+  "id": "perfect_vs_past",
+  "title": "Present Perfect או Past Simple",
+  "level": 4,
+  "explain": [
+   "כשיש זמן מוגדר בעבר (yesterday, last year, in 2010) משתמשים בעבר פשוט: I visited London last year.",
+   "כשהזמן לא מוגדר, או כשזה נמשך עד עכשיו (ever, never, since, for), משתמשים ב-Present Perfect."
+  ],
+  "examples": [
+   {
+    "en": "I saw that film yesterday.",
+    "he": "ראיתי את הסרט הזה אתמול."
+   },
+   {
+    "en": "I have seen that film twice.",
+    "he": "ראיתי את הסרט הזה פעמיים."
+   },
+   {
+    "en": "She has lived here since 2015.",
+    "he": "היא גרה כאן מאז 2015."
+   }
+  ],
+  "exercises": [
+   {
+    "q": "I ___ him yesterday.",
+    "answer": "saw",
+    "wrong": [
+     "have seen",
+     "see"
+    ],
+    "why": "יש זמן מוגדר (yesterday), ולכן עבר פשוט."
+   },
+   {
+    "q": "She has worked here ___ 2018.",
+    "answer": "since",
+    "wrong": [
+     "for",
+     "ago"
+    ],
+    "why": "נקודת זמן: since."
+   },
+   {
+    "q": "We ___ to Italy last summer.",
+    "answer": "went",
+    "wrong": [
+     "have been",
+     "go"
+    ],
+    "why": "last summer הוא זמן מוגדר, ולכן עבר פשוט."
+   },
+   {
+    "q": "Have you ___ been to Spain?",
+    "answer": "ever",
+    "wrong": [
+     "yesterday",
+     "ago"
+    ],
+    "why": "ever מתאים ל-Present Perfect."
+   },
+   {
+    "q": "I have lived here ___ ten years.",
+    "answer": "for",
+    "wrong": [
+     "since",
+     "ago"
+    ],
+    "why": "משך זמן: for."
+   },
+   {
+    "q": "He ___ his keys two days ago.",
+    "answer": "lost",
+    "wrong": [
+     "has lost",
+     "loses"
+    ],
+    "why": "ago הוא זמן מוגדר, ולכן עבר פשוט."
+   }
+  ]
+ },
+ {
+  "id": "conditionals_12",
+  "title": "משפטי תנאי: ראשון ושני",
+  "level": 4,
+  "explain": [
+   "תנאי ראשון: דבר אפשרי בעתיד. if + הווה פשוט, will + פועל: If it rains, we will stay home.",
+   "תנאי שני: דבר דמיוני או לא סביר. if + עבר פשוט, would + פועל: If I had a car, I would drive."
+  ],
+  "examples": [
+   {
+    "en": "If I study, I will pass the test.",
+    "he": "אם אלמד, אעבור את המבחן."
+   },
+   {
+    "en": "If I won the lottery, I would buy a house.",
+    "he": "אם הייתי זוכה בלוטו, הייתי קונה בית."
+   },
+   {
+    "en": "If it is sunny, we will go to the beach.",
+    "he": "אם יהיה שמשי, נלך לחוף."
+   }
+  ],
+  "exercises": [
+   {
+    "q": "If it rains, we ___ stay home.",
+    "answer": "will",
+    "wrong": [
+     "would",
+     "are"
+    ],
+    "why": "תנאי ראשון: will."
+   },
+   {
+    "q": "If I ___ rich, I would buy an island.",
+    "answer": "were",
+    "wrong": [
+     "will be",
+     "am"
+    ],
+    "why": "תנאי שני: עבר, were."
+   },
+   {
+    "q": "If she ___ hard, she will succeed.",
+    "answer": "works",
+    "wrong": [
+     "will work",
+     "worked"
+    ],
+    "why": "אחרי if בתנאי ראשון משתמשים בהווה פשוט."
+   },
+   {
+    "q": "If I had more time, I ___ read more.",
+    "answer": "would",
+    "wrong": [
+     "will",
+     "did"
+    ],
+    "why": "תנאי שני: would."
+   },
+   {
+    "q": "If you ___ the button, the door opens.",
+    "answer": "press",
+    "wrong": [
+     "will press",
+     "pressed"
+    ],
+    "why": "עובדה: הווה פשוט בשני החלקים."
+   },
+   {
+    "q": "If he ___ the key, he would open the door.",
+    "answer": "had",
+    "wrong": [
+     "has",
+     "would have"
+    ],
+    "why": "תנאי שני: עבר פשוט אחרי if."
+   }
+  ]
+ },
+ {
+  "id": "passive",
+  "title": "משפט סביל",
+  "level": 4,
+  "explain": [
+   "במשפט סביל הדגש הוא על מה שקורה, ולא על מי שעשה. בונים אותו עם am/is/are/was/were ועוד הצורה השלישית של הפועל.",
+   "Active: The chef cooked the meal. Passive: The meal was cooked by the chef."
+  ],
+  "examples": [
+   {
+    "en": "English is spoken in many countries.",
+    "he": "מדברים אנגלית בהרבה מדינות."
+   },
+   {
+    "en": "The window was broken yesterday.",
+    "he": "החלון נשבר אתמול."
+   },
+   {
+    "en": "The road is being repaired.",
+    "he": "הכביש מתוקן עכשיו."
+   }
+  ],
+  "exercises": [
+   {
+    "q": "The cake ___ made by my mother.",
+    "answer": "was",
+    "wrong": [
+     "were",
+     "is making"
+    ],
+    "why": "עבר סביל ביחיד: was ועוד הצורה השלישית."
+   },
+   {
+    "q": "These books ___ written in English.",
+    "answer": "are",
+    "wrong": [
+     "is",
+     "was"
+    ],
+    "why": "הווה סביל ברבים: are."
+   },
+   {
+    "q": "The house was ___ last year.",
+    "answer": "built",
+    "wrong": [
+     "build",
+     "building"
+    ],
+    "why": "אחרי was בא הצורה השלישית."
+   },
+   {
+    "q": "A lot of rice ___ grown in Asia.",
+    "answer": "is",
+    "wrong": [
+     "are",
+     "was"
+    ],
+    "why": "rice הוא יחיד, הווה: is."
+   },
+   {
+    "q": "The letter ___ sent yesterday.",
+    "answer": "was",
+    "wrong": [
+     "is",
+     "has"
+    ],
+    "why": "yesterday מצביע על עבר: was."
+   },
+   {
+    "q": "The game was ___ because of rain.",
+    "answer": "cancelled",
+    "wrong": [
+     "cancel",
+     "cancelling"
+    ],
+    "why": "אחרי was בא הצורה השלישית."
+   }
+  ]
+ },
+ {
+  "id": "relative_clauses",
+  "title": "who, which, that",
+  "level": 4,
+  "explain": [
+   "משפטי זיקה נותנים מידע על אדם או חפץ. who משמש לאנשים, which לחפצים, ו-that מתאים לשניהם.",
+   "The girl who lives next door is my friend. The book which I read was great."
+  ],
+  "examples": [
+   {
+    "en": "The man who called is my uncle.",
+    "he": "האיש שהתקשר הוא הדוד שלי."
+   },
+   {
+    "en": "This is the house that I like.",
+    "he": "זה הבית שאני אוהב."
+   },
+   {
+    "en": "I read a book which was very long.",
+    "he": "קראתי ספר שהיה ארוך מאוד."
+   }
+  ],
+  "exercises": [
+   {
+    "q": "The boy ___ won the prize is my cousin.",
+    "answer": "who",
+    "wrong": [
+     "which",
+     "whose"
+    ],
+    "why": "מדברים על אדם: who."
+   },
+   {
+    "q": "This is the film ___ I saw last week.",
+    "answer": "which",
+    "wrong": [
+     "who",
+     "whose"
+    ],
+    "why": "מדברים על חפץ: which."
+   },
+   {
+    "q": "The woman ___ car was stolen called the police.",
+    "answer": "whose",
+    "wrong": [
+     "who",
+     "which"
+    ],
+    "why": "שייכות: whose."
+   },
+   {
+    "q": "I like people ___ are honest.",
+    "answer": "who",
+    "wrong": [
+     "which",
+     "what"
+    ],
+    "why": "אנשים: who."
+   },
+   {
+    "q": "The bag ___ is on the table is mine.",
+    "answer": "that",
+    "wrong": [
+     "who",
+     "what"
+    ],
+    "why": "אפשר להשתמש ב-that לחפצים."
+   },
+   {
+    "q": "She is the teacher ___ helped me.",
+    "answer": "who",
+    "wrong": [
+     "which",
+     "whose"
+    ],
+    "why": "מדברים על אדם: who."
+   }
+  ]
+ },
+ {
+  "id": "used_to",
+  "title": "used to",
+  "level": 4,
+  "explain": [
+   "used to מתאר הרגל או מצב שהיה בעבר ולא קיים יותר: I used to play football every day.",
+   "בשלילה ובשאלה אומרים use to: I did not use to like fish. Did you use to live here?"
+  ],
+  "examples": [
+   {
+    "en": "I used to live in Haifa.",
+    "he": "פעם גרתי בחיפה."
+   },
+   {
+    "en": "She did not use to like tomatoes.",
+    "he": "היא לא אהבה עגבניות בעבר."
+   },
+   {
+    "en": "Did you use to play the piano?",
+    "he": "האם נהגת לנגן בפסנתר?"
+   }
+  ],
+  "exercises": [
+   {
+    "q": "We ___ to play outside every day.",
+    "answer": "used",
+    "wrong": [
+     "use",
+     "are used"
+    ],
+    "why": "הרגל בעבר: used to."
+   },
+   {
+    "q": "Did you ___ to live here?",
+    "answer": "use",
+    "wrong": [
+     "used",
+     "using"
+    ],
+    "why": "בשאלה עם did אומרים use to."
+   },
+   {
+    "q": "He ___ to be shy when he was young.",
+    "answer": "used",
+    "wrong": [
+     "uses",
+     "is"
+    ],
+    "why": "מצב בעבר: used to."
+   },
+   {
+    "q": "I did not ___ to like fish.",
+    "answer": "use",
+    "wrong": [
+     "used",
+     "using"
+    ],
+    "why": "בשלילה עם did not אומרים use to."
+   },
+   {
+    "q": "She ___ to walk to school.",
+    "answer": "used",
+    "wrong": [
+     "use",
+     "uses"
+    ],
+    "why": "הרגל בעבר: used to."
+   },
+   {
+    "q": "They used to ___ in a small village.",
+    "answer": "live",
+    "wrong": [
+     "living",
+     "lived"
+    ],
+    "why": "אחרי used to בא פועל בצורתו הבסיסית."
+   }
+  ]
+ },
+ {
+  "id": "modals_possibility",
+  "title": "might, may, could: אולי",
+  "level": 4,
+  "explain": [
+   "might, may ו-could מביעים אפשרות: It might rain tomorrow. She may be at home.",
+   "אחריהם בא פועל בצורתו הבסיסית, בלי to ובלי s. may not ו-might not מביעים אפשרות שלילית."
+  ],
+  "examples": [
+   {
+    "en": "It might rain tomorrow.",
+    "he": "אולי ירד גשם מחר."
+   },
+   {
+    "en": "She may be late.",
+    "he": "אולי היא תאחר."
+   },
+   {
+    "en": "We could go to the cinema.",
+    "he": "אפשר ללכת לקולנוע."
+   }
+  ],
+  "exercises": [
+   {
+    "q": "It ___ rain later.",
+    "answer": "might",
+    "wrong": [
+     "must",
+     "is"
+    ],
+    "why": "אפשרות: might."
+   },
+   {
+    "q": "He may ___ at home.",
+    "answer": "be",
+    "wrong": [
+     "is",
+     "being"
+    ],
+    "why": "אחרי may בא פועל בצורתו הבסיסית."
+   },
+   {
+    "q": "They ___ not come to the party.",
+    "answer": "may",
+    "wrong": [
+     "are",
+     "does"
+    ],
+    "why": "אפשרות שלילית: may not."
+   },
+   {
+    "q": "She might ___ the answer.",
+    "answer": "know",
+    "wrong": [
+     "knows",
+     "to know"
+    ],
+    "why": "אחרי might בא פועל בלי to ובלי s."
+   },
+   {
+    "q": "We ___ go to the beach if it is hot.",
+    "answer": "could",
+    "wrong": [
+     "are",
+     "does"
+    ],
+    "why": "הצעה אפשרית: could."
+   },
+   {
+    "q": "I ___ be wrong, but I think it is correct.",
+    "answer": "may",
+    "wrong": [
+     "am",
+     "will"
+    ],
+    "why": "אפשרות: may."
+   }
+  ]
+ },
+ {
+  "id": "quantifiers",
+  "title": "much, many, few, little",
+  "level": 4,
+  "explain": [
+   "many ו-few משמשים עם שמות עצם שאפשר לספור: many books, few friends. much ו-little משמשים עם שמות עצם שאי אפשר לספור: much water, little time.",
+   "a few ו-a little פירושם כמה / קצת (חיובי). few ו-little בלי a פירושם כמעט אין (שלילי)."
+  ],
+  "examples": [
+   {
+    "en": "How many apples do you have?",
+    "he": "כמה תפוחים יש לך?"
+   },
+   {
+    "en": "There is little water in the bottle.",
+    "he": "יש מעט מים בבקבוק."
+   },
+   {
+    "en": "I have a few friends in Haifa.",
+    "he": "יש לי כמה חברים בחיפה."
+   }
+  ],
+  "exercises": [
+   {
+    "q": "How ___ money do you need?",
+    "answer": "much",
+    "wrong": [
+     "many",
+     "few"
+    ],
+    "why": "money אי אפשר לספור: much."
+   },
+   {
+    "q": "There are too ___ people here.",
+    "answer": "many",
+    "wrong": [
+     "much",
+     "little"
+    ],
+    "why": "people אפשר לספור: many."
+   },
+   {
+    "q": "I have ___ time, so I cannot talk now.",
+    "answer": "little",
+    "wrong": [
+     "few",
+     "many"
+    ],
+    "why": "time אי אפשר לספור: little."
+   },
+   {
+    "q": "She has only ___ friends.",
+    "answer": "few",
+    "wrong": [
+     "little",
+     "much"
+    ],
+    "why": "friends אפשר לספור: few."
+   },
+   {
+    "q": "We have ___ milk left.",
+    "answer": "a little",
+    "wrong": [
+     "a few",
+     "many"
+    ],
+    "why": "milk אי אפשר לספור: a little."
+   },
+   {
+    "q": "There are ___ books on the table.",
+    "answer": "a few",
+    "wrong": [
+     "a little",
+     "much"
+    ],
+    "why": "books אפשר לספור: a few."
+   }
+  ]
+ },
+ {
+  "id": "gerund_infinitive",
+  "title": "ing או to?",
+  "level": 4,
+  "explain": [
+   "אחרי פעלים מסוימים בא פועל עם ing: enjoy, mind, avoid, suggest, finish. I enjoy reading.",
+   "אחרי פעלים אחרים בא to ועוד פועל: want, decide, hope, need, plan. I want to go."
+  ],
+  "examples": [
+   {
+    "en": "I enjoy playing football.",
+    "he": "אני נהנה לשחק כדורגל."
+   },
+   {
+    "en": "She decided to leave early.",
+    "he": "היא החליטה לצאת מוקדם."
+   },
+   {
+    "en": "He avoids eating sweets.",
+    "he": "הוא נמנע מלאכול ממתקים."
+   }
+  ],
+  "exercises": [
+   {
+    "q": "I enjoy ___ to music.",
+    "answer": "listening",
+    "wrong": [
+     "to listen",
+     "listen"
+    ],
+    "why": "אחרי enjoy בא ing."
+   },
+   {
+    "q": "She wants ___ a doctor.",
+    "answer": "to be",
+    "wrong": [
+     "being",
+     "be"
+    ],
+    "why": "אחרי want בא to."
+   },
+   {
+    "q": "We finished ___ the room.",
+    "answer": "cleaning",
+    "wrong": [
+     "to clean",
+     "clean"
+    ],
+    "why": "אחרי finish בא ing."
+   },
+   {
+    "q": "He decided ___ the job.",
+    "answer": "to take",
+    "wrong": [
+     "taking",
+     "take"
+    ],
+    "why": "אחרי decide בא to."
+   },
+   {
+    "q": "Do you mind ___ the window?",
+    "answer": "closing",
+    "wrong": [
+     "to close",
+     "close"
+    ],
+    "why": "אחרי mind בא ing."
+   },
+   {
+    "q": "I hope ___ you soon.",
+    "answer": "to see",
+    "wrong": [
+     "seeing",
+     "see"
+    ],
+    "why": "אחרי hope בא to."
+   }
+  ]
+ },
+ {
+  "id": "reported_speech",
+  "title": "דיבור עקיף",
+  "level": 4,
+  "explain": [
+   "כשמספרים מה מישהו אמר, בדרך כלל חוזרים צעד אחד אחורה בזמן: \"I am tired\" ← He said he was tired.",
+   "will הופך ל-would, can הופך ל-could, ו-now הופך ל-then."
+  ],
+  "examples": [
+   {
+    "en": "\"I am hungry.\" ← She said she was hungry.",
+    "he": "\"אני רעבה.\" ← היא אמרה שהיא רעבה."
+   },
+   {
+    "en": "\"I will come.\" ← He said he would come.",
+    "he": "\"אבוא.\" ← הוא אמר שיבוא."
+   },
+   {
+    "en": "\"I can swim.\" ← She said she could swim.",
+    "he": "\"אני יודעת לשחות.\" ← היא אמרה שהיא יודעת לשחות."
+   }
+  ],
+  "exercises": [
+   {
+    "q": "\"I am busy.\" He said he ___ busy.",
+    "answer": "was",
+    "wrong": [
+     "is",
+     "will be"
+    ],
+    "why": "חוזרים צעד אחורה: am ← was."
+   },
+   {
+    "q": "\"I will help.\" She said she ___ help.",
+    "answer": "would",
+    "wrong": [
+     "will",
+     "did"
+    ],
+    "why": "will ← would."
+   },
+   {
+    "q": "\"I can swim.\" He said he ___ swim.",
+    "answer": "could",
+    "wrong": [
+     "can",
+     "will"
+    ],
+    "why": "can ← could."
+   },
+   {
+    "q": "\"I like pizza.\" She said she ___ pizza.",
+    "answer": "liked",
+    "wrong": [
+     "likes",
+     "like"
+    ],
+    "why": "הווה ← עבר: like ← liked."
+   },
+   {
+    "q": "He said that he ___ tired.",
+    "answer": "was",
+    "wrong": [
+     "is",
+     "be"
+    ],
+    "why": "בדיבור עקיף אחרי said בעבר."
+   },
+   {
+    "q": "She told ___ that she was late.",
+    "answer": "me",
+    "wrong": [
+     "to me",
+     "I"
+    ],
+    "why": "אחרי tell בא אדם: told me."
+   }
+  ]
+ },
+ {
+  "id": "third_conditional",
+  "title": "תנאי שלישי",
+  "level": 5,
+  "explain": [
+   "תנאי שלישי מדבר על דבר שלא קרה בעבר: if + had + צורה שלישית, would have + צורה שלישית.",
+   "If I had studied, I would have passed. אבל לא למדתי, ולכן לא עברתי."
+  ],
+  "examples": [
+   {
+    "en": "If I had known, I would have told you.",
+    "he": "אילו ידעתי, הייתי מספר לך."
+   },
+   {
+    "en": "If she had left earlier, she would not have missed the train.",
+    "he": "אילו יצאה מוקדם יותר, לא הייתה מפספסת את הרכבת."
+   },
+   {
+    "en": "We would have won if we had played better.",
+    "he": "היינו מנצחים אילו שיחקנו טוב יותר."
+   }
+  ],
+  "exercises": [
+   {
+    "q": "If I ___ harder, I would have passed.",
+    "answer": "had studied",
+    "wrong": [
+     "studied",
+     "would study"
+    ],
+    "why": "אחרי if בתנאי שלישי: had + צורה שלישית."
+   },
+   {
+    "q": "She would have come if she ___ invited.",
+    "answer": "had been",
+    "wrong": [
+     "was",
+     "would be"
+    ],
+    "why": "אחרי if: had been."
+   },
+   {
+    "q": "If we had left earlier, we ___ the train.",
+    "answer": "would have caught",
+    "wrong": [
+     "would catch",
+     "had caught"
+    ],
+    "why": "בחלק השני: would have + צורה שלישית."
+   },
+   {
+    "q": "He ___ happy if he had won.",
+    "answer": "would have been",
+    "wrong": [
+     "would be",
+     "will be"
+    ],
+    "why": "would have been."
+   },
+   {
+    "q": "If it ___ rained, we would have gone out.",
+    "answer": "hadn't",
+    "wrong": [
+     "didn't",
+     "wouldn't"
+    ],
+    "why": "if + hadn't + צורה שלישית."
+   },
+   {
+    "q": "I would have helped you if you ___ me.",
+    "answer": "had asked",
+    "wrong": [
+     "asked",
+     "would ask"
+    ],
+    "why": "had + צורה שלישית."
+   }
+  ]
+ },
+ {
+  "id": "wish",
+  "title": "wish: משאלות",
+  "level": 5,
+  "explain": [
+   "wish + עבר פשוט מבטא משאלה לגבי ההווה: I wish I had a dog. (אבל אין לי.)",
+   "wish + had + צורה שלישית מבטא חרטה על העבר: I wish I had studied. wish + would מבטא תסכול: I wish he would stop."
+  ],
+  "examples": [
+   {
+    "en": "I wish I had more time.",
+    "he": "הלוואי שהיה לי יותר זמן."
+   },
+   {
+    "en": "She wishes she had studied harder.",
+    "he": "היא מצטערת שלא למדה קשה יותר."
+   },
+   {
+    "en": "I wish it would stop raining.",
+    "he": "הלוואי שהגשם יפסיק."
+   }
+  ],
+  "exercises": [
+   {
+    "q": "I wish I ___ taller.",
+    "answer": "were",
+    "wrong": [
+     "am",
+     "will be"
+    ],
+    "why": "משאלה להווה: עבר."
+   },
+   {
+    "q": "She wishes she ___ the exam.",
+    "answer": "had passed",
+    "wrong": [
+     "passed",
+     "would pass"
+    ],
+    "why": "חרטה על העבר: had + צורה שלישית."
+   },
+   {
+    "q": "I wish it ___ stop raining.",
+    "answer": "would",
+    "wrong": [
+     "will",
+     "did"
+    ],
+    "why": "תסכול: wish + would."
+   },
+   {
+    "q": "He wishes he ___ a bicycle.",
+    "answer": "had",
+    "wrong": [
+     "has",
+     "would have"
+    ],
+    "why": "משאלה להווה: עבר פשוט."
+   },
+   {
+    "q": "I wish I ___ so much yesterday.",
+    "answer": "hadn't eaten",
+    "wrong": [
+     "didn't eat",
+     "don't eat"
+    ],
+    "why": "חרטה על העבר: hadn't + צורה שלישית."
+   },
+   {
+    "q": "We wish we ___ closer to the beach.",
+    "answer": "lived",
+    "wrong": [
+     "live",
+     "will live"
+    ],
+    "why": "משאלה להווה: עבר פשוט."
+   }
+  ]
+ },
+ {
+  "id": "passive_advanced",
+  "title": "סביל מתקדם",
+  "level": 5,
+  "explain": [
+   "אפשר ליצור סביל גם עם פעלי עזר: The work must be finished. The room will be cleaned.",
+   "סביל משמש גם לדיווח: He is said to be rich. It is believed that the town is very old."
+  ],
+  "examples": [
+   {
+    "en": "The work must be finished today.",
+    "he": "צריך לסיים את העבודה היום."
+   },
+   {
+    "en": "The building has been repaired.",
+    "he": "הבניין תוקן."
+   },
+   {
+    "en": "She is known to be honest.",
+    "he": "ידוע שהיא ישרה."
+   }
+  ],
+  "exercises": [
+   {
+    "q": "The report must ___ finished today.",
+    "answer": "be",
+    "wrong": [
+     "is",
+     "been"
+    ],
+    "why": "אחרי must בא be + צורה שלישית."
+   },
+   {
+    "q": "The house has ___ painted.",
+    "answer": "been",
+    "wrong": [
+     "be",
+     "being"
+    ],
+    "why": "has been + צורה שלישית."
+   },
+   {
+    "q": "The room will ___ cleaned tomorrow.",
+    "answer": "be",
+    "wrong": [
+     "been",
+     "is"
+    ],
+    "why": "will be + צורה שלישית."
+   },
+   {
+    "q": "He is believed ___ the best player.",
+    "answer": "to be",
+    "wrong": [
+     "being",
+     "be"
+    ],
+    "why": "is believed to be."
+   },
+   {
+    "q": "The windows are ___ cleaned now.",
+    "answer": "being",
+    "wrong": [
+     "been",
+     "be"
+    ],
+    "why": "סביל ממושך: are being + צורה שלישית."
+   },
+   {
+    "q": "The letters ___ already been sent.",
+    "answer": "have",
+    "wrong": [
+     "has",
+     "are"
+    ],
+    "why": "letters רבים: have been."
+   }
+  ]
+ },
+ {
+  "id": "reported_questions",
+  "title": "שאלות בדיבור עקיף",
+  "level": 5,
+  "explain": [
+   "בשאלה עקיפה אין היפוך ואין do/does/did: He asked where I lived.",
+   "שאלת כן/לא הופכת ל-if או whether: She asked if I was ready."
+  ],
+  "examples": [
+   {
+    "en": "She asked where I lived.",
+    "he": "היא שאלה איפה אני גר."
+   },
+   {
+    "en": "He asked if I was hungry.",
+    "he": "הוא שאל אם אני רעב."
+   },
+   {
+    "en": "They asked what time the film started.",
+    "he": "הם שאלו באיזו שעה הסרט מתחיל."
+   }
+  ],
+  "exercises": [
+   {
+    "q": "She asked me where I ___.",
+    "answer": "lived",
+    "wrong": [
+     "did live",
+     "do live"
+    ],
+    "why": "בשאלה עקיפה אין did."
+   },
+   {
+    "q": "He asked ___ I was ready.",
+    "answer": "if",
+    "wrong": [
+     "that",
+     "what"
+    ],
+    "why": "שאלת כן/לא: if."
+   },
+   {
+    "q": "They asked what time the film ___.",
+    "answer": "started",
+    "wrong": [
+     "did start",
+     "does start"
+    ],
+    "why": "בלי היפוך ובעבר."
+   },
+   {
+    "q": "I asked her why she ___ late.",
+    "answer": "was",
+    "wrong": [
+     "is",
+     "did be"
+    ],
+    "why": "חוזרים צעד אחורה: was."
+   },
+   {
+    "q": "He wanted to know ___ I could swim.",
+    "answer": "whether",
+    "wrong": [
+     "that",
+     "what"
+    ],
+    "why": "שאלת כן/לא: whether או if."
+   },
+   {
+    "q": "She asked me ___ my name was.",
+    "answer": "what",
+    "wrong": [
+     "that",
+     "if"
+    ],
+    "why": "מילת שאלה: what."
+   }
+  ]
+ },
+ {
+  "id": "linking_words",
+  "title": "מילות קישור: although, despite, however",
+  "level": 5,
+  "explain": [
+   "although ו-though באים לפני משפט שלם: Although it was cold, we went out.",
+   "despite ו-in spite of באים לפני שם עצם או פועל עם ing: Despite the cold, we went out. however מתחיל משפט חדש: It was cold. However, we went out."
+  ],
+  "examples": [
+   {
+    "en": "Although it was late, we kept playing.",
+    "he": "למרות שהיה מאוחר, המשכנו לשחק."
+   },
+   {
+    "en": "Despite the rain, we had a good day.",
+    "he": "למרות הגשם, היה לנו יום טוב."
+   },
+   {
+    "en": "The film was long. However, it was good.",
+    "he": "הסרט היה ארוך. עם זאת, הוא היה טוב."
+   }
+  ],
+  "exercises": [
+   {
+    "q": "___ it was raining, we went out.",
+    "answer": "Although",
+    "wrong": [
+     "Despite",
+     "However"
+    ],
+    "why": "לפני משפט שלם: although."
+   },
+   {
+    "q": "___ the rain, we went out.",
+    "answer": "Despite",
+    "wrong": [
+     "Although",
+     "However"
+    ],
+    "why": "לפני שם עצם: despite."
+   },
+   {
+    "q": "He was tired. ___, he kept working.",
+    "answer": "However",
+    "wrong": [
+     "Although",
+     "Despite"
+    ],
+    "why": "בתחילת משפט חדש: however."
+   },
+   {
+    "q": "She won ___ being injured.",
+    "answer": "despite",
+    "wrong": [
+     "although",
+     "however"
+    ],
+    "why": "לפני פועל עם ing: despite."
+   },
+   {
+    "q": "___ he is young, he is very wise.",
+    "answer": "Although",
+    "wrong": [
+     "Despite",
+     "In spite"
+    ],
+    "why": "לפני משפט שלם: although."
+   },
+   {
+    "q": "I like him ___ his bad temper.",
+    "answer": "in spite of",
+    "wrong": [
+     "although",
+     "however"
+    ],
+    "why": "לפני שם עצם: in spite of."
+   }
+  ]
+ },
+ {
+  "id": "phrasal_verbs",
+  "title": "פעלים עם מילת יחס",
+  "level": 5,
+  "explain": [
+   "פועל עם מילת יחס (phrasal verb) הוא צירוף שמשמעותו שונה מהפועל לבדו: give up = להרים ידיים, look after = לטפל ב.",
+   "פירוש הצירוף צריך ללמוד כמו מילה חדשה: turn on = להדליק, turn off = לכבות, put on = ללבוש."
+  ],
+  "examples": [
+   {
+    "en": "Do not give up!",
+    "he": "אל תוותר!"
+   },
+   {
+    "en": "I look after my little brother.",
+    "he": "אני משגיח על אחי הקטן."
+   },
+   {
+    "en": "Please turn off the light.",
+    "he": "בבקשה כבה את האור."
+   }
+  ],
+  "exercises": [
+   {
+    "q": "Please turn ___ the light. (להדליק)",
+    "answer": "on",
+    "wrong": [
+     "off",
+     "up"
+    ],
+    "why": "turn on = להדליק."
+   },
+   {
+    "q": "I look ___ my baby sister.",
+    "answer": "after",
+    "wrong": [
+     "for",
+     "up"
+    ],
+    "why": "look after = לטפל ב."
+   },
+   {
+    "q": "He gave ___ smoking.",
+    "answer": "up",
+    "wrong": [
+     "in",
+     "out"
+    ],
+    "why": "give up = להפסיק."
+   },
+   {
+    "q": "Can you ___ off the television?",
+    "answer": "turn",
+    "wrong": [
+     "look",
+     "give"
+    ],
+    "why": "turn off = לכבות."
+   },
+   {
+    "q": "We ran ___ of milk.",
+    "answer": "out",
+    "wrong": [
+     "up",
+     "in"
+    ],
+    "why": "run out of = להיגמר ל."
+   },
+   {
+    "q": "She is looking ___ her keys.",
+    "answer": "for",
+    "wrong": [
+     "after",
+     "at"
+    ],
+    "why": "look for = לחפש."
+   }
+  ]
  }
 ]
