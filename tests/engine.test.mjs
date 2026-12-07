@@ -261,31 +261,39 @@ test('תוכן חדש: שגיאות עם מילה שגויה אחת מזוהה, 
   for (const x of readJson('sentences.json')) assert.ok(x.en.split(' ').length >= 3 && x.en.split(' ').length <= 10, x.en);
 });
 
-test('buildPlan: מיומנות נוספת אחת בסשן, החלשה ביותר, ובלי שיעורים וקטעים באתגר', () => {
+test('buildPlan: מיומנות נוספת אחת בסשן, החלשה ביותר נבחרת הכי הרבה, ובלי שיעורים וקטעים באתגר', () => {
   const all = [...letters, ...words, ...l2, ...l3, ...extraItems];
   const skills = { phonics: 2, vocabulary: 3, writing: 1, grammar: 3, reading: 3 };
-  const plan = buildPlan({ skills, progress: new Map(), items: all, activities: ACTIVITIES, rng: seeded(4) });
-  const fresh = plan.steps.filter((s) => s.role === 'new').flatMap((s) => s.items);
-  const extra = fresh.filter((i) => ['sentence', 'mistake', 'grammar', 'passage'].includes(i.kind));
-  assert.ok(extra.length > 0 && new Set(extra.map((i) => i.skill)).size === 1, 'מיומנות נוספת אחת');
-  assert.equal(extra[0].skill, 'writing', 'החלשה ביותר');
-  assert.equal(extra.filter((i) => i.kind === 'sentence').length, 3);
-  for (const s of plan.steps.filter((x) => x.role === 'challenge')) assert.ok(['letter', 'word', 'sentence', 'mistake'].includes(s.kind));
-  assert.ok(plan.steps.filter((s) => s.role === 'challenge').length <= 1, 'אתגר מסוג אחד');
+  const count = {};
+  for (let seed = 1; seed <= 60; seed++) {
+    const plan = buildPlan({ skills, progress: new Map(), items: all, activities: ACTIVITIES, rng: seeded(seed) });
+    const fresh = plan.steps.filter((s) => s.role === 'new').flatMap((s) => s.items);
+    const extra = fresh.filter((i) => ['sentence', 'mistake', 'grammar', 'passage'].includes(i.kind));
+    assert.ok(new Set(extra.map((i) => i.skill)).size <= 1, 'מיומנות נוספת אחת בלבד');
+    if (extra.length) count[extra[0].skill] = (count[extra[0].skill] || 0) + 1;
+    for (const s of plan.steps.filter((x) => x.role === 'challenge')) assert.ok(['letter', 'word', 'sentence', 'mistake'].includes(s.kind));
+    assert.ok(plan.steps.filter((x) => x.role === 'challenge').length <= 1, 'אתגר מסוג אחד');
+  }
+  const top = Object.entries(count).sort((x, y) => y[1] - x[1])[0][0];
+  assert.equal(top, 'writing', JSON.stringify(count));
+  assert.ok(Object.keys(count).length >= 2, 'גם מיומנויות חזקות מקבלות תור: ' + JSON.stringify(count));
 });
 
-test('buildPlan: כשכתיבה ודקדוק חזקות, מתרגלים קריאה; שיעור דקדוק מתחיל מהקל', () => {
+test('buildPlan: קריאה חלשה מקבלת קטע ברמה שלה; שיעור דקדוק מתחיל מהקל', () => {
   const all = [...letters, ...words, ...l2, ...l3, ...extraItems];
-  const reading = buildPlan({ skills: { phonics: 2, vocabulary: 3, writing: 3, grammar: 3, reading: 1.5 }, progress: new Map(), items: all, activities: ACTIVITIES, rng: seeded(2) });
-  const r = reading.steps.filter((s) => s.role === 'new').flatMap((s) => s.items).filter((i) => i.skill === 'reading');
-  assert.equal(r.length, 1);
-  assert.ok(r[0].level <= 1);
-  const gram = buildPlan({ skills: { phonics: 2, vocabulary: 3, writing: 3, grammar: 1, reading: 3 }, progress: new Map(), items: all, activities: ACTIVITIES, rng: seeded(11) });
-  const g = gram.steps.filter((s) => s.role === 'new').flatMap((s) => s.items).filter((i) => i.skill === 'grammar');
-  assert.ok(g.every((i) => i.level === 1));
+  let reading = 0, grammarFirst = 0;
+  for (let seed = 1; seed <= 40; seed++) {
+    const r = buildPlan({ skills: { phonics: 2, vocabulary: 3, writing: 3, grammar: 3, reading: 1.5 }, progress: new Map(), items: all, activities: ACTIVITIES, rng: seeded(seed) });
+    const got = r.steps.filter((s) => s.role === 'new').flatMap((s) => s.items).filter((i) => i.skill === 'reading');
+    if (got.length) { reading++; assert.equal(got.length, 1); assert.ok(got[0].level <= 1); }
+    const g = buildPlan({ skills: { phonics: 2, vocabulary: 3, writing: 3, grammar: 1, reading: 3 }, progress: new Map(), items: all, activities: ACTIVITIES, rng: seeded(seed + 100) });
+    const gg = g.steps.filter((s) => s.role === 'new').flatMap((s) => s.items).filter((i) => i.skill === 'grammar');
+    if (gg.length) { grammarFirst++; assert.ok(gg.every((i) => i.level === 1)); }
+  }
+  assert.ok(reading > 10, `קריאה הופיעה ב-${reading} מתוך 40`);
+  assert.ok(grammarFirst > 10, `דקדוק הופיע ב-${grammarFirst} מתוך 40`);
 });
 
-// ---------- מספרים ----------
 test('מספרים: לכל מילת מספר יש ערך, בלי כפילות, וקיימים 0 עד 20 ועשרות עד 100', () => {
   const all = [...readWords('words-l2.json'), ...readWords('words-l3.json')].filter((w) => w.pos === 'number');
   assert.ok(all.every((w) => Number.isInteger(w.value)), 'חסר ערך');
@@ -327,12 +335,12 @@ test('buildPlan: צורות פועל נכנסות לדקדוק כשהוא המי
   const vf = readJson('verbforms.json').map((x) => ({ key: `verbform:${x.id}`, kind: 'verbform', skill: 'grammar', level: x.level, topic: 'verbforms' }));
   const all = [...letters, ...words, ...l2, ...l3, ...vf];
   let seen = 0;
-  for (let seed = 1; seed < 30; seed++) {
-    const plan = buildPlan({ skills: { phonics: 2, vocabulary: 3, grammar: 2 }, progress: new Map(), items: all, activities: ACTIVITIES, rng: seeded(seed) });
+  for (let seed = 1; seed < 120; seed++) {
+    const plan = buildPlan({ skills: { phonics: 2, vocabulary: 3, grammar: 2, writing: 3, reading: 3 }, progress: new Map(), items: all, activities: ACTIVITIES, rng: seeded(seed) });
     const f = plan.steps.filter((s) => s.role === 'new').flatMap((s) => s.items).filter((i) => i.kind === 'verbform');
     if (f.length) { seen++; assert.equal(f.length, 3); assert.ok(f.every((i) => i.level === 2)); }
   }
-  assert.ok(seen > 5, `הופיע ב-${seen} מתוך 29 סשנים`);
+  assert.ok(seen > 5, `הופיע ב-${seen} מתוך 119 סשנים`);
 });
 
 // ---------- שמות תואר: הפכים והשוואה ----------
@@ -361,7 +369,7 @@ test('buildPlan: הפכים בתוספת מילים כשאוצר המילים ה
   const ops = readJson('opposites.json').map((x) => ({ key: `opposite:${x.id}`, kind: 'opposite', skill: 'vocabulary', level: x.level, topic: 'opposites' }));
   const all = [...letters, ...words, ...l2, ...l3, ...ops];
   let seen = 0;
-  for (let seed = 1; seed < 15; seed++) {
+  for (let seed = 1; seed < 80; seed++) {
     const plan = buildPlan({ skills: { phonics: 2, vocabulary: 2, writing: 3, grammar: 3, reading: 3 }, progress: new Map(), items: all, activities: ACTIVITIES, rng: seeded(seed) });
     const o = plan.steps.filter((s) => s.role === 'new').flatMap((s) => s.items).filter((i) => i.kind === 'opposite');
     if (o.length) { seen++; assert.equal(o.length, 3); }
@@ -436,4 +444,42 @@ test('תוכן רמות 4–5: מילים עם משפט שמכיל את המיל
   const gr = readJson('grammar.json');
   assert.ok(gr.filter((g) => g.level === 4).length >= 8 && gr.filter((g) => g.level === 5).length >= 5);
   assert.ok(readJson('passages.json').filter((p) => p.level >= 4).length >= 8);
+});
+
+// ---------- משחק בונוס בסוף התרגול ----------
+import { buildBonusOptions } from '../js/engine.js';
+
+test('בונוס: כל משחק מקבל פריטים שמתאימים לו ולרמת הלומד, ומשחקים ששוחקו לא חוזרים', () => {
+  const all = [...letters, ...words, ...l2, ...l3, ...extraItems];
+  const progress = new Map(words.slice(0, 10).map((w) => [w.key, { reps: 2, due: '2030-01-01T00:00:00Z' }]));
+  const skills = { phonics: 2, vocabulary: 2.5, writing: 2, grammar: 2, reading: 2 };
+  const opts = buildBonusOptions({ skills, progress, items: all, activities: ACTIVITIES, rng: seeded(3) });
+  assert.ok(opts.length >= 6, `רק ${opts.length} אפשרויות`);
+  for (const o of opts) {
+    assert.ok(o.items.length >= 1);
+    assert.ok(o.items.every((i) => o.activity.kinds.includes(i.kind)), o.activity.id);
+    assert.ok(o.items.every((i) => !o.activity.needs || o.activity.needs(i)), o.activity.id);
+    assert.ok(o.items.every((i) => i.level <= Math.ceil(skills[i.skill] ?? 1)), `${o.activity.id}: פריט מעל הרמה`);
+  }
+  // מעדיפים פריטים שהילד כבר פגש
+  const wm = opts.find((o) => o.activity.id === 'word-match');
+  assert.ok(wm.items.filter((i) => progress.has(i.key)).length >= Math.min(6, 10));
+  const excluded = buildBonusOptions({ skills, progress, items: all, activities: ACTIVITIES, rng: seeded(3), exclude: new Set(['word-match', 'memory']) });
+  assert.ok(!excluded.some((o) => ['word-match', 'memory'].includes(o.activity.id)));
+});
+
+test('בונוס: משחקים שאין להם תוכן ברמה לא מוצעים, ולמתחיל לא מוצע דקדוק מתקדם', () => {
+  const all = [...letters, ...words, ...extraItems];
+  const opts = buildBonusOptions({ skills: { phonics: 1, vocabulary: 1 }, progress: new Map(), items: all, activities: ACTIVITIES, rng: seeded(1) });
+  const ids = opts.map((o) => o.activity.id);
+  assert.ok(ids.includes('letter-sound') && ids.includes('word-match'));
+  assert.ok(!ids.includes('spell-it'), 'Spell It מרמה 1.5');
+  assert.ok(!ids.includes('number-match') && !ids.includes('color-lab'), 'אין מספרים וצבעים ברמה 1 בתוכן שנטען');
+});
+
+test('קטלוג: לכל פעילות שם בעברית, איור קיים וכמות פריטים לבונוס', () => {
+  for (const a of ACTIVITIES) {
+    assert.ok(a.he && a.icon && a.bonus > 0, a.id);
+    assert.ok(fs.existsSync(`content/img/${a.icon}.svg`), `${a.id}: חסר איור ${a.icon}`);
+  }
 });

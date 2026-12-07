@@ -97,3 +97,23 @@ export const levelNote = (skill, from, to) =>
   to > from
     ? `הרמה שלך ב${SKILL_LABELS[skill]} עלתה ל-${to.toFixed(1)}`
     : `נחזק קצת את ${SKILL_LABELS[skill]}, בלי לחץ. הרמה כרגע ${to.toFixed(1)}`;
+
+/**
+ * "רוצה עוד משחק אחד?" — הילד בוחר משחק מתוך כמה אפשרויות, או מדלג. נפתר עם האפשרות שנבחרה או null.
+ * options: [{ activity: { he, icon }, items }]
+ */
+export function bonusScreen({ host, options }) {
+  return new Promise((resolve) => {
+    const mascot = createMascot({ size: 96, mood: 'cheer' });
+    const cards = options.map((o) => el('button', { class: 'bonus-card', type: 'button', onclick: () => { fx.tap(); resolve(o); } },
+      el('img', { src: `content/img/${o.activity.icon}.svg`, alt: '', width: 52, height: 52 }),
+      el('span', {}, o.activity.he)));
+    host.replaceChildren(el('div', { class: 'stage', style: { paddingTop: '8px' } },
+      mascot.el,
+      el('h2', { class: 'h1', style: { fontSize: '26px' } }, 'רוצה לשחק עוד משחק אחד?'),
+      el('p', { class: 'muted' }, 'בחר משחק לבונוס, או דלג וסיים.'),
+      el('div', { class: 'bonus-grid' }, cards),
+      el('button', { class: 'btn btn-ghost', type: 'button', style: { marginTop: 'auto' }, onclick: () => resolve(null) }, 'לא, תודה. נסיים')));
+    mascot.jump();
+  });
+}
