@@ -494,3 +494,8 @@ button.chip-word { border: 0; font: inherit; cursor: pointer; }
 .opt .he-small { display: block; font-size: 13px; font-weight: 500; margin-top: 2px; direction: rtl; }
 .dlg-card, .dlg-pick { display: flex; flex-direction: row; align-items: center; gap: 14px; border: 0; font: inherit; color: var(--ink); cursor: pointer; width: 100%; }
 .dlg-pick { flex-direction: column; align-items: flex-start; gap: 4px; text-align: right; }
+
+/* ---- טבלת אתגרים ---- */
+.stat-tile { flex: 1; min-width: 0; border-radius: 22px; padding: 12px 8px; text-align: center; }
+.stat-tile .stat-n { font-size: 32px; font-weight: 700; line-height: 1.1; }
+.chip-btn.on { background: #6C3BF5; color: #fff; }

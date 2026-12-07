@@ -707,3 +707,24 @@ test('שיחות: כל התשובות מובילות לשלב קיים, כל ש�
     assert.ok(maxTurns({ ...d }) >= 3 && maxTurns(d) < 12, `${d.id}: אורך סביר`);
   }
 });
+
+// ---------- טבלת אתגרים ----------
+import { headToHead } from '../js/challenge.js';
+
+test('headToHead: ניצחונות, תיקו והפסדים מול יריב, בשני הכיוונים ובלי כפילויות', () => {
+  const ch = (id, from, to, fs, ts, status = 'completed', day = 1) => ({ id, from_profile_id: from, to_profile_id: to, from_score: fs, to_score: ts, status, item_ids: new Array(10).fill('x'), created_at: `2026-12-0${day}T10:00:00Z`, completed_at: `2026-12-0${day}T11:00:00Z`, expires_at: '2099-01-01T00:00:00Z' });
+  const list = [
+    ch('a', 'me', 'op', 8, 6, 'completed', 1),   // ניצחתי
+    ch('b', 'op', 'me', 9, 7, 'completed', 2),   // הפסדתי (הוא שלח)
+    ch('c', 'op', 'me', 5, 5, 'completed', 3),   // תיקו
+    ch('d', 'me', 'op', 7, null, 'pending', 4),  // ממתין
+    ch('e', 'me', 'third', 10, 1, 'completed', 5), // יריב אחר
+    ch('a', 'me', 'op', 8, 6, 'completed', 1),   // כפילות (גם ברשימת השולח וגם של המקבל)
+  ];
+  const h = headToHead(list, 'me', 'op');
+  assert.deepEqual([h.wins, h.losses, h.ties, h.played, h.waiting], [1, 1, 1, 3, 1]);
+  assert.equal(h.rows[0].id, 'c', 'החדש ראשון');
+  assert.equal(h.rows[1].mine, 7);
+  assert.equal(h.rows[1].theirs, 9);
+  assert.equal(headToHead([], 'me', 'op').played, 0);
+});
