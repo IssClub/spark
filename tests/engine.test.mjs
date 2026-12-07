@@ -95,10 +95,10 @@ test('buildPlan: יום ראשון: לומדים אותיות ומילים, בל
   assert.equal(plan.counts.review, 0);
   const learn = plan.steps.find((s) => s.type === 'learn');
   assert.equal(learn.items.filter((i) => i.kind === 'letter').length, 2);
-  assert.equal(learn.items.filter((i) => i.kind === 'word').length, 4);
+  assert.equal(learn.items.filter((i) => i.kind === 'word').length, 6);
   assert.deepEqual(learn.items.filter((i) => i.kind === 'letter').map((i) => i.upper), ['A', 'B']);
   const topics = new Set(learn.items.filter((i) => i.kind === 'word').map((i) => i.topic));
-  assert.equal(topics.size, 4, 'מילים חדשות מנושאים שונים');
+  assert.equal(topics.size, 6, 'מילים חדשות מנושאים שונים');
   assert.ok(plan.steps.some((s) => s.type === 'play' && s.role === 'new'));
   assert.ok(plan.steps.every((s) => s.type === 'learn' || s.items.every((i) => i.kind === s.kind)));
 });
@@ -229,7 +229,7 @@ test('buildPlan: לומד ברמה 3 מקבל קודם מילים חדשות מ�
   const all = [...letters, ...words, ...l2, ...l3];
   const plan = buildPlan({ skills: { phonics: 2, vocabulary: 3 }, progress: new Map(), items: all, activities: ACTIVITIES, rng: seeded(8) });
   const fresh = plan.steps.find((s) => s.type === 'learn').items.filter((i) => i.kind === 'word');
-  assert.equal(fresh.length, 4);
+  assert.equal(fresh.length, 6);
   assert.ok(fresh.every((w) => w.level === 3), JSON.stringify(fresh.map((w) => [w.en, w.level])));
   const l2kid = buildPlan({ skills: { phonics: 2, vocabulary: 2.4 }, progress: new Map(), items: all, activities: ACTIVITIES, rng: seeded(8) });
   assert.ok(l2kid.steps.find((s) => s.type === 'learn').items.filter((i) => i.kind === 'word').every((w) => w.level === 2));
@@ -727,4 +727,59 @@ test('headToHead: ניצחונות, תיקו והפסדים מול יריב, ב�
   assert.equal(h.rows[1].mine, 7);
   assert.equal(h.rows[1].theirs, 9);
   assert.equal(headToHead([], 'me', 'op').played, 0);
+});
+
+// ---------- פיזור ורנדומליות ----------
+test('buildPlan: מילים חדשות משתנות בין סשנים, ולא תמיד אותן מילים ראשונות מהרשימה', () => {
+  const all = [...letters, ...words, ...l2, ...l3];
+  const seen = new Set();
+  for (let i = 1; i <= 12; i++) {
+    const plan = buildPlan({ skills: { phonics: 2, vocabulary: 1 }, progress: new Map(), items: all, activities: ACTIVITIES, rng: seeded(i * 7) });
+    for (const w of plan.steps.find((s) => s.type === 'learn').items.filter((x) => x.kind === 'word')) seen.add(w.key);
+  }
+  assert.ok(seen.size >= 40, `12 סשנים הביאו רק ${seen.size} מילים שונות`);
+});
+
+test('buildPlan: נושאים שהלומד כמעט לא פגש מקבלים עדיפות על נושאים שהוא כבר מכיר', () => {
+  const all = [...letters, ...words];
+  const topicCount = {};
+  for (const w of words) topicCount[w.topic] = (topicCount[w.topic] || 0) + 1;
+  const [big] = Object.entries(topicCount).sort((a, b) => b[1] - a[1])[0];
+  const progress = new Map(words.filter((w) => w.topic === big).slice(0, 25).map((w) => [w.key, { reps: 2, lapses: 0, stability: 30, state: 2, due: '2030-01-01T00:00:00Z' }]));
+  let fromBig = 0, total = 0;
+  for (let i = 1; i <= 40; i++) {
+    const plan = buildPlan({ skills: { phonics: 2, vocabulary: 1 }, progress, items: all, activities: ACTIVITIES, rng: seeded(i), now: new Date('2026-12-10T10:00:00Z') });
+    for (const w of plan.steps.find((s) => s.type === 'learn').items.filter((x) => x.kind === 'word')) { total += 1; if (w.topic === big) fromBig += 1; }
+  }
+  assert.ok(fromBig / total < 0.12, `${fromBig}/${total} מהנושא שכבר נלמד`);
+});
+
+// ---------- שאלות מבחן מיקום שנוצרות ----------
+import { generatePlacementQuestions, misspellings } from '../js/placement-gen.js';
+
+test('מבחן מיקום: שאלות שנוצרות תקינות, והתשובה הנכונה היא באמת המילה', () => {
+  const all = ['words-l1.json', 'words-l2.json', 'words-l3.json', 'words-l4.json', 'words-l5.json'].flatMap((f) => JSON.parse(fs.readFileSync(`content/${f}`, 'utf8')))
+    .map((w) => ({ key: `word:${w.id}`, kind: 'word', level: w.level, topic: w.topic, en: w.en, he: w.he, pos: w.pos || 'noun', img: w.img ? `content/img/${w.img}` : null }));
+  const qs = generatePlacementQuestions({ words: all, rng: seeded(4) });
+  assert.ok(qs.length >= 30, `נוצרו ${qs.length}`);
+  const skills = new Set(qs.map((q) => q.skill));
+  for (const s of ['vocabulary', 'listening', 'reading', 'writing']) assert.ok(skills.has(s), s);
+  assert.equal(new Set(qs.map((q) => q.id)).size, qs.length, 'מזהים ייחודיים');
+  for (const q of qs) {
+    assert.equal(q.options.length, 3);
+    assert.ok(q.answer >= 0 && q.answer < 3, q.id);
+    const labels = q.options.map((o) => (typeof o === 'object' ? o.img : o));
+    assert.equal(new Set(labels).size, 3, `${q.id}: אפשרויות שונות`);
+  }
+  const a = generatePlacementQuestions({ words: all, rng: seeded(1) }).map((q) => q.prompt || q.image || q.say).join();
+  const b = generatePlacementQuestions({ words: all, rng: seeded(2) }).map((q) => q.prompt || q.image || q.say).join();
+  assert.notEqual(a, b, 'כל מבחן שונה');
+});
+
+test('misspellings: שגיאות כתיב שונות מהמילה', () => {
+  for (const w of ['cat', 'apple', 'banana', 'dog']) {
+    const m = misspellings(w, seeded(3));
+    assert.equal(m.length, 2);
+    assert.ok(m.every((x) => x !== w));
+  }
 });
