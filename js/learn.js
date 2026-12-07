@@ -20,7 +20,7 @@ function showCard({ host, item, index, total, ctx }) {
       cardFor(item, ctx, index, total),
       next);
     host.replaceChildren(stage);
-    if (item.kind !== 'grammar') setTimeout(() => ctx.speak(item.kind === 'letter' ? item.say : item.en, { slow: item.kind === 'sentence' }), 300);
+    if (item.kind !== 'grammar' && item.kind !== 'verbform') setTimeout(() => ctx.speak(item.kind === 'letter' ? item.say : item.en, { slow: item.kind === 'sentence' }), 300);
   });
 }
 
@@ -28,6 +28,7 @@ function cardFor(item, ctx, index, total) {
   if (item.kind === 'letter') return letterCard(item, ctx, index, total);
   if (item.kind === 'sentence') return sentenceCard(item, ctx, index, total);
   if (item.kind === 'grammar') return lessonCard(item, ctx, index, total);
+  if (item.kind === 'verbform') return verbCard(item, ctx, index, total);
   return wordCard(item, ctx, index, total);
 }
 
@@ -87,4 +88,20 @@ function lessonCard(item, ctx, index, total) {
       ...item.examples.map((x) => el('div', { class: 'lesson-ex' },
         speakBtn(() => ctx.speak(x.en, { slow: true }), 20),
         el('div', {}, el('div', { class: 'en ltr', style: { fontWeight: 600 } }, x.en), el('div', { class: 'muted small' }, x.he))))));
+}
+
+function verbCard(item, ctx, index, total) {
+  const row = (label, form) => el('div', { class: 'lesson-ex' },
+    speakBtn(() => ctx.speak(form), 20),
+    el('div', { style: { flex: 1 } }, el('div', { class: 'muted small' }, label), el('div', { class: 'ltr', style: { fontSize: '26px', fontWeight: 700, textAlign: 'left' } }, form)));
+  return el('div', { class: 'stage', style: { animation: 'none', flex: 'initial' } },
+    el('div', { class: 'eyebrow' }, `פועל · ${index + 1} מתוך ${total}`),
+    el('div', { class: 'card big lesson-card' },
+      el('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '8px' } },
+        el('h2', { class: 'h2 ltr' }, item.base), el('span', { class: 'muted', style: { fontSize: '20px', fontWeight: 600 } }, item.he)),
+      row('עכשיו', item.base), row('אתמול (עבר פשוט)', item.past), row('אחרי have / has', item.pp),
+      el('p', { class: 'muted small', style: { marginTop: '10px' } }, item.irregular ? 'פועל לא סדיר: הצורות משתנות, וצריך לזכור אותן' : 'פועל רגיל: מוסיפים ed')),
+    el('div', { class: 'card', style: { display: 'flex', alignItems: 'center', gap: '12px' } },
+      speakBtn(() => ctx.speak(item.pastEx.replace('___', item.past), { slow: true }), 22),
+      el('div', { class: 'ltr', style: { flex: 1, fontSize: '17px', textAlign: 'left' } }, item.pastEx.replace('___', item.past))));
 }

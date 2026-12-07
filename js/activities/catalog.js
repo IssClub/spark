@@ -17,6 +17,7 @@ export const ACTIVITIES = [
   { id: 'word-rain', name: 'Word Rain', kinds: ['word'], minLevel: 1, maxLevel: 6, weight: 1, game: true, module: './word-rain.js' },
   { id: 'sentence-builder', name: 'Sentence Builder', kinds: ['sentence'], minLevel: 1, maxLevel: 6, weight: 1, module: './sentence-builder.js' },
   { id: 'fix-mistake', name: 'Fix the Mistake', kinds: ['mistake'], minLevel: 1, maxLevel: 6, weight: 1, module: './fix-mistake.js' },
+  { id: 'verb-forms', name: 'Verb Forms', kinds: ['verbform'], minLevel: 1, maxLevel: 6, weight: 1, module: './verb-forms.js' },
   { id: 'grammar-practice', name: 'Grammar', kinds: ['grammar'], minLevel: 1, maxLevel: 6, weight: 1, module: './grammar-practice.js' },
   { id: 'read-answer', name: 'Read & Answer', kinds: ['passage'], minLevel: 1, maxLevel: 6, weight: 1, module: './read-answer.js' },
 ];
@@ -29,5 +30,6 @@ export const KINDS = {
   sentence: { learn: true,  challenge: true },
   mistake:  { learn: false, challenge: true },
   grammar:  { learn: true,  challenge: false },
+  verbform: { learn: true,  challenge: true },
   passage:  { learn: false, challenge: false },
 };
