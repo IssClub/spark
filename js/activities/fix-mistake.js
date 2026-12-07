@@ -22,6 +22,7 @@ async function ask({ stage, item, ctx, verdict, t0 }) {
   });
   await verdict(tiles[i], ok, {
     say: item.en,
+    slow: true,
     text: `המשפט הנכון:\n${item.en}\n${item.why}`,
   });
   return { correct: ok, ms };

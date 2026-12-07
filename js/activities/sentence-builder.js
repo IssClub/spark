@@ -58,6 +58,7 @@ async function ask({ stage, item, ctx, verdict, t0 }) {
   const ms = Date.now() - t0;
   await verdict(line, ok, {
     say: item.en,
+    slow: true,
     text: ok ? item.en : `המשפט הנכון:\n${item.en}`,
   });
   return { correct: ok, ms };
