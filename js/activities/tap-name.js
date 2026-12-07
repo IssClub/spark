@@ -78,6 +78,7 @@ async function playScene({ host, ctx, scene, base, share }) {
         const handler = (spot) => {
           if (spot === id) { tapped = spot; resolve(tries === 0); return; }
           tries += 1;
+          ctx.state.combo = 0;
           fx.wrong(view.spots.get(spot).nodes[0]);
           if (tries >= 2) resolve(false);
         };

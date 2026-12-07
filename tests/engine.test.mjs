@@ -111,17 +111,19 @@ test('buildPlan: פריטים שהגיע זמנם נכנסים לחזרה, ופ�
   for (const w of notDue) progress.set(w.key, { reps: 2, due: '2026-12-20T10:00:00Z' });
   const plan = buildPlan({ skills: { phonics: 2, vocabulary: 1.5 }, progress, items, activities: ACTIVITIES, now, rng: seeded(5) });
   const rev = plan.steps.find((s) => s.role === 'review');
-  assert.deepEqual(rev.items.map((i) => i.key).sort(), due.map((w) => w.key).sort());
+  const revKeys = rev.items.map((i) => i.key);
+  for (const w of due) assert.ok(revKeys.includes(w.key), 'כל מה שהגיע זמנו נכנס');
   const learnKeys = plan.steps.find((s) => s.type === 'learn').items.map((i) => i.key);
   for (const w of [...due, ...notDue]) assert.ok(!learnKeys.includes(w.key), 'לא מלמדים מחדש מילים מוכרות');
   assert.equal(learnKeys.filter((k) => k.startsWith('letter:')).length, 0, 'phonics 2+ לא מקבל אותיות חדשות');
 });
 
-test('buildPlan: כשהכול מוכר ואין חזרה, נשאר אתגר; בלי תוכן הסשן ריק', () => {
+test('buildPlan: כשהכול מוכר ואין מה לחזור עליו, הסשן מתמלא בחזרה על מוכרות; בלי תוכן הסשן ריק', () => {
   const progress = new Map(items.map((i) => [i.key, { reps: 3, due: '2030-01-01T00:00:00Z' }]));
   const plan = buildPlan({ skills: { phonics: 1, vocabulary: 1 }, progress, items, activities: ACTIVITIES, now: new Date('2026-12-06T10:00:00Z'), rng: seeded(2) });
   assert.equal(plan.empty, false);
-  assert.ok(plan.steps.every((s) => s.role === 'challenge'));
+  assert.ok(plan.steps.every((s) => s.type === 'play' && ['review', 'challenge'].includes(s.role)));
+  assert.ok(plan.steps.some((s) => s.role === 'review'), 'חזרה על מוכרות גם כשלא הגיע זמנן');
   const none = buildPlan({ skills: {}, progress, items: [], activities: ACTIVITIES });
   assert.equal(none.empty, true);
 });
@@ -602,8 +604,6 @@ test('buildPlan: מילים ממשימת הורה נכנסות לסשן, מוכ�
   const learn = plan.steps.find((s) => s.type === 'learn').items.map((i) => i.key);
   assert.ok(review.includes(seenKey), 'מילה מוכרת (לא הגיע זמנה) מקבלת חזרה');
   assert.ok(learn.includes(newKey), 'מילה חדשה נלמדת');
-  const none = buildPlan({ skills: { phonics: 2, vocabulary: 1.5 }, progress, items: withBecause, activities: ACTIVITIES, rng: seeded(6) });
-  assert.ok(!none.steps.filter((s) => s.role === 'review').flatMap((s) => s.items).map((i) => i.key).includes(seenKey));
 });
 
 // ---------- אתגרים בין אחים ----------
@@ -633,4 +633,35 @@ test('אתגר: מנצח, XP ותפוגה', () => {
   assert.equal(isOpenChallenge({ status: 'pending', expires_at: '2026-12-12T10:00:00Z' }, now), true);
   assert.equal(isOpenChallenge({ status: 'pending', expires_at: '2026-12-09T10:00:00Z' }, now), false);
   assert.equal(isOpenChallenge({ status: 'completed', expires_at: '2026-12-12T10:00:00Z' }, now), false);
+});
+
+// ---------- חזרה חכמה: מילים קשות ומילוי ----------
+import { isWeak } from '../js/engine.js';
+
+test('isWeak: טעות שעוד לא התחזקה, או למידה מחדש; מילה יציבה יוצאת מהסבב', () => {
+  assert.equal(isWeak(null), false);
+  assert.equal(isWeak({ reps: 3, lapses: 1, stability: 3, state: 2 }), true);
+  assert.equal(isWeak({ reps: 6, lapses: 1, stability: 20, state: 2 }), false, 'התחזקה');
+  assert.equal(isWeak({ reps: 3, lapses: 0, stability: 3, state: 2 }), false, 'לא טעה מעולם');
+  assert.equal(isWeak({ reps: 2, lapses: 1, stability: 1, state: 3 }), true, 'בלמידה מחדש');
+});
+
+test('buildPlan: מילים קשות חוזרות גם לפני הזמן, ומוקדמות על מילים מוכרות רגילות', () => {
+  const now = new Date('2026-12-10T10:00:00Z');
+  const progress = new Map();
+  const hard = words.slice(0, 2), fine = words.slice(2, 12);
+  for (const w of hard) progress.set(w.key, { reps: 3, lapses: 2, stability: 2, state: 2, due: '2026-12-20T10:00:00Z' });
+  for (const w of fine) progress.set(w.key, { reps: 3, lapses: 0, stability: 30, state: 2, due: '2026-12-30T10:00:00Z' });
+  const plan = buildPlan({ skills: { phonics: 2, vocabulary: 1.5 }, progress, items, activities: ACTIVITIES, now, rng: seeded(3) });
+  const rev = plan.steps.filter((s) => s.role === 'review').flatMap((s) => s.items).map((i) => i.key);
+  for (const w of hard) assert.ok(rev.includes(w.key), 'מילה קשה חוזרת');
+  assert.equal(rev.length, 6, 'החזרה מתמלאת');
+});
+
+test('buildPlan: שלב האתגר מקבל 10 פריטים שונים, לא סיבוב על ארבע מילים', () => {
+  const progress = new Map(words.slice(0, 40).map((w) => [w.key, { reps: 3, lapses: 0, stability: 30, state: 2, due: '2030-01-01T00:00:00Z' }]));
+  const plan = buildPlan({ skills: { phonics: 2, vocabulary: 1.5 }, progress, items, activities: ACTIVITIES, now: new Date('2026-12-10T10:00:00Z'), rng: seeded(8) });
+  const ch = plan.steps.find((s) => s.role === 'challenge');
+  assert.ok(ch.items.length >= 8, `אתגר עם ${ch.items.length} פריטים`);
+  assert.equal(new Set(ch.items.map((i) => i.key)).size, ch.items.length);
 });
