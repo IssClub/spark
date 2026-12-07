@@ -8,6 +8,7 @@ import { listTasks, loadTaskContext, setTaskStatus, awardXp } from '../data.js';
 import { parseTask, evaluateTask, dueLabel, TASK_XP } from '../tasks.js';
 import { toast } from '../ui.js';
 import { listChallenges } from '../data.js';
+import { APP_VERSION } from '../version.js';
 import { isOpenChallenge, challengeWinner } from '../challenge.js';
 
 // מתהפך ל-true כשהמסך המתאים נבנה (מבחן מיקום: שלב 6, סשן: שלב 5)
@@ -80,7 +81,8 @@ export function homeScreen({ go }) {
       el('button', { class: 'link-btn', onclick: () => { clearActiveProfile(); go('profiles'); } }, 'החלפת פרופיל'),
       el('button', { class: 'link-btn', onclick: () => go('voice') }, 'בחירת קול'),
       el('button', { class: 'link-btn', onclick: () => go('parentGate') }, 'מסך הורה'),
-      el('div', { class: 'small muted', style: { opacity: .7 } }, `גרסה ${versionStamp()}`),    ),
+      el('div', { class: 'small muted', style: { opacity: .7 } }, `גרסה ${APP_VERSION}`),
+    ),
   );
   if (level === 1) node.dataset.beginner = '1';
   return node;
@@ -146,10 +148,3 @@ async function fillChallenges(box, profile, go) {
   } catch (e) { box.replaceChildren(); }
 }
 
-/** חותמת גרסה (מועד הפרסום של דף האתר), כדי לוודא שהמכשיר טוען את הגרסה העדכנית. */
-function versionStamp() {
-  const d = new Date(document.lastModified);
-  if (Number.isNaN(d.getTime())) return '?';
-  const p = (n) => String(n).padStart(2, '0');
-  return `${p(d.getDate())}.${p(d.getMonth() + 1)} ${p(d.getHours())}:${p(d.getMinutes())}`;
-}

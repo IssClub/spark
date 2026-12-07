@@ -7,6 +7,7 @@ import { modeFor, questionView, optionButton } from './word-match.js';
 
 const SECONDS = 45;
 const MAX_ANSWERS = 20;
+const MAX_PER_WORD = 2; // אותה מילה לא חוזרת יותר מפעמיים
 
 export async function play({ host, ctx, items }) {
   const stage = el('div', { class: 'stage' });
@@ -26,14 +27,17 @@ export async function play({ host, ctx, items }) {
   let right = 0;
   let queue = [];
   let last = null;
+  const asked = new Map();
 
   while (Date.now() < deadline && answers.length < MAX_ANSWERS) {
     if (!queue.length) {
-      queue = shuffle(items, ctx.rng);
+      queue = shuffle(items.filter((it) => (asked.get(it.key) || 0) < MAX_PER_WORD), ctx.rng);
+      if (!queue.length) break; // כל המילים כבר נשאלו פעמיים: מסיימים מוקדם
       if (queue.length > 1 && queue[0].key === last) queue.push(queue.shift()); // לא אותה מילה פעמיים ברצף בין סבבים
     }
     const item = queue.shift();
     last = item.key;
+    asked.set(item.key, (asked.get(item.key) || 0) + 1);
     const level = ctx.levelOf ? ctx.levelOf(item) : 1;
     const mode = item.img && level < 2 ? 'pic' : modeFor(item, ctx);
     const pool = mode === 'pic' ? (ctx.pics || ctx.words) : ctx.words;
