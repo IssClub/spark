@@ -24,12 +24,16 @@ export async function play({ host, ctx, items }) {
   const deadline = Date.now() + SECONDS * 1000;
   const answers = [];
   let right = 0;
-  let combo = 0;
   let queue = [];
+  let last = null;
 
   while (Date.now() < deadline && answers.length < MAX_ANSWERS) {
-    if (!queue.length) queue = shuffle(items, ctx.rng);
+    if (!queue.length) {
+      queue = shuffle(items, ctx.rng);
+      if (queue.length > 1 && queue[0].key === last) queue.push(queue.shift()); // לא אותה מילה פעמיים ברצף בין סבבים
+    }
     const item = queue.shift();
+    last = item.key;
     const level = ctx.levelOf ? ctx.levelOf(item) : 1;
     const mode = item.img && level < 2 ? 'pic' : modeFor(item, ctx);
     const pool = mode === 'pic' ? (ctx.pics || ctx.words) : ctx.words;
@@ -48,8 +52,8 @@ export async function play({ host, ctx, items }) {
     const ok = opts[i].key === item.key;
     answers.push({ key: item.key, correct: ok, ms: Date.now() - t0 });
     buttons.forEach((b, k) => { b.disabled = true; if (opts[k].key === item.key) b.classList.add('ok'); else if (k === i) b.classList.add('bad'); });
-    if (ok) { right += 1; combo += 1; score.textContent = String(right); fx.correct(buttons[i], { combo }); ctx.speak(item.en, { delay: 600 }); }
-    else { combo = 0; fx.wrong(buttons[i]); }
+    if (ok) { right += 1; ctx.state.combo += 1; score.textContent = String(right); fx.correct(buttons[i], { combo: ctx.state.combo }); ctx.speak(item.en, { delay: 600 }); }
+    else { ctx.state.combo = 0; fx.wrong(buttons[i]); } // הרצף משותף לכל הסשן
     ctx.setProgress(Math.min(1, (SECONDS * 1000 - (deadline - Date.now())) / (SECONDS * 1000)));
     await new Promise((r) => setTimeout(r, ok ? 450 : 800));
   }

@@ -107,7 +107,11 @@ export function nextStreak({ last_active_date, current_streak, best_streak, stre
 }
 
 // ---------- הרכבת סשן ----------
-export const PLAN_SIZES = { review: 6, newWords: 4, newLetters: 2, challenge: 6 };
+export const PLAN_SIZES = { review: 6, newWords: 4, newLetters: 2, challenge: 10, weak: 3 };
+
+/** מילה "בקושי": טעו בה בעבר ועוד לא התחזקה מספיק (היציבות נמדדת בימים), או שהיא עדיין בלמידה/בלמידה מחדש. */
+export const WEAK_STABILITY_DAYS = 8;
+export const isWeak = (r) => !!r && r.reps > 0 && ((r.lapses > 0 && r.stability < WEAK_STABILITY_DAYS) || r.state === 1 || r.state === 3);
 
 // מיומנויות נוספות שמתחלפות בין סשנים: בכל סשן נבחרת המיומנות החלשה שיש בה תוכן חדש.
 // כל שורה: [סוג תוכן, כמה פריטים חדשים]. הסדר קובע עדיפות בתוך המיומנות.
@@ -157,10 +161,21 @@ export function buildPlan({ skills, progress, items, activities, now = new Date(
   const unseen = (it) => !progress.has(it.key) && it.level <= Math.floor(levelOf(it.skill));
 
   // 1. חזרה: פריטים שהגיע זמנם, הכי מאוחרים קודם
-  let review = items
+  //    אם חסר: מילים קשות (גם לפני הזמן, עד שמתחזקות), ואז פריטים מוכרים אחרים. כך הסשן אף פעם לא מסתכם בפריטים החדשים.
+  const isKnown = (it) => (progress.get(it.key)?.reps ?? 0) > 0;
+  const dueList = items
     .filter((it) => { const r = progress.get(it.key); return r && r.reps > 0 && new Date(r.due) <= now; })
-    .sort((a, b) => new Date(progress.get(a.key).due) - new Date(progress.get(b.key).due))
-    .slice(0, sizes.review);
+    .sort((a, b) => new Date(progress.get(a.key).due) - new Date(progress.get(b.key).due));
+  const dueSet = new Set(dueList);
+  const weakList = items.filter((it) => !dueSet.has(it) && isWeak(progress.get(it.key)))
+    .sort((a, b) => progress.get(b.key).lapses - progress.get(a.key).lapses || progress.get(a.key).stability - progress.get(b.key).stability);
+  const weakSlots = Math.min(sizes.weak ?? 0, weakList.length, sizes.review);
+  let review = [...dueList.slice(0, sizes.review - weakSlots), ...weakList.slice(0, weakSlots)];
+  review = review.concat(dueList.filter((it) => !review.includes(it)).slice(0, sizes.review - review.length));
+  if (review.length < sizes.review) {
+    const chosen = new Set(review);
+    review = review.concat(shuffled(items.filter((it) => isKnown(it) && !chosen.has(it) && it.kind === 'word'), rng).slice(0, sizes.review - review.length));
+  }
 
   // 2. חדש: הכי קרוב לרמה של הלומד; יורדים לרמה נמוכה רק כשאין מספיק
   const closest = (list, n, { mix = true } = {}) => {
@@ -225,7 +240,11 @@ export function buildPlan({ skills, progress, items, activities, now = new Date(
   const counts = {};
   for (const it of pool) counts[it.kind] = (counts[it.kind] || 0) + 1;
   const mainKind = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0];
-  const challenge = shuffled(pool.filter((it) => it.kind === mainKind), rng).slice(0, sizes.challenge);
+  let challenge = shuffled(pool.filter((it) => it.kind === mainKind), rng).slice(0, sizes.challenge);
+  if (challenge.length < sizes.challenge && mainKind) { // משלימים מפריטים מוכרים מאותו סוג, כדי שהאתגר לא יסתובב על אותן מילים
+    const have = new Set(challenge);
+    challenge = challenge.concat(shuffled(items.filter((it) => it.kind === mainKind && isKnown(it) && !have.has(it)), rng).slice(0, sizes.challenge - challenge.length));
+  }
 
   // 4. צעדים: כל צעד משחק מכיל פריטים מסוג אחד
   const steps = [];

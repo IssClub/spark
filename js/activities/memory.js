@@ -41,7 +41,8 @@ export async function play({ host, ctx, items }) {
       busy = true;
       if (cards[a].pair === cards[b].pair) {
         [a, b].forEach((k) => { cards[k].done = true; faces[k].classList.add('done'); });
-        fx.correct(faces[b], { combo: 1 });
+        ctx.state.combo += 1;
+        fx.correct(faces[b], { combo: ctx.state.combo });
         ctx.speak(cards[a].it.en, { delay: 600 });
         found += 1;
         ctx.setProgress(found / pairs.length);
@@ -50,6 +51,7 @@ export async function play({ host, ctx, items }) {
         if (found === pairs.length) resolve();
       } else {
         misses[cards[a].pair] += 1; misses[cards[b].pair] += 1;
+        ctx.state.combo = 0;
         fx.wrong(faces[b]);
         setTimeout(() => { faces[a].classList.remove('up'); faces[b].classList.remove('up'); open = []; busy = false; }, 900);
       }
