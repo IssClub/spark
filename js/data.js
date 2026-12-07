@@ -1,12 +1,14 @@
 // data.js — קריאה וכתיבה של נתוני הלמידה ב-Supabase (כל הפעולות מוגנות ב-RLS לפי משפחה).
 import { supabase, run } from './supabase.js';
 import { session } from './auth.js';
+import { isGuest, guestStore, guestSaveSession, guestSavePlacement } from './guest.js';
 
 const familyId = () => session.member.family_id;
 const PAGE = 1000;
 
 /** כל ההתקדמות של פרופיל, כ-Map לפי item_id (key של הפריט). */
 export async function loadProgress(profileId) {
+  if (isGuest()) return new Map(guestStore.progress);
   const map = new Map();
   for (let from = 0; ; from += PAGE) {
     const rows = await run(
@@ -20,6 +22,7 @@ export async function loadProgress(profileId) {
 
 /** רמות המיומנויות של פרופיל: { skill: { level, confidence } }. */
 export async function loadSkills(profileId) {
+  if (isGuest()) return structuredClone(guestStore.skills);
   const rows = await run(supabase.from('skill_levels').select('skill, level, confidence').eq('profile_id', profileId));
   return Object.fromEntries(rows.map((r) => [r.skill, { level: Number(r.level), confidence: Number(r.confidence) }]));
 }
@@ -34,6 +37,7 @@ export async function loadSkills(profileId) {
  * בטוח לקריאה חוזרת אחרי כשל: כל חלק מסומן ב-payload.saved ולא נשמר פעמיים.
  */
 export async function saveSession(payload) {
+  if (isGuest()) return guestSaveSession(payload);
   const saved = (payload.saved ||= {});
   const fam = familyId();
   const pid = payload.profileId;
@@ -81,6 +85,7 @@ export async function saveSession(payload) {
 
 /** שומר תוצאות מבחן מיקום: רמה לכל מיומנות, ו-placement_done = true. בטוח לקריאה חוזרת. */
 export async function savePlacement(profileId, levels) {
+  if (isGuest()) return guestSavePlacement(levels);
   const fam = familyId();
   const rows = Object.entries(levels).map(([skill, level]) => ({
     profile_id: profileId, family_id: fam, skill, level: Math.round(level * 100) / 100, confidence: 0.5,
@@ -121,6 +126,7 @@ export async function createTask({ fromProfileId, toProfileId, title, itemIds, d
 
 /** משימות של לומד (ברירת מחדל: פתוחות בלבד). */
 export async function listTasks(profileId, statuses = ['open']) {
+  if (isGuest()) return [];
   const rows = await run(supabase.from('parent_tasks').select('*').eq('assigned_to_profile_id', profileId).order('created_at').limit(200));
   return rows.filter((t) => statuses.includes(t.status));
 }
@@ -131,6 +137,7 @@ export async function setTaskStatus(id, status) {
 
 /** הנתונים שצריך כדי להעריך משימות פתוחות: סשנים ופריטים שתורגלו מאז המשימה הראשונה. */
 export async function loadTaskContext(profileId, tasks) {
+  if (isGuest()) return { sessions: [], practiced: [] };
   if (!tasks.length) return { sessions: [], practiced: [] };
   const since = tasks.reduce((m, t) => (t.created_at < m ? t.created_at : m), tasks[0].created_at);
   const [sess, practiced] = await Promise.all([
@@ -144,12 +151,14 @@ export async function loadTaskContext(profileId, tasks) {
 export async function awardXp(profileId, amount) {
   const local = session.profiles.find((p) => p.id === profileId);
   const xp = (local?.xp ?? 0) + amount;
+  if (isGuest()) { if (local) local.xp = xp; return; }
   await run(supabase.from('profiles').update({ xp }).eq('id', profileId));
   if (local) local.xp = xp;
 }
 
 /** המשחקים שהלומד שיחק לאחרונה (החדש ראשון), כדי לסובב בין משחקי ההרחבה. כשל לא עוצר את התרגול. */
 export async function loadRecentActivities(profileId) {
+  if (isGuest()) return [...guestStore.recent];
   try {
     const rows = await run(supabase.from('activity_results').select('activity_type, created_at').eq('profile_id', profileId).order('created_at', { ascending: false }).limit(60));
     return rows.map((r) => r.activity_type);
@@ -165,6 +174,7 @@ export async function createChallenge({ fromProfileId, toProfileId, itemIds, fro
 
 /** אתגרים שקשורים לפרופיל (נשלחו אליו או ממנו), החדשים קודם. */
 export async function listChallenges(profileId) {
+  if (isGuest()) return { incoming: [], outgoing: [] };
   const [incoming, outgoing] = await Promise.all([
     run(supabase.from('challenges').select('*').eq('to_profile_id', profileId).order('created_at', { ascending: false }).limit(200)),
     run(supabase.from('challenges').select('*').eq('from_profile_id', profileId).order('created_at', { ascending: false }).limit(200)),

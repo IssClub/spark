@@ -10,6 +10,7 @@ export const session = {
   familyName: '',
   profiles: [],    // פרופילים לא מאורכבים
   skills: {},      // profile_id -> { skill: רמה }
+  guest: false,    // מצב אורח: הכול בזיכרון, בלי שרת (js/guest.js)
 };
 
 export async function restoreSession() {
@@ -32,6 +33,7 @@ export async function signOut() {
   session.familyName = '';
   session.profiles = [];
   session.skills = {};
+  session.guest = false;
   localStorage.removeItem(ACTIVE_KEY);
 }
 
