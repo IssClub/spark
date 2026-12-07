@@ -3268,5 +3268,95 @@
   "value": 19,
   "ex": "The bus has nineteen seats.",
   "exHe": "באוטובוס יש תשעה עשר מושבים."
+ },
+ {
+  "id": "weak",
+  "en": "weak",
+  "he": "חלש",
+  "level": 2,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "The old man is weak.",
+  "exHe": "האיש הזקן חלש."
+ },
+ {
+  "id": "closed",
+  "en": "closed",
+  "he": "סגור",
+  "level": 2,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "The shop is closed.",
+  "exHe": "החנות סגורה."
+ },
+ {
+  "id": "light",
+  "en": "light",
+  "he": "קל (במשקל)",
+  "level": 2,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "The paper is light.",
+  "exHe": "הנייר קל."
+ },
+ {
+  "id": "hard",
+  "en": "hard",
+  "he": "קשה (מוצק)",
+  "level": 2,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "The stone is hard.",
+  "exHe": "האבן קשה."
+ },
+ {
+  "id": "shallow",
+  "en": "shallow",
+  "he": "רדוד",
+  "level": 2,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "The water is shallow.",
+  "exHe": "המים רדודים."
+ },
+ {
+  "id": "ugly",
+  "en": "ugly",
+  "he": "מכוער",
+  "level": 2,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "The old building is ugly.",
+  "exHe": "הבניין הישן מכוער."
+ },
+ {
+  "id": "healthy",
+  "en": "healthy",
+  "he": "בריא",
+  "level": 2,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "Fruit is healthy.",
+  "exHe": "פירות הם בריאים."
+ },
+ {
+  "id": "true",
+  "en": "true",
+  "he": "נכון / אמיתי",
+  "level": 2,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "The story is true.",
+  "exHe": "הסיפור אמיתי."
+ },
+ {
+  "id": "false",
+  "en": "false",
+  "he": "לא נכון",
+  "level": 2,
+  "topic": "adjectives",
+  "pos": "adjective",
+  "ex": "The answer is false.",
+  "exHe": "התשובה לא נכונה."
  }
 ]

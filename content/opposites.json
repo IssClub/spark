@@ -1,0 +1,322 @@
+[
+ {
+  "id": "big_small",
+  "a": "big",
+  "b": "small",
+  "heA": "גדול",
+  "heB": "קטן",
+  "level": 2
+ },
+ {
+  "id": "hot_cold",
+  "a": "hot",
+  "b": "cold",
+  "heA": "חם",
+  "heB": "קר",
+  "level": 2
+ },
+ {
+  "id": "new_old",
+  "a": "new",
+  "b": "old",
+  "heA": "חדש",
+  "heB": "ישן",
+  "level": 2
+ },
+ {
+  "id": "fast_slow",
+  "a": "fast",
+  "b": "slow",
+  "heA": "מהיר",
+  "heB": "איטי",
+  "level": 2
+ },
+ {
+  "id": "happy_sad",
+  "a": "happy",
+  "b": "sad",
+  "heA": "שמח",
+  "heB": "עצוב",
+  "level": 2
+ },
+ {
+  "id": "easy_difficult",
+  "a": "easy",
+  "b": "difficult",
+  "heA": "קל",
+  "heB": "קשה",
+  "level": 2
+ },
+ {
+  "id": "clean_dirty",
+  "a": "clean",
+  "b": "dirty",
+  "heA": "נקי",
+  "heB": "מלוכלך",
+  "level": 2
+ },
+ {
+  "id": "long_short",
+  "a": "long",
+  "b": "short",
+  "heA": "ארוך",
+  "heB": "קצר",
+  "level": 2
+ },
+ {
+  "id": "heavy_light",
+  "a": "heavy",
+  "b": "light",
+  "heA": "כבד",
+  "heB": "קל",
+  "level": 2
+ },
+ {
+  "id": "strong_weak",
+  "a": "strong",
+  "b": "weak",
+  "heA": "חזק",
+  "heB": "חלש",
+  "level": 2
+ },
+ {
+  "id": "quiet_loud",
+  "a": "quiet",
+  "b": "loud",
+  "heA": "שקט",
+  "heB": "רועש",
+  "level": 2
+ },
+ {
+  "id": "full_empty",
+  "a": "full",
+  "b": "empty",
+  "heA": "מלא",
+  "heB": "ריק",
+  "level": 2
+ },
+ {
+  "id": "good_bad",
+  "a": "good",
+  "b": "bad",
+  "heA": "טוב",
+  "heB": "רע",
+  "level": 2
+ },
+ {
+  "id": "rich_poor",
+  "a": "rich",
+  "b": "poor",
+  "heA": "עשיר",
+  "heB": "עני",
+  "level": 2
+ },
+ {
+  "id": "wet_dry",
+  "a": "wet",
+  "b": "dry",
+  "heA": "רטוב",
+  "heB": "יבש",
+  "level": 2
+ },
+ {
+  "id": "dark_bright",
+  "a": "dark",
+  "b": "bright",
+  "heA": "חשוך",
+  "heB": "בהיר",
+  "level": 2
+ },
+ {
+  "id": "sweet_sour",
+  "a": "sweet",
+  "b": "sour",
+  "heA": "מתוק",
+  "heB": "חמוץ",
+  "level": 2
+ },
+ {
+  "id": "thick_thin",
+  "a": "thick",
+  "b": "thin",
+  "heA": "עבה",
+  "heB": "דק",
+  "level": 2
+ },
+ {
+  "id": "wide_narrow",
+  "a": "wide",
+  "b": "narrow",
+  "heA": "רחב",
+  "heB": "צר",
+  "level": 2
+ },
+ {
+  "id": "cheap_expensive",
+  "a": "cheap",
+  "b": "expensive",
+  "heA": "זול",
+  "heB": "יקר",
+  "level": 2
+ },
+ {
+  "id": "safe_dangerous",
+  "a": "safe",
+  "b": "dangerous",
+  "heA": "בטוח",
+  "heB": "מסוכן",
+  "level": 3
+ },
+ {
+  "id": "early_late",
+  "a": "early",
+  "b": "late",
+  "heA": "מוקדם",
+  "heB": "מאוחר",
+  "level": 3
+ },
+ {
+  "id": "beautiful_ugly",
+  "a": "beautiful",
+  "b": "ugly",
+  "heA": "יפה",
+  "heB": "מכוער",
+  "level": 3
+ },
+ {
+  "id": "interesting_boring",
+  "a": "interesting",
+  "b": "boring",
+  "heA": "מעניין",
+  "heB": "משעמם",
+  "level": 3
+ },
+ {
+  "id": "sick_healthy",
+  "a": "sick",
+  "b": "healthy",
+  "heA": "חולה",
+  "heB": "בריא",
+  "level": 3
+ },
+ {
+  "id": "true_false",
+  "a": "true",
+  "b": "false",
+  "heA": "נכון",
+  "heB": "שקרי",
+  "level": 3
+ },
+ {
+  "id": "deep_shallow",
+  "a": "deep",
+  "b": "shallow",
+  "heA": "עמוק",
+  "heB": "רדוד",
+  "level": 3
+ },
+ {
+  "id": "soft_hard",
+  "a": "soft",
+  "b": "hard",
+  "heA": "רך",
+  "heB": "קשה",
+  "level": 3
+ },
+ {
+  "id": "open_closed",
+  "a": "open",
+  "b": "closed",
+  "heA": "פתוח",
+  "heB": "סגור",
+  "level": 3
+ },
+ {
+  "id": "correct_wrong",
+  "a": "correct",
+  "b": "wrong",
+  "heA": "נכון",
+  "heB": "שגוי",
+  "level": 3
+ },
+ {
+  "id": "friendly_unfriendly",
+  "a": "friendly",
+  "b": "unfriendly",
+  "heA": "ידידותי",
+  "heB": "לא ידידותי",
+  "level": 3
+ },
+ {
+  "id": "brave_scared",
+  "a": "brave",
+  "b": "scared",
+  "heA": "אמיץ",
+  "heB": "מפוחד",
+  "level": 3
+ },
+ {
+  "id": "polite_rude",
+  "a": "polite",
+  "b": "rude",
+  "heA": "מנומס",
+  "heB": "גס",
+  "level": 3
+ },
+ {
+  "id": "tidy_messy",
+  "a": "tidy",
+  "b": "messy",
+  "heA": "מסודר",
+  "heB": "מבולגן",
+  "level": 3
+ },
+ {
+  "id": "lucky_unlucky",
+  "a": "lucky",
+  "b": "unlucky",
+  "heA": "בר מזל",
+  "heB": "חסר מזל",
+  "level": 3
+ },
+ {
+  "id": "possible_impossible",
+  "a": "possible",
+  "b": "impossible",
+  "heA": "אפשרי",
+  "heB": "בלתי אפשרי",
+  "level": 3
+ },
+ {
+  "id": "comfortable_uncomfortable",
+  "a": "comfortable",
+  "b": "uncomfortable",
+  "heA": "נוח",
+  "heB": "לא נוח",
+  "level": 3
+ },
+ {
+  "id": "honest_dishonest",
+  "a": "honest",
+  "b": "dishonest",
+  "heA": "ישר",
+  "heB": "לא ישר",
+  "level": 3
+ },
+ {
+  "id": "awake_asleep",
+  "a": "awake",
+  "b": "asleep",
+  "heA": "ער",
+  "heB": "ישן",
+  "level": 3
+ },
+ {
+  "id": "busy_free",
+  "a": "busy",
+  "b": "free",
+  "heA": "עסוק",
+  "heB": "פנוי",
+  "level": 3
+ }
+]

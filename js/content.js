@@ -61,6 +61,16 @@ registerKind('verbform', (x) => ({
   base: x.base, past: x.past, pp: x.pp, he: x.he, irregular: x.irregular, pastEx: x.pastEx, ppEx: x.ppEx || null,
 }));
 
+registerKind('opposite', (x) => ({
+  key: `opposite:${x.id}`, kind: 'opposite', skill: 'vocabulary', level: x.level, topic: 'opposites',
+  a: x.a, b: x.b, heA: x.heA, heB: x.heB,
+}));
+
+registerKind('degree', (x) => ({
+  key: `degree:${x.id}`, kind: 'degree', skill: 'grammar', level: x.level, topic: 'degrees',
+  base: x.base, comp: x.comp, sup: x.sup, he: x.he, type: x.type, ex: x.ex, exSup: x.exSup,
+}));
+
 registerKind('passage', (x) => ({
   key: `passage:${x.id}`, kind: 'passage', skill: 'reading', level: x.level, topic: 'passages',
   title: x.title, text: x.text, questions: x.questions,

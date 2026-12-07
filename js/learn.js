@@ -20,7 +20,7 @@ function showCard({ host, item, index, total, ctx }) {
       cardFor(item, ctx, index, total),
       next);
     host.replaceChildren(stage);
-    if (item.kind !== 'grammar' && item.kind !== 'verbform') setTimeout(() => ctx.speak(item.kind === 'letter' ? item.say : item.en, { slow: item.kind === 'sentence' }), 300);
+    if (!['grammar', 'verbform', 'opposite', 'degree'].includes(item.kind)) setTimeout(() => ctx.speak(item.kind === 'letter' ? item.say : item.en, { slow: item.kind === 'sentence' }), 300);
   });
 }
 
@@ -29,6 +29,8 @@ function cardFor(item, ctx, index, total) {
   if (item.kind === 'sentence') return sentenceCard(item, ctx, index, total);
   if (item.kind === 'grammar') return lessonCard(item, ctx, index, total);
   if (item.kind === 'verbform') return verbCard(item, ctx, index, total);
+  if (item.kind === 'opposite') return oppositeCard(item, ctx, index, total);
+  if (item.kind === 'degree') return degreeCard(item, ctx, index, total);
   return wordCard(item, ctx, index, total);
 }
 
@@ -100,8 +102,35 @@ function verbCard(item, ctx, index, total) {
       el('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '8px' } },
         el('h2', { class: 'h2 ltr' }, item.base), el('span', { class: 'muted', style: { fontSize: '20px', fontWeight: 600 } }, item.he)),
       row('עכשיו', item.base), row('אתמול (עבר פשוט)', item.past), row('אחרי have / has', item.pp),
-      el('p', { class: 'muted small', style: { marginTop: '10px' } }, item.irregular ? 'פועל לא סדיר: הצורות משתנות, וצריך לזכור אותן' : 'פועל רגיל: מוסיפים ed')),
+      el('p', { class: 'muted small', style: { marginTop: '10px' } }, item.irregular ? 'פועל לא סדיר: הצורות משתנות, וצריך לזכור אותן' : 'פועל רגיל: מוסיפים סיומת')),
     el('div', { class: 'card', style: { display: 'flex', alignItems: 'center', gap: '12px' } },
       speakBtn(() => ctx.speak(item.pastEx.replace('___', item.past), { slow: true }), 22),
       el('div', { class: 'ltr', style: { flex: 1, fontSize: '17px', textAlign: 'left' } }, item.pastEx.replace('___', item.past))));
+}
+
+function oppositeCard(item, ctx, index, total) {
+  const side = (word, he) => el('div', { class: 'opp-side' },
+    el('div', { class: 'ltr', style: { fontSize: '34px', fontWeight: 700 } }, word),
+    el('div', { class: 'muted', style: { fontSize: '18px', fontWeight: 600 } }, he),
+    speakBtn(() => ctx.speak(word), 22));
+  return el('div', { class: 'stage', style: { animation: 'none', flex: 'initial' } },
+    el('div', { class: 'eyebrow' }, `הפכים · ${index + 1} מתוך ${total}`),
+    el('div', { class: 'card big opp-card' }, side(item.a, item.heA), el('div', { class: 'opp-arrow' }, '↔'), side(item.b, item.heB)));
+}
+
+function degreeCard(item, ctx, index, total) {
+  const row = (label, form) => el('div', { class: 'lesson-ex' },
+    speakBtn(() => ctx.speak(form), 20),
+    el('div', { style: { flex: 1 } }, el('div', { class: 'muted small' }, label), el('div', { class: 'ltr', style: { fontSize: '24px', fontWeight: 700, textAlign: 'left' } }, form)));
+  return el('div', { class: 'stage', style: { animation: 'none', flex: 'initial' } },
+    el('div', { class: 'eyebrow' }, `השוואה · ${index + 1} מתוך ${total}`),
+    el('div', { class: 'card big lesson-card' },
+      el('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '8px' } },
+        el('h2', { class: 'h2 ltr' }, item.base), el('span', { class: 'muted', style: { fontSize: '20px', fontWeight: 600 } }, item.he)),
+      row('רגיל', item.base), row('יותר', item.comp), row('הכי', `the ${item.sup}`),
+      el('p', { class: 'muted small', style: { marginTop: '10px' } },
+        item.type === 'long' ? 'שם תואר ארוך: מוסיפים מילה לפניו' : item.type === 'irregular' ? 'שם תואר מיוחד: צריך לזכור' : 'שם תואר קצר: מוסיפים סיומת')),
+    el('div', { class: 'card', style: { display: 'flex', alignItems: 'center', gap: '12px' } },
+      speakBtn(() => ctx.speak(item.ex.replace('___', item.comp), { slow: true }), 22),
+      el('div', { class: 'ltr', style: { flex: 1, fontSize: '17px', textAlign: 'left' } }, item.ex.replace('___', item.comp))));
 }

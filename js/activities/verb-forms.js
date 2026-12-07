@@ -38,7 +38,7 @@ async function ask({ stage, item, ctx, verdict, t0 }) {
   const filled = sentence.replace('___', answer);
   await verdict(buttons[i], ok, {
     say: filled, slow: true,
-    text: `${filled}\n${item.base} · ${item.past} · ${item.pp}\n${item.irregular ? 'פועל לא סדיר: צריך לזכור את הצורות' : 'פועל רגיל: מוסיפים ed'}`,
+    text: `${filled}\n${item.base} · ${item.past} · ${item.pp}\n${item.irregular ? 'פועל לא סדיר: צריך לזכור את הצורות' : 'פועל רגיל: מוסיפים סיומת'}`,
   });
   return { correct: ok, ms };
 }

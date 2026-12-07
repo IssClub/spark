@@ -333,3 +333,37 @@ test('buildPlan: צורות פועל נכנסות לדקדוק כשהוא המי
   }
   assert.ok(seen > 5, `הופיע ב-${seen} מתוך 29 סשנים`);
 });
+
+// ---------- שמות תואר: הפכים והשוואה ----------
+test('הפכים: כל מילה מופיעה בזוג אחד לכל היותר, ושני צדי הזוג שונים', () => {
+  const ops = readJson('opposites.json');
+  assert.ok(ops.length >= 40);
+  const seen = new Set();
+  for (const o of ops) {
+    assert.notEqual(o.a, o.b);
+    assert.ok(o.heA && o.heB && [2, 3].includes(o.level), o.id);
+    for (const w of [o.a, o.b]) { assert.ok(!seen.has(w), `המילה ${w} מופיעה בשני זוגות`); seen.add(w); }
+  }
+});
+
+test('השוואה: צורות לפי סוג שם התואר, ומשפטים עם חור', () => {
+  const ds = readJson('degrees.json');
+  assert.ok(ds.length >= 35);
+  for (const d of ds) {
+    assert.ok(d.ex.includes('___') && d.exSup.includes('___'), d.id);
+    if (d.type === 'long') { assert.equal(d.comp, `more ${d.base}`); assert.equal(d.sup, `most ${d.base}`); }
+    if (d.type === 'short') assert.ok(d.comp.endsWith('er') && d.sup.endsWith('est'), d.id);
+  }
+});
+
+test('buildPlan: הפכים בתוספת מילים כשאוצר המילים הוא החלש', () => {
+  const ops = readJson('opposites.json').map((x) => ({ key: `opposite:${x.id}`, kind: 'opposite', skill: 'vocabulary', level: x.level, topic: 'opposites' }));
+  const all = [...letters, ...words, ...l2, ...l3, ...ops];
+  let seen = 0;
+  for (let seed = 1; seed < 15; seed++) {
+    const plan = buildPlan({ skills: { phonics: 2, vocabulary: 2, writing: 3, grammar: 3, reading: 3 }, progress: new Map(), items: all, activities: ACTIVITIES, rng: seeded(seed) });
+    const o = plan.steps.filter((s) => s.role === 'new').flatMap((s) => s.items).filter((i) => i.kind === 'opposite');
+    if (o.length) { seen++; assert.equal(o.length, 3); }
+  }
+  assert.ok(seen > 0);
+});
