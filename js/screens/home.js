@@ -3,6 +3,7 @@
 import { el, icons } from '../ui.js';
 import { avatarNode } from '../avatars.js';
 import { session, getActiveProfile, clearActiveProfile, overallLevel } from '../auth.js';
+import { isGuest, exitGuest } from '../guest.js';
 import { XP_PER_RANK } from '../constants.js';
 import { listTasks, loadTaskContext, setTaskStatus, awardXp } from '../data.js';
 import { parseTask, evaluateTask, dueLabel, TASK_XP } from '../tasks.js';
@@ -72,11 +73,13 @@ export function homeScreen({ go }) {
       el('div', { class: 'h3', style: { fontSize: '18px' } }, 'תרגול שיחה'),
       el('div', { class: 'small muted' }, 'שיחה קצרה באנגלית, בקצב שלך')));
   const taskBox = el('div');
-  fillTasks(taskBox, profile, go);
+  const guest = isGuest();
+  if (!guest) fillTasks(taskBox, profile, go);
   const challengeBox = el('div');
-  fillChallenges(challengeBox, profile, go);
+  if (!guest) fillChallenges(challengeBox, profile, go);
   const node = el('div', { class: 'screen', style: { paddingTop: 'calc(env(safe-area-inset-top) + 48px)' } },
     header,
+    guest && el('div', { class: 'card', style: { background: '#FFF2CC', color: '#8A5300', fontSize: '15px', padding: '10px 14px' } }, 'מצב אורח: ההתקדמות לא נשמרת, וברענון הכול מתחיל מחדש.'),
     xpCard,
     practice,
     dialogueCard,
@@ -84,9 +87,11 @@ export function homeScreen({ go }) {
     challengeBox,
     needsPlacement && el('button', { class: 'link-btn', style: { alignSelf: 'center' }, onclick: () => go('session') }, 'לדלג למבחן ולהתחיל לתרגל'),
     el('div', { style: { marginTop: 'auto', textAlign: 'center' } },
-      el('button', { class: 'link-btn', onclick: () => { clearActiveProfile(); go('profiles'); } }, 'החלפת פרופיל'),
+      guest
+        ? el('button', { class: 'link-btn', onclick: () => { exitGuest(); go('login'); } }, 'יציאה ממצב אורח')
+        : el('button', { class: 'link-btn', onclick: () => { clearActiveProfile(); go('profiles'); } }, 'החלפת פרופיל'),
       el('button', { class: 'link-btn', onclick: () => go('voice') }, 'בחירת קול'),
-      el('button', { class: 'link-btn', onclick: () => go('parentGate') }, 'מסך הורה'),
+      !guest && el('button', { class: 'link-btn', onclick: () => go('parentGate') }, 'מסך הורה'),
       el('div', { class: 'small muted', style: { opacity: .7 } }, `גרסה ${APP_VERSION}`),
     ),
   );

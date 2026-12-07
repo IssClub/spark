@@ -32,5 +32,8 @@ export function loginScreen({ go }) {
       error,
       submit,
     ),
+    el('div', { class: 'divider small muted', style: { textAlign: 'center', marginTop: '8px' } }, 'או'),
+    el('button', { class: 'btn btn-outline', type: 'button', onclick: () => go('guestStart') }, 'נסה בלי להירשם'),
+    el('p', { class: 'small muted', style: { textAlign: 'center' } }, 'מצב אורח: אפשר לנסות את המבחן והתרגול. שום דבר לא נשמר.'),
   );
 }

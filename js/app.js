@@ -15,6 +15,7 @@ import { parentGateScreen } from './screens/parent-gate.js';
 import { parentScreen } from './screens/parent.js';
 import { taskNewScreen } from './screens/task-new.js';
 import { challengeScreen } from './screens/challenge.js';
+import { guestStartScreen } from './screens/guest-start.js';
 import { challengeStatsScreen } from './screens/challenge-stats.js';
 import { challengePickScreen } from './screens/challenge-pick.js';
 import { dialogueScreen } from './screens/dialogue.js';
@@ -36,6 +37,7 @@ const screens = {
   challenge: challengeScreen,
   challengePick: challengePickScreen,
   challengeStats: challengeStatsScreen,
+  guestStart: guestStartScreen,
   dialogue: dialogueScreen,
   fxDemo: fxDemoScreen,
 };
