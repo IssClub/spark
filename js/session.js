@@ -6,6 +6,7 @@ import { buildPlan, adjustLevel, confidenceAfter, ratingMessage, xpFor, nextStre
 import { srs } from './srs.js';
 import { ACTIVITIES } from './activities/catalog.js';
 import { speak } from './ui.js';
+import { itemLabel } from './constants.js';
 import { showLearn } from './learn.js';
 import { rateScreen, summaryScreen, levelNote } from './session-ui.js';
 
@@ -119,8 +120,8 @@ export async function runSession({ host, profile, setProgress, isAborted }) {
   };
 
   const wrongWords = [...perItem.entries()].filter(([, e]) => !e.correct).map(([k]) => content.byKey.get(k))
-    .map((it) => (it.kind === 'letter' ? it.upper : it.en));
-  const dueSoon = itemRows.map((r) => content.byKey.get(r.item_id)).slice(0, 6).map((it) => (it.kind === 'letter' ? it.upper : it.en));
+    .map(itemLabel);
+  const dueSoon = itemRows.map((r) => content.byKey.get(r.item_id)).slice(0, 6).map(itemLabel);
   const saveAll = () => saveSession(payload);
   await summaryScreen({
     host,

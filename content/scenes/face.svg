@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240">
+  <path d="M26 240 Q100 192 174 240Z" fill="#6C3BF5"/>
+  <rect x="82" y="186" width="36" height="34" rx="12" fill="#EBB48A"/>
+  <g class="spot" data-spot="ear">
+    <circle cx="34" cy="126" r="17" fill="#F2B98F"/><circle cx="34" cy="126" r="8" fill="#E39E78"/>
+    <circle cx="166" cy="126" r="17" fill="#F2B98F"/><circle cx="166" cy="126" r="8" fill="#E39E78"/>
+  </g>
+  <ellipse cx="100" cy="120" rx="66" ry="80" fill="#F7C59F"/>
+  <g class="spot" data-spot="hair">
+    <path d="M32 112 Q24 16 100 14 Q176 16 168 112 Q150 66 100 66 Q50 66 32 112Z" fill="#5A3A1E"/>
+  </g>
+  <g class="spot" data-spot="forehead">
+    <ellipse cx="100" cy="86" rx="34" ry="11" fill="rgba(255,255,255,.35)" stroke="#D9906A" stroke-width="2" stroke-dasharray="5 4"/>
+  </g>
+  <g class="spot" data-spot="eyebrow">
+    <path d="M52 108 Q68 98 86 106" stroke="#5A3A1E" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M114 106 Q132 98 148 108" stroke="#5A3A1E" stroke-width="7" fill="none" stroke-linecap="round"/>
+  </g>
+  <g class="spot" data-spot="eye">
+    <ellipse cx="70" cy="128" rx="16" ry="12" fill="#fff"/><circle cx="70" cy="128" r="7" fill="#2A1B4D"/><circle cx="72" cy="126" r="2.4" fill="#fff"/>
+    <ellipse cx="130" cy="128" rx="16" ry="12" fill="#fff"/><circle cx="130" cy="128" r="7" fill="#2A1B4D"/><circle cx="132" cy="126" r="2.4" fill="#fff"/>
+  </g>
+  <g class="spot" data-spot="cheek">
+    <circle cx="52" cy="158" r="14" fill="#FF9DB8" opacity=".85"/><circle cx="148" cy="158" r="14" fill="#FF9DB8" opacity=".85"/>
+  </g>
+  <g class="spot" data-spot="nose">
+    <path d="M100 134 Q88 160 98 166 Q100 168 102 166 Q112 160 100 134Z" fill="#E39E78"/>
+  </g>
+  <g class="spot" data-spot="mouth">
+    <path d="M70 178 Q100 206 130 178 Q100 190 70 178Z" fill="#C73C4C" stroke="#C73C4C" stroke-width="6" stroke-linejoin="round"/>
+  </g>
+  <g class="spot" data-spot="chin">
+    <ellipse cx="100" cy="208" rx="24" ry="10" fill="rgba(255,255,255,.35)" stroke="#D9906A" stroke-width="2" stroke-dasharray="5 4"/>
+  </g>
+</svg>

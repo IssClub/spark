@@ -423,3 +423,39 @@ h1, h2, h3, p { margin: 0; }
 .opp-card { display: flex; align-items: center; justify-content: space-around; gap: 8px; padding: 26px 12px; }
 .opp-side { display: flex; flex-direction: column; align-items: center; gap: 8px; flex: 1; text-align: center; }
 .opp-arrow { font-size: 34px; color: var(--primary); font-weight: 700; }
+.gray-pic { filter: grayscale(1) brightness(1.05); transition: filter .8s ease; }
+.gray-pic.colored { filter: none; }
+.mix-row { display: flex; align-items: center; gap: 12px; direction: ltr; }
+
+/* ---------- סצנות אינטראקטיביות ---------- */
+.scene { position: relative; width: 100%; aspect-ratio: 1 / 1.02; border-radius: 28px; overflow: hidden; box-shadow: var(--soft-shadow); direction: ltr; }
+.scene .spot.obj { position: absolute; transform: translate(-50%, -50%); aspect-ratio: 1; padding: 0; border: 0; background: transparent; cursor: pointer; border-radius: 18px; transition: transform .15s; }
+.scene .spot.obj img { width: 100%; height: 100%; display: block; pointer-events: none; }
+.scene .spot.obj:active { transform: translate(-50%, -50%) scale(.92); }
+.scene .spot.lit { filter: drop-shadow(0 0 8px #F59F00) drop-shadow(0 0 3px #fff); }
+.scene .spot.obj.lit, .scene .spot.obj.pulse, .scene .spot.obj.ok, .scene .spot.obj.bad { background: rgba(255,255,255,.55); box-shadow: 0 0 0 4px var(--primary); }
+.scene .spot.obj.ok { box-shadow: 0 0 0 4px var(--mint); background: rgba(221,248,241,.8); }
+.scene .spot.obj.bad { box-shadow: 0 0 0 4px var(--red); background: rgba(255,227,234,.8); }
+.scene .spot.pulse { animation: spot-pulse .9s ease-in-out infinite; }
+.scene .spot.ok { filter: drop-shadow(0 0 8px #0F8A6F); }
+.scene .spot.bad { filter: drop-shadow(0 0 8px #D6295A); }
+@keyframes spot-pulse { 50% { filter: drop-shadow(0 0 10px #D93370) drop-shadow(0 0 4px #fff); transform: translate(-50%, -50%) scale(1.08); } }
+.scene-svg svg { display: block; width: 100%; height: 100%; }
+.scene-svg { width: 100%; height: 100%; display: flex; justify-content: center; background: linear-gradient(#EAF4FF, #F6F1FF); }
+.scene-svg .spot { cursor: pointer; transition: filter .15s; transform-box: fill-box; transform-origin: center; }
+.scene-svg .spot.pulse { animation: svg-pulse .9s ease-in-out infinite; }
+@keyframes svg-pulse { 50% { filter: drop-shadow(0 0 8px #D93370); } }
+.scene-label { min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 20px; font-weight: 600; color: var(--ink-2); text-align: center; }
+.scene-label .he { color: var(--primary); font-weight: 700; }
+.scene-prompt { min-height: 56px; }
+.tap-q { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 20px; font-weight: 600; margin-bottom: 8px; }
+.scene-beach { background: linear-gradient(#BEE3FF 0 38%, #5CB8F5 38% 56%, #F5DFA0 56%); }
+.scene-farm { background: linear-gradient(#CDEBFF 0 34%, #9FDB78 34%); }
+.scene-zoo { background: linear-gradient(#D4F0FF 0 22%, #B7E58A 22%); }
+.scene-table { background: linear-gradient(#FFEFD5 0 12%, #C99A63 12%); }
+.scene-garden { background: linear-gradient(#CDEBFF 0 40%, #8FD16A 40%); }
+.scene-street { background: linear-gradient(#CDEBFF 0 42%, #D8D5E2 42% 100%); }
+.scene-room { background: linear-gradient(#FDE9C8 0 70%, #D6A56B 70%); }
+.scene-wardrobe { background: repeating-linear-gradient(#EBD2A8 0 31%, #B98A55 31% 33%); }
+.scene-space { background: radial-gradient(circle at 70% 30%, #3B2A87, #14102E); }
+.scene:has(.scene-svg) { aspect-ratio: auto; height: min(56vh, 430px); }

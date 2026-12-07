@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 320">
+  <g class="spot" data-spot="leg">
+    <rect x="72" y="224" width="24" height="58" rx="10" fill="#F2B98F"/><rect x="104" y="224" width="24" height="58" rx="10" fill="#F2B98F"/>
+  </g>
+  <path d="M64 186 H136 L132 232 H104 L100 214 L96 232 H68Z" fill="#3B6FD1"/>
+  <g class="spot" data-spot="knee">
+    <circle cx="84" cy="254" r="11" fill="rgba(255,255,255,.4)" stroke="#D9906A" stroke-width="2" stroke-dasharray="4 3"/>
+    <circle cx="116" cy="254" r="11" fill="rgba(255,255,255,.4)" stroke="#D9906A" stroke-width="2" stroke-dasharray="4 3"/>
+  </g>
+  <g class="spot" data-spot="foot">
+    <ellipse cx="80" cy="288" rx="20" ry="10" fill="#F2B98F"/><ellipse cx="120" cy="288" rx="20" ry="10" fill="#F2B98F"/>
+  </g>
+  <g class="spot" data-spot="toe">
+    <circle cx="66" cy="294" r="4.5" fill="#E39E78"/><circle cx="76" cy="297" r="4.5" fill="#E39E78"/><circle cx="86" cy="297" r="4.5" fill="#E39E78"/>
+    <circle cx="114" cy="297" r="4.5" fill="#E39E78"/><circle cx="124" cy="297" r="4.5" fill="#E39E78"/><circle cx="134" cy="294" r="4.5" fill="#E39E78"/>
+  </g>
+  <rect x="62" y="96" width="76" height="100" rx="20" fill="#F59F00"/>
+  <g class="spot" data-spot="stomach">
+    <ellipse cx="100" cy="152" rx="24" ry="22" fill="rgba(255,255,255,.35)" stroke="#8A5300" stroke-width="2" stroke-dasharray="5 4"/>
+  </g>
+  <g class="spot" data-spot="arm">
+    <rect x="36" y="112" width="18" height="46" rx="9" fill="#F2B98F"/><rect x="36" y="154" width="18" height="38" rx="9" fill="#F2B98F"/>
+    <rect x="146" y="112" width="18" height="46" rx="9" fill="#F2B98F"/><rect x="146" y="154" width="18" height="38" rx="9" fill="#F2B98F"/>
+  </g>
+  <g class="spot" data-spot="shoulder">
+    <circle cx="62" cy="108" r="13" fill="#F59F00" stroke="#8A5300" stroke-width="2" stroke-dasharray="4 3"/>
+    <circle cx="138" cy="108" r="13" fill="#F59F00" stroke="#8A5300" stroke-width="2" stroke-dasharray="4 3"/>
+  </g>
+  <g class="spot" data-spot="elbow">
+    <circle cx="45" cy="156" r="10" fill="rgba(255,255,255,.4)" stroke="#D9906A" stroke-width="2" stroke-dasharray="4 3"/>
+    <circle cx="155" cy="156" r="10" fill="rgba(255,255,255,.4)" stroke="#D9906A" stroke-width="2" stroke-dasharray="4 3"/>
+  </g>
+  <g class="spot" data-spot="hand">
+    <circle cx="45" cy="200" r="13" fill="#F2B98F"/><circle cx="155" cy="200" r="13" fill="#F2B98F"/>
+  </g>
+  <g class="spot" data-spot="finger">
+    <rect x="34" y="208" width="5" height="14" rx="2.5" fill="#E39E78"/><rect x="42" y="211" width="5" height="14" rx="2.5" fill="#E39E78"/><rect x="50" y="209" width="5" height="14" rx="2.5" fill="#E39E78"/>
+    <rect x="144" y="209" width="5" height="14" rx="2.5" fill="#E39E78"/><rect x="152" y="211" width="5" height="14" rx="2.5" fill="#E39E78"/><rect x="160" y="208" width="5" height="14" rx="2.5" fill="#E39E78"/>
+  </g>
+  <g class="spot" data-spot="neck">
+    <rect x="89" y="78" width="22" height="20" rx="8" fill="#EBB48A"/>
+  </g>
+  <g class="spot" data-spot="head">
+    <circle cx="100" cy="50" r="32" fill="#F7C59F"/>
+    <path d="M70 46 Q68 16 100 16 Q132 16 130 46 Q116 30 100 30 Q84 30 70 46Z" fill="#5A3A1E"/>
+    <circle cx="88" cy="54" r="4" fill="#2A1B4D"/><circle cx="112" cy="54" r="4" fill="#2A1B4D"/>
+    <path d="M88 68 Q100 78 112 68" stroke="#C73C4C" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

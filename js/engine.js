@@ -112,7 +112,7 @@ export const PLAN_SIZES = { review: 6, newWords: 4, newLetters: 2, challenge: 6 
 // מיומנויות נוספות שמתחלפות בין סשנים: בכל סשן נבחרת המיומנות החלשה שיש בה תוכן חדש.
 // כל שורה: [סוג תוכן, כמה פריטים חדשים]. הסדר קובע עדיפות בתוך המיומנות.
 export const EXTRA_SKILLS = {
-  vocabulary: [['opposite', 3]],
+  vocabulary: [['opposite', 3], ['scene', 1]],
   writing: [['sentence', 3]],
   grammar: [['grammar', 1], ['mistake', 3], ['verbform', 3], ['degree', 3]],
   reading: [['passage', 1]],
@@ -197,7 +197,7 @@ export function buildPlan({ skills, progress, items, activities, now = new Date(
     const pick = shuffled(extraOptions.filter((o) => levelOf(o.skill) === lowest), rng)[0];
     // בכמה סוגי תוכן באותה מיומנות (דקדוק: שיעור, שגיאות, צורות פועל) בוחרים אחד באקראי
     const kinds = [shuffled(pick.kinds, rng)[0]];
-    newExtra = closest(kinds[0].list, kinds[0].n, { mix: kinds[0].kind !== 'grammar' && kinds[0].kind !== 'passage' && kinds[0].kind !== 'verbform' && kinds[0].kind !== 'degree' && kinds[0].kind !== 'opposite' });
+    newExtra = closest(kinds[0].list, kinds[0].n, { mix: kinds[0].kind !== 'grammar' && kinds[0].kind !== 'passage' && kinds[0].kind !== 'verbform' && kinds[0].kind !== 'degree' && kinds[0].kind !== 'opposite' && kinds[0].kind !== 'scene' });
   }
   const fresh = [...newLetters, ...newWords, ...newExtra];
 

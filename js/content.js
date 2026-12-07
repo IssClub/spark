@@ -20,6 +20,7 @@ registerKind('word', (w) => ({
   pos: w.pos || 'noun',
   value: w.value, // מספרים: הערך המספרי (לפעילות Number Match)
   ordinal: w.ordinal || false,
+  color: w.color, // צבע האובייקט (לפעילות Color Lab)
   img: w.img ? `content/img/${w.img}` : null, // מילים מופשטות (פעלים, תארים) בלי תמונה
 }));
 
@@ -69,6 +70,11 @@ registerKind('opposite', (x) => ({
 registerKind('degree', (x) => ({
   key: `degree:${x.id}`, kind: 'degree', skill: 'grammar', level: x.level, topic: 'degrees',
   base: x.base, comp: x.comp, sup: x.sup, he: x.he, type: x.type, ex: x.ex, exSup: x.exSup,
+}));
+
+registerKind('scene', (x) => ({
+  key: `scene:${x.id}`, kind: 'scene', skill: 'vocabulary', level: x.level, topic: 'scenes',
+  id: x.id, title: x.title, he: x.he, bg: x.bg, objects: x.objects || [], svg: x.svg || null, spots: x.spots || null,
 }));
 
 registerKind('passage', (x) => ({

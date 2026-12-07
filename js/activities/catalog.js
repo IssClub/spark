@@ -12,6 +12,8 @@ export const ACTIVITIES = [
   { id: 'word-match', name: 'Word Match', kinds: ['word'], minLevel: 1, maxLevel: 6, weight: 1, module: './word-match.js' },
   { id: 'spell-it', name: 'Spell It', kinds: ['word'], minLevel: 1.5, maxLevel: 6, weight: 1, module: './spell-it.js' },
   { id: 'number-match', name: 'Number Match', kinds: ['word'], minLevel: 1, maxLevel: 6, weight: 3, needs: (it) => it.value !== undefined, module: './number-match.js' },
+  { id: 'tap-name', name: 'Tap & Name', kinds: ['scene'], minLevel: 1, maxLevel: 6, weight: 1, module: './tap-name.js' },
+  { id: 'color-lab', name: 'Color Lab', kinds: ['word'], minLevel: 1, maxLevel: 6, weight: 3, needs: (it) => it.topic === 'colors', module: './color-lab.js' },
   { id: 'memory', name: 'Memory', kinds: ['word'], minLevel: 1, maxLevel: 6, weight: 1, game: true, module: './memory.js' },
   { id: 'speed-round', name: 'Speed Round', kinds: ['word'], minLevel: 1.5, maxLevel: 6, weight: 1, game: true, module: './speed-round.js' },
   { id: 'word-rain', name: 'Word Rain', kinds: ['word'], minLevel: 1, maxLevel: 6, weight: 1, game: true, module: './word-rain.js' },
@@ -34,6 +36,7 @@ export const KINDS = {
   grammar:  { learn: true,  challenge: false },
   verbform: { learn: true,  challenge: true },
   opposite: { learn: true,  challenge: true },
+  scene:    { learn: false, challenge: false },
   degree:   { learn: true,  challenge: true },
   passage:  { learn: false, challenge: false },
 };

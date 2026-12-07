@@ -44,6 +44,10 @@
     {
       "file": "degrees.json",
       "kind": "degree"
+    },
+    {
+      "file": "scenes.json",
+      "kind": "scene"
     }
   ]
 }

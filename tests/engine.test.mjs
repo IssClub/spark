@@ -367,3 +367,43 @@ test('buildPlan: הפכים בתוספת מילים כשאוצר המילים ה
   }
   assert.ok(seen > 0);
 });
+
+// ---------- סצנות וצבעים ----------
+test('סצנות: כל חפץ הוא מילה עם איור, כל אזור בציור קיים, וכל הצבעים מקושרים לחפצים', () => {
+  const allWords = [...readWords('words-l1.json'), ...readWords('words-l2.json'), ...readWords('words-l3.json')];
+  const byId = Object.fromEntries(allWords.map((w) => [w.id, w]));
+  const scenes = readJson('scenes.json');
+  assert.ok(scenes.length >= 12);
+  for (const sc of scenes) {
+    assert.ok(sc.title && sc.he && [1, 2, 3].includes(sc.level), sc.id);
+    if (sc.svg) {
+      const svg = fs.readFileSync(`content/scenes/${sc.svg}`, 'utf8');
+      assert.ok(sc.spots.length >= 6, sc.id);
+      for (const sp of sc.spots) {
+        assert.ok(byId[sp.w], `${sc.id}: ${sp.w} אינה מילה`);
+        assert.ok(svg.includes(`data-spot="${sp.id}"`), `${sc.id}: אין אזור ${sp.id} בציור`);
+      }
+    } else {
+      assert.ok(sc.objects.length >= 8, sc.id);
+      for (const o of sc.objects) {
+        assert.ok(byId[o.w]?.img, `${sc.id}: ל-${o.w} אין איור`);
+        assert.ok(o.x >= 5 && o.x <= 95 && o.y >= 5 && o.y <= 95, `${sc.id}: ${o.w} מחוץ לתמונה`);
+      }
+      assert.equal(new Set(sc.objects.map((o) => o.w)).size, sc.objects.length, `${sc.id}: חפץ כפול`);
+    }
+  }
+  const colors = new Set(allWords.filter((w) => w.topic === 'colors').map((w) => w.en));
+  const colored = allWords.filter((w) => w.color);
+  assert.ok(colored.length >= 30);
+  for (const w of colored) { assert.ok(colors.has(w.color), `${w.id}: צבע לא מוכר ${w.color}`); assert.ok(w.img, w.id); }
+});
+
+test('itemLabel: לכל סוג תוכן יש תווית קצרה', async () => {
+  const { itemLabel } = await import('../js/constants.js');
+  assert.equal(itemLabel({ kind: 'letter', upper: 'B' }), 'B');
+  assert.equal(itemLabel({ kind: 'word', en: 'cat' }), 'cat');
+  assert.equal(itemLabel({ kind: 'opposite', a: 'hot', b: 'cold' }), 'hot / cold');
+  assert.equal(itemLabel({ kind: 'verbform', base: 'go' }), 'go');
+  assert.equal(itemLabel({ kind: 'grammar', title: 'a או an' }), 'a או an');
+  assert.equal(itemLabel({ kind: 'scene', title: 'At the beach' }), 'At the beach');
+});
