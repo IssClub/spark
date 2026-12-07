@@ -283,3 +283,26 @@ test('buildPlan: כשכתיבה ודקדוק חזקות, מתרגלים קריא
   const g = gram.steps.filter((s) => s.role === 'new').flatMap((s) => s.items).filter((i) => i.skill === 'grammar');
   assert.ok(g.every((i) => i.level === 1));
 });
+
+// ---------- מספרים ----------
+test('מספרים: לכל מילת מספר יש ערך, בלי כפילות, וקיימים 0 עד 20 ועשרות עד 100', () => {
+  const all = [...readWords('words-l2.json'), ...readWords('words-l3.json')].filter((w) => w.pos === 'number');
+  assert.ok(all.every((w) => Number.isInteger(w.value)), 'חסר ערך');
+  const plain = all.filter((w) => !w.ordinal).map((w) => w.value);
+  assert.equal(new Set(plain).size, plain.length);
+  for (let n = 0; n <= 20; n++) assert.ok(plain.includes(n), `חסר ${n}`);
+  for (const t of [30, 40, 50, 60, 70, 80, 90, 100, 1000]) assert.ok(plain.includes(t), `חסר ${t}`);
+  const ord = all.filter((w) => w.ordinal).map((w) => w.value).sort((a, b) => a - b);
+  assert.deepEqual(ord, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+});
+
+test('pickActivity: פעילות מספרים נבחרת רק כשיש לפחות שני מספרים בקבוצה', () => {
+  const numAct = ACTIVITIES.find((a) => a.id === 'number-match');
+  assert.ok(numAct);
+  const nums = [{ key: 'a', kind: 'word', value: 1 }, { key: 'b', kind: 'word', value: 2 }];
+  const mixed = [{ key: 'a', kind: 'word', value: 1 }, { key: 'c', kind: 'word' }, { key: 'd', kind: 'word' }];
+  const rng = seeded(1);
+  const hits = (items) => { let n = 0; for (let i = 0; i < 60; i++) if (pickActivity(ACTIVITIES, { kind: 'word', level: 2, rng, items }).id === 'number-match') n++; return n; };
+  assert.ok(hits(nums) > 0);
+  assert.equal(hits(mixed), 0);
+});

@@ -417,3 +417,5 @@ h1, h2, h3, p { margin: 0; }
 .rain-card { position: absolute; top: 0; width: 31%; min-height: 56px; padding: 0 6px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 5px 0 var(--line-2); font-size: 19px; font-weight: 700; color: var(--ink); will-change: transform; }
 .rain-card.ok { background: var(--mint-bg); box-shadow: 0 5px 0 var(--mint); color: var(--mint-ink); }
 .rain-card.bad { background: var(--red-bg); box-shadow: 0 5px 0 var(--red); color: var(--red-ink); }
+.num-big { font-size: 84px; font-weight: 700; color: var(--primary); line-height: 1; }
+.math-q { font-size: 30px; font-weight: 700; direction: ltr; line-height: 1.4; }

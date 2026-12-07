@@ -25,10 +25,10 @@ export function buildQuestions(items, { min = 4, max = 8, rng = Math.random } = 
 
 /** משוב אחרי תשובה: אפקטים, קמע, הסבר, וכפתור "המשך". מחזיר Promise שנפתר בלחיצה. */
 export function makeVerdict(stage, ctx) {
-  return (target, ok, { text = '', say } = {}) => new Promise((resolve) => {
+  return (target, ok, { text = '', say, slow = false } = {}) => new Promise((resolve) => {
     const s = ctx.state;
     if (ok) { s.combo += 1; fx.correct(target, { combo: s.combo }); } else { s.combo = 0; fx.wrong(target); }
-    if (say) ctx.speak(say);
+    if (say) ctx.speak(say, { slow });
     const mascot = createMascot({ size: 60, mood: ok ? 'cheer' : 'oops' });
     if (ok) mascot.jump();
     const title = ok ? (s.combo >= 3 ? `וואו, ${s.combo} ברצף!` : pick(OK_TITLES, ctx.rng)) : 'כמעט!';

@@ -36,7 +36,8 @@ export async function runSession({ host, profile, setProgress, isAborted }) {
   const ctx = {
     content, words: content.byKind('word'), pics: content.byKind('word').filter((w) => w.img),
     skills, levelOf: (it) => skills[it.skill] ?? 1, rng: Math.random, state: { combo: 0 },
-    speak: (text) => { if (!isAborted()) speak(text, { rate }); },
+    // slow: משפטים וקטעים מוקראים לאט יותר, כדי שאפשר יהיה להקשיב ולהבין
+    speak: (text, opts = {}) => { if (!isAborted()) speak(text, { rate: opts.slow ? (rate < 0.8 ? 0.55 : 0.65) : rate }); },
     setProgress: () => {},
   };
 

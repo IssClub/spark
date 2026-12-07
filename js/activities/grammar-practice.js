@@ -32,6 +32,6 @@ async function ask({ stage, item, ctx, verdict, t0 }) {
     if (opts[idx] === ex.answer) b.classList.add('ok');
     else if (idx === i) b.classList.add('bad');
   });
-  await verdict(buttons[i], ok, { say: ex.q.replace('___', ex.answer).replace(/\s*\(.*?\)/, ''), text: ex.why });
+  await verdict(buttons[i], ok, { say: ex.q.replace('___', ex.answer).replace(/\s*\(.*?\)/, ''), slow: true, text: ex.why });
   return { correct: ok, ms };
 }

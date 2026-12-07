@@ -1,7 +1,7 @@
 // learn.js — כרטיסי לימוד לפריטים חדשים: מילה (עם תמונה ומשפט) ואות (עם צליל).
 import { el, icons } from './ui.js';
 import { fx } from './fx/index.js';
-import { POS_LABELS } from './constants.js';
+import { POS_LABELS, numberLabel } from './constants.js';
 
 /** מציג כרטיס אחד אחרי השני. נפתר כשהילד עבר על כולם. */
 export async function showLearn({ host, items, ctx }) {
@@ -20,7 +20,7 @@ function showCard({ host, item, index, total, ctx }) {
       cardFor(item, ctx, index, total),
       next);
     host.replaceChildren(stage);
-    if (item.kind !== 'grammar') setTimeout(() => ctx.speak(item.kind === 'letter' ? item.say : item.en), 300);
+    if (item.kind !== 'grammar') setTimeout(() => ctx.speak(item.kind === 'letter' ? item.say : item.en, { slow: item.kind === 'sentence' }), 300);
   });
 }
 
@@ -40,13 +40,17 @@ function wordCard(item, ctx, index, total) {
     el('div', { class: 'card big', style: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '14px', padding: '28px 20px' } },
       item.img
         ? el('img', { src: item.img, alt: '', width: 150, height: 150 })
-        : el('span', { class: 'pos-chip' }, POS_LABELS[item.pos] || 'מילה'),
+        : item.value !== undefined
+          ? el('div', { class: 'num-big ltr' }, numberLabel(item))
+          : el('span', { class: 'pos-chip' }, POS_LABELS[item.pos] || 'מילה'),
       el('div', { class: 'ltr', style: { display: 'flex', alignItems: 'center', gap: '12px' } },
         el('span', { class: 'word-big' }, item.en), speakBtn(() => ctx.speak(item.en))),
       el('div', { class: 'muted', style: { fontSize: '24px', fontWeight: 600 } }, item.he)),
-    el('div', { class: 'card', style: { display: 'flex', flexDirection: 'column', gap: '6px' } },
-      el('div', { class: 'ltr', style: { fontSize: '17px', fontWeight: 500, textAlign: 'left' } }, item.ex),
-      el('div', { class: 'muted', style: { fontSize: '14px' } }, item.exHe)));
+    el('div', { class: 'card', style: { display: 'flex', alignItems: 'center', gap: '12px' } },
+      speakBtn(() => ctx.speak(item.ex, { slow: true }), 22),
+      el('div', { style: { flex: 1, display: 'flex', flexDirection: 'column', gap: '6px' } },
+        el('div', { class: 'ltr', style: { fontSize: '17px', fontWeight: 500, textAlign: 'left' } }, item.ex),
+        el('div', { class: 'muted', style: { fontSize: '14px' } }, item.exHe))));
 }
 
 function letterCard(item, ctx, index, total) {
@@ -70,7 +74,7 @@ function sentenceCard(item, ctx, index, total) {
     el('div', { class: 'eyebrow' }, `משפט חדש · ${index + 1} מתוך ${total}`),
     el('div', { class: 'card big', style: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '16px', padding: '28px 20px', textAlign: 'center' } },
       el('div', { class: 'ltr', style: { display: 'flex', alignItems: 'center', gap: '12px' } },
-        el('span', { style: { fontSize: '28px', fontWeight: 700, lineHeight: 1.3 } }, item.en), speakBtn(() => ctx.speak(item.en))),
+        el('span', { style: { fontSize: '28px', fontWeight: 700, lineHeight: 1.3 } }, item.en), speakBtn(() => ctx.speak(item.en, { slow: true }))),
       el('div', { class: 'muted', style: { fontSize: '22px', fontWeight: 600 } }, item.he)));
 }
 
@@ -81,6 +85,6 @@ function lessonCard(item, ctx, index, total) {
       el('h2', { class: 'h2 ltr', style: { marginBottom: '10px' } }, item.title),
       ...item.explain.map((t) => el('p', {}, t)),
       ...item.examples.map((x) => el('div', { class: 'lesson-ex' },
-        speakBtn(() => ctx.speak(x.en), 20),
+        speakBtn(() => ctx.speak(x.en, { slow: true }), 20),
         el('div', {}, el('div', { class: 'en ltr', style: { fontWeight: 600 } }, x.en), el('div', { class: 'muted small' }, x.he))))));
 }

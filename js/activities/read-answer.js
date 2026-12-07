@@ -17,7 +17,7 @@ async function ask({ stage, item, ctx, verdict, t0 }) {
     el('div', { class: 'eyebrow', style: { color: 'var(--pink)' } }, `Read & Answer · ${passage.title}`),
     el('div', { class: 'card passage-card' },
       el('div', { style: { display: 'flex', justifyContent: 'flex-end', marginBottom: '6px' } },
-        el('button', { class: 'icon-btn lilac', type: 'button', 'aria-label': 'הקרא', style: { width: '44px', height: '44px' }, onclick: () => ctx.speak(passage.text), html: icons.speaker(22) })),
+        el('button', { class: 'icon-btn lilac', type: 'button', 'aria-label': 'הקרא', style: { width: '44px', height: '44px' }, onclick: () => ctx.speak(passage.text, { slow: true }), html: icons.speaker(22) })),
       passage.text),
     el('h3', { class: 'ltr', style: { fontSize: '20px', textAlign: 'left' } }, q.q),
     el('div', { style: { display: 'flex', flexDirection: 'column', gap: '10px', direction: 'ltr' } }, buttons));
