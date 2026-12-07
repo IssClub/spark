@@ -107,7 +107,7 @@ export function nextStreak({ last_active_date, current_streak, best_streak, stre
 }
 
 // ---------- הרכבת סשן ----------
-export const PLAN_SIZES = { review: 6, newWords: 4, newLetters: 2, challenge: 10, weak: 3 };
+export const PLAN_SIZES = { review: 6, newWords: 6, newLetters: 2, challenge: 10, weak: 3 };
 
 /** מילה "בקושי": טעו בה בעבר ועוד לא התחזקה מספיק (היציבות נמדדת בימים), או שהיא עדיין בלמידה/בלמידה מחדש. */
 export const WEAK_STABILITY_DAYS = 8;
@@ -191,22 +191,32 @@ export function buildPlan({ skills, progress, items, activities, now = new Date(
     ? items.filter((it) => it.kind === 'letter' && unseen(it)).sort((a, b) => a.order - b.order).slice(0, sizes.newLetters)
     : [];
 
-  // מילים: מנושאים שונים לגיוון
+  // מילים חדשות: פיזור רחב. לא לפי סדר הקובץ אלא אקראי, ובכל סשן נושאים שונים:
+  // נושאים שהלומד פגש הכי מעט מקבלים עדיפות, ובתוך כל נושא הבחירה אקראית.
   const candidates = items.filter((x) => x.kind === 'word' && unseen(x));
   let near = [];
   for (const d of [...new Set(candidates.map(dist))].sort((a, b) => a - b)) {
     near = near.concat(candidates.filter((x) => dist(x) === d));
-    if (near.length >= sizes.newWords * 3) break;
+    if (near.length >= sizes.newWords * 4) break;
   }
+  const seenInTopic = {};
+  for (const it of items) if (it.kind === 'word' && progress.has(it.key)) seenInTopic[it.topic] = (seenInTopic[it.topic] || 0) + 1;
   const byTopic = new Map();
-  for (const it of near) {
+  for (const it of shuffled(near, rng)) {
     if (!byTopic.has(it.topic)) byTopic.set(it.topic, []);
     byTopic.get(it.topic).push(it);
   }
   const newWords = [];
-  const queues = shuffled([...byTopic.values()], rng);
-  for (let round = 0; newWords.length < sizes.newWords && queues.some((q) => q.length > round); round++) {
-    for (const q of queues) { if (q[round] && newWords.length < sizes.newWords) newWords.push(q[round]); }
+  while (newWords.length < sizes.newWords && byTopic.size) {
+    // סבב: כל נושא נבחר לפי משקל הפוך למה שכבר נלמד בו, ולוקחים ממנו מילה אחת
+    const round = [...byTopic.keys()];
+    while (round.length && newWords.length < sizes.newWords) {
+      const topic = weighted(round, (t) => 1 / (1 + (seenInTopic[t] || 0)), rng);
+      round.splice(round.indexOf(topic), 1);
+      const list = byTopic.get(topic);
+      newWords.push(list.shift());
+      if (!list.length) byTopic.delete(topic);
+    }
   }
 
   // מיומנות נוספת: החלשה ביותר מבין אלה שיש בהן תוכן חדש (משפטים, דקדוק, קריאה)
@@ -310,8 +320,8 @@ export function createPlacement({ bank, startLevel, rng = Math.random, base = 3,
   function questionFor(skill) {
     const x = st[skill];
     const target = Math.min(5, Math.max(1, Math.round(x.probe)));
-    return bank
-      .filter((q) => q.skill === skill && !x.asked.has(q.id))
+    // מערבבים לפני המיון, כדי שבין שאלות באותה רמה הבחירה תהיה אקראית ולא תמיד אותה שאלה
+    return shuffled(bank.filter((q) => q.skill === skill && !x.asked.has(q.id)), rng)
       .sort((a, b) => Math.abs(a.level - target) - Math.abs(b.level - target) || a.level - b.level)[0] || null;
   }
 

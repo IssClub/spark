@@ -4,6 +4,8 @@ import { fx, createMascot } from '../fx/index.js';
 import { getActiveProfile, overallLevel } from '../auth.js';
 import { createPlacement, startLevelForAge } from '../engine.js';
 import { savePlacement } from '../data.js';
+import { loadContent } from '../content.js';
+import { generatePlacementQuestions } from '../placement-gen.js';
 import { SKILL_LABELS } from '../constants.js';
 
 const wordImg = (id) => `content/img/${id}.svg`;
@@ -34,7 +36,11 @@ export function placementScreen({ go }) {
   return node;
 
   async function run() {
-    const bank = await (await fetch('content/placement.json')).json();
+    const fixed = await (await fetch('content/placement.json')).json();
+    // בנוסף לשאלות הקבועות: שאלות שנוצרות בכל מבחן מחדש מרשימת המילים, כדי שהמבחן לא יחזור על עצמו
+    let generated = [];
+    try { generated = generatePlacementQuestions({ words: (await loadContent()).byKind('word'), rng: rand }); } catch (e) { console.warn('placement: generated questions skipped', e); }
+    const bank = [...fixed, ...generated];
     await intro();
     const age = new Date().getFullYear() - profile.birth_year;
     const test = createPlacement({ bank, startLevel: startLevelForAge(age), rng: rand });
