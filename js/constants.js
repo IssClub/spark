@@ -25,3 +25,14 @@ export function numberLabel(item) {
   const suffix = n % 100 >= 11 && n % 100 <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th');
   return `${n}${suffix}`;
 }
+
+/** שם קצר של פריט לתצוגה בסיכום ("מחר נחזור על..."). */
+export function itemLabel(it) {
+  switch (it.kind) {
+    case 'letter': return it.upper;
+    case 'opposite': return `${it.a} / ${it.b}`;
+    case 'verbform': case 'degree': return it.base;
+    case 'grammar': case 'passage': case 'scene': return it.title;
+    default: return it.en;
+  }
+}

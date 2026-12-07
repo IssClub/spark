@@ -2877,5 +2877,65 @@
   "pos": "adjective",
   "ex": "I am lucky today.",
   "exHe": "יש לי מזל היום."
+ },
+ {
+  "id": "eyebrow",
+  "en": "eyebrow",
+  "he": "גבה",
+  "level": 3,
+  "topic": "body",
+  "pos": "noun",
+  "ex": "He has thick eyebrows.",
+  "exHe": "יש לו גבות עבות."
+ },
+ {
+  "id": "forehead",
+  "en": "forehead",
+  "he": "מצח",
+  "level": 3,
+  "topic": "body",
+  "pos": "noun",
+  "ex": "I have a small cut on my forehead.",
+  "exHe": "יש לי חתך קטן במצח."
+ },
+ {
+  "id": "cheek",
+  "en": "cheek",
+  "he": "לחי",
+  "level": 3,
+  "topic": "body",
+  "pos": "noun",
+  "ex": "The baby has round cheeks.",
+  "exHe": "לתינוק יש לחיים עגולות."
+ },
+ {
+  "id": "chin",
+  "en": "chin",
+  "he": "סנטר",
+  "level": 3,
+  "topic": "body",
+  "pos": "noun",
+  "ex": "She has a small chin.",
+  "exHe": "יש לה סנטר קטן."
+ },
+ {
+  "id": "elbow",
+  "en": "elbow",
+  "he": "מרפק",
+  "level": 3,
+  "topic": "body",
+  "pos": "noun",
+  "ex": "My elbow hurts.",
+  "exHe": "המרפק שלי כואב."
+ },
+ {
+  "id": "toe",
+  "en": "toe",
+  "he": "אצבע ברגל",
+  "level": 3,
+  "topic": "body",
+  "pos": "noun",
+  "ex": "I have ten toes.",
+  "exHe": "יש לי עשר אצבעות ברגליים."
  }
 ]

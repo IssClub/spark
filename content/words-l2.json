@@ -3358,5 +3358,15 @@
   "pos": "adjective",
   "ex": "The answer is false.",
   "exHe": "התשובה לא נכונה."
+ },
+ {
+  "id": "sea",
+  "en": "sea",
+  "he": "ים",
+  "level": 2,
+  "topic": "nature",
+  "pos": "noun",
+  "ex": "We swim in the sea in summer.",
+  "exHe": "אנחנו שוחים בים בקיץ."
  }
 ]

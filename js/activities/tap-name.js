@@ -1,0 +1,105 @@
+// Tap & Name — מסתכלים על תמונה, מגלים איך קוראים לכל דבר, ואז מזהים: "לחץ על ה-nose" ו"איך קוראים לזה?".
+import { el, icons } from '../ui.js';
+import { fx } from '../fx/index.js';
+import { buildScene } from '../scene.js';
+import { makeVerdict, shuffle } from './kit.js';
+
+const PROMPTS = 5;
+
+export async function play({ host, ctx, items }) {
+  const answers = [];
+  const total = items.length;
+  for (let n = 0; n < total; n++) {
+    ctx.setProgress(n / total);
+    answers.push(...await playScene({ host, ctx, scene: items[n], base: n / total, share: 1 / total }));
+  }
+  ctx.setProgress(1);
+  const correct = answers.filter((a) => a.correct).length;
+  const avgMs = answers.length ? Math.round(answers.reduce((s, a) => s + a.ms, 0) / answers.length) : null;
+  return { total: answers.length, correct, avgMs, answers };
+}
+
+async function playScene({ host, ctx, scene, base, share }) {
+  const wordOf = (id) => ctx.content.byKey.get(`word:${id}`);
+  const stage = el('div', { class: 'stage', style: { gap: '12px' } });
+  host.replaceChildren(stage);
+  const view = await buildScene(scene, wordOf);
+  const label = el('div', { class: 'scene-label' }, 'לחץ על כל דבר בתמונה');
+  const head = el('div', { class: 'eyebrow', style: { color: 'var(--pink)' } }, `Tap & Name · ${scene.title}`);
+  stage.append(head, el('h2', { class: 'h2' }, scene.he), view.el, label);
+
+  // ---- שלב ראשון: גילוי. לוחצים ושומעים את השם ----
+  const found = new Set();
+  const ready = el('button', { class: 'btn btn-primary lg', type: 'button', style: { marginTop: 'auto' }, disabled: true }, 'מוכן לשחק');
+  await new Promise((resolve) => {
+    view.setHandler((id) => {
+      const w = view.spots.get(id).word;
+      found.add(id);
+      view.clearMarks(); view.mark(id, 'lit');
+      label.innerHTML = '';
+      label.append(el('span', { class: 'ltr word-big', style: { fontSize: '28px' } }, w.en), ' · ', el('span', { class: 'he' }, w.he));
+      ctx.speak(w.en);
+      fx.tap();
+      ready.disabled = found.size < Math.min(3, view.spots.size);
+    });
+    ready.addEventListener('click', () => { fx.tap(); resolve(); });
+    stage.append(ready);
+  });
+  view.clearMarks();
+  view.setHandler(null);
+
+  // ---- שלב שני: חידון ----
+  ready.remove();
+  const ids = shuffle([...view.spots.keys()], ctx.rng).slice(0, PROMPTS);
+  const answers = [];
+  const panelBox = el('div', { style: { marginTop: 'auto' } });
+  const prompt = el('div', { class: 'scene-prompt' });
+  stage.replaceChildren(head, el('h2', { class: 'h2' }, scene.he), view.el, prompt, panelBox);
+  const verdict = makeVerdict(panelBox, ctx);
+
+  for (let k = 0; k < ids.length; k++) {
+    ctx.setProgress(base + share * ((k + 1) / (ids.length + 1)));
+    const id = ids[k];
+    const target = view.spots.get(id);
+    const mode = k % 2 === 0 ? 'tap' : 'name';
+    const t0 = Date.now();
+    view.clearMarks();
+    let ok = false;
+    let tapped = null;
+
+    if (mode === 'tap') {
+      const say = () => ctx.speak(target.word.en);
+      prompt.replaceChildren(el('div', { class: 'tap-q' },
+        el('button', { class: 'icon-btn lilac', type: 'button', 'aria-label': 'השמע', style: { width: '48px', height: '48px' }, onclick: say, html: icons.speaker(24) }),
+        el('span', {}, 'לחץ על: '), el('b', { class: 'ltr word-big', style: { fontSize: '28px' } }, target.word.en)));
+      setTimeout(say, 250);
+      let tries = 0;
+      ok = await new Promise((resolve) => {
+        const handler = (spot) => {
+          if (spot === id) { tapped = spot; resolve(tries === 0); return; }
+          tries += 1;
+          fx.wrong(view.spots.get(spot).nodes[0]);
+          if (tries >= 2) resolve(false);
+        };
+        view.setHandler(handler);
+      });
+      view.setHandler(null);
+    } else {
+      view.mark(id, 'pulse');
+      const others = shuffle([...view.spots.values()].filter((s) => s.id !== id), ctx.rng).slice(0, 2);
+      const opts = shuffle([target, ...others], ctx.rng);
+      const buttons = opts.map((o) => el('button', { class: 'opt ltr', type: 'button' }, o.word.en));
+      prompt.replaceChildren(el('div', { class: 'tap-q' }, 'איך קוראים לזה?'), el('div', { class: 'opt-grid', style: { gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' } }, buttons));
+      const i = await new Promise((resolve) => buttons.forEach((b, idx) => b.addEventListener('click', () => resolve(idx), { once: true })));
+      ok = opts[i].id === id;
+      buttons.forEach((b, idx) => { b.disabled = true; if (opts[idx].id === id) b.classList.add('ok'); else if (idx === i) b.classList.add('bad'); });
+      tapped = id;
+    }
+    const ms = Date.now() - t0;
+    view.clearMarks(); view.mark(id, ok ? 'ok' : 'bad');
+    answers.push({ key: scene.key, correct: ok, ms });
+    await verdict(view.spots.get(tapped || id).nodes[0], ok, { say: target.word.en, text: `${target.word.en} = ${target.word.he}` });
+    panelBox.replaceChildren();
+  }
+  return answers;
+}

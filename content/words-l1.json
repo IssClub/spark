@@ -27,7 +27,8 @@
   "topic": "animals",
   "img": "pig.svg",
   "ex": "The pig is pink.",
-  "exHe": "החזיר ורוד."
+  "exHe": "החזיר ורוד.",
+  "color": "pink"
  },
  {
   "id": "cow",
@@ -87,7 +88,8 @@
   "topic": "animals",
   "img": "frog.svg",
   "ex": "The frog jumps.",
-  "exHe": "הצפרדע קופצת."
+  "exHe": "הצפרדע קופצת.",
+  "color": "green"
  },
  {
   "id": "bee",
@@ -97,7 +99,8 @@
   "topic": "animals",
   "img": "bee.svg",
   "ex": "The bee likes flowers.",
-  "exHe": "הדבורה אוהבת פרחים."
+  "exHe": "הדבורה אוהבת פרחים.",
+  "color": "yellow"
  },
  {
   "id": "rabbit",
@@ -127,7 +130,8 @@
   "topic": "animals",
   "img": "monkey.svg",
   "ex": "The monkey eats a banana.",
-  "exHe": "הקוף אוכל בננה."
+  "exHe": "הקוף אוכל בננה.",
+  "color": "brown"
  },
  {
   "id": "horse",
@@ -167,7 +171,8 @@
   "topic": "animals",
   "img": "bear.svg",
   "ex": "The bear is strong.",
-  "exHe": "הדוב חזק."
+  "exHe": "הדוב חזק.",
+  "color": "brown"
  },
  {
   "id": "elephant",
@@ -177,7 +182,8 @@
   "topic": "animals",
   "img": "elephant.svg",
   "ex": "The elephant is very big.",
-  "exHe": "הפיל גדול מאוד."
+  "exHe": "הפיל גדול מאוד.",
+  "color": "gray"
  },
  {
   "id": "fox",
@@ -187,7 +193,8 @@
   "topic": "animals",
   "img": "fox.svg",
   "ex": "The fox is orange.",
-  "exHe": "השועל כתום."
+  "exHe": "השועל כתום.",
+  "color": "orange"
  },
  {
   "id": "snake",
@@ -197,7 +204,8 @@
   "topic": "animals",
   "img": "snake.svg",
   "ex": "The snake is long.",
-  "exHe": "הנחש ארוך."
+  "exHe": "הנחש ארוך.",
+  "color": "green"
  },
  {
   "id": "apple",
@@ -207,7 +215,8 @@
   "topic": "food",
   "img": "apple.svg",
   "ex": "I eat an apple every day.",
-  "exHe": "אני אוכל תפוח כל יום."
+  "exHe": "אני אוכל תפוח כל יום.",
+  "color": "red"
  },
  {
   "id": "banana",
@@ -217,7 +226,8 @@
   "topic": "food",
   "img": "banana.svg",
   "ex": "The banana is yellow.",
-  "exHe": "הבננה צהובה."
+  "exHe": "הבננה צהובה.",
+  "color": "yellow"
  },
  {
   "id": "orange",
@@ -227,7 +237,8 @@
   "topic": "food",
   "img": "orange.svg",
   "ex": "The orange is sweet.",
-  "exHe": "התפוז מתוק."
+  "exHe": "התפוז מתוק.",
+  "color": "orange"
  },
  {
   "id": "strawberry",
@@ -237,7 +248,8 @@
   "topic": "food",
   "img": "strawberry.svg",
   "ex": "The strawberry is red.",
-  "exHe": "התות אדום."
+  "exHe": "התות אדום.",
+  "color": "red"
  },
  {
   "id": "grapes",
@@ -247,7 +259,8 @@
   "topic": "food",
   "img": "grapes.svg",
   "ex": "The grapes are sweet.",
-  "exHe": "הענבים מתוקים."
+  "exHe": "הענבים מתוקים.",
+  "color": "purple"
  },
  {
   "id": "lemon",
@@ -257,7 +270,8 @@
   "topic": "food",
   "img": "lemon.svg",
   "ex": "The lemon is sour.",
-  "exHe": "הלימון חמוץ."
+  "exHe": "הלימון חמוץ.",
+  "color": "yellow"
  },
  {
   "id": "tomato",
@@ -267,7 +281,8 @@
   "topic": "food",
   "img": "tomato.svg",
   "ex": "The tomato is round.",
-  "exHe": "העגבנייה עגולה."
+  "exHe": "העגבנייה עגולה.",
+  "color": "red"
  },
  {
   "id": "carrot",
@@ -277,7 +292,8 @@
   "topic": "food",
   "img": "carrot.svg",
   "ex": "Rabbits like carrots.",
-  "exHe": "ארנבים אוהבים גזר."
+  "exHe": "ארנבים אוהבים גזר.",
+  "color": "orange"
  },
  {
   "id": "potato",
@@ -307,7 +323,8 @@
   "topic": "food",
   "img": "cheese.svg",
   "ex": "I want cheese on my bread.",
-  "exHe": "אני רוצה גבינה על הלחם שלי."
+  "exHe": "אני רוצה גבינה על הלחם שלי.",
+  "color": "yellow"
  },
  {
   "id": "egg",
@@ -327,7 +344,8 @@
   "topic": "food",
   "img": "milk.svg",
   "ex": "I drink milk in the morning.",
-  "exHe": "אני שותה חלב בבוקר."
+  "exHe": "אני שותה חלב בבוקר.",
+  "color": "white"
  },
  {
   "id": "water",
@@ -377,7 +395,8 @@
   "topic": "food",
   "img": "chocolate.svg",
   "ex": "I love chocolate.",
-  "exHe": "אני אוהב שוקולד."
+  "exHe": "אני אוהב שוקולד.",
+  "color": "brown"
  },
  {
   "id": "face",
@@ -507,7 +526,8 @@
   "topic": "body",
   "img": "heart.svg",
   "ex": "My heart is beating.",
-  "exHe": "הלב שלי פועם."
+  "exHe": "הלב שלי פועם.",
+  "color": "red"
  },
  {
   "id": "brain",
@@ -527,7 +547,8 @@
   "topic": "animals",
   "img": "turtle.svg",
   "ex": "The turtle is slow.",
-  "exHe": "הצב איטי."
+  "exHe": "הצב איטי.",
+  "color": "green"
  },
  {
   "id": "butterfly",
@@ -577,7 +598,8 @@
   "topic": "animals",
   "img": "tiger.svg",
   "ex": "The tiger is strong.",
-  "exHe": "הנמר חזק."
+  "exHe": "הנמר חזק.",
+  "color": "orange"
  },
  {
   "id": "giraffe",
@@ -637,7 +659,8 @@
   "topic": "animals",
   "img": "whale.svg",
   "ex": "The whale lives in the sea.",
-  "exHe": "הלוויתן חי בים."
+  "exHe": "הלוויתן חי בים.",
+  "color": "blue"
  },
  {
   "id": "shark",
@@ -647,7 +670,8 @@
   "topic": "animals",
   "img": "shark.svg",
   "ex": "The shark has sharp teeth.",
-  "exHe": "לכריש יש שיניים חדות."
+  "exHe": "לכריש יש שיניים חדות.",
+  "color": "gray"
  },
  {
   "id": "octopus",
@@ -697,7 +721,8 @@
   "topic": "animals",
   "img": "parrot.svg",
   "ex": "The parrot can talk.",
-  "exHe": "התוכי יודע לדבר."
+  "exHe": "התוכי יודע לדבר.",
+  "color": "green"
  },
  {
   "id": "camel",
@@ -747,7 +772,8 @@
   "topic": "animals",
   "img": "crocodile.svg",
   "ex": "The crocodile lives in the river.",
-  "exHe": "התנין חי בנהר."
+  "exHe": "התנין חי בנהר.",
+  "color": "green"
  },
  {
   "id": "dinosaur",
@@ -787,7 +813,8 @@
   "topic": "animals",
   "img": "ladybug.svg",
   "ex": "The ladybug is red with black dots.",
-  "exHe": "פרת משה רבנו אדומה עם נקודות שחורות."
+  "exHe": "פרת משה רבנו אדומה עם נקודות שחורות.",
+  "color": "red"
  },
  {
   "id": "swan",
@@ -887,7 +914,8 @@
   "topic": "food",
   "img": "pear.svg",
   "ex": "The pear is green.",
-  "exHe": "האגס ירוק."
+  "exHe": "האגס ירוק.",
+  "color": "green"
  },
  {
   "id": "watermelon",
@@ -907,7 +935,8 @@
   "topic": "food",
   "img": "pineapple.svg",
   "ex": "The pineapple is sweet.",
-  "exHe": "האננס מתוק."
+  "exHe": "האננס מתוק.",
+  "color": "yellow"
  },
  {
   "id": "peach",
@@ -927,7 +956,8 @@
   "topic": "food",
   "img": "cherries.svg",
   "ex": "The cherries are red.",
-  "exHe": "הדובדבנים אדומים."
+  "exHe": "הדובדבנים אדומים.",
+  "color": "red"
  },
  {
   "id": "corn",
@@ -937,7 +967,8 @@
   "topic": "food",
   "img": "corn.svg",
   "ex": "The corn is yellow.",
-  "exHe": "התירס צהוב."
+  "exHe": "התירס צהוב.",
+  "color": "yellow"
  },
  {
   "id": "cucumber",
@@ -947,7 +978,8 @@
   "topic": "food",
   "img": "cucumber.svg",
   "ex": "I put a cucumber in the salad.",
-  "exHe": "אני שם מלפפון בסלט."
+  "exHe": "אני שם מלפפון בסלט.",
+  "color": "green"
  },
  {
   "id": "broccoli",
@@ -957,7 +989,8 @@
   "topic": "food",
   "img": "broccoli.svg",
   "ex": "Broccoli is healthy.",
-  "exHe": "ברוקולי בריא."
+  "exHe": "ברוקולי בריא.",
+  "color": "green"
  },
  {
   "id": "onion",
@@ -1077,7 +1110,8 @@
   "topic": "food",
   "img": "avocado.svg",
   "ex": "The avocado is green.",
-  "exHe": "האבוקדו ירוק."
+  "exHe": "האבוקדו ירוק.",
+  "color": "green"
  },
  {
   "id": "coconut",
@@ -1917,7 +1951,8 @@
   "topic": "nature",
   "img": "tree.svg",
   "ex": "A bird is in the tree.",
-  "exHe": "ציפור על העץ."
+  "exHe": "ציפור על העץ.",
+  "color": "green"
  },
  {
   "id": "flower",
@@ -1937,7 +1972,8 @@
   "topic": "nature",
   "img": "leaf.svg",
   "ex": "The leaf is green.",
-  "exHe": "העלה ירוק."
+  "exHe": "העלה ירוק.",
+  "color": "green"
  },
  {
   "id": "mountain",
@@ -2037,7 +2073,8 @@
   "topic": "nature",
   "img": "mushroom.svg",
   "ex": "The mushroom grows in the forest.",
-  "exHe": "הפטרייה גדלה ביער."
+  "exHe": "הפטרייה גדלה ביער.",
+  "color": "red"
  },
  {
   "id": "cactus",
@@ -2077,7 +2114,8 @@
   "topic": "nature",
   "img": "rose.svg",
   "ex": "The rose is red.",
-  "exHe": "הוורד אדום."
+  "exHe": "הוורד אדום.",
+  "color": "red"
  },
  {
   "id": "sunflower",
@@ -2087,7 +2125,8 @@
   "topic": "nature",
   "img": "sunflower.svg",
   "ex": "The sunflower is yellow.",
-  "exHe": "החמנייה צהובה."
+  "exHe": "החמנייה צהובה.",
+  "color": "yellow"
  },
  {
   "id": "plant",
@@ -2107,7 +2146,8 @@
   "topic": "nature",
   "img": "snowman.svg",
   "ex": "We make a snowman in winter.",
-  "exHe": "אנחנו בונים איש שלג בחורף."
+  "exHe": "אנחנו בונים איש שלג בחורף.",
+  "color": "white"
  },
  {
   "id": "car",
