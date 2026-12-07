@@ -42,7 +42,7 @@ export async function play({ host, ctx, items }) {
       if (cards[a].pair === cards[b].pair) {
         [a, b].forEach((k) => { cards[k].done = true; faces[k].classList.add('done'); });
         fx.correct(faces[b], { combo: 1 });
-        ctx.speak(cards[a].it.en);
+        ctx.speak(cards[a].it.en, { delay: 600 });
         found += 1;
         ctx.setProgress(found / pairs.length);
         open = [];

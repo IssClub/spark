@@ -10,6 +10,7 @@ import { addProfileScreen } from './screens/add-profile.js';
 import { homeScreen } from './screens/home.js';
 import { placementScreen } from './screens/placement.js';
 import { sessionScreen } from './screens/session.js';
+import { voiceScreen } from './screens/voice.js';
 import { fxDemoScreen } from './screens/fx-demo.js';
 
 const screens = {
@@ -21,6 +22,7 @@ const screens = {
   home: homeScreen,
   placement: placementScreen,
   session: sessionScreen,
+  voice: voiceScreen,
   fxDemo: fxDemoScreen,
 };
 

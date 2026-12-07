@@ -1,5 +1,7 @@
 // ui.js — עזרים משותפים לכל המסכים: בניית אלמנטים, אייקונים, הודעות, הקראה.
 
+import { selectedVoice } from './voice.js';
+
 const appRoot = () => document.getElementById('app');
 
 /** יוצר אלמנט: el('div', {class:'card', onclick: fn}, 'טקסט', ילד...) */
@@ -70,6 +72,8 @@ export function speak(text, { rate = 0.85 } = {}) {
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'en-US';
     u.rate = rate;
+    const voice = selectedVoice();
+    if (voice) { u.voice = voice; u.lang = voice.lang; }
     window.speechSynthesis.cancel();
     window.speechSynthesis.speak(u);
   } catch (e) {

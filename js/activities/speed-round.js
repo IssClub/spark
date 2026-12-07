@@ -48,7 +48,7 @@ export async function play({ host, ctx, items }) {
     const ok = opts[i].key === item.key;
     answers.push({ key: item.key, correct: ok, ms: Date.now() - t0 });
     buttons.forEach((b, k) => { b.disabled = true; if (opts[k].key === item.key) b.classList.add('ok'); else if (k === i) b.classList.add('bad'); });
-    if (ok) { right += 1; combo += 1; score.textContent = String(right); fx.correct(buttons[i], { combo }); ctx.speak(item.en); }
+    if (ok) { right += 1; combo += 1; score.textContent = String(right); fx.correct(buttons[i], { combo }); ctx.speak(item.en, { delay: 600 }); }
     else { combo = 0; fx.wrong(buttons[i]); }
     ctx.setProgress(Math.min(1, (SECONDS * 1000 - (deadline - Date.now())) / (SECONDS * 1000)));
     await new Promise((r) => setTimeout(r, ok ? 450 : 800));

@@ -67,6 +67,7 @@ export function homeScreen({ go }) {
     needsPlacement && el('button', { class: 'link-btn', style: { alignSelf: 'center' }, onclick: () => go('session') }, 'לדלג למבחן ולהתחיל לתרגל'),
     el('div', { style: { marginTop: 'auto', textAlign: 'center' } },
       el('button', { class: 'link-btn', onclick: () => { clearActiveProfile(); go('profiles'); } }, 'החלפת פרופיל'),
+      el('button', { class: 'link-btn', onclick: () => go('voice') }, 'בחירת קול'),
     ),
   );
   if (level === 1) node.dataset.beginner = '1';
