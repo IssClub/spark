@@ -155,7 +155,7 @@ export function pickActivity(activities, { kind, level, exclude = new Set(), rng
  *   items:    כל פריטי התוכן (js/content.js)
  * מחזיר { steps, counts, empty }. כל צעד הוא learn (כרטיסי לימוד) או play (פעילות).
  */
-export function buildPlan({ skills, progress, items, activities, now = new Date(), rng = Math.random, sizes = PLAN_SIZES, boost = [] }) {
+export function buildPlan({ skills, progress, items, activities, now = new Date(), rng = Math.random, sizes = PLAN_SIZES, boost = [], recent = [] }) {
   const levelOf = (skill) => skills[skill] ?? 1;
   const dist = (it) => Math.floor(levelOf(it.skill)) - it.level;
   const unseen = (it) => !progress.has(it.key) && it.level <= Math.floor(levelOf(it.skill));
@@ -267,6 +267,9 @@ export function buildPlan({ skills, progress, items, activities, now = new Date(
   if (learn.length) steps.push({ type: 'learn', items: learn });
   if (review.length) addPlay('review', review);
   if (fresh.length) addPlay('new', fresh);
+  // משחק מתחלף: אחד ממשחקי ההרחבה, זה ששיחקו בו הכי פחות לאחרונה (recent = משחקים אחרונים, החדש ראשון)
+  const spot = pickSpotlight({ skills, progress, items, activities, rng, exclude: used, recent });
+  if (spot) { used.add(spot.activity.id); steps.push({ type: 'play', role: 'spotlight', activity: spot.activity.id, kind: spot.items[0].kind, items: spot.items }); }
   if (challenge.length >= 2) addPlay('challenge', challenge);
 
   return {
@@ -340,6 +343,21 @@ export function createPlacement({ bank, startLevel, rng = Math.random, base = 3,
 }
 
 // ---------- משחק בחירה בסוף התרגול ----------
+// משחקי הרחבה שמתחלפים ביניהם, כדי שכל אחד יופיע בתורו ולא רק בהגרלה
+export const SPOTLIGHT_ACTIVITIES = ['opposites', 'number-match', 'color-lab', 'tap-name', 'degree-forms', 'verb-forms'];
+
+/** בוחר את משחק ההרחבה שלא שיחקו בו הכי הרבה זמן (או בכלל לא). מחזיר { activity, items } או null. */
+export function pickSpotlight({ skills, progress, items, activities, rng = Math.random, exclude = new Set(), recent = [] }) {
+  const options = buildBonusOptions({
+    skills, progress, items, rng, exclude,
+    activities: activities.filter((a) => SPOTLIGHT_ACTIVITIES.includes(a.id)),
+  });
+  if (!options.length) return null;
+  const age = (o) => { const i = recent.indexOf(o.activity.id); return i < 0 ? Infinity : i; };
+  const best = options.reduce((m, o) => (age(o) > age(m) ? o : m)); // הרשימה מעורבת, אז בשוויון הבחירה אקראית
+  return { activity: best.activity, items: best.items.slice(0, best.activity.id === 'tap-name' ? 1 : 5) };
+}
+
 /**
  * אפשרויות למשחק בונוס: לכל פעילות שמתאימה לרמת הלומד, כמה פריטים (מועדפים: כאלה שכבר פגש).
  * מחזיר [{ activity, items }] בסדר אקראי. exclude: פעילויות שכבר שוחקו בסשן.

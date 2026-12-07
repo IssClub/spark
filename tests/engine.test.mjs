@@ -665,3 +665,27 @@ test('buildPlan: שלב האתגר מקבל 10 פריטים שונים, לא ס�
   assert.ok(ch.items.length >= 8, `אתגר עם ${ch.items.length} פריטים`);
   assert.equal(new Set(ch.items.map((i) => i.key)).size, ch.items.length);
 });
+
+// ---------- משחק הרחבה מתחלף ----------
+import { pickSpotlight, SPOTLIGHT_ACTIVITIES } from '../js/engine.js';
+
+test('pickSpotlight: בוחר את המשחק ששיחקו בו הכי מזמן, או כזה שלא שיחקו בו', () => {
+  const sk = { phonics: 2, vocabulary: 3, grammar: 3, reading: 3, writing: 3 };
+  const mk = (kind, skill, n, extra) => Array.from({ length: n }, (_, i) => ({ key: `${kind}:${i}`, kind, skill, level: 1, ...extra }));
+  const all = [...mk('opposite', 'vocabulary', 4, { a: 'big', b: 'small' }), ...mk('degree', 'grammar', 4, { base: 'big' }), ...mk('verbform', 'grammar', 4, { base: 'go' })];
+  const base = { skills: sk, progress: new Map(), items: all, activities: ACTIVITIES };
+  const pick = (recent) => pickSpotlight({ ...base, recent, rng: seeded(2) }).activity.id;
+  assert.equal(pick(['opposites', 'degree-forms']), 'verb-forms', 'עוד לא שיחקו בו');
+  assert.equal(pick(['verb-forms', 'degree-forms', 'opposites']), 'opposites', 'ששיחקו בו הכי מזמן');
+  assert.equal(pick(['opposites', 'verb-forms', 'degree-forms']), 'degree-forms');
+  assert.equal(pickSpotlight({ ...base, items: [] }), null);
+});
+
+test('buildPlan: מוסיף צעד spotlight אחד בכל סשן, ובלי משחק שכבר נבחר', () => {
+  const progress = new Map(words.slice(0, 30).map((w) => [w.key, { reps: 3, lapses: 0, stability: 30, state: 2, due: '2030-01-01T00:00:00Z' }]));
+  const plan = buildPlan({ skills: { phonics: 2, vocabulary: 3, grammar: 3, reading: 3, writing: 3 }, progress, items: [...words, ...l2, ...l3], activities: ACTIVITIES, now: new Date('2026-12-10T10:00:00Z'), rng: seeded(11) });
+  const spot = plan.steps.filter((s) => s.role === 'spotlight');
+  assert.ok(spot.length <= 1);
+  const ids = plan.steps.filter((s) => s.type === 'play').map((s) => s.activity);
+  assert.equal(new Set(ids).size, ids.length, 'בלי משחק פעמיים');
+});

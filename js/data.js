@@ -148,6 +148,14 @@ export async function awardXp(profileId, amount) {
   if (local) local.xp = xp;
 }
 
+/** המשחקים שהלומד שיחק לאחרונה (החדש ראשון), כדי לסובב בין משחקי ההרחבה. כשל לא עוצר את התרגול. */
+export async function loadRecentActivities(profileId) {
+  try {
+    const rows = await run(supabase.from('activity_results').select('activity_type, created_at').eq('profile_id', profileId).order('created_at', { ascending: false }).limit(60));
+    return rows.map((r) => r.activity_type);
+  } catch (e) { return []; }
+}
+
 // ---------- אתגרים בין אחים ----------
 export async function createChallenge({ fromProfileId, toProfileId, itemIds, fromScore }) {
   await run(supabase.from('challenges').insert({

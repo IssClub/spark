@@ -1,6 +1,6 @@
 // session.js — מריץ סשן שלם: הרכבה, כרטיסי לימוד, פעילויות, דירוג, סיכום ושמירה.
 import { loadContent } from './content.js';
-import { loadProgress, loadSkills, saveSession, listTasks, loadTaskContext, setTaskStatus, awardXp } from './data.js';
+import { loadProgress, loadSkills, loadRecentActivities, saveSession, listTasks, loadTaskContext, setTaskStatus, awardXp } from './data.js';
 import { parseTask, evaluateTask, TASK_XP } from './tasks.js';
 import { overallLevel } from './auth.js';
 import { buildPlan, buildBonusOptions, adjustLevel, confidenceAfter, ratingMessage, xpFor, nextStreak, localDate } from './engine.js';
@@ -24,7 +24,8 @@ export async function runSession({ host, profile, setProgress, isAborted }) {
   // מילים ממשימות הורה פתוחות מקבלות עדיפות בסשן. כשל בטעינת משימות לא עוצר את התרגול.
   const openTasks = await listTasks(profile.id).catch(() => []);
   const boost = openTasks.flatMap((t) => { const p = parseTask(t); return p.type === 'words' ? p.keys : []; });
-  const plan = buildPlan({ skills, progress, items: content.items, activities: ACTIVITIES, now: startedAt, boost });
+  const recent = await loadRecentActivities(profile.id);
+  const plan = buildPlan({ skills, progress, items: content.items, activities: ACTIVITIES, now: startedAt, boost, recent });
   if (plan.empty) return { empty: true };
 
   // משקל כל צעד בפס ההתקדמות
