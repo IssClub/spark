@@ -63,29 +63,30 @@ export async function runSession({ host, profile, setProgress, isAborted }) {
   }
   if (isAborted()) return { aborted: true };
 
-  // ---- בסוף התרגול: הילד יכול לבחור משחק אחד נוסף ----
+  // ---- בסוף התרגול: הילד בוחר משחקים נוספים, כמה שהוא רוצה, עד שהוא מסיים או שנגמרו המשחקים ----
   setProgress(1);
-  const options = buildBonusOptions({
-    skills, progress, items: content.items, activities: ACTIVITIES,
-    exclude: new Set(stepResults.map((r) => r.activity)),
-  });
-  // התמונה האינטראקטיבית תמיד מוצעת כשהיא זמינה, ושאר המקומות (עד 8) מתחלפים בכל סשן
-  const scenePick = options.find((o) => o.activity.id === 'tap-name');
-  if (scenePick) options.splice(options.indexOf(scenePick), 1);
-  options.splice(scenePick ? 7 : 8);
-  if (scenePick) options.unshift(scenePick);
-  if (options.length) {
-    const choice = await bonusScreen({ host, options });
+  for (let round = 0; round < 12; round++) {
+    const options = buildBonusOptions({
+      skills, progress, items: content.items, activities: ACTIVITIES,
+      exclude: new Set(stepResults.map((r) => r.activity)),
+    });
+    // התמונה האינטראקטיבית תמיד מוצעת כשהיא זמינה, ושאר המקומות (עד 8) מתחלפים בכל פעם
+    const scenePick = options.find((o) => o.activity.id === 'tap-name');
+    if (scenePick) options.splice(options.indexOf(scenePick), 1);
+    options.splice(scenePick ? 7 : 8);
+    if (scenePick) options.unshift(scenePick);
+    if (!options.length) break;
+    const choice = await bonusScreen({ host, options, again: round > 0 });
     if (isAborted()) return { aborted: true };
-    if (choice) {
-      ctx.setProgress = () => {};
-      try {
-        const mod = await import(`./activities/${choice.activity.module.replace('./', '')}`);
-        const r = await mod.play({ host, ctx, items: choice.items });
-        stepResults.push({ step: { role: 'bonus', kind: choice.items[0].kind, items: choice.items }, activity: choice.activity.id, skill: choice.items[0].skill, level: skills[choice.items[0].skill] ?? 1, ...r });
-      } catch (e) {
-        console.error('bonus game failed', choice.activity.id, e);
-      }
+    if (!choice) break;
+    ctx.setProgress = () => {};
+    try {
+      const mod = await import(`./activities/${choice.activity.module.replace('./', '')}`);
+      const r = await mod.play({ host, ctx, items: choice.items });
+      stepResults.push({ step: { role: 'bonus', kind: choice.items[0].kind, items: choice.items }, activity: choice.activity.id, skill: choice.items[0].skill, level: skills[choice.items[0].skill] ?? 1, ...r });
+    } catch (e) {
+      console.error('bonus game failed', choice.activity.id, e);
+      break;
     }
   }
   if (isAborted()) return { aborted: true };
