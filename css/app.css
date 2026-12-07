@@ -499,3 +499,8 @@ button.chip-word { border: 0; font: inherit; cursor: pointer; }
 .stat-tile { flex: 1; min-width: 0; border-radius: 22px; padding: 12px 8px; text-align: center; }
 .stat-tile .stat-n { font-size: 32px; font-weight: 700; line-height: 1.1; }
 .chip-btn.on { background: #6C3BF5; color: #fff; }
+
+/* ---- שיחה: דיבור ---- */
+.dlg-msg { min-height: 22px; text-align: center; font-weight: 600; color: var(--ink); }
+.btn.listening { animation: dlg-pulse 1s ease-in-out infinite; }
+@keyframes dlg-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); box-shadow: 0 0 0 10px rgba(255, 194, 61, .35); } }

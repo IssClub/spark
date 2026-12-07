@@ -692,7 +692,7 @@ test('buildPlan: מוסיף צעד spotlight אחד בכל סשן, ובלי מש
 
 // ---------- שיחות ----------
 import fs2 from 'node:fs';
-import { maxTurns } from '../js/activities/dialogue.js';
+import { maxTurns, buildChoices, nearCount } from '../js/dialogue-logic.js';
 
 test('שיחות: כל התשובות מובילות לשלב קיים, כל שיחה מסתיימת, ויש 3 תשובות בכל תור', () => {
   const list = JSON.parse(fs2.readFileSync(new URL('../content/dialogues.json', import.meta.url), 'utf8'));
@@ -781,5 +781,58 @@ test('misspellings: שגיאות כתיב שונות מהמילה', () => {
     const m = misspellings(w, seeded(3));
     assert.equal(m.length, 2);
     assert.ok(m.every((x) => x !== w));
+  }
+});
+
+// ---------- שיחה בקול: השוואה סלחנית ובחירת תשובות לפי רמה ----------
+import { matchScore, judge, tokens } from '../js/speech-match.js';
+
+test('speech-match: קיצורים, ספרות וסימני פיסוק לא משנים', () => {
+  assert.deepEqual(tokens("I'm 10, OK!"), ['i', 'am', 'ten', 'ok']);
+  assert.equal(matchScore("I'm nine years old", 'I am nine years old.'), 1);
+  assert.equal(matchScore('my name is Sam please', 'My name is Sam.'), 1);
+});
+
+test('judge: מקבל תשובה נכונה (גם עם מילה נוספת או טעות זיהוי קטנה), ודוחה שגויה או לא קשורה', () => {
+  const correct = ['I am fine, thank you.', 'I am good.', 'I am great!'];
+  const wrong = ['She is fine, thank you.', 'It is a big dog.'];
+  assert.equal(judge(['I am fine thank you'], correct, wrong).ok, true);
+  assert.equal(judge(['well I am good'], correct, wrong).ok, true);
+  assert.equal(judge(['i am gret'], ['I am great!'], []).ok, false, 'מילה קצרה שגויה לא עוברת');
+  assert.equal(judge(['it is a big dog'], correct, wrong).ok, false);
+  assert.equal(judge(['she is fine thank you'], correct, wrong).ok, false, 'שגויה קרובה נדחית');
+  assert.equal(judge(['hello'], correct, wrong).ok, false);
+  assert.equal(judge(['I like animals', 'I love animals'], ['Yes, I like animals.'], []).ok, false, 'חסר yes');
+  assert.equal(judge(['blah', 'yes I like animals'], ['Yes, I like animals.'], []).ok, true, 'חלופה שנייה של הזיהוי');
+});
+
+test('שיחות: תור עם 3 אפשרויות, אחת נכונה, והשגויות לפי הרמה (רחוקות לרמה נמוכה, קרובות לגבוהה)', () => {
+  const list = JSON.parse(fs2.readFileSync(new URL('../content/dialogues.json', import.meta.url), 'utf8'));
+  const node = list[0].nodes.n1;
+  assert.deepEqual([nearCount(1), nearCount(3), nearCount(4.5)], [0, 1, 2]);
+  const near = new Set(node.wrong.near.map((w) => w.en)), far = new Set(node.wrong.far.map((w) => w.en));
+  for (let i = 0; i < 20; i++) {
+    for (const [level, wantNear] of [[1, 0], [3, 1], [4.5, 2]]) {
+      const c = buildChoices(node, level, seeded(i + 1));
+      assert.equal(c.length, 3);
+      assert.equal(c.filter((x) => x.correct).length, 1);
+      const w = c.filter((x) => !x.correct);
+      assert.equal(w.filter((x) => near.has(x.en)).length, wantNear, `רמה ${level}`);
+      assert.equal(w.filter((x) => far.has(x.en)).length, 2 - wantNear);
+    }
+  }
+});
+
+test('שיחות: לכל תור 2 שגויות קרובות ו-2 רחוקות, ואף שגויה לא נחשבת נכונה', () => {
+  const list = JSON.parse(fs2.readFileSync(new URL('../content/dialogues.json', import.meta.url), 'utf8'));
+  for (const d of list) for (const [id, n] of Object.entries(d.nodes)) {
+    if (!n.replies) continue;
+    assert.equal(n.wrong.near.length, 2, `${d.id}/${id}`);
+    assert.equal(n.wrong.far.length, 2, `${d.id}/${id}`);
+    const allWrong = [...n.wrong.near, ...n.wrong.far].map((w) => w.en);
+    for (const w of [...n.wrong.near, ...n.wrong.far]) {
+      assert.ok(w.en && w.he);
+      assert.equal(judge([w.en], n.replies.map((r) => r.en), allWrong).ok, false, `${d.id}/${id}: "${w.en}" נחשבת נכונה`);
+    }
   }
 });
