@@ -476,3 +476,8 @@ h1, h2, h3, p { margin: 0; }
 .ptab.on { background: var(--primary); border-color: var(--primary); color: #fff; }
 .skill-row { display: grid; grid-template-columns: 110px 1fr 36px; align-items: center; gap: 10px; font-size: 14px; }
 .all-row { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; font: inherit; color: var(--ink); }
+
+/* ---------- משימות ---------- */
+.task-row { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 18px; background: var(--bg); }
+.chip-word.picked { background: var(--primary); color: #fff; }
+button.chip-word { border: 0; font: inherit; cursor: pointer; }

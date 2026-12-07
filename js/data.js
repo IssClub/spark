@@ -110,3 +110,64 @@ export async function loadReportData(weekStart) {
   }
   return { sessions, results, skills, progress };
 }
+
+// ---------- משימות הורה ----------
+export async function createTask({ fromProfileId, toProfileId, title, itemIds, dueDate }) {
+  await run(supabase.from('parent_tasks').insert({
+    family_id: familyId(), created_by_profile_id: fromProfileId, assigned_to_profile_id: toProfileId,
+    title, item_ids: itemIds, due_date: dueDate || null,
+  }));
+}
+
+/** משימות של לומד (ברירת מחדל: פתוחות בלבד). */
+export async function listTasks(profileId, statuses = ['open']) {
+  const rows = await run(supabase.from('parent_tasks').select('*').eq('assigned_to_profile_id', profileId).order('created_at').limit(200));
+  return rows.filter((t) => statuses.includes(t.status));
+}
+
+export async function setTaskStatus(id, status) {
+  await run(supabase.from('parent_tasks').update({ status, completed_at: status === 'done' ? new Date().toISOString() : null }).eq('id', id));
+}
+
+/** הנתונים שצריך כדי להעריך משימות פתוחות: סשנים ופריטים שתורגלו מאז המשימה הראשונה. */
+export async function loadTaskContext(profileId, tasks) {
+  if (!tasks.length) return { sessions: [], practiced: [] };
+  const since = tasks.reduce((m, t) => (t.created_at < m ? t.created_at : m), tasks[0].created_at);
+  const [sess, practiced] = await Promise.all([
+    run(supabase.from('sessions').select('started_at').eq('profile_id', profileId).gte('started_at', since).limit(500)),
+    run(supabase.from('item_progress').select('item_id, last_review').eq('profile_id', profileId).gte('last_review', since).limit(1000)),
+  ]);
+  return { sessions: sess.map((r) => r.started_at), practiced };
+}
+
+/** מוסיף XP לפרופיל (בונוס משימה או אתגר) ומעדכן את העותק המקומי. */
+export async function awardXp(profileId, amount) {
+  const local = session.profiles.find((p) => p.id === profileId);
+  const xp = (local?.xp ?? 0) + amount;
+  await run(supabase.from('profiles').update({ xp }).eq('id', profileId));
+  if (local) local.xp = xp;
+}
+
+// ---------- אתגרים בין אחים ----------
+export async function createChallenge({ fromProfileId, toProfileId, itemIds, fromScore }) {
+  await run(supabase.from('challenges').insert({
+    family_id: familyId(), from_profile_id: fromProfileId, to_profile_id: toProfileId, item_ids: itemIds, from_score: fromScore,
+  }));
+}
+
+/** אתגרים שקשורים לפרופיל (נשלחו אליו או ממנו), החדשים קודם. */
+export async function listChallenges(profileId) {
+  const [incoming, outgoing] = await Promise.all([
+    run(supabase.from('challenges').select('*').eq('to_profile_id', profileId).order('created_at').limit(50)),
+    run(supabase.from('challenges').select('*').eq('from_profile_id', profileId).order('created_at').limit(50)),
+  ]);
+  return { incoming: incoming.reverse(), outgoing: outgoing.reverse() };
+}
+
+export async function completeChallenge(id, toScore) {
+  await run(supabase.from('challenges').update({ status: 'completed', to_score: toScore, completed_at: new Date().toISOString() }).eq('id', id));
+}
+
+export async function declineChallenge(id) {
+  await run(supabase.from('challenges').update({ status: 'declined' }).eq('id', id));
+}

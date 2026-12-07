@@ -151,13 +151,13 @@ export function pickActivity(activities, { kind, level, exclude = new Set(), rng
  *   items:    כל פריטי התוכן (js/content.js)
  * מחזיר { steps, counts, empty }. כל צעד הוא learn (כרטיסי לימוד) או play (פעילות).
  */
-export function buildPlan({ skills, progress, items, activities, now = new Date(), rng = Math.random, sizes = PLAN_SIZES }) {
+export function buildPlan({ skills, progress, items, activities, now = new Date(), rng = Math.random, sizes = PLAN_SIZES, boost = [] }) {
   const levelOf = (skill) => skills[skill] ?? 1;
   const dist = (it) => Math.floor(levelOf(it.skill)) - it.level;
   const unseen = (it) => !progress.has(it.key) && it.level <= Math.floor(levelOf(it.skill));
 
   // 1. חזרה: פריטים שהגיע זמנם, הכי מאוחרים קודם
-  const review = items
+  let review = items
     .filter((it) => { const r = progress.get(it.key); return r && r.reps > 0 && new Date(r.due) <= now; })
     .sort((a, b) => new Date(progress.get(a.key).due) - new Date(progress.get(b.key).due))
     .slice(0, sizes.review);
@@ -207,7 +207,13 @@ export function buildPlan({ skills, progress, items, activities, now = new Date(
     const chosen = weighted(pick.kinds, (k) => (k.kind === 'scene' ? 2 : 1), rng);
     newExtra = closest(chosen.list, chosen.n, { mix: !['grammar', 'passage', 'verbform', 'degree', 'opposite', 'scene'].includes(chosen.kind) });
   }
-  const fresh = [...newLetters, ...newWords, ...newExtra];
+  // מילים ממשימות הורה: מקדימים אותן. מילים שכבר מוכרות נכנסות לחזרה, ומילים חדשות ללימוד
+  const boostSet = new Set(boost);
+  const boosted = items.filter((it) => boostSet.has(it.key));
+  const boostSeen = boosted.filter((it) => progress.has(it.key) && !review.includes(it)).slice(0, 4);
+  review = [...boostSeen, ...review];
+  const boostNew = boosted.filter((it) => !progress.has(it.key)).slice(0, 4);
+  const fresh = [...new Set([...boostNew, ...newLetters, ...newWords, ...newExtra])];
 
   // 3. אתגר: סוג תוכן אחד (הנפוץ ביותר) מתוך מה שחזר ומה שחדש, ואם חסר, פריטים מוכרים
   const eligible = (it) => CHALLENGE_KINDS.has(it.kind);

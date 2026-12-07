@@ -47,7 +47,7 @@ export function makeVerdict(stage, ctx) {
  * טעות מוחזרת פעם אחת בסוף, כדי שהילד יצליח בה, אבל לא נספרת בציון.
  * מחזיר { total, correct, avgMs, answers:[{key, correct, ms}] } לפי הניסיון הראשון.
  */
-export async function runQuiz({ host, ctx, items, ask, min = 4, max = 8 }) {
+export async function runQuiz({ host, ctx, items, ask, min = 4, max = 8, retry = true }) {
   const queue = buildQuestions(items, { min, max, rng: ctx.rng }).map((item) => ({ item, counted: true }));
   const answers = [];
   const retried = new Set();
@@ -61,7 +61,7 @@ export async function runQuiz({ host, ctx, items, ask, min = 4, max = 8 }) {
     done += 1;
     if (q.counted) {
       answers.push({ key: q.item.key, correct: !!r.correct, ms: r.ms });
-      if (!r.correct && !retried.has(q.item.key)) { retried.add(q.item.key); queue.push({ item: q.item, counted: false }); }
+      if (retry && !r.correct && !retried.has(q.item.key)) { retried.add(q.item.key); queue.push({ item: q.item, counted: false }); }
     }
   }
   ctx.setProgress(1);

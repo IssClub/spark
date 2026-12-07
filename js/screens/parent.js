@@ -2,7 +2,8 @@
 import { el, icons, loadingScreen, friendlyError } from '../ui.js';
 import { avatarNode } from '../avatars.js';
 import { session, isAdmin } from '../auth.js';
-import { loadReportData } from '../data.js';
+import { loadReportData, listTasks, loadTaskContext, setTaskStatus } from '../data.js';
+import { evaluateTask, dueLabel } from '../tasks.js';
 import { loadContent } from '../content.js';
 import { itemLabel } from '../constants.js';
 import { buildReport, weekRange } from '../report.js';
@@ -19,9 +20,16 @@ export function parentScreen({ go }) {
       const { start } = weekRange();
       const [data, content] = await Promise.all([loadReportData(start), loadContent()]);
       const labelOf = (id) => { const it = content.byKey.get(id); return it ? itemLabel(it) : null; };
+      const taskLists = await Promise.all(session.profiles.map(async (p) => {
+        const all = await listTasks(p.id, ['open', 'done']).catch(() => []);
+        const open = all.filter((t) => t.status === 'open');
+        const tctx = await loadTaskContext(p.id, open).catch(() => ({ sessions: [], practiced: [] }));
+        return [p.id, all.slice(-6).reverse().map((t) => ({ task: t, progress: t.status === 'open' ? evaluateTask(t, tctx) : null }))];
+      }));
+      const tasksOf = Object.fromEntries(taskLists);
       const reports = session.profiles.map((p) => {
         const skills = Object.fromEntries(data.skills.filter((r) => r.profile_id === p.id).map((r) => [r.skill, Number(r.level)]));
-        return { profile: p, report: buildReport({
+        return { profile: p, tasks: tasksOf[p.id] || [], report: buildReport({
           profile: p, skills, labelOf,
           sessions: data.sessions.filter((r) => r.profile_id === p.id),
           results: data.results.filter((r) => r.profile_id === p.id),
@@ -45,7 +53,7 @@ export function parentScreen({ go }) {
     const tab = (id, text) => el('button', { class: 'ptab' + (active === id ? ' on' : ''), type: 'button', onclick: () => draw(reports, id) }, text);
     const tabs = el('div', { class: 'ptabs' }, ...reports.map((r) => tab(r.profile.id, r.profile.display_name)), reports.length > 1 && tab('all', 'כולם'));
 
-    const body = active === 'all' ? allView(reports, (id) => draw(reports, id)) : childView(reports.find((r) => r.profile.id === active));
+    const body = active === 'all' ? allView(reports, (id) => draw(reports, id)) : childView(reports.find((r) => r.profile.id === active), go, () => { root.replaceChildren(loadingScreen('מעדכן...')); load(); });
     root.replaceChildren(
       el('div', { class: 'top-row' },
         el('button', { class: 'icon-btn', type: 'button', 'aria-label': 'חזרה', onclick: () => go('home'), html: icons.back() }),
@@ -57,7 +65,7 @@ export function parentScreen({ go }) {
 
 const tile = (cls, value, text) => el('div', { class: 'tile ' + cls }, el('b', {}, value), el('span', {}, text));
 
-function childView({ profile, report: r }) {
+function childView({ profile, report: r, tasks }, go, reload) {
   return el('div', { style: { display: 'flex', flexDirection: 'column', gap: '14px' } },
     el('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '10px' } },
       tile('lilac', `${r.days}/7`, 'ימי תרגול'), tile('mint', String(r.minutes), 'דקות'), tile('flame', String(r.newWords), 'מילים חדשות')),
@@ -73,6 +81,15 @@ function childView({ profile, report: r }) {
       r.hardWords.length
         ? el('div', { class: 'chips-row' }, r.hardWords.map((w) => el('span', { class: 'chip-word' }, w)))
         : el('span', { class: 'small muted' }, 'עדיין אין מילים שחוזרות כקשות. כל הכבוד!')),
+    el('div', { class: 'card', style: { display: 'flex', flexDirection: 'column', gap: '10px' } },
+      el('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center' } }, el('b', {}, 'משימות'),
+        el('button', { class: 'btn-outline', type: 'button', onclick: () => go('taskNew', { profileId: profile.id }) }, 'שלח משימה')),
+      tasks.length ? el('div', { style: { display: 'flex', flexDirection: 'column', gap: '8px' } }, tasks.map(({ task: t, progress: pr }) =>
+        el('div', { class: 'task-row' },
+          el('div', { style: { flex: 1 } }, el('div', { style: { fontWeight: 600 } }, t.title),
+            el('div', { class: 'small muted' }, t.status === 'done' ? 'הושלמה' : `${pr && pr.total > 1 ? `${pr.current}/${pr.total} · ` : ''}${t.due_date ? `עד ${dueLabel(t.due_date)}` : 'פתוחה'}`)),
+          t.status === 'open' ? el('button', { class: 'link-btn', type: 'button', onclick: async () => { await setTaskStatus(t.id, 'cancelled'); reload(); } }, 'ביטול') : el('span', { style: { color: 'var(--mint)', fontWeight: 700 } }, '✓'))))
+        : el('span', { class: 'small muted' }, 'עדיין לא נשלחו משימות.')),
     el('div', { class: 'small muted', style: { textAlign: 'center' } },
       `${profile.display_name}: רצף ${profile.current_streak} ימים · ${profile.xp} XP${r.accuracy !== null ? ` · הצלחה ${Math.round(r.accuracy * 100)}% השבוע` : ''}`));
 }

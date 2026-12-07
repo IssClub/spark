@@ -3,7 +3,9 @@ import { el, icons } from '../ui.js';
 import { pickDistractors } from '../content.js';
 import { runQuiz, shuffle, waitForChoice, picture } from './kit.js';
 
-export const play = ({ host, ctx, items }) => runQuiz({ host, ctx, items, ask });
+/** rounds / retry: לאתגרים בין אחים (מספר שאלות קבוע, בלי ניסיון חוזר על טעויות). */
+export const play = ({ host, ctx, items, rounds, retry = true }) =>
+  runQuiz({ host, ctx, items, ask, retry, ...(rounds ? { min: rounds, max: rounds } : {}) });
 
 /** בחירת סוג השאלה: תמונה (אם יש), או תרגום לכאן ולכאן. ברמות גבוהות פחות תמונה ויותר שליפה מהזיכרון. */
 export function modeFor(item, ctx) {

@@ -547,3 +547,90 @@ test('דוח: מילים קשות לפי כישלונות, תובנה על סת�
   const weak = buildReport({ ...base, sessions, progress: [], results: [{ skill: 'vocabulary', items_total: 10, items_correct: 7, self_rating: 'ok', created_at: at(7) }] });
   assert.match(weak.insight.text, /כתיבה/);
 });
+
+// ---------- משימות הורה ----------
+import { encodeTask, parseTask, taskProgress, dueDateFor, dueLabel, taskTitle } from '../js/tasks.js';
+
+test('משימות: קידוד וקריאה חזרה של שלושת הסוגים', () => {
+  assert.deepEqual(parseTask({ item_ids: encodeTask({ type: 'sessions', target: 3 }) }), { type: 'sessions', target: 3 });
+  assert.deepEqual(parseTask({ item_ids: encodeTask({ type: 'words', keys: ['word:because', 'word:enough'] }) }), { type: 'words', keys: ['word:because', 'word:enough'] });
+  assert.deepEqual(parseTask({ item_ids: encodeTask({ type: 'free' }) }), { type: 'free' });
+  assert.deepEqual(parseTask({ item_ids: [] }), { type: 'free' });
+});
+
+test('משימות: התקדמות לפי סשנים ומילים; חופשית נסגרת ידנית', () => {
+  const s = { item_ids: encodeTask({ type: 'sessions', target: 3 }) };
+  assert.deepEqual(taskProgress(s, { sessionsSince: 2 }), { done: false, current: 2, total: 3 });
+  assert.equal(taskProgress(s, { sessionsSince: 5 }).done, true);
+  const w = { item_ids: ['word:a', 'word:b', 'word:c'] };
+  const r = taskProgress(w, { practicedKeys: new Set(['word:a', 'word:c', 'word:zzz']) });
+  assert.deepEqual(r, { done: false, current: 2, total: 3 });
+  assert.equal(taskProgress(w, { practicedKeys: new Set(['word:a', 'word:b', 'word:c']) }).done, true);
+  assert.equal(taskProgress({ item_ids: ['kind:free'] }, { sessionsSince: 9 }).done, false);
+});
+
+test('משימות: תאריכי יעד וכותרות', () => {
+  const now = new Date(2026, 11, 9, 12, 0); // רביעי
+  assert.equal(dueDateFor('today', now), '2026-12-09');
+  assert.equal(dueDateFor('tomorrow', now), '2026-12-10');
+  assert.equal(dueDateFor('three', now), '2026-12-12');
+  assert.equal(dueDateFor('weekend', now), '2026-12-12'); // שבת
+  assert.equal(dueLabel('2026-12-09', now), 'היום');
+  assert.equal(dueLabel('2026-12-10', now), 'מחר');
+  assert.equal(dueLabel('2026-12-12', now), 'יום שבת 12.12');
+  assert.equal(taskTitle({ type: 'sessions', target: 3 }), '3 סשנים');
+  assert.match(taskTitle({ type: 'words', words: ['because', 'enough'] }), /because, enough/);
+  assert.equal(taskTitle({ type: 'free', text: 'לקרוא ספר' }), 'לקרוא ספר');
+});
+
+test('משימות: evaluateTask סופר רק מה שקרה אחרי יצירת המשימה', async () => {
+  const { evaluateTask } = await import('../js/tasks.js');
+  const t = { created_at: '2026-12-09T10:00:00Z', item_ids: ['word:a', 'word:b'] };
+  const ctx = { sessions: ['2026-12-08T10:00:00Z', '2026-12-09T11:00:00Z'], practiced: [{ item_id: 'word:a', last_review: '2026-12-09T11:05:00Z' }, { item_id: 'word:b', last_review: '2026-12-08T09:00:00Z' }] };
+  assert.deepEqual(evaluateTask(t, ctx), { done: false, current: 1, total: 2 });
+  const s = { created_at: '2026-12-09T10:00:00Z', item_ids: ['kind:sessions', 'target:2'] };
+  assert.deepEqual(evaluateTask(s, ctx), { done: false, current: 1, total: 2 });
+});
+
+test('buildPlan: מילים ממשימת הורה נכנסות לסשן, מוכרות לחזרה וחדשות ללימוד', () => {
+  const all = [...letters, ...words, ...l2, ...l3];
+  const seenKey = 'word:cat', newKey = 'word:because';
+  const progress = new Map([[seenKey, { reps: 3, due: '2030-01-01T00:00:00Z' }]]);
+  const withBecause = [...all, { key: newKey, kind: 'word', skill: 'vocabulary', level: 1, topic: 'linkers', pos: 'conjunction', en: 'because' }];
+  const plan = buildPlan({ skills: { phonics: 2, vocabulary: 1.5 }, progress, items: withBecause, activities: ACTIVITIES, rng: seeded(6), boost: [seenKey, newKey, 'word:nonexistent'] });
+  const review = plan.steps.filter((s) => s.role === 'review').flatMap((s) => s.items).map((i) => i.key);
+  const learn = plan.steps.find((s) => s.type === 'learn').items.map((i) => i.key);
+  assert.ok(review.includes(seenKey), 'מילה מוכרת (לא הגיע זמנה) מקבלת חזרה');
+  assert.ok(learn.includes(newKey), 'מילה חדשה נלמדת');
+  const none = buildPlan({ skills: { phonics: 2, vocabulary: 1.5 }, progress, items: withBecause, activities: ACTIVITIES, rng: seeded(6) });
+  assert.ok(!none.steps.filter((s) => s.role === 'review').flatMap((s) => s.items).map((i) => i.key).includes(seenKey));
+});
+
+// ---------- אתגרים בין אחים ----------
+import { pickChallengeItems, challengeWinner, challengeXp, isOpenChallenge } from '../js/challenge.js';
+
+test('אתגר: מילים ברמת המקבל, מועדפות כאלה שהשולח מכיר, ובלי כפילויות', () => {
+  const all = [...words, ...l2, ...l3];
+  const progress = new Map(all.filter((w) => w.level <= 2).slice(0, 30).map((w) => [w.key, { reps: 2 }]));
+  const picked = pickChallengeItems({ words: all, senderProgress: progress, receiverLevel: 2, rng: seeded(5) });
+  assert.equal(picked.length, 10);
+  assert.equal(new Set(picked.map((w) => w.key)).size, 10);
+  assert.ok(picked.every((w) => w.level <= 2), 'לא מעל רמת המקבל');
+  assert.ok(picked.every((w) => progress.has(w.key)), 'כולן מוכרות לשולח כשיש מספיק');
+  // שולח שלא מכיר כלום: משלימים ממילים ברמה המותרת
+  const fresh = pickChallengeItems({ words: all, senderProgress: new Map(), receiverLevel: 1.2, rng: seeded(5) });
+  assert.equal(fresh.length, 10);
+  assert.ok(fresh.every((w) => w.level === 1));
+});
+
+test('אתגר: מנצח, XP ותפוגה', () => {
+  assert.equal(challengeWinner(8, 6), 'from');
+  assert.equal(challengeWinner(5, 7), 'to');
+  assert.equal(challengeWinner(6, 6), 'tie');
+  assert.equal(challengeXp(7, false), 45);
+  assert.equal(challengeXp(7, true), 65);
+  const now = new Date('2026-12-10T10:00:00Z');
+  assert.equal(isOpenChallenge({ status: 'pending', expires_at: '2026-12-12T10:00:00Z' }, now), true);
+  assert.equal(isOpenChallenge({ status: 'pending', expires_at: '2026-12-09T10:00:00Z' }, now), false);
+  assert.equal(isOpenChallenge({ status: 'completed', expires_at: '2026-12-12T10:00:00Z' }, now), false);
+});
