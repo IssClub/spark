@@ -419,3 +419,4 @@ h1, h2, h3, p { margin: 0; }
 .rain-card.bad { background: var(--red-bg); box-shadow: 0 5px 0 var(--red); color: var(--red-ink); }
 .num-big { font-size: 84px; font-weight: 700; color: var(--primary); line-height: 1; }
 .math-q { font-size: 30px; font-weight: 700; direction: ltr; line-height: 1.4; }
+.lesson-card .lesson-ex:first-of-type { border-top: 0; }

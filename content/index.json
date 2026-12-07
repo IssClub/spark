@@ -32,6 +32,10 @@
     {
       "file": "passages.json",
       "kind": "passage"
+    },
+    {
+      "file": "verbforms.json",
+      "kind": "verbform"
     }
   ]
 }

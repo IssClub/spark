@@ -56,6 +56,11 @@ registerKind('grammar', (x) => ({
   title: x.title, explain: x.explain, examples: x.examples, exercises: x.exercises,
 }));
 
+registerKind('verbform', (x) => ({
+  key: `verbform:${x.id}`, kind: 'verbform', skill: 'grammar', level: x.level, topic: 'verbforms',
+  base: x.base, past: x.past, pp: x.pp, he: x.he, irregular: x.irregular, pastEx: x.pastEx, ppEx: x.ppEx || null,
+}));
+
 registerKind('passage', (x) => ({
   key: `passage:${x.id}`, kind: 'passage', skill: 'reading', level: x.level, topic: 'passages',
   title: x.title, text: x.text, questions: x.questions,

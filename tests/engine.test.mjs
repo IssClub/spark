@@ -306,3 +306,30 @@ test('pickActivity: פעילות מספרים נבחרת רק כשיש לפחו�
   assert.ok(hits(nums) > 0);
   assert.equal(hits(mixed), 0);
 });
+
+// ---------- צורות פועל ----------
+test('צורות פועל: שדות מלאים, עבר שונה מהבסיס, ומשפטים עם חור', () => {
+  const vs = readJson('verbforms.json');
+  assert.ok(vs.length >= 60);
+  assert.equal(new Set(vs.map((v) => v.id)).size, vs.length);
+  for (const v of vs) {
+    assert.ok(v.base && v.past && v.pp && v.he, v.id);
+    assert.notEqual(v.past, v.base, `${v.id}: עבר זהה לבסיס יוצר שאלה דו-משמעית`);
+    assert.ok(v.pastEx.includes('___'), v.id);
+    if (v.ppEx) { assert.ok(v.ppEx.includes('___'), v.id); assert.notEqual(v.pp, v.base, v.id); }
+    assert.equal(typeof v.irregular, 'boolean');
+    assert.ok(v.level === 2 || v.level === 3);
+  }
+});
+
+test('buildPlan: צורות פועל נכנסות לדקדוק כשהוא המיומנות החלשה', () => {
+  const vf = readJson('verbforms.json').map((x) => ({ key: `verbform:${x.id}`, kind: 'verbform', skill: 'grammar', level: x.level, topic: 'verbforms' }));
+  const all = [...letters, ...words, ...l2, ...l3, ...vf];
+  let seen = 0;
+  for (let seed = 1; seed < 30; seed++) {
+    const plan = buildPlan({ skills: { phonics: 2, vocabulary: 3, grammar: 2 }, progress: new Map(), items: all, activities: ACTIVITIES, rng: seeded(seed) });
+    const f = plan.steps.filter((s) => s.role === 'new').flatMap((s) => s.items).filter((i) => i.kind === 'verbform');
+    if (f.length) { seen++; assert.equal(f.length, 3); assert.ok(f.every((i) => i.level === 2)); }
+  }
+  assert.ok(seen > 5, `הופיע ב-${seen} מתוך 29 סשנים`);
+});

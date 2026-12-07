@@ -113,11 +113,11 @@ export const PLAN_SIZES = { review: 6, newWords: 4, newLetters: 2, challenge: 6 
 // כל שורה: [סוג תוכן, כמה פריטים חדשים]. הסדר קובע עדיפות בתוך המיומנות.
 export const EXTRA_SKILLS = {
   writing: [['sentence', 3]],
-  grammar: [['grammar', 1], ['mistake', 3]],
+  grammar: [['grammar', 1], ['mistake', 3], ['verbform', 3]],
   reading: [['passage', 1]],
 };
-const CHALLENGE_KINDS = new Set(['letter', 'word', 'sentence', 'mistake']);
-const LEARN_KINDS = new Set(['letter', 'word', 'sentence', 'grammar']);
+const CHALLENGE_KINDS = new Set(['letter', 'word', 'sentence', 'mistake', 'verbform']);
+const LEARN_KINDS = new Set(['letter', 'word', 'sentence', 'grammar', 'verbform']);
 
 const shuffled = (arr, rng) => arr.map((v) => [rng(), v]).sort((a, b) => a[0] - b[0]).map((p) => p[1]);
 
@@ -194,11 +194,9 @@ export function buildPlan({ skills, progress, items, activities, now = new Date(
   if (extraOptions.length) {
     const lowest = Math.min(...extraOptions.map((o) => levelOf(o.skill)));
     const pick = shuffled(extraOptions.filter((o) => levelOf(o.skill) === lowest), rng)[0];
-    // בדקדוק: שיעור חדש או שגיאות לאיתור, לסירוגין
-    let kinds = pick.kinds;
-    if (pick.skill === 'grammar' && kinds.length > 1 && rng() < 0.5) kinds = [kinds[1]];
-    else kinds = [kinds[0]];
-    newExtra = closest(kinds[0].list, kinds[0].n, { mix: kinds[0].kind !== 'grammar' && kinds[0].kind !== 'passage' });
+    // בכמה סוגי תוכן באותה מיומנות (דקדוק: שיעור, שגיאות, צורות פועל) בוחרים אחד באקראי
+    const kinds = [shuffled(pick.kinds, rng)[0]];
+    newExtra = closest(kinds[0].list, kinds[0].n, { mix: kinds[0].kind !== 'grammar' && kinds[0].kind !== 'passage' && kinds[0].kind !== 'verbform' });
   }
   const fresh = [...newLetters, ...newWords, ...newExtra];
 
