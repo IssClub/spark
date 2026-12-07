@@ -1,0 +1,276 @@
+[
+ {
+  "id": "meet-friend",
+  "level": 1,
+  "title": "Meeting a friend",
+  "he": "מכירים חבר חדש",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Hello! What is your name?",
+    "he": "שלום! איך קוראים לך?",
+    "replies": [
+     {
+      "en": "My name is Sam.",
+      "he": "קוראים לי סאם.",
+      "next": "n2"
+     },
+     {
+      "en": "I am Sam.",
+      "he": "אני סאם.",
+      "next": "n2"
+     },
+     {
+      "en": "Hi! I am Sam.",
+      "he": "היי! אני סאם.",
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "say": "Nice to meet you! How are you?",
+    "he": "נעים להכיר! מה שלומך?",
+    "replies": [
+     {
+      "en": "I am fine, thank you.",
+      "he": "אני בסדר, תודה.",
+      "next": "n3"
+     },
+     {
+      "en": "I am good.",
+      "he": "אני טוב.",
+      "next": "n3"
+     },
+     {
+      "en": "I am great!",
+      "he": "אני מצוין!",
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "say": "How old are you?",
+    "he": "בן כמה אתה?",
+    "replies": [
+     {
+      "en": "I am nine years old.",
+      "he": "אני בן תשע.",
+      "next": "n4"
+     },
+     {
+      "en": "I am ten years old.",
+      "he": "אני בן עשר.",
+      "next": "n4"
+     },
+     {
+      "en": "I am eleven.",
+      "he": "אני בן אחת עשרה.",
+      "next": "n4"
+     }
+    ]
+   },
+   "n4": {
+    "say": "Wow! Do you like animals?",
+    "he": "וואו! אתה אוהב חיות?",
+    "replies": [
+     {
+      "en": "Yes, I like animals.",
+      "he": "כן, אני אוהב חיות.",
+      "next": "yes"
+     },
+     {
+      "en": "Yes, I love dogs!",
+      "he": "כן, אני אוהב כלבים!",
+      "next": "yes"
+     },
+     {
+      "en": "No, I do not like animals.",
+      "he": "לא, אני לא אוהב חיות.",
+      "next": "no"
+     }
+    ]
+   },
+   "yes": {
+    "say": "Great! I like animals too. Goodbye, my friend!",
+    "he": "נהדר! גם אני אוהב חיות. להתראות, חבר!"
+   },
+   "no": {
+    "say": "That is OK. It was nice to talk to you. Goodbye!",
+    "he": "זה בסדר. היה נעים לדבר איתך. להתראות!"
+   }
+  }
+ },
+ {
+  "id": "restaurant",
+  "level": 2,
+  "title": "At the restaurant",
+  "he": "במסעדה",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Hello! Welcome. What would you like to eat?",
+    "he": "שלום! ברוכים הבאים. מה תרצה לאכול?",
+    "replies": [
+     {
+      "en": "I would like a pizza, please.",
+      "he": "הייתי רוצה פיצה, בבקשה.",
+      "next": "n2"
+     },
+     {
+      "en": "I want a sandwich, please.",
+      "he": "אני רוצה כריך, בבקשה.",
+      "next": "n2"
+     },
+     {
+      "en": "Can I have a salad, please?",
+      "he": "אפשר סלט, בבקשה?",
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "say": "Good choice! What would you like to drink?",
+    "he": "בחירה טובה! מה תרצה לשתות?",
+    "replies": [
+     {
+      "en": "Water, please.",
+      "he": "מים, בבקשה.",
+      "next": "n3"
+     },
+     {
+      "en": "I would like orange juice, please.",
+      "he": "הייתי רוצה מיץ תפוזים, בבקשה.",
+      "next": "n3"
+     },
+     {
+      "en": "Can I have a milkshake, please?",
+      "he": "אפשר מילקשייק, בבקשה?",
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "say": "Here you are. Is everything OK?",
+    "he": "בבקשה. הכול בסדר?",
+    "replies": [
+     {
+      "en": "Yes, it is very good. Thank you!",
+      "he": "כן, זה טעים מאוד. תודה!",
+      "next": "n4"
+     },
+     {
+      "en": "It is delicious!",
+      "he": "זה טעים!",
+      "next": "n4"
+     },
+     {
+      "en": "Yes, thank you very much.",
+      "he": "כן, תודה רבה.",
+      "next": "n4"
+     }
+    ]
+   },
+   "n4": {
+    "say": "I am happy you like it. Do you want anything else?",
+    "he": "אני שמח שאהבת. רוצה עוד משהו?",
+    "replies": [
+     {
+      "en": "No, thank you.",
+      "he": "לא, תודה.",
+      "next": "end"
+     },
+     {
+      "en": "Yes, a dessert, please.",
+      "he": "כן, קינוח, בבקשה.",
+      "next": "end"
+     },
+     {
+      "en": "Just the bill, please.",
+      "he": "רק את החשבון, בבקשה.",
+      "next": "end"
+     }
+    ]
+   },
+   "end": {
+    "say": "Okay, no problem. Have a nice day!",
+    "he": "בסדר, אין בעיה. יום נעים!"
+   }
+  }
+ },
+ {
+  "id": "weekend",
+  "level": 3,
+  "title": "Weekend plans",
+  "he": "תוכניות לסוף השבוע",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Hi! What are you going to do this weekend?",
+    "he": "היי! מה אתה מתכנן לעשות בסוף השבוע?",
+    "replies": [
+     {
+      "en": "I am going to visit my grandmother.",
+      "he": "אני הולך לבקר את סבתא שלי.",
+      "next": "n2"
+     },
+     {
+      "en": "I am going to play football with my friends.",
+      "he": "אני הולך לשחק כדורגל עם החברים.",
+      "next": "n2"
+     },
+     {
+      "en": "I am going to stay at home and read a book.",
+      "he": "אני הולך להישאר בבית ולקרוא ספר.",
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "say": "That sounds nice! Do you do that every weekend?",
+    "he": "זה נשמע נחמד! אתה עושה את זה בכל סוף שבוע?",
+    "replies": [
+     {
+      "en": "Yes, I do it every weekend.",
+      "he": "כן, אני עושה את זה בכל סוף שבוע.",
+      "next": "n3"
+     },
+     {
+      "en": "No, only sometimes.",
+      "he": "לא, רק לפעמים.",
+      "next": "n3"
+     },
+     {
+      "en": "No, this is my first time.",
+      "he": "לא, זו הפעם הראשונה שלי.",
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "say": "I see. What is your favorite day of the week?",
+    "he": "אני מבין. מהו היום האהוב עליך בשבוע?",
+    "replies": [
+     {
+      "en": "My favorite day is Friday.",
+      "he": "היום האהוב עליי הוא יום שישי.",
+      "next": "n4"
+     },
+     {
+      "en": "I like Saturday because there is no school.",
+      "he": "אני אוהב את יום שבת כי אין בית ספר.",
+      "next": "n4"
+     },
+     {
+      "en": "I do not have a favorite day.",
+      "he": "אין לי יום אהוב.",
+      "next": "n4"
+     }
+    ]
+   },
+   "n4": {
+    "say": "Thank you for talking with me. Have a great weekend!",
+    "he": "תודה ששוחחת איתי. סוף שבוע נהדר!"
+   }
+  }
+ }
+]

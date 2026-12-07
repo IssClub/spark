@@ -24,6 +24,7 @@ export const ACTIVITIES = [
   { id: 'opposites', name: 'Opposites', kinds: ['opposite'], minLevel: 1, maxLevel: 6, weight: 1, module: './opposites.js', he: 'הפכים', icon: 'yo_yo', bonus: 5 },
   { id: 'degree-forms', name: 'Comparing', kinds: ['degree'], minLevel: 1, maxLevel: 6, weight: 1, module: './degree-forms.js', he: 'יותר והכי', icon: 'trophy', bonus: 5 },
   { id: 'grammar-practice', name: 'Grammar', kinds: ['grammar'], minLevel: 1, maxLevel: 6, weight: 1, module: './grammar-practice.js', he: 'דקדוק', icon: 'school', bonus: 1 },
+  { id: 'dialogue', name: 'Dialogue', kinds: ['dialogue'], minLevel: 1, maxLevel: 6, weight: 1, minItems: 1, module: './dialogue.js', he: 'שיחה', icon: 'telephone', bonus: 1 },
   { id: 'read-answer', name: 'Read & Answer', kinds: ['passage'], minLevel: 1, maxLevel: 6, weight: 1, module: './read-answer.js', he: 'קריאה והבנה', icon: 'newspaper', bonus: 1 },
 ];
 

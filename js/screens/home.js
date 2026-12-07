@@ -66,6 +66,11 @@ export function homeScreen({ go }) {
     !ready && el('div', { class: 'soon' }, 'בקרוב'),
   );
 
+  const dialogueCard = el('button', { class: 'card dlg-card', type: 'button', onclick: () => go('dialogue') },
+    el('img', { src: 'content/img/telephone.svg', alt: '', width: 44, height: 44 }),
+    el('div', { style: { textAlign: 'right', flex: 1 } },
+      el('div', { class: 'h3', style: { fontSize: '18px' } }, 'שיחה באנגלית'),
+      el('div', { class: 'small muted' }, 'המחשב מדבר, ואתה עונה')));
   const taskBox = el('div');
   fillTasks(taskBox, profile, go);
   const challengeBox = el('div');
@@ -74,6 +79,7 @@ export function homeScreen({ go }) {
     header,
     xpCard,
     practice,
+    dialogueCard,
     taskBox,
     challengeBox,
     needsPlacement && el('button', { class: 'link-btn', style: { alignSelf: 'center' }, onclick: () => go('session') }, 'לדלג למבחן ולהתחיל לתרגל'),

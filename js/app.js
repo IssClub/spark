@@ -16,6 +16,7 @@ import { parentScreen } from './screens/parent.js';
 import { taskNewScreen } from './screens/task-new.js';
 import { challengeScreen } from './screens/challenge.js';
 import { challengePickScreen } from './screens/challenge-pick.js';
+import { dialogueScreen } from './screens/dialogue.js';
 import { fxDemoScreen } from './screens/fx-demo.js';
 
 const screens = {
@@ -33,6 +34,7 @@ const screens = {
   taskNew: taskNewScreen,
   challenge: challengeScreen,
   challengePick: challengePickScreen,
+  dialogue: dialogueScreen,
   fxDemo: fxDemoScreen,
 };
 

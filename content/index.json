@@ -56,6 +56,10 @@
     {
       "file": "words-l5.json",
       "kind": "word"
+    },
+    {
+      "file": "dialogues.json",
+      "kind": "dialogue"
     }
   ]
 }
