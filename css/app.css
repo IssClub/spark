@@ -402,3 +402,18 @@ h1, h2, h3, p { margin: 0; }
 .lesson-ex { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--track); }
 .lesson-ex .en { font-size: 18px; }
 .fb-row > div > div:last-child { white-space: pre-line; }
+
+/* ---------- משחקים: Memory, Word Rain ---------- */
+.mem-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; direction: ltr; }
+.mem-card { position: relative; height: 92px; border: 0; border-radius: 22px; background: #fff; box-shadow: 0 5px 0 var(--line-2); padding: 0; overflow: hidden; transition: transform .2s; }
+.mem-card .mem-front, .mem-card .mem-back { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; transition: opacity .15s; }
+.mem-card .mem-back { opacity: 0; font-weight: 700; font-size: 17px; color: var(--ink); background: var(--lilac); text-align: center; padding: 4px; }
+.mem-card.up .mem-back, .mem-card.done .mem-back { opacity: 1; }
+.mem-card.up .mem-front, .mem-card.done .mem-front { opacity: 0; }
+.mem-card.done .mem-back { background: var(--mint-bg); color: var(--mint-ink); }
+.mem-card.done { box-shadow: 0 5px 0 var(--mint); }
+.mem-word { word-break: break-word; }
+.rain { position: relative; overflow: hidden; border-radius: 28px; background: linear-gradient(#EAF4FF, #F6F1FF); border: 2px solid var(--line); direction: ltr; }
+.rain-card { position: absolute; top: 0; width: 31%; min-height: 56px; padding: 0 6px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 5px 0 var(--line-2); font-size: 19px; font-weight: 700; color: var(--ink); will-change: transform; }
+.rain-card.ok { background: var(--mint-bg); box-shadow: 0 5px 0 var(--mint); color: var(--mint-ink); }
+.rain-card.bad { background: var(--red-bg); box-shadow: 0 5px 0 var(--red); color: var(--red-ink); }

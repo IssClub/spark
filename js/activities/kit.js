@@ -24,7 +24,7 @@ export function buildQuestions(items, { min = 4, max = 8, rng = Math.random } = 
 }
 
 /** משוב אחרי תשובה: אפקטים, קמע, הסבר, וכפתור "המשך". מחזיר Promise שנפתר בלחיצה. */
-function makeVerdict(stage, ctx) {
+export function makeVerdict(stage, ctx) {
   return (target, ok, { text = '', say } = {}) => new Promise((resolve) => {
     const s = ctx.state;
     if (ok) { s.combo += 1; fx.correct(target, { combo: s.combo }); } else { s.combo = 0; fx.wrong(target); }

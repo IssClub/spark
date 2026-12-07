@@ -3,12 +3,16 @@
 //   kinds:    סוגי התוכן שהפעילות יודעת לתרגל
 //   minLevel / maxLevel: טווח רמת המיומנות המתאים (maxLevel לא כולל)
 //   weight:   כמה היא נבחרת יחסית לאחרות
+//   game:     משחק מהיר. נבחר בעדיפות בשלב ה"אתגר" של הסשן
 //   module:   הקובץ שמכיל את הפעילות (נטען רק כשצריך)
 export const ACTIVITIES = [
   { id: 'letter-sound', name: 'Letter Sound', kinds: ['letter'], minLevel: 1, maxLevel: 2, weight: 1, module: './letter-sound.js' },
   { id: 'listen-pick', name: 'Listen & Pick', kinds: ['word'], minLevel: 1, maxLevel: 4, weight: 1, module: './listen-pick.js' },
   { id: 'word-match', name: 'Word Match', kinds: ['word'], minLevel: 1, maxLevel: 6, weight: 1, module: './word-match.js' },
   { id: 'spell-it', name: 'Spell It', kinds: ['word'], minLevel: 1.5, maxLevel: 6, weight: 1, module: './spell-it.js' },
+  { id: 'memory', name: 'Memory', kinds: ['word'], minLevel: 1, maxLevel: 6, weight: 1, game: true, module: './memory.js' },
+  { id: 'speed-round', name: 'Speed Round', kinds: ['word'], minLevel: 1.5, maxLevel: 6, weight: 1, game: true, module: './speed-round.js' },
+  { id: 'word-rain', name: 'Word Rain', kinds: ['word'], minLevel: 1, maxLevel: 6, weight: 1, game: true, module: './word-rain.js' },
   { id: 'sentence-builder', name: 'Sentence Builder', kinds: ['sentence'], minLevel: 1, maxLevel: 6, weight: 1, module: './sentence-builder.js' },
   { id: 'fix-mistake', name: 'Fix the Mistake', kinds: ['mistake'], minLevel: 1, maxLevel: 6, weight: 1, module: './fix-mistake.js' },
   { id: 'grammar-practice', name: 'Grammar', kinds: ['grammar'], minLevel: 1, maxLevel: 6, weight: 1, module: './grammar-practice.js' },

@@ -13,18 +13,10 @@ export function modeFor(item, ctx) {
   return toHebrew ? 'en2he' : 'he2en';
 }
 
-async function ask({ stage, item, ctx, verdict, t0 }) {
-  const mode = modeFor(item, ctx);
-  const pool = mode === 'pic' ? (ctx.pics || ctx.words) : ctx.words;
-  const opts = shuffle([item, ...pickDistractors(item, pool, 3, { rng: ctx.rng, preferSame: mode === 'pic' ? 1 : 2 })], ctx.rng);
-  const label = (o) => (mode === 'en2he' ? o.he : o.en);
-  const buttons = opts.map((o) => el('button', {
-    class: 'opt' + (mode === 'en2he' ? ' he' : ' ltr') + (label(o).length > 12 ? ' long' : ''), type: 'button',
-    style: mode === 'en2he' ? { unicodeBidi: 'plaintext' } : {},
-  }, label(o)));
-
+/** תוכן השאלה וצורת התשובות לפי הסוג. משותף ל-Word Match ול-Speed Round. */
+export function questionView(item, mode, ctx) {
   const speak = () => ctx.speak(item.en);
-  const question = {
+  const nodes = {
     pic: [el('h2', { class: 'h2' }, 'איזו מילה מתאימה לתמונה?'), picture(item)],
     en2he: [el('h2', { class: 'h2' }, 'מה פירוש המילה?'),
       el('div', { class: 'prompt-card' },
@@ -34,10 +26,23 @@ async function ask({ stage, item, ctx, verdict, t0 }) {
     he2en: [el('h2', { class: 'h2' }, 'איך אומרים באנגלית?'),
       el('div', { class: 'prompt-card' }, el('span', { class: 'he-big' }, item.he))],
   }[mode];
+  return { nodes, label: (o) => (mode === 'en2he' ? o.he : o.en), autoSpeak: mode === 'en2he' ? speak : null };
+}
 
-  stage.append(el('div', { class: 'eyebrow', style: { color: 'var(--pink)' } }, 'Word Match'), ...question,
+export const optionButton = (mode, text) => el('button', {
+  class: 'opt' + (mode === 'en2he' ? ' he' : ' ltr') + (text.length > 12 ? ' long' : ''), type: 'button',
+  style: mode === 'en2he' ? { unicodeBidi: 'plaintext' } : {},
+}, text);
+
+async function ask({ stage, item, ctx, verdict, t0 }) {
+  const mode = modeFor(item, ctx);
+  const pool = mode === 'pic' ? (ctx.pics || ctx.words) : ctx.words;
+  const opts = shuffle([item, ...pickDistractors(item, pool, 3, { rng: ctx.rng, preferSame: mode === 'pic' ? 1 : 2 })], ctx.rng);
+  const view = questionView(item, mode, ctx);
+  const buttons = opts.map((o) => optionButton(mode, view.label(o)));
+  stage.append(el('div', { class: 'eyebrow', style: { color: 'var(--pink)' } }, 'Word Match'), ...view.nodes,
     el('div', { class: 'opt-grid' }, buttons));
-  if (mode === 'en2he') setTimeout(speak, 300);
+  if (view.autoSpeak) setTimeout(view.autoSpeak, 300);
 
   const i = await waitForChoice(buttons);
   const ms = Date.now() - t0;
