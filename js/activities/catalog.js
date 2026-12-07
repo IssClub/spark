@@ -3,6 +3,7 @@
 //   kinds:    סוגי התוכן שהפעילות יודעת לתרגל
 //   minLevel / maxLevel: טווח רמת המיומנות המתאים (maxLevel לא כולל)
 //   weight:   כמה היא נבחרת יחסית לאחרות
+//   needs:    (לא חובה) פונקציה שמגדירה לאילו פריטים הפעילות מתאימה, למשל מספרים
 //   game:     משחק מהיר. נבחר בעדיפות בשלב ה"אתגר" של הסשן
 //   module:   הקובץ שמכיל את הפעילות (נטען רק כשצריך)
 export const ACTIVITIES = [
@@ -10,6 +11,7 @@ export const ACTIVITIES = [
   { id: 'listen-pick', name: 'Listen & Pick', kinds: ['word'], minLevel: 1, maxLevel: 4, weight: 1, module: './listen-pick.js' },
   { id: 'word-match', name: 'Word Match', kinds: ['word'], minLevel: 1, maxLevel: 6, weight: 1, module: './word-match.js' },
   { id: 'spell-it', name: 'Spell It', kinds: ['word'], minLevel: 1.5, maxLevel: 6, weight: 1, module: './spell-it.js' },
+  { id: 'number-match', name: 'Number Match', kinds: ['word'], minLevel: 1, maxLevel: 6, weight: 3, needs: (it) => it.value !== undefined, module: './number-match.js' },
   { id: 'memory', name: 'Memory', kinds: ['word'], minLevel: 1, maxLevel: 6, weight: 1, game: true, module: './memory.js' },
   { id: 'speed-round', name: 'Speed Round', kinds: ['word'], minLevel: 1.5, maxLevel: 6, weight: 1, game: true, module: './speed-round.js' },
   { id: 'word-rain', name: 'Word Rain', kinds: ['word'], minLevel: 1, maxLevel: 6, weight: 1, game: true, module: './word-rain.js' },

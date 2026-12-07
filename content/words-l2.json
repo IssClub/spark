@@ -850,7 +850,8 @@
   "topic": "numbers",
   "pos": "number",
   "ex": "I have one brother.",
-  "exHe": "יש לי אח אחד."
+  "exHe": "יש לי אח אחד.",
+  "value": 1
  },
  {
   "id": "two",
@@ -860,7 +861,8 @@
   "topic": "numbers",
   "pos": "number",
   "ex": "She has two cats.",
-  "exHe": "יש לה שני חתולים."
+  "exHe": "יש לה שני חתולים.",
+  "value": 2
  },
  {
   "id": "three",
@@ -870,7 +872,8 @@
   "topic": "numbers",
   "pos": "number",
   "ex": "There are three apples on the table.",
-  "exHe": "יש שלושה תפוחים על השולחן."
+  "exHe": "יש שלושה תפוחים על השולחן.",
+  "value": 3
  },
  {
   "id": "four",
@@ -880,7 +883,8 @@
   "topic": "numbers",
   "pos": "number",
   "ex": "We are four in the family.",
-  "exHe": "אנחנו ארבעה במשפחה."
+  "exHe": "אנחנו ארבעה במשפחה.",
+  "value": 4
  },
  {
   "id": "five",
@@ -890,7 +894,8 @@
   "topic": "numbers",
   "pos": "number",
   "ex": "I have five fingers on each hand.",
-  "exHe": "יש לי חמש אצבעות בכל יד."
+  "exHe": "יש לי חמש אצבעות בכל יד.",
+  "value": 5
  },
  {
   "id": "six",
@@ -900,7 +905,8 @@
   "topic": "numbers",
   "pos": "number",
   "ex": "The bus comes at six o'clock.",
-  "exHe": "האוטובוס מגיע בשעה שש."
+  "exHe": "האוטובוס מגיע בשעה שש.",
+  "value": 6
  },
  {
   "id": "seven",
@@ -910,7 +916,8 @@
   "topic": "numbers",
   "pos": "number",
   "ex": "A week has seven days.",
-  "exHe": "בשבוע יש שבעה ימים."
+  "exHe": "בשבוע יש שבעה ימים.",
+  "value": 7
  },
  {
   "id": "eight",
@@ -920,7 +927,8 @@
   "topic": "numbers",
   "pos": "number",
   "ex": "I wake up at eight.",
-  "exHe": "אני מתעורר בשמונה."
+  "exHe": "אני מתעורר בשמונה.",
+  "value": 8
  },
  {
   "id": "nine",
@@ -930,7 +938,8 @@
   "topic": "numbers",
   "pos": "number",
   "ex": "My sister is nine years old.",
-  "exHe": "אחותי בת תשע."
+  "exHe": "אחותי בת תשע.",
+  "value": 9
  },
  {
   "id": "ten",
@@ -940,7 +949,8 @@
   "topic": "numbers",
   "pos": "number",
   "ex": "I can count to ten.",
-  "exHe": "אני יודע לספור עד עשר."
+  "exHe": "אני יודע לספור עד עשר.",
+  "value": 10
  },
  {
   "id": "twenty",
@@ -950,7 +960,8 @@
   "topic": "numbers",
   "pos": "number",
   "ex": "There are twenty students in the class.",
-  "exHe": "יש עשרים תלמידים בכיתה."
+  "exHe": "יש עשרים תלמידים בכיתה.",
+  "value": 20
  },
  {
   "id": "fifty",
@@ -960,7 +971,8 @@
   "topic": "numbers",
   "pos": "number",
   "ex": "The book has fifty pages.",
-  "exHe": "בספר יש חמישים עמודים."
+  "exHe": "בספר יש חמישים עמודים.",
+  "value": 50
  },
  {
   "id": "Sunday",
@@ -3146,5 +3158,115 @@
   "pos": "verb",
   "ex": "I clean my room on Friday.",
   "exHe": "אני מנקה את החדר שלי ביום שישי."
+ },
+ {
+  "id": "zero",
+  "en": "zero",
+  "he": "אפס (0)",
+  "level": 2,
+  "topic": "numbers",
+  "pos": "number",
+  "value": 0,
+  "ex": "The answer is zero.",
+  "exHe": "התשובה היא אפס."
+ },
+ {
+  "id": "eleven",
+  "en": "eleven",
+  "he": "אחד עשר (11)",
+  "level": 2,
+  "topic": "numbers",
+  "pos": "number",
+  "value": 11,
+  "ex": "A football team has eleven players.",
+  "exHe": "בקבוצת כדורגל יש אחד עשר שחקנים."
+ },
+ {
+  "id": "twelve",
+  "en": "twelve",
+  "he": "שנים עשר (12)",
+  "level": 2,
+  "topic": "numbers",
+  "pos": "number",
+  "value": 12,
+  "ex": "There are twelve eggs in the box.",
+  "exHe": "יש שתים עשרה ביצים בקופסה."
+ },
+ {
+  "id": "thirteen",
+  "en": "thirteen",
+  "he": "שלושה עשר (13)",
+  "level": 2,
+  "topic": "numbers",
+  "pos": "number",
+  "value": 13,
+  "ex": "My cousin is thirteen years old.",
+  "exHe": "בן דוד שלי בן שלוש עשרה."
+ },
+ {
+  "id": "fourteen",
+  "en": "fourteen",
+  "he": "ארבעה עשר (14)",
+  "level": 2,
+  "topic": "numbers",
+  "pos": "number",
+  "value": 14,
+  "ex": "I have fourteen books on my shelf.",
+  "exHe": "יש לי ארבעה עשר ספרים על המדף."
+ },
+ {
+  "id": "fifteen",
+  "en": "fifteen",
+  "he": "חמישה עשר (15)",
+  "level": 2,
+  "topic": "numbers",
+  "pos": "number",
+  "value": 15,
+  "ex": "The lesson is fifteen minutes long.",
+  "exHe": "השיעור נמשך חמש עשרה דקות."
+ },
+ {
+  "id": "sixteen",
+  "en": "sixteen",
+  "he": "שישה עשר (16)",
+  "level": 2,
+  "topic": "numbers",
+  "pos": "number",
+  "value": 16,
+  "ex": "She is sixteen years old.",
+  "exHe": "היא בת שש עשרה."
+ },
+ {
+  "id": "seventeen",
+  "en": "seventeen",
+  "he": "שבעה עשר (17)",
+  "level": 2,
+  "topic": "numbers",
+  "pos": "number",
+  "value": 17,
+  "ex": "There are seventeen students here.",
+  "exHe": "יש כאן שבעה עשר תלמידים."
+ },
+ {
+  "id": "eighteen",
+  "en": "eighteen",
+  "he": "שמונה עשר (18)",
+  "level": 2,
+  "topic": "numbers",
+  "pos": "number",
+  "value": 18,
+  "ex": "My sister is eighteen years old.",
+  "exHe": "אחותי בת שמונה עשרה."
+ },
+ {
+  "id": "nineteen",
+  "en": "nineteen",
+  "he": "תשעה עשר (19)",
+  "level": 2,
+  "topic": "numbers",
+  "pos": "number",
+  "value": 19,
+  "ex": "The bus has nineteen seats.",
+  "exHe": "באוטובוס יש תשעה עשר מושבים."
  }
 ]

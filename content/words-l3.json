@@ -7,7 +7,8 @@
   "topic": "numbers",
   "pos": "number",
   "ex": "A hundred years is a long time.",
-  "exHe": "מאה שנים זה זמן רב."
+  "exHe": "מאה שנים זה זמן רב.",
+  "value": 100
  },
  {
   "id": "thousand",
@@ -17,37 +18,44 @@
   "topic": "numbers",
   "pos": "number",
   "ex": "The city has a thousand houses.",
-  "exHe": "בעיר יש אלף בתים."
+  "exHe": "בעיר יש אלף בתים.",
+  "value": 1000
  },
  {
   "id": "first",
   "en": "first",
-  "he": "ראשון",
+  "he": "ראשון (1)",
   "level": 3,
   "topic": "numbers",
   "pos": "number",
   "ex": "This is my first day at school.",
-  "exHe": "זה היום הראשון שלי בבית הספר."
+  "exHe": "זה היום הראשון שלי בבית הספר.",
+  "value": 1,
+  "ordinal": true
  },
  {
   "id": "second",
   "en": "second",
-  "he": "שני",
+  "he": "שני (2)",
   "level": 3,
   "topic": "numbers",
   "pos": "number",
   "ex": "He finished second in the race.",
-  "exHe": "הוא סיים שני במרוץ."
+  "exHe": "הוא סיים שני במרוץ.",
+  "value": 2,
+  "ordinal": true
  },
  {
   "id": "third",
   "en": "third",
-  "he": "שלישי",
+  "he": "שלישי (3)",
   "level": 3,
   "topic": "numbers",
   "pos": "number",
   "ex": "We live on the third floor.",
-  "exHe": "אנחנו גרים בקומה השלישית."
+  "exHe": "אנחנו גרים בקומה השלישית.",
+  "value": 3,
+  "ordinal": true
  },
  {
   "id": "January",
@@ -2529,5 +2537,155 @@
   "pos": "adjective",
   "ex": "Pizza is my favorite food.",
   "exHe": "פיצה היא האוכל האהוב עליי."
+ },
+ {
+  "id": "thirty",
+  "en": "thirty",
+  "he": "שלושים (30)",
+  "level": 3,
+  "topic": "numbers",
+  "pos": "number",
+  "value": 30,
+  "ex": "A month has thirty days.",
+  "exHe": "בחודש יש שלושים ימים."
+ },
+ {
+  "id": "forty",
+  "en": "forty",
+  "he": "ארבעים (40)",
+  "level": 3,
+  "topic": "numbers",
+  "pos": "number",
+  "value": 40,
+  "ex": "My father is forty years old.",
+  "exHe": "אבא שלי בן ארבעים."
+ },
+ {
+  "id": "sixty",
+  "en": "sixty",
+  "he": "שישים (60)",
+  "level": 3,
+  "topic": "numbers",
+  "pos": "number",
+  "value": 60,
+  "ex": "An hour has sixty minutes.",
+  "exHe": "בשעה יש שישים דקות."
+ },
+ {
+  "id": "seventy",
+  "en": "seventy",
+  "he": "שבעים (70)",
+  "level": 3,
+  "topic": "numbers",
+  "pos": "number",
+  "value": 70,
+  "ex": "My grandmother is seventy years old.",
+  "exHe": "סבתא שלי בת שבעים."
+ },
+ {
+  "id": "eighty",
+  "en": "eighty",
+  "he": "שמונים (80)",
+  "level": 3,
+  "topic": "numbers",
+  "pos": "number",
+  "value": 80,
+  "ex": "My grandfather is eighty years old.",
+  "exHe": "סבא שלי בן שמונים."
+ },
+ {
+  "id": "ninety",
+  "en": "ninety",
+  "he": "תשעים (90)",
+  "level": 3,
+  "topic": "numbers",
+  "pos": "number",
+  "value": 90,
+  "ex": "He is ninety years old and very strong.",
+  "exHe": "הוא בן תשעים וחזק מאוד."
+ },
+ {
+  "id": "fourth",
+  "en": "fourth",
+  "he": "רביעי (4)",
+  "level": 3,
+  "topic": "numbers",
+  "pos": "number",
+  "value": 4,
+  "ex": "We live on the fourth floor.",
+  "exHe": "אנחנו גרים בקומה הרביעית.",
+  "ordinal": true
+ },
+ {
+  "id": "fifth",
+  "en": "fifth",
+  "he": "חמישי (5)",
+  "level": 3,
+  "topic": "numbers",
+  "pos": "number",
+  "value": 5,
+  "ex": "Thursday is the fifth day of the week.",
+  "exHe": "יום חמישי הוא היום החמישי בשבוע.",
+  "ordinal": true
+ },
+ {
+  "id": "sixth",
+  "en": "sixth",
+  "he": "שישי (6)",
+  "level": 3,
+  "topic": "numbers",
+  "pos": "number",
+  "value": 6,
+  "ex": "Friday is the sixth day of the week.",
+  "exHe": "יום שישי הוא היום השישי בשבוע.",
+  "ordinal": true
+ },
+ {
+  "id": "seventh",
+  "en": "seventh",
+  "he": "שביעי (7)",
+  "level": 3,
+  "topic": "numbers",
+  "pos": "number",
+  "value": 7,
+  "ex": "Saturday is the seventh day of the week.",
+  "exHe": "שבת היא היום השביעי בשבוע.",
+  "ordinal": true
+ },
+ {
+  "id": "eighth",
+  "en": "eighth",
+  "he": "שמיני (8)",
+  "level": 3,
+  "topic": "numbers",
+  "pos": "number",
+  "value": 8,
+  "ex": "August is the eighth month.",
+  "exHe": "אוגוסט הוא החודש השמיני.",
+  "ordinal": true
+ },
+ {
+  "id": "ninth",
+  "en": "ninth",
+  "he": "תשיעי (9)",
+  "level": 3,
+  "topic": "numbers",
+  "pos": "number",
+  "value": 9,
+  "ex": "September is the ninth month.",
+  "exHe": "ספטמבר הוא החודש התשיעי.",
+  "ordinal": true
+ },
+ {
+  "id": "tenth",
+  "en": "tenth",
+  "he": "עשירי (10)",
+  "level": 3,
+  "topic": "numbers",
+  "pos": "number",
+  "value": 10,
+  "ex": "October is the tenth month.",
+  "exHe": "אוקטובר הוא החודש העשירי.",
+  "ordinal": true
  }
 ]

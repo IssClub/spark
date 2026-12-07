@@ -122,8 +122,10 @@ const LEARN_KINDS = new Set(['letter', 'word', 'sentence', 'grammar']);
 const shuffled = (arr, rng) => arr.map((v) => [rng(), v]).sort((a, b) => a[0] - b[0]).map((p) => p[1]);
 
 /** בוחר פעילות מהקטלוג לפי סוג תוכן ורמה, ונמנע מחזרה על פעילויות שכבר נבחרו. */
-export function pickActivity(activities, { kind, level, exclude = new Set(), rng = Math.random, prefer }) {
-  const fits = activities.filter((a) => a.kinds.includes(kind) && level >= a.minLevel && level < a.maxLevel);
+export function pickActivity(activities, { kind, level, exclude = new Set(), rng = Math.random, prefer, items }) {
+  // needs: פעילות שמתאימה רק לפריטים מסוימים (למשל מספרים), ודורשת לפחות שניים כאלה
+  const fits = activities.filter((a) => a.kinds.includes(kind) && level >= a.minLevel && level < a.maxLevel
+    && (!a.needs || !items || items.filter(a.needs).length >= Math.min(2, items.length)));
   const fresh = fits.filter((a) => !exclude.has(a.id));
   let pool = fresh.length ? fresh : fits;
   const liked = prefer ? pool.filter(prefer) : [];
@@ -223,7 +225,7 @@ export function buildPlan({ skills, progress, items, activities, now = new Date(
   const addPlay = (role, list) => {
     for (const [kind, group_] of group(list)) {
       const level = levelOf(group_[0].skill);
-      const activity = pickActivity(activities, { kind, level, exclude: used, rng, prefer: role === 'challenge' ? (a) => a.game : undefined });
+      const activity = pickActivity(activities, { kind, level, exclude: used, rng, items: group_, prefer: role === 'challenge' ? (a) => a.game : undefined });
       if (!activity) continue;
       used.add(activity.id);
       steps.push({ type: 'play', role, activity: activity.id, kind, items: group_ });

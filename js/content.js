@@ -18,6 +18,8 @@ registerKind('word', (w) => ({
   ex: w.ex,
   exHe: w.exHe,
   pos: w.pos || 'noun',
+  value: w.value, // מספרים: הערך המספרי (לפעילות Number Match)
+  ordinal: w.ordinal || false,
   img: w.img ? `content/img/${w.img}` : null, // מילים מופשטות (פעלים, תארים) בלי תמונה
 }));
 
