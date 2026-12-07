@@ -114,6 +114,7 @@ export async function runSession({ host, profile, setProgress, isAborted }) {
     perItem.set(a.key, e);
   }
   // פריט נחשב "נכון" אם לפחות שני שלישים מהתשובות עליו נכונות (קטע קריאה עם כמה שאלות, מילה שנשאלה פעמיים)
+  for (const k of [...perItem.keys()]) if (content.byKey.get(k)?.kind === 'dialogue') perItem.delete(k); // שיחות לא נכנסות לחזרה מרווחת
   for (const e of perItem.values()) e.correct = e.right / e.total >= 2 / 3;
   const itemRows = [...perItem.entries()].map(([key, e]) => {
     const item = content.byKey.get(key);

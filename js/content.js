@@ -77,6 +77,11 @@ registerKind('scene', (x) => ({
   id: x.id, title: x.title, he: x.he, bg: x.bg, objects: x.objects || [], svg: x.svg || null, spots: x.spots || null,
 }));
 
+registerKind('dialogue', (x) => ({
+  key: `dialogue:${x.id}`, kind: 'dialogue', skill: 'listening', level: x.level, topic: 'dialogues',
+  title: x.title, he: x.he, start: x.start, nodes: x.nodes,
+}));
+
 registerKind('passage', (x) => ({
   key: `passage:${x.id}`, kind: 'passage', skill: 'reading', level: x.level, topic: 'passages',
   title: x.title, text: x.text, questions: x.questions,

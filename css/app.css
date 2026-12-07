@@ -481,3 +481,16 @@ h1, h2, h3, p { margin: 0; }
 .task-row { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 18px; background: var(--bg); }
 .chip-word.picked { background: var(--primary); color: #fff; }
 button.chip-word { border: 0; font: inherit; cursor: pointer; }
+
+/* ---- שיחה מול המחשב ---- */
+.chat { display: flex; flex-direction: column; gap: 8px; max-height: 34vh; overflow-y: auto; }
+.bubble { max-width: 86%; padding: 10px 14px; border-radius: 22px; font-size: 16px; line-height: 1.4; }
+.bubble.pc { align-self: flex-start; background: #EEE6FF; color: var(--ink); border-bottom-left-radius: 6px; }
+.bubble.me { align-self: flex-end; background: #DDF8F1; color: #0B6B56; border-bottom-right-radius: 6px; }
+.chip-btn { background: #EEE6FF; color: #5A2BE0; border: 0; border-radius: 999px; padding: 8px 16px; min-height: 40px; font: inherit; font-size: 15px; font-weight: 700; }
+.dlg-pc .hidden { display: none; }
+.dlg-pc .say-text { font-size: 22px; font-weight: 600; }
+.dlg-pc .say-he { font-size: 17px; }
+.opt .he-small { display: block; font-size: 13px; font-weight: 500; margin-top: 2px; direction: rtl; }
+.dlg-card, .dlg-pick { display: flex; flex-direction: row; align-items: center; gap: 14px; border: 0; font: inherit; color: var(--ink); cursor: pointer; width: 100%; }
+.dlg-pick { flex-direction: column; align-items: flex-start; gap: 4px; text-align: right; }

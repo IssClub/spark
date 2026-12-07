@@ -689,3 +689,21 @@ test('buildPlan: מוסיף צעד spotlight אחד בכל סשן, ובלי מש
   const ids = plan.steps.filter((s) => s.type === 'play').map((s) => s.activity);
   assert.equal(new Set(ids).size, ids.length, 'בלי משחק פעמיים');
 });
+
+// ---------- שיחות ----------
+import fs2 from 'node:fs';
+import { maxTurns } from '../js/activities/dialogue.js';
+
+test('שיחות: כל התשובות מובילות לשלב קיים, כל שיחה מסתיימת, ויש 3 תשובות בכל תור', () => {
+  const list = JSON.parse(fs2.readFileSync(new URL('../content/dialogues.json', import.meta.url), 'utf8'));
+  assert.ok(list.length >= 3);
+  for (const d of list) {
+    assert.ok(d.nodes[d.start], `${d.id}: יש התחלה`);
+    for (const [id, n] of Object.entries(d.nodes)) {
+      assert.ok(n.say && n.he, `${d.id}/${id}: משפט ותרגום`);
+      for (const r of n.replies || []) { assert.ok(d.nodes[r.next], `${d.id}/${id}: next קיים`); assert.ok(r.en && r.he); }
+      if (n.replies) assert.equal(n.replies.length, 3, `${d.id}/${id}: שלוש תשובות`);
+    }
+    assert.ok(maxTurns({ ...d }) >= 3 && maxTurns(d) < 12, `${d.id}: אורך סביר`);
+  }
+});
