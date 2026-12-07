@@ -28,6 +28,7 @@ export function profilesScreen({ go }) {
     el('div', { class: 'profile-grid' }, cards),
     el('div', { style: { marginTop: 'auto', textAlign: 'center' } },
       el('div', { class: 'small muted' }, session.familyName),
+      el('button', { class: 'link-btn', onclick: () => go('parentGate') }, 'מסך הורה'),
       el('button', { class: 'link-btn', onclick: logout }, 'יציאה מהחשבון'),
     ),
   );

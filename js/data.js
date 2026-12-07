@@ -91,3 +91,22 @@ export async function savePlacement(profileId, levels) {
   if (local) local.placement_done = true;
   session.skills[profileId] = { ...levels };
 }
+
+/** נתונים גולמיים לדוח השבועי של כל הפרופילים במשפחה. */
+export async function loadReportData(weekStart) {
+  const since = weekStart.toISOString();
+  const [sessions, results, skills] = await Promise.all([
+    run(supabase.from('sessions').select('profile_id, started_at, ended_at, xp_earned').gte('started_at', since).limit(2000)),
+    run(supabase.from('activity_results').select('profile_id, skill, items_total, items_correct, self_rating, created_at').gte('created_at', since).limit(5000)),
+    run(supabase.from('skill_levels').select('profile_id, skill, level')),
+  ]);
+  const progress = [];
+  for (let from = 0; ; from += PAGE) {
+    const rows = await run(
+      supabase.from('item_progress').select('profile_id, item_id, reps, lapses, difficulty, last_review').order('profile_id').order('item_id').range(from, from + PAGE - 1),
+    );
+    progress.push(...rows);
+    if (rows.length < PAGE) break;
+  }
+  return { sessions, results, skills, progress };
+}

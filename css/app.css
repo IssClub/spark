@@ -469,3 +469,10 @@ h1, h2, h3, p { margin: 0; }
 .bonus-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .bonus-card { background: #fff; border: 2px solid var(--line); border-radius: 26px; min-height: 108px; padding: 10px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; font: inherit; font-size: 16px; font-weight: 700; color: var(--ink); box-shadow: var(--soft-shadow); }
 .bonus-card:active { transform: translateY(2px); }
+
+/* ---------- מסך הורה ---------- */
+.ptabs { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0; }
+.ptab { flex: none; min-height: 44px; padding: 0 20px; border: 2px solid var(--line); border-radius: 999px; background: #fff; font: inherit; font-size: 16px; font-weight: 600; color: var(--ink); }
+.ptab.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+.skill-row { display: grid; grid-template-columns: 110px 1fr 36px; align-items: center; gap: 10px; font-size: 14px; }
+.all-row { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; font: inherit; color: var(--ink); }
