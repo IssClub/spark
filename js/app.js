@@ -13,6 +13,9 @@ import { sessionScreen } from './screens/session.js';
 import { voiceScreen } from './screens/voice.js';
 import { parentGateScreen } from './screens/parent-gate.js';
 import { parentScreen } from './screens/parent.js';
+import { taskNewScreen } from './screens/task-new.js';
+import { challengeScreen } from './screens/challenge.js';
+import { challengePickScreen } from './screens/challenge-pick.js';
 import { fxDemoScreen } from './screens/fx-demo.js';
 
 const screens = {
@@ -27,6 +30,9 @@ const screens = {
   voice: voiceScreen,
   parentGate: parentGateScreen,
   parent: parentScreen,
+  taskNew: taskNewScreen,
+  challenge: challengeScreen,
+  challengePick: challengePickScreen,
   fxDemo: fxDemoScreen,
 };
 

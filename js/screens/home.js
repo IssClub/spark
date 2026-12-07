@@ -4,6 +4,11 @@ import { el, icons } from '../ui.js';
 import { avatarNode } from '../avatars.js';
 import { session, getActiveProfile, clearActiveProfile, overallLevel } from '../auth.js';
 import { XP_PER_RANK } from '../constants.js';
+import { listTasks, loadTaskContext, setTaskStatus, awardXp } from '../data.js';
+import { parseTask, evaluateTask, dueLabel, TASK_XP } from '../tasks.js';
+import { toast } from '../ui.js';
+import { listChallenges } from '../data.js';
+import { isOpenChallenge, challengeWinner } from '../challenge.js';
 
 // מתהפך ל-true כשהמסך המתאים נבנה (מבחן מיקום: שלב 6, סשן: שלב 5)
 const READY = { placement: true, session: true };
@@ -60,10 +65,16 @@ export function homeScreen({ go }) {
     !ready && el('div', { class: 'soon' }, 'בקרוב'),
   );
 
+  const taskBox = el('div');
+  fillTasks(taskBox, profile, go);
+  const challengeBox = el('div');
+  fillChallenges(challengeBox, profile, go);
   const node = el('div', { class: 'screen', style: { paddingTop: 'calc(env(safe-area-inset-top) + 48px)' } },
     header,
     xpCard,
     practice,
+    taskBox,
+    challengeBox,
     needsPlacement && el('button', { class: 'link-btn', style: { alignSelf: 'center' }, onclick: () => go('session') }, 'לדלג למבחן ולהתחיל לתרגל'),
     el('div', { style: { marginTop: 'auto', textAlign: 'center' } },
       el('button', { class: 'link-btn', onclick: () => { clearActiveProfile(); go('profiles'); } }, 'החלפת פרופיל'),
@@ -73,4 +84,64 @@ export function homeScreen({ go }) {
   );
   if (level === 1) node.dataset.beginner = '1';
   return node;
+}
+
+/** משימות פתוחות מההורים: כותרת, התקדמות, ומשימה חופשית עם כפתור "ביצעתי". */
+async function fillTasks(box, profile, go) {
+  try {
+    const tasks = await listTasks(profile.id);
+    if (!tasks.length) { box.replaceChildren(); return; }
+    const ctx = await loadTaskContext(profile.id, tasks);
+    const rows = tasks.slice(0, 3).map((t) => {
+      const kind = parseTask(t).type;
+      const prog = evaluateTask(t, ctx);
+      const right = kind === 'free'
+        ? el('button', { class: 'btn-outline', type: 'button', onclick: async (e) => {
+            e.currentTarget.disabled = true;
+            try { await setTaskStatus(t.id, 'done'); await awardXp(profile.id, TASK_XP); toast(`כל הכבוד! +${TASK_XP} XP`); go('home'); }
+            catch (err) { e.currentTarget.disabled = false; toast('לא הצלחנו לשמור. נסה שוב', { error: true }); }
+          } }, 'ביצעתי')
+        : el('span', { class: 'ltr', style: { fontWeight: 700, color: 'var(--primary)' } }, `${prog.current}/${prog.total}`);
+      return el('div', { class: 'task-row' },
+        el('div', { style: { flex: 1 } }, el('div', { style: { fontWeight: 600 } }, t.title),
+          t.due_date && el('div', { class: 'small muted' }, `עד ${dueLabel(t.due_date)}`),
+          kind !== 'free' && el('div', { class: 'bar', style: { marginTop: '6px' } }, el('i', { style: { width: `${Math.round((prog.current / prog.total) * 100)}%` } }))),
+        right);
+    });
+    box.replaceChildren(el('div', { class: 'card', style: { display: 'flex', flexDirection: 'column', gap: '12px' } },
+      el('div', { class: 'h3', style: { fontSize: '17px' } }, 'משימות מההורים'), ...rows));
+  } catch (e) { box.replaceChildren(); }
+}
+
+const SEEN_KEY = 'spark.seenChallenges';
+const seenIds = () => { try { return JSON.parse(localStorage.getItem(SEEN_KEY) || '[]'); } catch (e) { return []; } };
+const markSeen = (id) => { try { localStorage.setItem(SEEN_KEY, JSON.stringify([...seenIds(), id].slice(-100))); } catch (e) { /* לא קריטי */ } };
+
+/** אתגרים: מה שקיבלתי (לקבל), תוצאות של אתגרים ששלחתי, וכפתור לשלוח אתגר חדש. */
+async function fillChallenges(box, profile, go) {
+  const byId = (id) => session.profiles.find((p) => p.id === id);
+  const sendBtn = el('button', { class: 'btn-outline', type: 'button', style: { alignSelf: 'center' }, onclick: () => go('challengePick') }, 'שלח אתגר');
+  try {
+    if (session.profiles.length < 2) { box.replaceChildren(); return; }
+    const { incoming, outgoing } = await listChallenges(profile.id);
+    const rows = [];
+    for (const c of incoming.filter((x) => isOpenChallenge(x)).slice(0, 2)) {
+      const from = byId(c.from_profile_id);
+      if (!from) continue;
+      rows.push(el('div', { class: 'task-row' }, avatarNode(from, 44),
+        el('div', { style: { flex: 1 } }, el('div', { style: { fontWeight: 600 } }, `${from.display_name} שלח לך אתגר!`), el('div', { class: 'small muted' }, `${c.item_ids.length} מילים · מותאם לרמה שלך`)),
+        el('button', { class: 'btn-outline', type: 'button', onclick: () => go('challenge', { mode: 'accept', challenge: c }) }, 'קבל')));
+    }
+    for (const c of outgoing.filter((x) => x.status === 'completed' && !seenIds().includes(x.id)).slice(0, 2)) {
+      const to = byId(c.to_profile_id);
+      if (!to) continue;
+      const w = challengeWinner(c.from_score, c.to_score);
+      const text = w === 'tie' ? 'תיקו' : w === 'from' ? 'ניצחת!' : `${to.display_name} ניצח`;
+      rows.push(el('div', { class: 'task-row' }, avatarNode(to, 44),
+        el('div', { style: { flex: 1 } }, el('div', { style: { fontWeight: 600 } }, `תוצאת האתגר ל${to.display_name}: ${text}`), el('div', { class: 'small muted' }, `${profile.display_name} ${c.from_score} · ${to.display_name} ${c.to_score}`)),
+        el('button', { class: 'link-btn', type: 'button', onclick: () => { markSeen(c.id); go('home'); } }, 'סגור')));
+    }
+    box.replaceChildren(el('div', { class: 'card', style: { display: 'flex', flexDirection: 'column', gap: '12px' } },
+      el('div', { class: 'h3', style: { fontSize: '17px' } }, 'אתגרים'), ...rows, sendBtn));
+  } catch (e) { box.replaceChildren(); }
 }

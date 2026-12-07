@@ -64,7 +64,15 @@ export function summaryScreen({ host, summary, saving, onRetry }) {
     const warn = el('div');
 
     const setReady = () => { homeBtn.disabled = false; homeBtn.textContent = 'חזרה לבית'; homeBtn.onclick = () => resolve(); warn.replaceChildren(); };
-    const track = (p) => p.then(setReady).catch(() => {
+    const doneBox = el('div', { style: { display: 'flex', flexDirection: 'column', gap: '10px' } });
+    const track = (p) => p.then((done) => {
+      setReady();
+      if (Array.isArray(done)) {
+        doneBox.replaceChildren(...done.map((t) => el('div', { class: 'note' }, el('span', { html: icons.spark(24, '#0F8A6F'), style: { flex: 'none' } }),
+          el('div', {}, `המשימה "${t}" הושלמה! קיבלת בונוס XP.`))));
+        if (done.length) fx.win();
+      }
+    }).catch(() => {
       warn.replaceChildren(el('div', { class: 'fb bad' }, el('div', {}, 'לא הצלחנו לשמור את ההתקדמות. בדוק את החיבור ונסה שוב.'),
         el('button', { class: 'btn', type: 'button', onclick: () => { warn.replaceChildren(); homeBtn.textContent = 'שומר...'; track(onRetry()); } }, 'נסה שוב')));
       homeBtn.textContent = 'חזרה לבית בלי לשמור';
@@ -85,7 +93,7 @@ export function summaryScreen({ host, summary, saving, onRetry }) {
       el('div', { class: 'card', style: { display: 'flex', flexDirection: 'column', gap: '10px' } },
         el('div', { style: { fontSize: '15px', fontWeight: 600 } }, summary.allCorrect ? 'הכול נכון! המילים יחזרו בעוד כמה ימים:' : 'מחר נחזור על:'),
         el('div', { class: 'chips-row' }, summary.reviewWords.map((w) => el('span', { class: 'chip-word' }, w)))),
-      warn,
+      doneBox, warn,
       el('div', { style: { marginTop: 'auto' } }, homeBtn)));
     countUp(xpNode, summary.xp);
     fx.win();

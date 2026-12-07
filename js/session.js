@@ -1,17 +1,17 @@
 // session.js — מריץ סשן שלם: הרכבה, כרטיסי לימוד, פעילויות, דירוג, סיכום ושמירה.
 import { loadContent } from './content.js';
-import { loadProgress, loadSkills, saveSession } from './data.js';
+import { loadProgress, loadSkills, saveSession, listTasks, loadTaskContext, setTaskStatus, awardXp } from './data.js';
+import { parseTask, evaluateTask, TASK_XP } from './tasks.js';
 import { overallLevel } from './auth.js';
 import { buildPlan, buildBonusOptions, adjustLevel, confidenceAfter, ratingMessage, xpFor, nextStreak, localDate } from './engine.js';
 import { srs } from './srs.js';
 import { ACTIVITIES } from './activities/catalog.js';
-import { speak } from './ui.js';
+import { createPlayContext } from './playctx.js';
 import { itemLabel } from './constants.js';
 import { showLearn } from './learn.js';
 import { rateScreen, summaryScreen, levelNote, bonusScreen } from './session-ui.js';
 
 const byId = Object.fromEntries(ACTIVITIES.map((a) => [a.id, a]));
-let pendingSpeech = null;
 
 /**
  * host: אלמנט שבו מציירים. setProgress(0..1): פס ההתקדמות. isAborted(): האם יצאו באמצע.
@@ -21,7 +21,10 @@ export async function runSession({ host, profile, setProgress, isAborted }) {
   const startedAt = new Date();
   const [content, progress, skillRows] = await Promise.all([loadContent(), loadProgress(profile.id), loadSkills(profile.id)]);
   const skills = Object.fromEntries(Object.entries(skillRows).map(([k, v]) => [k, v.level]));
-  const plan = buildPlan({ skills, progress, items: content.items, activities: ACTIVITIES, now: startedAt });
+  // מילים ממשימות הורה פתוחות מקבלות עדיפות בסשן. כשל בטעינת משימות לא עוצר את התרגול.
+  const openTasks = await listTasks(profile.id).catch(() => []);
+  const boost = openTasks.flatMap((t) => { const p = parseTask(t); return p.type === 'words' ? p.keys : []; });
+  const plan = buildPlan({ skills, progress, items: content.items, activities: ACTIVITIES, now: startedAt, boost });
   if (plan.empty) return { empty: true };
 
   // משקל כל צעד בפס ההתקדמות
@@ -35,19 +38,7 @@ export async function runSession({ host, profile, setProgress, isAborted }) {
   let before = 0;
 
   const rate = overallLevel(profile.id) < 2 ? 0.75 : 0.85;
-  const ctx = {
-    content, words: content.byKind('word'), pics: content.byKind('word').filter((w) => w.img),
-    skills, levelOf: (it) => skills[it.skill] ?? 1, rng: Math.random, state: { combo: 0 },
-    // slow: משפטים וקטעים מוקראים לאט יותר, כדי שאפשר יהיה להקשיב ולהבין
-    // delay: ההקראה מתחילה רק אחרי צליל הפידבק. הקראה חדשה מבטלת הקראה ממתינה.
-    speak: (text, opts = {}) => {
-      if (isAborted()) return;
-      clearTimeout(pendingSpeech);
-      const go = () => { if (!isAborted()) speak(text, { rate: opts.slow ? (rate < 0.8 ? 0.55 : 0.65) : rate }); };
-      if (opts.delay) pendingSpeech = setTimeout(go, opts.delay); else go();
-    },
-    setProgress: () => {},
-  };
+  const ctx = createPlayContext({ content, skills, rate, isAborted });
 
   const stepResults = [];
   for (const step of plan.steps) {
@@ -156,7 +147,18 @@ export async function runSession({ host, profile, setProgress, isAborted }) {
   const wrongWords = [...perItem.entries()].filter(([, e]) => !e.correct).map(([k]) => content.byKey.get(k))
     .map(itemLabel);
   const dueSoon = itemRows.map((r) => content.byKey.get(r.item_id)).slice(0, 6).map(itemLabel);
-  const saveAll = () => saveSession(payload);
+  // אחרי השמירה: משימות (סשנים / מילים) שהסתיימו נסגרות אוטומטית עם בונוס XP
+  const finishTasks = async () => {
+    try {
+      const open = await listTasks(profile.id);
+      const ctxT = await loadTaskContext(profile.id, open);
+      const done = open.filter((t) => parseTask(t).type !== 'free' && evaluateTask(t, ctxT).done);
+      for (const t of done) await setTaskStatus(t.id, 'done');
+      if (done.length) await awardXp(profile.id, TASK_XP * done.length);
+      return done.map((t) => t.title);
+    } catch (e) { return []; }
+  };
+  const saveAll = async () => { await saveSession(payload); return finishTasks(); };
   await summaryScreen({
     host,
     summary: {
