@@ -33,7 +33,11 @@ export function dialogueScreen({ go }) {
     const skills = Object.fromEntries(Object.entries(skillRows).map(([k, v]) => [k, v.level]));
     const level = skills.listening ?? 1;
     const list = content.byKind('dialogue').filter((d) => d.level <= Math.max(1, Math.ceil(level)));
-    if (!list.length) { toast('אין עדיין שיחות לרמה שלך', { error: true }); go('home'); return; }
+    if (!list.length) {
+      // אם בכלל אין שיחות, כנראה נטענה גרסה ישנה של האפליקציה
+      toast(content.byKind('dialogue').length ? 'אין עדיין שיחות לרמה שלך' : 'השיחות עוד לא נטענו. סגור את האפליקציה ופתח אותה מחדש.', { error: true });
+      go('home'); return;
+    }
     const chosen = await pick(list);
     if (!chosen || aborted) return;
 
@@ -63,8 +67,9 @@ export function dialogueScreen({ go }) {
   function pick(list) {
     return new Promise((resolve) => {
       host.replaceChildren(el('div', { class: 'stage' },
-        el('h1', { class: 'h1', style: { fontSize: '26px' } }, 'עם מי נדבר היום?'),
-        el('p', { class: 'muted' }, 'המחשב מדבר באנגלית, ואתה עונה. אפשר להקשיב שוב ושוב.'),
+        el('img', { src: 'content/img/chat-pair.svg', alt: '', width: 96, height: 96, style: { alignSelf: 'center' } }),
+        el('h1', { class: 'h1', style: { fontSize: '26px', textAlign: 'center' } }, 'בוא נדבר קצת באנגלית!'),
+        el('p', { class: 'muted', style: { textAlign: 'center' } }, 'בחר נושא. תקשיב, תענה, ותראה לאן השיחה מתקדמת. אפשר להקשיב כמה פעמים שרוצים.'),
         el('div', { style: { display: 'flex', flexDirection: 'column', gap: '12px' } },
           list.map((d) => el('button', { class: 'card dlg-pick', type: 'button', onclick: () => { fx.tap(); resolve(d); } },
             el('span', { class: 'h3', style: { fontSize: '19px' } }, d.he),

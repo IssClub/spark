@@ -36,3 +36,27 @@ export function challengeXp(score, won) {
 
 /** האם האתגר עדיין פתוח לקבלה. */
 export const isOpenChallenge = (c, now = new Date()) => c.status === 'pending' && new Date(c.expires_at) > now;
+
+/**
+ * סטטיסטיקה מול יריב אחד, מתוך כל האתגרים (בשני הכיוונים). רק אתגרים שהסתיימו נספרים בניצחונות.
+ *   מחזיר { wins, losses, ties, played, waiting, rows }; rows מהחדש לישן: { id, date, mine, theirs, result, sentByMe, words }
+ */
+export function headToHead(challenges, meId, oppId) {
+  const mine = challenges.filter((c) => (c.from_profile_id === meId && c.to_profile_id === oppId) || (c.from_profile_id === oppId && c.to_profile_id === meId));
+  const seen = new Set();
+  const rows = [];
+  let waiting = 0;
+  for (const c of mine.sort((a, b) => new Date(b.created_at) - new Date(a.created_at))) {
+    if (seen.has(c.id)) continue; // אותו אתגר מופיע גם ברשימת השולח וגם ברשימת המקבל
+    seen.add(c.id);
+    if (c.status !== 'completed') { if (c.status === 'pending' && new Date(c.expires_at) > new Date()) waiting += 1; continue; }
+    const sentByMe = c.from_profile_id === meId;
+    const m = sentByMe ? c.from_score : c.to_score;
+    const t = sentByMe ? c.to_score : c.from_score;
+    rows.push({ id: c.id, date: c.completed_at || c.created_at, mine: m, theirs: t, result: m === t ? 'tie' : m > t ? 'win' : 'loss', sentByMe, words: c.item_ids.length });
+  }
+  return {
+    wins: rows.filter((r) => r.result === 'win').length, losses: rows.filter((r) => r.result === 'loss').length,
+    ties: rows.filter((r) => r.result === 'tie').length, played: rows.length, waiting, rows,
+  };
+}

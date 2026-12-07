@@ -166,10 +166,10 @@ export async function createChallenge({ fromProfileId, toProfileId, itemIds, fro
 /** אתגרים שקשורים לפרופיל (נשלחו אליו או ממנו), החדשים קודם. */
 export async function listChallenges(profileId) {
   const [incoming, outgoing] = await Promise.all([
-    run(supabase.from('challenges').select('*').eq('to_profile_id', profileId).order('created_at').limit(50)),
-    run(supabase.from('challenges').select('*').eq('from_profile_id', profileId).order('created_at').limit(50)),
+    run(supabase.from('challenges').select('*').eq('to_profile_id', profileId).order('created_at', { ascending: false }).limit(200)),
+    run(supabase.from('challenges').select('*').eq('from_profile_id', profileId).order('created_at', { ascending: false }).limit(200)),
   ]);
-  return { incoming: incoming.reverse(), outgoing: outgoing.reverse() };
+  return { incoming, outgoing }; // החדשים קודם
 }
 
 export async function completeChallenge(id, toScore) {

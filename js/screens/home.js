@@ -67,10 +67,10 @@ export function homeScreen({ go }) {
   );
 
   const dialogueCard = el('button', { class: 'card dlg-card', type: 'button', onclick: () => go('dialogue') },
-    el('img', { src: 'content/img/telephone.svg', alt: '', width: 44, height: 44 }),
+    el('img', { src: 'content/img/chat-pair.svg', alt: '', width: 64, height: 64 }),
     el('div', { style: { textAlign: 'right', flex: 1 } },
-      el('div', { class: 'h3', style: { fontSize: '18px' } }, 'שיחה באנגלית'),
-      el('div', { class: 'small muted' }, 'המחשב מדבר, ואתה עונה')));
+      el('div', { class: 'h3', style: { fontSize: '18px' } }, 'תרגול שיחה'),
+      el('div', { class: 'small muted' }, 'שיחה קצרה באנגלית, בקצב שלך')));
   const taskBox = el('div');
   fillTasks(taskBox, profile, go);
   const challengeBox = el('div');
@@ -149,8 +149,15 @@ async function fillChallenges(box, profile, go) {
         el('div', { style: { flex: 1 } }, el('div', { style: { fontWeight: 600 } }, `תוצאת האתגר ל${to.display_name}: ${text}`), el('div', { class: 'small muted' }, `${profile.display_name} ${c.from_score} · ${to.display_name} ${c.to_score}`)),
         el('button', { class: 'link-btn', type: 'button', onclick: () => { markSeen(c.id); go('home'); } }, 'סגור')));
     }
+    // אתגרים ששלחתי וממתינים לתשובה: שיהיה ברור שהם בדרך
+    for (const c of outgoing.filter((x) => isOpenChallenge(x)).slice(0, 2)) {
+      const to = byId(c.to_profile_id);
+      if (to) rows.push(el('div', { class: 'small muted' }, `האתגר ל${to.display_name} מחכה לתשובה (קיבלת ${c.from_score})`));
+    }
     box.replaceChildren(el('div', { class: 'card', style: { display: 'flex', flexDirection: 'column', gap: '12px' } },
-      el('div', { class: 'h3', style: { fontSize: '17px' } }, 'אתגרים'), ...rows, sendBtn));
+      el('div', { class: 'h3', style: { fontSize: '17px' } }, 'אתגרים'), ...rows,
+      el('div', { style: { display: 'flex', gap: '10px', justifyContent: 'center', flexWrap: 'wrap' } }, sendBtn,
+        el('button', { class: 'btn-outline', type: 'button', onclick: () => go('challengeStats') }, 'טבלת אתגרים'))));
   } catch (e) { box.replaceChildren(); }
 }
 
