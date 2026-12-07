@@ -76,7 +76,12 @@ export async function runSession({ host, profile, setProgress, isAborted }) {
   const options = buildBonusOptions({
     skills, progress, items: content.items, activities: ACTIVITIES,
     exclude: new Set(stepResults.map((r) => r.activity)),
-  }).slice(0, 8);
+  });
+  // התמונה האינטראקטיבית תמיד מוצעת כשהיא זמינה, ושאר המקומות (עד 8) מתחלפים בכל סשן
+  const scenePick = options.find((o) => o.activity.id === 'tap-name');
+  if (scenePick) options.splice(options.indexOf(scenePick), 1);
+  options.splice(scenePick ? 7 : 8);
+  if (scenePick) options.unshift(scenePick);
   if (options.length) {
     const choice = await bonusScreen({ host, options });
     if (isAborted()) return { aborted: true };
