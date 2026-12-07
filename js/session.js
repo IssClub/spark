@@ -11,6 +11,7 @@ import { showLearn } from './learn.js';
 import { rateScreen, summaryScreen, levelNote } from './session-ui.js';
 
 const byId = Object.fromEntries(ACTIVITIES.map((a) => [a.id, a]));
+let pendingSpeech = null;
 
 /**
  * host: אלמנט שבו מציירים. setProgress(0..1): פס ההתקדמות. isAborted(): האם יצאו באמצע.
@@ -38,7 +39,13 @@ export async function runSession({ host, profile, setProgress, isAborted }) {
     content, words: content.byKind('word'), pics: content.byKind('word').filter((w) => w.img),
     skills, levelOf: (it) => skills[it.skill] ?? 1, rng: Math.random, state: { combo: 0 },
     // slow: משפטים וקטעים מוקראים לאט יותר, כדי שאפשר יהיה להקשיב ולהבין
-    speak: (text, opts = {}) => { if (!isAborted()) speak(text, { rate: opts.slow ? (rate < 0.8 ? 0.55 : 0.65) : rate }); },
+    // delay: ההקראה מתחילה רק אחרי צליל הפידבק. הקראה חדשה מבטלת הקראה ממתינה.
+    speak: (text, opts = {}) => {
+      if (isAborted()) return;
+      clearTimeout(pendingSpeech);
+      const go = () => { if (!isAborted()) speak(text, { rate: opts.slow ? (rate < 0.8 ? 0.55 : 0.65) : rate }); };
+      if (opts.delay) pendingSpeech = setTimeout(go, opts.delay); else go();
+    },
     setProgress: () => {},
   };
 

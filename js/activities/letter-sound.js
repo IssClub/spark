@@ -38,7 +38,7 @@ async function ask({ stage, item, ctx, verdict, t0 }) {
     if (opts[idx] === right) b.classList.add('ok');
     else if (idx === i) b.classList.add('bad');
   });
-  ctx.speak(opts[i].en);
+  ctx.speak(opts[i].en, { delay: 700 });
   await verdict(buttons[i], ok, {
     text: ok
       ? `${right.en} מתחיל ב-${item.upper}, כמו ${item.hintHe} בעברית.`
