@@ -112,7 +112,7 @@ async function playScene({ host, ctx, scene, base, share }) {
       const others = shuffle([...view.spots.values()].filter((s) => s.id !== id), ctx.rng).slice(0, 2);
       const opts = shuffle([target, ...others], ctx.rng);
       const buttons = opts.map((o) => el('button', { class: 'opt ltr', type: 'button' }, o.word.en));
-      prompt.replaceChildren(el('div', { class: 'tap-q' }, 'איך קוראים לזה?'), el('div', { class: 'opt-grid', style: { gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' } }, buttons));
+      prompt.replaceChildren(el('div', { class: 'tap-q' }, 'איך קוראים לזה?'), el('div', { class: 'opt-grid name-opts', style: { gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' } }, buttons));
       const i = await new Promise((resolve) => buttons.forEach((b, idx) => b.addEventListener('click', () => resolve(idx), { once: true })));
       ok = opts[i].id === id;
       scored = ok;
@@ -124,7 +124,10 @@ async function playScene({ host, ctx, scene, base, share }) {
       view.markTapped(id, 'ok');
     } else {
       // טעות שנייה: קודם רואים את האיקס האדום על מה שנלחץ, ואחרי חצי שנייה מבליטים את התשובה הנכונה בסגול (לא אדום ולא ירוק)
-      if (mode === 'tap') { await new Promise((r) => setTimeout(r, 550)); view.clearMarks(); view.spotlight(id); }
+      if (mode === 'tap') {
+        await new Promise((r) => setTimeout(r, 550)); view.clearMarks(); view.spotlight(id);
+        await new Promise((r) => setTimeout(r, 900)); // זמן להסתכל על התשובה הנכונה לפני החלון
+      }
     }
     answers.push({ key: scene.key, correct: scored, ms });
     await verdict(view.spots.get(tapped || id).nodes[0], ok, { say: target.word.en, text: `${target.word.en} = ${target.word.he}` });

@@ -557,3 +557,9 @@ button.chip-word { border: 0; font: inherit; cursor: pointer; }
 .tap-ripple { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, .95); box-shadow: 0 0 0 2px rgba(108, 59, 245, .55); pointer-events: none; animation: ripple .6s ease-out forwards; z-index: 7; }
 @keyframes ripple { to { transform: scale(3.2); opacity: 0; } }
 .tap-hint.neutral { color: var(--ink-2); }
+
+/* מסך לרוחב בסצנות מצילום: האפשרויות אחת מתחת לשנייה, כדי שהמילים לא ייחתכו */
+@media (orientation: landscape) and (max-height: 600px) {
+  .photo-stage .name-opts { grid-template-columns: 1fr !important; gap: 8px; }
+  .photo-stage .name-opts .opt { min-height: 44px; padding-top: 6px; padding-bottom: 6px; }
+}
