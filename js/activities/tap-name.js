@@ -3,16 +3,19 @@ import { el, icons } from '../ui.js';
 import { fx } from '../fx/index.js';
 import { buildScene } from '../scene.js';
 import { makeVerdict, shuffle } from './kit.js';
+import { canLockLandscape, enterLandscape, leaveLandscape } from '../orientation.js';
 
 const PROMPTS = 5;
 
 export async function play({ host, ctx, items }) {
   const answers = [];
   const total = items.length;
-  for (let n = 0; n < total; n++) {
-    ctx.setProgress(n / total);
-    answers.push(...await playScene({ host, ctx, scene: items[n], base: n / total, share: 1 / total }));
-  }
+  try {
+    for (let n = 0; n < total; n++) {
+      ctx.setProgress(n / total);
+      answers.push(...await playScene({ host, ctx, scene: items[n], base: n / total, share: 1 / total }));
+    }
+  } finally { leaveLandscape(); } // אם נעלו לרוחב, משחררים בסוף המשחק
   ctx.setProgress(1);
   const correct = answers.filter((a) => a.correct).length;
   const avgMs = answers.length ? Math.round(answers.reduce((s, a) => s + a.ms, 0) / answers.length) : null;
@@ -21,12 +24,18 @@ export async function play({ host, ctx, items }) {
 
 async function playScene({ host, ctx, scene, base, share }) {
   const wordOf = (id) => ctx.content.byKey.get(`word:${id}`);
-  const stage = el('div', { class: 'stage', style: { gap: '12px' } });
+  const stage = el('div', { class: 'stage' + (scene.photo ? ' photo-stage' : ''), style: { gap: '12px' } });
   host.replaceChildren(stage);
   const view = await buildScene(scene, wordOf);
   const label = el('div', { class: 'scene-label' }, 'לחץ על כל דבר בתמונה');
   const head = el('div', { class: 'eyebrow', style: { color: 'var(--pink)' } }, `Tap & Name · ${scene.title}`);
   stage.append(head, el('h2', { class: 'h2' }, scene.he), view.el, label);
+  if (scene.photo) {
+    // תמונה גדולה יותר כשהמסך לרוחב: רמז לסיבוב (רק כשהטלפון עומד), ובאנדרואיד כפתור שמסובב בלחיצה
+    stage.append(el('div', { class: 'rotate-hint' },
+      el('span', {}, 'סובב את הטלפון לרוחב כדי לראות את התמונה גדולה (ובדוק שנעילת הסיבוב כבויה)'),
+      canLockLandscape() && el('button', { class: 'chip-btn', type: 'button', onclick: () => enterLandscape() }, 'מסך מלא לרוחב')));
+  }
 
   // ---- שלב ראשון: גילוי. לוחצים ושומעים את השם ----
   const found = new Set();
@@ -48,6 +57,7 @@ async function playScene({ host, ctx, scene, base, share }) {
   view.clearMarks();
   view.setHandler(null);
   view.el.classList.add('quiz'); // בחידון לא מסמנים איפה אפשר ללחוץ
+  stage.querySelector('.rotate-hint')?.remove();
 
   // ---- שלב שני: חידון ----
   ready.remove();

@@ -523,3 +523,17 @@ button.chip-word { border: 0; font: inherit; cursor: pointer; }
 /* ---- מסך הבית: בחירת משחק במקום התרגול ---- */
 .btn-pick-game { align-self: center; margin-top: 2px; background: transparent; color: #fff; border: 2px solid rgba(255, 255, 255, .65); border-radius: 999px; padding: 10px 22px; min-height: 44px; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
 .btn-pick-game:active { transform: translateY(2px); }
+
+/* ---- סצנות מצילומים: מסך לרוחב ---- */
+.rotate-hint { display: none; flex-direction: column; align-items: center; gap: 8px; padding: 8px 12px; background: #FFF2CC; color: #8A5300; border-radius: 18px; font-size: 14px; font-weight: 600; text-align: center; }
+@media (orientation: portrait) { .rotate-hint { display: flex; } }
+@media (orientation: landscape) and (max-height: 600px) {
+  .app:has(.photo-stage) { max-width: none; }
+  body:has(.photo-stage) .session-head { padding-top: 10px; padding-bottom: 4px; }
+  .session-host:has(.photo-stage) { padding: 4px 16px 8px; }
+  .photo-stage { display: grid; grid-template-columns: auto minmax(200px, 1fr); grid-auto-rows: min-content; column-gap: 16px; row-gap: 8px; align-content: start; }
+  .photo-stage > .scene { grid-column: 1; grid-row: 1 / span 8; }
+  .photo-stage > :not(.scene) { grid-column: 2; }
+  .photo-stage .eyebrow, .photo-stage .h2 { margin: 0; }
+  .scene.scene-photo { width: auto; height: calc(100vh - 62px); max-width: 68vw; margin: 0; }
+}
