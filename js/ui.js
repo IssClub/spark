@@ -75,6 +75,7 @@ export function speak(text, { rate = 0.85 } = {}) {
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'en-US';
     u.rate = rate;
+    u.pitch = 1.05; // מעט חם וידידותי יותר
     const voice = selectedVoice();
     if (voice) { u.voice = voice; u.lang = voice.lang; }
     window.__sparkUtterance = u; // שומרים הפניה: בלי זה Safari עלול לאסוף את ההקראה ולהשתיק אותה

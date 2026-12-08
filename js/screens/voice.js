@@ -1,6 +1,6 @@
 // מסך בחירת קול הקראה: רשימת קולות באנגלית במכשיר, עם האזנה לדוגמה.
 import { el, icons, speak } from '../ui.js';
-import { listVoices, getSavedVoiceUri, saveVoiceUri } from '../voice.js';
+import { listVoices, getSavedVoiceUri, saveVoiceUri, bestVoice, isHighQuality, rankVoice } from '../voice.js';
 import { playInSilent, setPlayInSilent, audioSessionSupported } from '../audio-session.js';
 
 const SAMPLE = 'Hello! My name is Spark. Let us learn English together.';
@@ -26,8 +26,12 @@ export function voiceScreen({ go }) {
       });
       return b;
     };
-    list.append(row('', 'ברירת מחדל של המכשיר', 'הקול שהמכשיר בוחר לבד'));
-    for (const v of voices) list.append(row(v.voiceURI, nameOf(v), v.localService ? 'במכשיר' : 'דרך האינטרנט'));
+    const auto = bestVoice(voices);
+    list.append(row('', 'אוטומטי (מומלץ)', auto ? `הקול הכי טוב שמותקן: ${nameOf(auto)}` : 'הקול שהמכשיר בוחר לבד'));
+    // קודם הקולות האיכותיים
+    for (const v of [...voices].sort((a, b) => rankVoice(b) - rankVoice(a) || a.name.localeCompare(b.name))) {
+      list.append(row(v.voiceURI, nameOf(v), `${isHighQuality(v) ? 'איכות גבוהה · ' : ''}${v.localService ? 'במכשיר' : 'דרך האינטרנט'}`));
+    }
     if (!voices.length) list.append(el('p', { class: 'muted' }, 'לא נמצאו קולות באנגלית במכשיר הזה. אפשר להתקין קול אנגלי בהגדרות המכשיר (נגישות ← הקראה).'));
   };
   listVoices().then(draw);
@@ -37,6 +41,9 @@ export function voiceScreen({ go }) {
     el('h1', { class: 'h1' }, 'בחירת קול'),
     silentRow(),
     el('p', { class: 'muted' }, 'לחץ על קול כדי לשמוע אותו ולבחור בו. הבחירה נשמרת במכשיר הזה. הקולות הזמינים תלויים במכשיר.'),
+    el('div', { class: 'card', style: { background: '#FFF2CC', color: '#8A5300', fontSize: '15px', padding: '12px 14px', lineHeight: 1.5 } },
+      el('b', {}, 'רוצים קול נעים וטבעי יותר? '),
+      'באייפון: הגדרות ← נגישות ← תוכן מדובר ← קולות ← English, ולהוריד קול מסוג Premium או Enhanced (למשל Ava או Samantha). אחרי ההורדה, לפתוח שוב את המסך הזה ולבחור בו.'),
     list);
 }
 
