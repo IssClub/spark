@@ -25,7 +25,29 @@
       "he": "היי! אני סאם.",
       "next": "n2"
      }
-    ]
+    ],
+    "wrong": {
+     "near": [
+      {
+       "en": "I am ten years old.",
+       "he": "אני בן עשר."
+      },
+      {
+       "en": "I am fine, thank you.",
+       "he": "אני בסדר, תודה."
+      }
+     ],
+     "far": [
+      {
+       "en": "It is on the table.",
+       "he": "זה על השולחן."
+      },
+      {
+       "en": "I like pizza.",
+       "he": "אני אוהב פיצה."
+      }
+     ]
+    }
    },
    "n2": {
     "say": "Nice to meet you! How are you?",
@@ -46,7 +68,29 @@
       "he": "אני מצוין!",
       "next": "n3"
      }
-    ]
+    ],
+    "wrong": {
+     "near": [
+      {
+       "en": "She is fine, thank you.",
+       "he": "היא בסדר, תודה."
+      },
+      {
+       "en": "I have fine, thank you.",
+       "he": "יש לי בסדר, תודה."
+      }
+     ],
+     "far": [
+      {
+       "en": "It is a big dog.",
+       "he": "זה כלב גדול."
+      },
+      {
+       "en": "I like pizza.",
+       "he": "אני אוהב פיצה."
+      }
+     ]
+    }
    },
    "n3": {
     "say": "How old are you?",
@@ -67,7 +111,29 @@
       "he": "אני בן אחת עשרה.",
       "next": "n4"
      }
-    ]
+    ],
+    "wrong": {
+     "near": [
+      {
+       "en": "He is ten years old.",
+       "he": "הוא בן עשר."
+      },
+      {
+       "en": "I am fine, thank you.",
+       "he": "אני בסדר, תודה."
+      }
+     ],
+     "far": [
+      {
+       "en": "It is a red car.",
+       "he": "זו מכונית אדומה."
+      },
+      {
+       "en": "I like pizza.",
+       "he": "אני אוהב פיצה."
+      }
+     ]
+    }
    },
    "n4": {
     "say": "Wow! Do you like animals?",
@@ -88,7 +154,29 @@
       "he": "לא, אני לא אוהב חיות.",
       "next": "no"
      }
-    ]
+    ],
+    "wrong": {
+     "near": [
+      {
+       "en": "Yes, I am animals.",
+       "he": "כן, אני חיות."
+      },
+      {
+       "en": "No, I do not am.",
+       "he": "לא, אני לא אני."
+      }
+     ],
+     "far": [
+      {
+       "en": "I am ten years old.",
+       "he": "אני בן עשר."
+      },
+      {
+       "en": "It is on the table.",
+       "he": "זה על השולחן."
+      }
+     ]
+    }
    },
    "yes": {
     "say": "Great! I like animals too. Goodbye, my friend!",
@@ -126,7 +214,29 @@
       "he": "אפשר סלט, בבקשה?",
       "next": "n2"
      }
-    ]
+    ],
+    "wrong": {
+     "near": [
+      {
+       "en": "I want eat a sandwich, please.",
+       "he": "אני רוצה לאכול כריך, בבקשה. (ניסוח שגוי)"
+      },
+      {
+       "en": "I would like a drinking, please.",
+       "he": "הייתי רוצה שתייה, בבקשה. (ניסוח שגוי)"
+      }
+     ],
+     "far": [
+      {
+       "en": "I am fine, thank you.",
+       "he": "אני בסדר, תודה."
+      },
+      {
+       "en": "It is Friday today.",
+       "he": "היום יום שישי."
+      }
+     ]
+    }
    },
    "n2": {
     "say": "Good choice! What would you like to drink?",
@@ -147,7 +257,29 @@
       "he": "אפשר מילקשייק, בבקשה?",
       "next": "n3"
      }
-    ]
+    ],
+    "wrong": {
+     "near": [
+      {
+       "en": "I would like a pizza, please.",
+       "he": "הייתי רוצה פיצה, בבקשה."
+      },
+      {
+       "en": "I drink orange juice yesterday.",
+       "he": "אני שותה מיץ תפוזים אתמול. (ניסוח שגוי)"
+      }
+     ],
+     "far": [
+      {
+       "en": "I am ten years old.",
+       "he": "אני בן עשר."
+      },
+      {
+       "en": "It is a big table.",
+       "he": "זה שולחן גדול."
+      }
+     ]
+    }
    },
    "n3": {
     "say": "Here you are. Is everything OK?",
@@ -168,7 +300,29 @@
       "he": "כן, תודה רבה.",
       "next": "n4"
      }
-    ]
+    ],
+    "wrong": {
+     "near": [
+      {
+       "en": "No, thank you, I am OK.",
+       "he": "לא, תודה, אני בסדר."
+      },
+      {
+       "en": "Yes, it are very good.",
+       "he": "כן, זה טעים מאוד. (ניסוח שגוי)"
+      }
+     ],
+     "far": [
+      {
+       "en": "My name is Sam.",
+       "he": "קוראים לי סאם."
+      },
+      {
+       "en": "I like football.",
+       "he": "אני אוהב כדורגל."
+      }
+     ]
+    }
    },
    "n4": {
     "say": "I am happy you like it. Do you want anything else?",
@@ -189,7 +343,29 @@
       "he": "רק את החשבון, בבקשה.",
       "next": "end"
      }
-    ]
+    ],
+    "wrong": {
+     "near": [
+      {
+       "en": "Yes, I am happy.",
+       "he": "כן, אני שמח."
+      },
+      {
+       "en": "No, I do not want it, please bill.",
+       "he": "לא, אני לא רוצה, חשבון בבקשה. (ניסוח שגוי)"
+      }
+     ],
+     "far": [
+      {
+       "en": "It is eight o'clock.",
+       "he": "השעה שמונה."
+      },
+      {
+       "en": "I have a dog.",
+       "he": "יש לי כלב."
+      }
+     ]
+    }
    },
    "end": {
     "say": "Okay, no problem. Have a nice day!",
@@ -223,7 +399,29 @@
       "he": "אני הולך להישאר בבית ולקרוא ספר.",
       "next": "n2"
      }
-    ]
+    ],
+    "wrong": {
+     "near": [
+      {
+       "en": "I went to visit my grandmother yesterday.",
+       "he": "אתמול הלכתי לבקר את סבתא שלי."
+      },
+      {
+       "en": "I am going to the visit my grandmother.",
+       "he": "אני הולך ל-ביקור סבתא שלי. (ניסוח שגוי)"
+      }
+     ],
+     "far": [
+      {
+       "en": "I am nine years old.",
+       "he": "אני בן תשע."
+      },
+      {
+       "en": "It is a very big house.",
+       "he": "זה בית גדול מאוד."
+      }
+     ]
+    }
    },
    "n2": {
     "say": "That sounds nice! Do you do that every weekend?",
@@ -244,7 +442,29 @@
       "he": "לא, זו הפעם הראשונה שלי.",
       "next": "n3"
      }
-    ]
+    ],
+    "wrong": {
+     "near": [
+      {
+       "en": "Yes, I does it every weekend.",
+       "he": "כן, אני עושה את זה בכל סוף שבוע. (ניסוח שגוי)"
+      },
+      {
+       "en": "No, I am going to the park.",
+       "he": "לא, אני הולך לפארק."
+      }
+     ],
+     "far": [
+      {
+       "en": "I like pizza very much.",
+       "he": "אני אוהב מאוד פיצה."
+      },
+      {
+       "en": "My name is Sam.",
+       "he": "קוראים לי סאם."
+      }
+     ]
+    }
    },
    "n3": {
     "say": "I see. What is your favorite day of the week?",
@@ -265,7 +485,29 @@
       "he": "אין לי יום אהוב.",
       "next": "n4"
      }
-    ]
+    ],
+    "wrong": {
+     "near": [
+      {
+       "en": "I am going to visit my grandmother.",
+       "he": "אני הולך לבקר את סבתא שלי."
+      },
+      {
+       "en": "I does not have a favorite day.",
+       "he": "אין לי יום אהוב. (ניסוח שגוי)"
+      }
+     ],
+     "far": [
+      {
+       "en": "It is a red car.",
+       "he": "זו מכונית אדומה."
+      },
+      {
+       "en": "My name is Sam.",
+       "he": "קוראים לי סאם."
+      }
+     ]
+    }
    },
    "n4": {
     "say": "Thank you for talking with me. Have a great weekend!",

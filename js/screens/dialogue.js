@@ -83,7 +83,7 @@ export function dialogueScreen({ go }) {
       const mascot = createMascot({ size: 110, mood: 'cheer' });
       host.replaceChildren(el('div', { class: 'stage', style: { alignItems: 'center', textAlign: 'center', paddingTop: '16px' } },
         mascot.el, el('h1', { class: 'h1' }, 'איזו שיחה יפה!'),
-        el('p', { class: 'muted', style: { fontSize: '17px' } }, `ענית על ${r.total} שאלות. ${r.correct} מהן בלי לבקש תרגום.`),
+        el('p', { class: 'muted', style: { fontSize: '17px' } }, `ענית על ${r.total} שאלות. ${r.correct} מהן נכון בניסיון הראשון.`),
         el('p', { class: 'h3', style: { color: 'var(--mint)' } }, `+${xp} XP`),
         el('button', { class: 'btn btn-primary lg', type: 'button', style: { marginTop: 'auto' }, onclick: async () => { await saving; go('home'); resolve(); } }, 'חזרה לבית')));
       fx.win(); mascot.jump();
