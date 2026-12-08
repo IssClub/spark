@@ -5047,5 +5047,1005 @@
   "pos": "noun",
   "ex": "I add a hashtag.",
   "exHe": "אני מוסיף האשטאג."
+ },
+ {
+  "id": "continent",
+  "en": "continent",
+  "he": "יבשת",
+  "level": 3,
+  "topic": "geography",
+  "pos": "noun",
+  "ex": "Asia is a big continent.",
+  "exHe": "אסיה היא יבשת גדולה."
+ },
+ {
+  "id": "country",
+  "en": "country",
+  "he": "מדינה",
+  "level": 3,
+  "topic": "geography",
+  "pos": "noun",
+  "ex": "Israel is a small country.",
+  "exHe": "ישראל היא מדינה קטנה."
+ },
+ {
+  "id": "capital",
+  "en": "capital",
+  "he": "עיר בירה",
+  "level": 3,
+  "topic": "geography",
+  "pos": "noun",
+  "ex": "Jerusalem is the capital of Israel.",
+  "exHe": "ירושלים היא עיר הבירה של ישראל."
+ },
+ {
+  "id": "border",
+  "en": "border",
+  "he": "גבול",
+  "level": 3,
+  "topic": "geography",
+  "pos": "noun",
+  "ex": "We cross the border by bus.",
+  "exHe": "אנחנו חוצים את הגבול באוטובוס."
+ },
+ {
+  "id": "coast",
+  "en": "coast",
+  "he": "חוף ים (קו חוף)",
+  "level": 3,
+  "topic": "geography",
+  "pos": "noun",
+  "ex": "The city is on the coast.",
+  "exHe": "העיר נמצאת על החוף."
+ },
+ {
+  "id": "valley",
+  "en": "valley",
+  "he": "עמק",
+  "level": 3,
+  "topic": "geography",
+  "pos": "noun",
+  "ex": "The farm is in the valley.",
+  "exHe": "החווה נמצאת בעמק."
+ },
+ {
+  "id": "north",
+  "en": "north",
+  "he": "צפון",
+  "level": 3,
+  "topic": "geography",
+  "pos": "noun",
+  "ex": "We drive north.",
+  "exHe": "אנחנו נוסעים צפונה."
+ },
+ {
+  "id": "south",
+  "en": "south",
+  "he": "דרום",
+  "level": 3,
+  "topic": "geography",
+  "pos": "noun",
+  "ex": "The desert is in the south.",
+  "exHe": "המדבר בדרום."
+ },
+ {
+  "id": "east",
+  "en": "east",
+  "he": "מזרח",
+  "level": 3,
+  "topic": "geography",
+  "pos": "noun",
+  "ex": "The sun rises in the east.",
+  "exHe": "השמש זורחת במזרח."
+ },
+ {
+  "id": "west",
+  "en": "west",
+  "he": "מערב",
+  "level": 3,
+  "topic": "geography",
+  "pos": "noun",
+  "ex": "The sun sets in the west.",
+  "exHe": "השמש שוקעת במערב."
+ },
+ {
+  "id": "straight",
+  "en": "straight",
+  "he": "ישר",
+  "level": 3,
+  "topic": "geography",
+  "pos": "noun",
+  "ex": "Go straight and turn left.",
+  "exHe": "תלך ישר ותפנה שמאלה."
+ },
+ {
+  "id": "world",
+  "en": "world",
+  "he": "עולם",
+  "level": 3,
+  "topic": "geography",
+  "pos": "noun",
+  "ex": "I want to see the world.",
+  "exHe": "אני רוצה לראות את העולם."
+ },
+ {
+  "id": "stream",
+  "en": "stream",
+  "he": "נחל",
+  "level": 3,
+  "topic": "geography",
+  "pos": "noun",
+  "ex": "The stream is cold.",
+  "exHe": "הנחל קר."
+ },
+ {
+  "id": "nest",
+  "en": "nest",
+  "he": "קן",
+  "level": 3,
+  "topic": "animals3",
+  "pos": "noun",
+  "ex": "The bird has a nest in the tree.",
+  "exHe": "לציפור יש קן בעץ."
+ },
+ {
+  "id": "cage",
+  "en": "cage",
+  "he": "כלוב",
+  "level": 3,
+  "topic": "animals3",
+  "pos": "noun",
+  "ex": "The parrot is in the cage.",
+  "exHe": "התוכי בכלוב."
+ },
+ {
+  "id": "tail",
+  "en": "tail",
+  "he": "זנב",
+  "level": 3,
+  "topic": "animals3",
+  "pos": "noun",
+  "ex": "The dog wags its tail.",
+  "exHe": "הכלב מכשכש בזנב."
+ },
+ {
+  "id": "wing",
+  "en": "wing",
+  "he": "כנף",
+  "level": 3,
+  "topic": "animals3",
+  "pos": "noun",
+  "ex": "The bird has two wings.",
+  "exHe": "לציפור יש שתי כנפיים."
+ },
+ {
+  "id": "paw",
+  "en": "paw",
+  "he": "כף רגל של חיה",
+  "level": 3,
+  "topic": "animals3",
+  "pos": "noun",
+  "ex": "The cat licks its paw.",
+  "exHe": "החתול מלקק את הכפה שלו."
+ },
+ {
+  "id": "claw",
+  "en": "claw",
+  "he": "טופר",
+  "level": 3,
+  "topic": "animals3",
+  "pos": "noun",
+  "ex": "The eagle has sharp claws.",
+  "exHe": "לנשר יש טפרים חדים."
+ },
+ {
+  "id": "fur",
+  "en": "fur",
+  "he": "פרווה",
+  "level": 3,
+  "topic": "animals3",
+  "pos": "noun",
+  "ex": "The rabbit has soft fur.",
+  "exHe": "לארנב יש פרווה רכה."
+ },
+ {
+  "id": "feather",
+  "en": "feather",
+  "he": "נוצה",
+  "level": 3,
+  "topic": "animals3",
+  "pos": "noun",
+  "ex": "The bird has a blue feather.",
+  "exHe": "לציפור יש נוצה כחולה."
+ },
+ {
+  "id": "beak",
+  "en": "beak",
+  "he": "מקור",
+  "level": 3,
+  "topic": "animals3",
+  "pos": "noun",
+  "ex": "The parrot has a red beak.",
+  "exHe": "לתוכי יש מקור אדום."
+ },
+ {
+  "id": "horn",
+  "en": "horn",
+  "he": "קרן",
+  "level": 3,
+  "topic": "animals3",
+  "pos": "noun",
+  "ex": "The goat has two horns.",
+  "exHe": "לעז יש שתי קרניים."
+ },
+ {
+  "id": "hoof",
+  "en": "hoof",
+  "he": "פרסה",
+  "level": 3,
+  "topic": "animals3",
+  "pos": "noun",
+  "ex": "The horse has strong hooves.",
+  "exHe": "לסוס יש פרסות חזקות."
+ },
+ {
+  "id": "fin",
+  "en": "fin",
+  "he": "סנפיר",
+  "level": 3,
+  "topic": "animals3",
+  "pos": "noun",
+  "ex": "The fish has a small fin.",
+  "exHe": "לדג יש סנפיר קטן."
+ },
+ {
+  "id": "web",
+  "en": "web",
+  "he": "קורי עכביש",
+  "level": 3,
+  "topic": "animals3",
+  "pos": "noun",
+  "ex": "The spider makes a web.",
+  "exHe": "העכביש טווה קורים."
+ },
+ {
+  "id": "herd",
+  "en": "herd",
+  "he": "עדר",
+  "level": 3,
+  "topic": "animals3",
+  "pos": "noun",
+  "ex": "The herd of cows is in the field.",
+  "exHe": "עדר הפרות בשדה."
+ },
+ {
+  "id": "flock",
+  "en": "flock",
+  "he": "להקה (ציפורים, כבשים)",
+  "level": 3,
+  "topic": "animals3",
+  "pos": "noun",
+  "ex": "A flock of birds flies south.",
+  "exHe": "להקת ציפורים עפה דרומה."
+ },
+ {
+  "id": "hive",
+  "en": "hive",
+  "he": "כוורת",
+  "level": 3,
+  "topic": "animals3",
+  "pos": "noun",
+  "ex": "The bees live in the hive.",
+  "exHe": "הדבורים חיות בכוורת."
+ },
+ {
+  "id": "pet",
+  "en": "pet",
+  "he": "חיית מחמד",
+  "level": 3,
+  "topic": "animals3",
+  "pos": "noun",
+  "ex": "My dog is my pet.",
+  "exHe": "הכלב שלי הוא חיית המחמד שלי."
+ },
+ {
+  "id": "leash",
+  "en": "leash",
+  "he": "רצועה",
+  "level": 3,
+  "topic": "animals3",
+  "pos": "noun",
+  "ex": "I walk the dog on a leash.",
+  "exHe": "אני מטייל עם הכלב ברצועה."
+ },
+ {
+  "id": "barn",
+  "en": "barn",
+  "he": "אסם",
+  "level": 3,
+  "topic": "animals3",
+  "pos": "noun",
+  "ex": "The cows are in the barn.",
+  "exHe": "הפרות באסם."
+ },
+ {
+  "id": "stable",
+  "en": "stable",
+  "he": "אורווה",
+  "level": 3,
+  "topic": "animals3",
+  "pos": "noun",
+  "ex": "The horse is in the stable.",
+  "exHe": "הסוס באורווה."
+ },
+ {
+  "id": "wool",
+  "en": "wool",
+  "he": "צמר",
+  "level": 3,
+  "topic": "animals3",
+  "pos": "noun",
+  "ex": "The sheep has soft wool.",
+  "exHe": "לכבשה יש צמר רך."
+ },
+ {
+  "id": "gold",
+  "en": "gold",
+  "he": "זהב",
+  "level": 3,
+  "topic": "materials",
+  "pos": "noun",
+  "ex": "The ring is made of gold.",
+  "exHe": "הטבעת עשויה זהב."
+ },
+ {
+  "id": "silver",
+  "en": "silver",
+  "he": "כסף (מתכת)",
+  "level": 3,
+  "topic": "materials",
+  "pos": "noun",
+  "ex": "The spoon is silver.",
+  "exHe": "הכף עשויה כסף."
+ },
+ {
+  "id": "copper",
+  "en": "copper",
+  "he": "נחושת",
+  "level": 3,
+  "topic": "materials",
+  "pos": "noun",
+  "ex": "The pot is made of copper.",
+  "exHe": "הסיר עשוי נחושת."
+ },
+ {
+  "id": "steel",
+  "en": "steel",
+  "he": "פלדה",
+  "level": 3,
+  "topic": "materials",
+  "pos": "noun",
+  "ex": "The bridge is made of steel.",
+  "exHe": "הגשר עשוי פלדה."
+ },
+ {
+  "id": "cotton",
+  "en": "cotton",
+  "he": "כותנה",
+  "level": 3,
+  "topic": "materials",
+  "pos": "noun",
+  "ex": "My shirt is made of cotton.",
+  "exHe": "החולצה שלי עשויה כותנה."
+ },
+ {
+  "id": "silk",
+  "en": "silk",
+  "he": "משי",
+  "level": 3,
+  "topic": "materials",
+  "pos": "noun",
+  "ex": "The scarf is made of silk.",
+  "exHe": "הצעיף עשוי משי."
+ },
+ {
+  "id": "leather",
+  "en": "leather",
+  "he": "עור (חומר)",
+  "level": 3,
+  "topic": "materials",
+  "pos": "noun",
+  "ex": "The shoes are made of leather.",
+  "exHe": "הנעליים עשויות עור."
+ },
+ {
+  "id": "stone",
+  "en": "stone",
+  "he": "אבן",
+  "level": 3,
+  "topic": "materials",
+  "pos": "noun",
+  "ex": "The wall is made of stone.",
+  "exHe": "הקיר עשוי אבן."
+ },
+ {
+  "id": "brick",
+  "en": "brick",
+  "he": "לבנה",
+  "level": 3,
+  "topic": "materials",
+  "pos": "noun",
+  "ex": "The house is made of bricks.",
+  "exHe": "הבית עשוי לבנים."
+ },
+ {
+  "id": "concrete",
+  "en": "concrete",
+  "he": "בטון",
+  "level": 3,
+  "topic": "materials",
+  "pos": "noun",
+  "ex": "The road is made of concrete.",
+  "exHe": "הכביש עשוי בטון."
+ },
+ {
+  "id": "clay",
+  "en": "clay",
+  "he": "חימר",
+  "level": 3,
+  "topic": "materials",
+  "pos": "noun",
+  "ex": "I make a pot from clay.",
+  "exHe": "אני מכין סיר מחימר."
+ },
+ {
+  "id": "cardboard",
+  "en": "cardboard",
+  "he": "קרטון",
+  "level": 3,
+  "topic": "materials",
+  "pos": "noun",
+  "ex": "The box is made of cardboard.",
+  "exHe": "הקופסה עשויה קרטון."
+ },
+ {
+  "id": "fabric",
+  "en": "fabric",
+  "he": "בד",
+  "level": 3,
+  "topic": "materials",
+  "pos": "noun",
+  "ex": "The fabric is soft.",
+  "exHe": "הבד רך."
+ },
+ {
+  "id": "subject",
+  "en": "subject",
+  "he": "מקצוע לימוד",
+  "level": 3,
+  "topic": "school2",
+  "pos": "noun",
+  "ex": "Math is my favorite subject.",
+  "exHe": "מתמטיקה היא המקצוע האהוב עליי."
+ },
+ {
+  "id": "biology",
+  "en": "biology",
+  "he": "ביולוגיה",
+  "level": 3,
+  "topic": "school2",
+  "pos": "noun",
+  "ex": "We learn biology on Monday.",
+  "exHe": "אנחנו לומדים ביולוגיה ביום שני."
+ },
+ {
+  "id": "chemistry",
+  "en": "chemistry",
+  "he": "כימיה",
+  "level": 3,
+  "topic": "school2",
+  "pos": "noun",
+  "ex": "Chemistry is a hard subject.",
+  "exHe": "כימיה היא מקצוע קשה."
+ },
+ {
+  "id": "physics",
+  "en": "physics",
+  "he": "פיזיקה",
+  "level": 3,
+  "topic": "school2",
+  "pos": "noun",
+  "ex": "Physics explains gravity.",
+  "exHe": "פיזיקה מסבירה את כוח המשיכה."
+ },
+ {
+  "id": "grammar",
+  "en": "grammar",
+  "he": "דקדוק",
+  "level": 3,
+  "topic": "school2",
+  "pos": "noun",
+  "ex": "I study English grammar.",
+  "exHe": "אני לומד דקדוק באנגלית."
+ },
+ {
+  "id": "vocabulary",
+  "en": "vocabulary",
+  "he": "אוצר מילים",
+  "level": 3,
+  "topic": "school2",
+  "pos": "noun",
+  "ex": "I learn new vocabulary every day.",
+  "exHe": "אני לומד אוצר מילים חדש כל יום."
+ },
+ {
+  "id": "spelling",
+  "en": "spelling",
+  "he": "איות",
+  "level": 3,
+  "topic": "school2",
+  "pos": "noun",
+  "ex": "My spelling is good.",
+  "exHe": "האיות שלי טוב."
+ },
+ {
+  "id": "essay",
+  "en": "essay",
+  "he": "חיבור",
+  "level": 3,
+  "topic": "school2",
+  "pos": "noun",
+  "ex": "I write an essay about my dog.",
+  "exHe": "אני כותב חיבור על הכלב שלי."
+ },
+ {
+  "id": "test",
+  "en": "test",
+  "he": "מבחן",
+  "level": 3,
+  "topic": "school2",
+  "pos": "noun",
+  "ex": "We have a test tomorrow.",
+  "exHe": "יש לנו מבחן מחר."
+ },
+ {
+  "id": "quiz",
+  "en": "quiz",
+  "he": "חידון",
+  "level": 3,
+  "topic": "school2",
+  "pos": "noun",
+  "ex": "We have a quiz in class.",
+  "exHe": "יש לנו חידון בכיתה."
+ },
+ {
+  "id": "report_card",
+  "en": "report card",
+  "he": "תעודה",
+  "level": 3,
+  "topic": "school2",
+  "pos": "noun",
+  "ex": "I get my report card.",
+  "exHe": "אני מקבל את התעודה שלי."
+ },
+ {
+  "id": "schoolyard",
+  "en": "schoolyard",
+  "he": "חצר בית ספר",
+  "level": 3,
+  "topic": "school2",
+  "pos": "noun",
+  "ex": "We play in the schoolyard.",
+  "exHe": "אנחנו משחקים בחצר בית הספר."
+ },
+ {
+  "id": "break_time",
+  "en": "break time",
+  "he": "הפסקה",
+  "level": 3,
+  "topic": "school2",
+  "pos": "noun",
+  "ex": "We eat at break time.",
+  "exHe": "אנחנו אוכלים בהפסקה."
+ },
+ {
+  "id": "timetable",
+  "en": "timetable",
+  "he": "מערכת שעות",
+  "level": 3,
+  "topic": "school2",
+  "pos": "noun",
+  "ex": "The timetable is on the wall.",
+  "exHe": "מערכת השעות על הקיר."
+ },
+ {
+  "id": "blackboard",
+  "en": "blackboard",
+  "he": "לוח (בכיתה)",
+  "level": 3,
+  "topic": "school2",
+  "pos": "noun",
+  "ex": "The teacher writes on the blackboard.",
+  "exHe": "המורה כותבת על הלוח."
+ },
+ {
+  "id": "marker",
+  "en": "marker",
+  "he": "טוש",
+  "level": 3,
+  "topic": "school2",
+  "pos": "noun",
+  "ex": "I write with a marker.",
+  "exHe": "אני כותב בטוש."
+ },
+ {
+  "id": "highlighter",
+  "en": "highlighter",
+  "he": "מדגיש",
+  "level": 3,
+  "topic": "school2",
+  "pos": "noun",
+  "ex": "I use a highlighter.",
+  "exHe": "אני משתמש במדגיש."
+ },
+ {
+  "id": "pencil_case",
+  "en": "pencil case",
+  "he": "קלמר",
+  "level": 3,
+  "topic": "school2",
+  "pos": "noun",
+  "ex": "The pencils are in the pencil case.",
+  "exHe": "העפרונות בקלמר."
+ },
+ {
+  "id": "sharpener",
+  "en": "sharpener",
+  "he": "מחדד",
+  "level": 3,
+  "topic": "school2",
+  "pos": "noun",
+  "ex": "I use a sharpener.",
+  "exHe": "אני משתמש במחדד."
+ },
+ {
+  "id": "glue",
+  "en": "glue",
+  "he": "דבק",
+  "level": 3,
+  "topic": "school2",
+  "pos": "noun",
+  "ex": "I use glue for the picture.",
+  "exHe": "אני משתמש בדבק לתמונה."
+ },
+ {
+  "id": "tape",
+  "en": "tape",
+  "he": "סרט הדבקה",
+  "level": 3,
+  "topic": "school2",
+  "pos": "noun",
+  "ex": "I use tape to fix the paper.",
+  "exHe": "אני משתמש בסרט הדבקה כדי לתקן את הנייר."
+ },
+ {
+  "id": "stapler",
+  "en": "stapler",
+  "he": "מהדק",
+  "level": 3,
+  "topic": "school2",
+  "pos": "noun",
+  "ex": "The stapler is on the desk.",
+  "exHe": "המהדק על השולחן."
+ },
+ {
+  "id": "joy",
+  "en": "joy",
+  "he": "שמחה",
+  "level": 3,
+  "topic": "feelings3",
+  "pos": "noun",
+  "ex": "The kids shout with joy.",
+  "exHe": "הילדים צועקים משמחה."
+ },
+ {
+  "id": "fear",
+  "en": "fear",
+  "he": "פחד",
+  "level": 3,
+  "topic": "feelings3",
+  "pos": "noun",
+  "ex": "I feel fear in the dark.",
+  "exHe": "אני מרגיש פחד בחושך."
+ },
+ {
+  "id": "anger",
+  "en": "anger",
+  "he": "כעס",
+  "level": 3,
+  "topic": "feelings3",
+  "pos": "noun",
+  "ex": "He is full of anger.",
+  "exHe": "הוא מלא כעס."
+ },
+ {
+  "id": "surprise",
+  "en": "surprise",
+  "he": "הפתעה",
+  "level": 3,
+  "topic": "feelings3",
+  "pos": "noun",
+  "ex": "The party is a surprise.",
+  "exHe": "המסיבה היא הפתעה."
+ },
+ {
+  "id": "worry",
+  "en": "worry",
+  "he": "דאגה",
+  "level": 3,
+  "topic": "feelings3",
+  "pos": "noun",
+  "ex": "I have a worry about the test.",
+  "exHe": "יש לי דאגה בקשר למבחן."
+ },
+ {
+  "id": "laughter",
+  "en": "laughter",
+  "he": "צחוק",
+  "level": 3,
+  "topic": "feelings3",
+  "pos": "noun",
+  "ex": "I hear laughter.",
+  "exHe": "אני שומע צחוק."
+ },
+ {
+  "id": "kindness",
+  "en": "kindness",
+  "he": "אדיבות",
+  "level": 3,
+  "topic": "feelings3",
+  "pos": "noun",
+  "ex": "Thank you for your kindness.",
+  "exHe": "תודה על האדיבות שלך."
+ },
+ {
+  "id": "courage",
+  "en": "courage",
+  "he": "אומץ",
+  "level": 3,
+  "topic": "feelings3",
+  "pos": "noun",
+  "ex": "The firefighter has courage.",
+  "exHe": "לכבאי יש אומץ."
+ },
+ {
+  "id": "friendship",
+  "en": "friendship",
+  "he": "ידידות",
+  "level": 3,
+  "topic": "feelings3",
+  "pos": "noun",
+  "ex": "Friendship is important.",
+  "exHe": "ידידות חשובה."
+ },
+ {
+  "id": "chore",
+  "en": "chore",
+  "he": "מטלה בבית",
+  "level": 3,
+  "topic": "home2",
+  "pos": "noun",
+  "ex": "My chore is to wash the dishes.",
+  "exHe": "המטלה שלי היא לשטוף כלים."
+ },
+ {
+  "id": "laundry",
+  "en": "laundry",
+  "he": "כביסה",
+  "level": 3,
+  "topic": "home2",
+  "pos": "noun",
+  "ex": "I fold the laundry.",
+  "exHe": "אני מקפל את הכביסה."
+ },
+ {
+  "id": "dishes",
+  "en": "dishes",
+  "he": "כלים (צלחות)",
+  "level": 3,
+  "topic": "home2",
+  "pos": "noun",
+  "ex": "I wash the dishes.",
+  "exHe": "אני שוטף את הכלים."
+ },
+ {
+  "id": "garbage",
+  "en": "garbage",
+  "he": "אשפה",
+  "level": 3,
+  "topic": "home2",
+  "pos": "noun",
+  "ex": "I take out the garbage.",
+  "exHe": "אני מוציא את האשפה."
+ },
+ {
+  "id": "attic",
+  "en": "attic",
+  "he": "עליית גג",
+  "level": 3,
+  "topic": "home2",
+  "pos": "noun",
+  "ex": "The old toys are in the attic.",
+  "exHe": "הצעצועים הישנים בעליית הגג."
+ },
+ {
+  "id": "basement",
+  "en": "basement",
+  "he": "מרתף",
+  "level": 3,
+  "topic": "home2",
+  "pos": "noun",
+  "ex": "The basement is cold.",
+  "exHe": "המרתף קר."
+ },
+ {
+  "id": "doorbell",
+  "en": "doorbell",
+  "he": "פעמון דלת",
+  "level": 3,
+  "topic": "home2",
+  "pos": "noun",
+  "ex": "I ring the doorbell.",
+  "exHe": "אני מצלצל בפעמון הדלת."
+ },
+ {
+  "id": "doormat",
+  "en": "doormat",
+  "he": "שטיחון כניסה",
+  "level": 3,
+  "topic": "home2",
+  "pos": "noun",
+  "ex": "The doormat is at the door.",
+  "exHe": "שטיחון הכניסה ליד הדלת."
+ },
+ {
+  "id": "address",
+  "en": "address",
+  "he": "כתובת",
+  "level": 3,
+  "topic": "home2",
+  "pos": "noun",
+  "ex": "What is your address?",
+  "exHe": "מה הכתובת שלך?"
+ },
+ {
+  "id": "neighborhood",
+  "en": "neighborhood",
+  "he": "שכונה",
+  "level": 3,
+  "topic": "home2",
+  "pos": "noun",
+  "ex": "I live in a quiet neighborhood.",
+  "exHe": "אני גר בשכונה שקטה."
+ },
+ {
+  "id": "mailman",
+  "en": "mailman",
+  "he": "דוור",
+  "level": 3,
+  "topic": "home2",
+  "pos": "noun",
+  "ex": "The mailman brings the letters.",
+  "exHe": "הדוור מביא את המכתבים."
+ },
+ {
+  "id": "postcard",
+  "en": "postcard",
+  "he": "גלויה",
+  "level": 3,
+  "topic": "home2",
+  "pos": "noun",
+  "ex": "I send a postcard from the trip.",
+  "exHe": "אני שולח גלויה מהטיול."
+ },
+ {
+  "id": "stamp",
+  "en": "stamp",
+  "he": "בול",
+  "level": 3,
+  "topic": "home2",
+  "pos": "noun",
+  "ex": "I put a stamp on the letter.",
+  "exHe": "אני מדביק בול על המכתב."
+ },
+ {
+  "id": "parcel",
+  "en": "parcel",
+  "he": "חבילה",
+  "level": 3,
+  "topic": "home2",
+  "pos": "noun",
+  "ex": "The parcel comes by mail.",
+  "exHe": "החבילה מגיעה בדואר."
+ },
+ {
+  "id": "accident",
+  "en": "accident",
+  "he": "תאונה",
+  "level": 3,
+  "topic": "safety",
+  "pos": "noun",
+  "ex": "There is an accident on the road.",
+  "exHe": "יש תאונה בכביש."
+ },
+ {
+  "id": "emergency",
+  "en": "emergency",
+  "he": "מצב חירום",
+  "level": 3,
+  "topic": "safety",
+  "pos": "noun",
+  "ex": "Call 101 in an emergency.",
+  "exHe": "תתקשר ל-101 במצב חירום."
+ },
+ {
+  "id": "first_aid",
+  "en": "first aid",
+  "he": "עזרה ראשונה",
+  "level": 3,
+  "topic": "safety",
+  "pos": "noun",
+  "ex": "The nurse gives first aid.",
+  "exHe": "האחות נותנת עזרה ראשונה."
+ },
+ {
+  "id": "fire_alarm",
+  "en": "fire alarm",
+  "he": "אזעקת אש",
+  "level": 3,
+  "topic": "safety",
+  "pos": "noun",
+  "ex": "The fire alarm is loud.",
+  "exHe": "אזעקת האש רועשת."
+ },
+ {
+  "id": "lifeguard",
+  "en": "lifeguard",
+  "he": "מציל",
+  "level": 3,
+  "topic": "safety",
+  "pos": "noun",
+  "ex": "The lifeguard sits near the pool.",
+  "exHe": "המציל יושב ליד הבריכה."
+ },
+ {
+  "id": "life_jacket",
+  "en": "life jacket",
+  "he": "אפודת הצלה",
+  "level": 3,
+  "topic": "safety",
+  "pos": "noun",
+  "ex": "Wear a life jacket on the boat.",
+  "exHe": "תלבש אפודת הצלה בסירה."
+ },
+ {
+  "id": "warning",
+  "en": "warning",
+  "he": "אזהרה",
+  "level": 3,
+  "topic": "safety",
+  "pos": "noun",
+  "ex": "There is a warning sign.",
+  "exHe": "יש שלט אזהרה."
+ },
+ {
+  "id": "shelter",
+  "en": "shelter",
+  "he": "מקלט",
+  "level": 3,
+  "topic": "safety",
+  "pos": "noun",
+  "ex": "We go to the shelter.",
+  "exHe": "אנחנו הולכים למקלט."
  }
 ]
