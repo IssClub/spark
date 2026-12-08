@@ -15,7 +15,7 @@ async function ask({ stage, item, ctx, verdict, t0 }) {
   const wrong = [];
   for (const w of others) { if (wrong.length < 2 && !wrong.some((x) => initial(x) === initial(w))) wrong.push(w); }
   const opts = shuffle([right, ...wrong], ctx.rng);
-  const say = () => ctx.speak(item.say);
+  const say = () => ctx.speak(`${item.upper}. The letter ${item.upper}.`); // בלי מילה, כדי לא לגלות את התשובה
   const buttons = opts.map((o) => el('button', { class: 'pic-opt', type: 'button', 'aria-label': 'תמונה' },
     el('img', { src: o.img, alt: '' }), el('span', { class: 'cap', style: { minHeight: '22px' } }, ' ')));
   stage.append(
