@@ -4056,8 +4056,8 @@
   "level": 4,
   "topic": "phrasal",
   "pos": "verb",
-  "ex": "The car breaks down.",
-  "exHe": "המכונית מתקלקלת."
+  "ex": "The old car can break down.",
+  "exHe": "המכונית הישנה עלולה להתקלקל."
  },
  {
   "id": "bring_up",
@@ -4186,8 +4186,8 @@
   "level": 4,
   "topic": "phrasal",
   "pos": "verb",
-  "ex": "The show goes on.",
-  "exHe": "ההצגה נמשכת."
+  "ex": "Please go on with the story.",
+  "exHe": "בבקשה תמשיך עם הסיפור."
  },
  {
   "id": "hand_in",
@@ -4256,8 +4256,8 @@
   "level": 4,
   "topic": "phrasal",
   "pos": "verb",
-  "ex": "The teacher points out the mistake.",
-  "exHe": "המורה מצביעה על הטעות."
+  "ex": "Can you point out the mistake?",
+  "exHe": "אתה יכול להצביע על הטעות?"
  },
  {
   "id": "run_out_of",
