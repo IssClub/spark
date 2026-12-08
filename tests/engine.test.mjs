@@ -387,6 +387,7 @@ test('סצנות: כל חפץ הוא מילה עם איור, כל אזור בצ�
   assert.ok(scenes.length >= 12);
   for (const sc of scenes) {
     assert.ok(sc.title && sc.he && [1, 2, 3].includes(sc.level), sc.id);
+    if (sc.photo) continue; // נבדקות בנפרד, בבדיקת סצנות מצילומים
     if (sc.svg) {
       const svg = fs.readFileSync(`content/scenes/${sc.svg}`, 'utf8');
       assert.ok(sc.spots.length >= 6, sc.id);
@@ -833,6 +834,26 @@ test('שיחות: לכל תור 2 שגויות קרובות ו-2 רחוקות, �
     for (const w of [...n.wrong.near, ...n.wrong.far]) {
       assert.ok(w.en && w.he);
       assert.equal(judge([w.en], n.replies.map((r) => r.en), allWrong).ok, false, `${d.id}/${id}: "${w.en}" נחשבת נכונה`);
+    }
+  }
+});
+
+// ---------- סצנות מצילומים ----------
+test('סצנות מצילום: קובץ קיים, אזורי לחיצה בתוך התמונה, כל מילה קיימת, ובלי מזהים כפולים', () => {
+  const scenes = JSON.parse(fs.readFileSync('content/scenes.json', 'utf8')).filter((s) => s.photo);
+  assert.ok(scenes.length >= 7);
+  const ids = new Set(['words-l1.json', 'words-l2.json', 'words-l3.json', 'words-l4.json', 'words-l5.json'].flatMap((f) => JSON.parse(fs.readFileSync(`content/${f}`, 'utf8'))).map((w) => w.id));
+  for (const s of scenes) {
+    assert.ok(fs.existsSync(`content/scenes/photos/${s.photo}`), `${s.id}: חסר קובץ`);
+    assert.ok(s.ratio > 0.3 && s.ratio < 3);
+    assert.ok(s.spots.length >= 8, `${s.id}: מעט אזורים`);
+    assert.equal(new Set(s.spots.map((p) => p.id)).size, s.spots.length, `${s.id}: מזהים כפולים`);
+    assert.equal(new Set(s.spots.map((p) => p.w)).size, s.spots.length, `${s.id}: אותה מילה בשני אזורים`);
+    for (const p of s.spots) {
+      assert.ok(ids.has(p.w), `${s.id}: המילה ${p.w} לא קיימת`);
+      const [cx, cy, w, h] = p.at;
+      assert.ok(cx - w / 2 >= -2 && cx + w / 2 <= 102 && cy - h / 2 >= -2 && cy + h / 2 <= 102, `${s.id}/${p.id}: מחוץ לתמונה`);
+      assert.ok(w >= 4 && h >= 4, `${s.id}/${p.id}: קטן מדי ללחיצה`);
     }
   }
 });

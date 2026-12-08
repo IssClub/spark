@@ -3368,5 +3368,115 @@
   "pos": "noun",
   "ex": "We swim in the sea in summer.",
   "exHe": "אנחנו שוחים בים בקיץ."
+ },
+ {
+  "id": "glass",
+  "en": "glass",
+  "he": "כוס זכוכית",
+  "level": 2,
+  "topic": "food",
+  "pos": "noun",
+  "ex": "There is water in the glass.",
+  "exHe": "יש מים בכוס."
+ },
+ {
+  "id": "napkin",
+  "en": "napkin",
+  "he": "מפית",
+  "level": 2,
+  "topic": "food",
+  "pos": "noun",
+  "ex": "Please give me a napkin.",
+  "exHe": "בבקשה תן לי מפית."
+ },
+ {
+  "id": "curtain",
+  "en": "curtain",
+  "he": "וילון",
+  "level": 2,
+  "topic": "home",
+  "pos": "noun",
+  "ex": "The curtain is white.",
+  "exHe": "הווילון לבן."
+ },
+ {
+  "id": "pool",
+  "en": "pool",
+  "he": "בריכה",
+  "level": 2,
+  "topic": "places",
+  "pos": "noun",
+  "ex": "We swim in the pool.",
+  "exHe": "אנחנו שוחים בבריכה."
+ },
+ {
+  "id": "sink",
+  "en": "sink",
+  "he": "כיור",
+  "level": 2,
+  "topic": "home",
+  "pos": "noun",
+  "ex": "I wash my hands in the sink.",
+  "exHe": "אני שוטף ידיים בכיור."
+ },
+ {
+  "id": "tap",
+  "en": "tap",
+  "he": "ברז",
+  "level": 2,
+  "topic": "home",
+  "pos": "noun",
+  "ex": "Please close the tap.",
+  "exHe": "בבקשה סגור את הברז."
+ },
+ {
+  "id": "toilet_paper",
+  "en": "toilet paper",
+  "he": "נייר טואלט",
+  "level": 2,
+  "topic": "home",
+  "pos": "noun",
+  "ex": "We need more toilet paper.",
+  "exHe": "אנחנו צריכים עוד נייר טואלט."
+ },
+ {
+  "id": "laptop",
+  "en": "laptop",
+  "he": "מחשב נייד",
+  "level": 2,
+  "topic": "technology",
+  "pos": "noun",
+  "ex": "My dad works on a laptop.",
+  "exHe": "אבא שלי עובד על מחשב נייד."
+ },
+ {
+  "id": "building",
+  "en": "building",
+  "he": "בניין",
+  "level": 2,
+  "topic": "places",
+  "pos": "noun",
+  "ex": "The building is very tall.",
+  "exHe": "הבניין גבוה מאוד."
+ },
+ {
+  "id": "unicorn",
+  "en": "unicorn",
+  "he": "חד קרן",
+  "level": 2,
+  "topic": "toys",
+  "pos": "noun",
+  "ex": "The unicorn has a magic horn.",
+  "exHe": "לחד הקרן יש קרן קסומה."
+ },
+ {
+  "id": "sidewalk",
+  "en": "sidewalk",
+  "he": "מדרכה",
+  "level": 2,
+  "topic": "places",
+  "pos": "noun",
+  "ex": "We walk on the sidewalk.",
+  "exHe": "אנחנו הולכים על המדרכה."
  }
 ]

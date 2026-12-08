@@ -75,6 +75,7 @@ registerKind('degree', (x) => ({
 registerKind('scene', (x) => ({
   key: `scene:${x.id}`, kind: 'scene', skill: 'vocabulary', level: x.level, topic: 'scenes',
   id: x.id, title: x.title, he: x.he, bg: x.bg, objects: x.objects || [], svg: x.svg || null, spots: x.spots || null,
+  photo: x.photo || null, ratio: x.ratio || 1.5, // photo: צילום עם אזורי לחיצה באחוזים [מרכז x, מרכז y, רוחב, גובה]
 }));
 
 registerKind('dialogue', (x) => ({
