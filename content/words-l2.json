@@ -3478,5 +3478,85 @@
   "pos": "noun",
   "ex": "We walk on the sidewalk.",
   "exHe": "אנחנו הולכים על המדרכה."
+ },
+ {
+  "id": "bench",
+  "en": "bench",
+  "he": "ספסל",
+  "level": 2,
+  "topic": "places",
+  "pos": "noun",
+  "ex": "We sit on the bench in the park.",
+  "exHe": "אנחנו יושבים על הספסל בפארק."
+ },
+ {
+  "id": "swing",
+  "en": "swing",
+  "he": "נדנדה",
+  "level": 2,
+  "topic": "toys",
+  "pos": "noun",
+  "ex": "I play on the swing.",
+  "exHe": "אני משחק על הנדנדה."
+ },
+ {
+  "id": "slide",
+  "en": "slide",
+  "he": "מגלשה",
+  "level": 2,
+  "topic": "toys",
+  "pos": "noun",
+  "ex": "The slide is red.",
+  "exHe": "המגלשה אדומה."
+ },
+ {
+  "id": "toilet",
+  "en": "toilet",
+  "he": "אסלה",
+  "level": 2,
+  "topic": "home",
+  "pos": "noun",
+  "ex": "The toilet is next to the sink.",
+  "exHe": "האסלה ליד הכיור."
+ },
+ {
+  "id": "stove",
+  "en": "stove",
+  "he": "כיריים",
+  "level": 2,
+  "topic": "home",
+  "pos": "noun",
+  "ex": "My mom cooks on the stove.",
+  "exHe": "אמא שלי מבשלת על הכיריים."
+ },
+ {
+  "id": "shopping_cart",
+  "en": "shopping cart",
+  "he": "עגלת קניות",
+  "level": 2,
+  "topic": "places",
+  "pos": "noun",
+  "ex": "We put the food in the shopping cart.",
+  "exHe": "אנחנו שמים את האוכל בעגלת הקניות."
+ },
+ {
+  "id": "path",
+  "en": "path",
+  "he": "שביל",
+  "level": 2,
+  "topic": "nature",
+  "pos": "noun",
+  "ex": "We walk on the path.",
+  "exHe": "אנחנו הולכים על השביל."
+ },
+ {
+  "id": "cafe",
+  "en": "cafe",
+  "he": "בית קפה",
+  "level": 2,
+  "topic": "places",
+  "pos": "noun",
+  "ex": "We drink hot chocolate at the cafe.",
+  "exHe": "אנחנו שותים שוקו חם בבית הקפה."
  }
 ]

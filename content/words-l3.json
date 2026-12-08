@@ -3007,5 +3007,25 @@
   "pos": "noun",
   "ex": "Cross the street at the crosswalk.",
   "exHe": "חוצים את הכביש במעבר החצייה."
+ },
+ {
+  "id": "rocking_horse",
+  "en": "rocking horse",
+  "he": "סוס נדנדה",
+  "level": 3,
+  "topic": "toys",
+  "pos": "noun",
+  "ex": "The rocking horse is made of wood.",
+  "exHe": "סוס הנדנדה עשוי מעץ."
+ },
+ {
+  "id": "bakery",
+  "en": "bakery",
+  "he": "מאפייה",
+  "level": 3,
+  "topic": "places",
+  "pos": "noun",
+  "ex": "The bakery sells fresh bread.",
+  "exHe": "המאפייה מוכרת לחם טרי."
  }
 ]

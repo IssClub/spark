@@ -2728,5 +2728,25 @@
   "pos": "noun",
   "ex": "I use an eraser to fix my mistake.",
   "exHe": "אני משתמש במחק כדי לתקן את הטעות."
+ },
+ {
+  "id": "lamp",
+  "en": "lamp",
+  "he": "מנורה",
+  "level": 1,
+  "topic": "home",
+  "pos": "noun",
+  "ex": "The lamp is on the desk.",
+  "exHe": "המנורה על השולחן."
+ },
+ {
+  "id": "basket",
+  "en": "basket",
+  "he": "סל",
+  "level": 1,
+  "topic": "home",
+  "pos": "noun",
+  "ex": "The toys are in the basket.",
+  "exHe": "הצעצועים בסל."
  }
 ]
