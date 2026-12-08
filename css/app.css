@@ -547,3 +547,4 @@ button.chip-word { border: 0; font: inherit; cursor: pointer; }
 .scene-svg .spot.x-mark { filter: drop-shadow(0 0 8px #D6295A); }
 @keyframes x-shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
 .tap-hint { margin-top: 6px; color: var(--red); font-weight: 700; font-size: 17px; }
+.scene .spot.hit.alt::after { display: none; } /* מופעים נוספים של אותו חפץ: בלי נקודת רמז */
