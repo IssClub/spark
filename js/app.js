@@ -18,6 +18,7 @@ import { challengeScreen } from './screens/challenge.js';
 import { guestStartScreen } from './screens/guest-start.js';
 import { challengeStatsScreen } from './screens/challenge-stats.js';
 import { challengePickScreen } from './screens/challenge-pick.js';
+import { gamesScreen } from './screens/games.js';
 import { dialogueScreen } from './screens/dialogue.js';
 import { fxDemoScreen } from './screens/fx-demo.js';
 
@@ -39,6 +40,7 @@ const screens = {
   challengeStats: challengeStatsScreen,
   guestStart: guestStartScreen,
   dialogue: dialogueScreen,
+  games: gamesScreen,
   fxDemo: fxDemoScreen,
 };
 

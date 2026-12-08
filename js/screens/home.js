@@ -65,6 +65,7 @@ export function homeScreen({ go }) {
       onclick: () => go(needsPlacement ? 'placement' : 'session'),
     }, 'בוא נתחיל'),
     !ready && el('div', { class: 'soon' }, 'בקרוב'),
+    el('button', { class: 'btn-pick-game', type: 'button', onclick: () => go('games') }, 'או: בחירת משחק'),
   );
 
   const dialogueCard = el('button', { class: 'card dlg-card', type: 'button', onclick: () => go('dialogue') },
