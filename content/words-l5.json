@@ -1068,5 +1068,2565 @@
   "pos": "adjective",
   "ex": "It is likely to rain tomorrow.",
   "exHe": "סביר שירד גשם מחר."
+ },
+ {
+  "id": "analysis",
+  "en": "analysis",
+  "he": "ניתוח",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "The analysis shows a clear trend.",
+  "exHe": "הניתוח מראה מגמה ברורה."
+ },
+ {
+  "id": "assessment",
+  "en": "assessment",
+  "he": "הערכה",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "The teacher gives an assessment of my work.",
+  "exHe": "המורה נותנת הערכה לעבודה שלי."
+ },
+ {
+  "id": "authority",
+  "en": "authority",
+  "he": "סמכות",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "The police have the authority to stop cars.",
+  "exHe": "למשטרה יש סמכות לעצור מכוניות."
+ },
+ {
+  "id": "barrier",
+  "en": "barrier",
+  "he": "מחסום",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "Language can be a barrier.",
+  "exHe": "שפה יכולה להיות מחסום."
+ },
+ {
+  "id": "capacity",
+  "en": "capacity",
+  "he": "קיבולת",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "The hall has a capacity of two hundred.",
+  "exHe": "לאולם קיבולת של מאתיים איש."
+ },
+ {
+  "id": "category",
+  "en": "category",
+  "he": "קטגוריה",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "This book belongs to a different category.",
+  "exHe": "הספר הזה שייך לקטגוריה אחרת."
+ },
+ {
+  "id": "characteristic",
+  "en": "characteristic",
+  "he": "מאפיין",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "Kindness is a characteristic of my friend.",
+  "exHe": "טוב לב הוא מאפיין של החבר שלי."
+ },
+ {
+  "id": "coincidence",
+  "en": "coincidence",
+  "he": "צירוף מקרים",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "It is a coincidence that we met.",
+  "exHe": "זה צירוף מקרים שנפגשנו."
+ },
+ {
+  "id": "commitment",
+  "en": "commitment",
+  "he": "מחויבות",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "He shows commitment to his work.",
+  "exHe": "הוא מראה מחויבות לעבודה שלו."
+ },
+ {
+  "id": "competition",
+  "en": "competition",
+  "he": "תחרות",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "There is a competition between the schools.",
+  "exHe": "יש תחרות בין בתי הספר."
+ },
+ {
+  "id": "complexity",
+  "en": "complexity",
+  "he": "מורכבות",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "The complexity of the problem surprises me.",
+  "exHe": "המורכבות של הבעיה מפתיעה אותי."
+ },
+ {
+  "id": "component",
+  "en": "component",
+  "he": "רכיב",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "Each component is important.",
+  "exHe": "כל רכיב חשוב."
+ },
+ {
+  "id": "confidence",
+  "en": "confidence",
+  "he": "ביטחון עצמי",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "She speaks with confidence.",
+  "exHe": "היא מדברת בביטחון."
+ },
+ {
+  "id": "conflict",
+  "en": "conflict",
+  "he": "סכסוך",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "The conflict ends with a talk.",
+  "exHe": "הסכסוך מסתיים בשיחה."
+ },
+ {
+  "id": "consumption",
+  "en": "consumption",
+  "he": "צריכה",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "The consumption of water is high.",
+  "exHe": "צריכת המים גבוהה."
+ },
+ {
+  "id": "context",
+  "en": "context",
+  "he": "הקשר",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "You understand the word from the context.",
+  "exHe": "מבינים את המילה מההקשר."
+ },
+ {
+  "id": "contrast",
+  "en": "contrast",
+  "he": "ניגוד",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "There is a big contrast between the two pictures.",
+  "exHe": "יש ניגוד גדול בין שתי התמונות."
+ },
+ {
+  "id": "controversy",
+  "en": "controversy",
+  "he": "מחלוקת",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "The new law causes controversy.",
+  "exHe": "החוק החדש גורם למחלוקת."
+ },
+ {
+  "id": "convention",
+  "en": "convention",
+  "he": "מוסכמה",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "It is a social convention to say hello.",
+  "exHe": "זו מוסכמה חברתית לומר שלום."
+ },
+ {
+  "id": "creativity",
+  "en": "creativity",
+  "he": "יצירתיות",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "Art needs creativity.",
+  "exHe": "אמנות דורשת יצירתיות."
+ },
+ {
+  "id": "crisis",
+  "en": "crisis",
+  "he": "משבר",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "The country has an economic crisis.",
+  "exHe": "במדינה יש משבר כלכלי."
+ },
+ {
+  "id": "debate",
+  "en": "debate",
+  "he": "ויכוח",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "We have a debate in class.",
+  "exHe": "יש לנו ויכוח בכיתה."
+ },
+ {
+  "id": "definition",
+  "en": "definition",
+  "he": "הגדרה",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "I look up the definition in the dictionary.",
+  "exHe": "אני מחפש את ההגדרה במילון."
+ },
+ {
+  "id": "democracy",
+  "en": "democracy",
+  "he": "דמוקרטיה",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "Israel is a democracy.",
+  "exHe": "ישראל היא דמוקרטיה."
+ },
+ {
+  "id": "dependence",
+  "en": "dependence",
+  "he": "תלות",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "The dependence on phones is growing.",
+  "exHe": "התלות בטלפונים גדלה."
+ },
+ {
+  "id": "discipline",
+  "en": "discipline",
+  "he": "משמעת",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "The team needs discipline.",
+  "exHe": "הקבוצה צריכה משמעת."
+ },
+ {
+  "id": "discrimination",
+  "en": "discrimination",
+  "he": "אפליה",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "Discrimination is wrong.",
+  "exHe": "אפליה היא דבר לא נכון."
+ },
+ {
+  "id": "diversity",
+  "en": "diversity",
+  "he": "מגוון",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "The city has a lot of diversity.",
+  "exHe": "בעיר יש הרבה מגוון."
+ },
+ {
+  "id": "efficiency",
+  "en": "efficiency",
+  "he": "יעילות",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "The efficiency of the machine is high.",
+  "exHe": "היעילות של המכונה גבוהה."
+ },
+ {
+  "id": "element",
+  "en": "element",
+  "he": "מרכיב/יסוד",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "Water is an important element of life.",
+  "exHe": "מים הם יסוד חשוב בחיים."
+ },
+ {
+  "id": "emotion",
+  "en": "emotion",
+  "he": "רגש",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "I feel a strong emotion.",
+  "exHe": "אני מרגיש רגש חזק."
+ },
+ {
+  "id": "enthusiasm",
+  "en": "enthusiasm",
+  "he": "התלהבות",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "The kids show enthusiasm.",
+  "exHe": "הילדים מראים התלהבות."
+ },
+ {
+  "id": "equality",
+  "en": "equality",
+  "he": "שוויון",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "Equality is important to everyone.",
+  "exHe": "שוויון חשוב לכולם."
+ },
+ {
+  "id": "ethics",
+  "en": "ethics",
+  "he": "אתיקה",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "The class talks about ethics.",
+  "exHe": "הכיתה מדברת על אתיקה."
+ },
+ {
+  "id": "evaluation",
+  "en": "evaluation",
+  "he": "הערכה",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "The evaluation of the project is good.",
+  "exHe": "ההערכה של הפרויקט טובה."
+ },
+ {
+  "id": "evolution",
+  "en": "evolution",
+  "he": "התפתחות",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "The evolution of animals takes millions of years.",
+  "exHe": "התפתחות החיות לוקחת מיליוני שנים."
+ },
+ {
+  "id": "exception",
+  "en": "exception",
+  "he": "יוצא מן הכלל",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "This word is an exception to the rule.",
+  "exHe": "המילה הזאת היא יוצאת דופן לכלל."
+ },
+ {
+  "id": "expansion",
+  "en": "expansion",
+  "he": "התרחבות",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "The expansion of the city is fast.",
+  "exHe": "התרחבות העיר מהירה."
+ },
+ {
+  "id": "expertise",
+  "en": "expertise",
+  "he": "מומחיות",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "The doctor has a lot of expertise.",
+  "exHe": "לרופא יש הרבה מומחיות."
+ },
+ {
+  "id": "exposure",
+  "en": "exposure",
+  "he": "חשיפה",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "Too much exposure to the sun is bad.",
+  "exHe": "חשיפה רבה מדי לשמש מזיקה."
+ },
+ {
+  "id": "extent",
+  "en": "extent",
+  "he": "היקף/מידה",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "I do not know the extent of the damage.",
+  "exHe": "אני לא יודע את היקף הנזק."
+ },
+ {
+  "id": "failure",
+  "en": "failure",
+  "he": "כישלון",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "Failure helps us learn.",
+  "exHe": "כישלון עוזר לנו ללמוד."
+ },
+ {
+  "id": "fiction",
+  "en": "fiction",
+  "he": "בדיון",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "I like to read fiction.",
+  "exHe": "אני אוהב לקרוא ספרות בדיונית."
+ },
+ {
+  "id": "flexibility",
+  "en": "flexibility",
+  "he": "גמישות",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "Dancers need flexibility.",
+  "exHe": "רקדנים צריכים גמישות."
+ },
+ {
+  "id": "foundation",
+  "en": "foundation",
+  "he": "יסוד",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "The foundation of the house is strong.",
+  "exHe": "היסוד של הבית חזק."
+ },
+ {
+  "id": "framework",
+  "en": "framework",
+  "he": "מסגרת",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "We work in a clear framework.",
+  "exHe": "אנחנו עובדים במסגרת ברורה."
+ },
+ {
+  "id": "function",
+  "en": "function",
+  "he": "תפקוד",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "The function of the heart is to pump blood.",
+  "exHe": "תפקיד הלב הוא לשאוב דם."
+ },
+ {
+  "id": "guidance",
+  "en": "guidance",
+  "he": "הדרכה",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "I need some guidance.",
+  "exHe": "אני צריך קצת הדרכה."
+ },
+ {
+  "id": "hypothesis",
+  "en": "hypothesis",
+  "he": "השערה",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "We test the hypothesis.",
+  "exHe": "אנחנו בודקים את ההשערה."
+ },
+ {
+  "id": "identity",
+  "en": "identity",
+  "he": "זהות",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "Everyone has an identity.",
+  "exHe": "לכל אחד יש זהות."
+ },
+ {
+  "id": "illustration",
+  "en": "illustration",
+  "he": "איור",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "The book has a nice illustration.",
+  "exHe": "בספר יש איור יפה."
+ },
+ {
+  "id": "imagination",
+  "en": "imagination",
+  "he": "דמיון",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "Children have a great imagination.",
+  "exHe": "לילדים יש דמיון עשיר."
+ },
+ {
+  "id": "implication",
+  "en": "implication",
+  "he": "השלכה",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "The implication of this decision is big.",
+  "exHe": "ההשלכה של ההחלטה הזאת גדולה."
+ },
+ {
+  "id": "independence",
+  "en": "independence",
+  "he": "עצמאות",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "The country celebrates its independence.",
+  "exHe": "המדינה חוגגת את העצמאות שלה."
+ },
+ {
+  "id": "inequality",
+  "en": "inequality",
+  "he": "אי שוויון",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "Inequality is a problem in many countries.",
+  "exHe": "אי שוויון הוא בעיה במדינות רבות."
+ },
+ {
+  "id": "inflation",
+  "en": "inflation",
+  "he": "אינפלציה",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "Inflation makes prices go up.",
+  "exHe": "אינפלציה גורמת למחירים לעלות."
+ },
+ {
+  "id": "initiative",
+  "en": "initiative",
+  "he": "יוזמה",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "She takes the initiative.",
+  "exHe": "היא לוקחת יוזמה."
+ },
+ {
+  "id": "innovation",
+  "en": "innovation",
+  "he": "חדשנות",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "Innovation changes our lives.",
+  "exHe": "חדשנות משנה את חיינו."
+ },
+ {
+  "id": "insight",
+  "en": "insight",
+  "he": "תובנה",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "The book gives an insight into history.",
+  "exHe": "הספר נותן תובנה על ההיסטוריה."
+ },
+ {
+  "id": "instinct",
+  "en": "instinct",
+  "he": "אינסטינקט",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "Animals follow their instinct.",
+  "exHe": "חיות הולכות אחרי האינסטינקט שלהן."
+ },
+ {
+  "id": "institution",
+  "en": "institution",
+  "he": "מוסד",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "The school is an important institution.",
+  "exHe": "בית הספר הוא מוסד חשוב."
+ },
+ {
+  "id": "integration",
+  "en": "integration",
+  "he": "שילוב",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "The integration of new students takes time.",
+  "exHe": "שילוב תלמידים חדשים לוקח זמן."
+ },
+ {
+  "id": "intelligence",
+  "en": "intelligence",
+  "he": "אינטליגנציה",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "Dolphins show high intelligence.",
+  "exHe": "דולפינים מראים אינטליגנציה גבוהה."
+ },
+ {
+  "id": "interaction",
+  "en": "interaction",
+  "he": "אינטראקציה",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "Interaction with friends is important.",
+  "exHe": "אינטראקציה עם חברים חשובה."
+ },
+ {
+  "id": "interpretation",
+  "en": "interpretation",
+  "he": "פרשנות",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "Each person has a different interpretation.",
+  "exHe": "לכל אדם יש פרשנות שונה."
+ },
+ {
+  "id": "isolation",
+  "en": "isolation",
+  "he": "בידוד",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "He lives in isolation.",
+  "exHe": "הוא חי בבידוד."
+ },
+ {
+  "id": "justice",
+  "en": "justice",
+  "he": "צדק",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "We want justice for everyone.",
+  "exHe": "אנחנו רוצים צדק לכולם."
+ },
+ {
+  "id": "landscape",
+  "en": "landscape",
+  "he": "נוף",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "The landscape is beautiful.",
+  "exHe": "הנוף יפה."
+ },
+ {
+  "id": "legacy",
+  "en": "legacy",
+  "he": "מורשת",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "He leaves a legacy of kindness.",
+  "exHe": "הוא משאיר מורשת של טוב לב."
+ },
+ {
+  "id": "liberty",
+  "en": "liberty",
+  "he": "חירות",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "The statue stands for liberty.",
+  "exHe": "הפסל מסמל חירות."
+ },
+ {
+  "id": "literacy",
+  "en": "literacy",
+  "he": "אוריינות",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "Literacy is important for children.",
+  "exHe": "אוריינות חשובה לילדים."
+ },
+ {
+  "id": "logic",
+  "en": "logic",
+  "he": "היגיון",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "There is no logic in this answer.",
+  "exHe": "אין היגיון בתשובה הזאת."
+ },
+ {
+  "id": "mechanism",
+  "en": "mechanism",
+  "he": "מנגנון",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "The clock has a simple mechanism.",
+  "exHe": "בשעון יש מנגנון פשוט."
+ },
+ {
+  "id": "method",
+  "en": "method",
+  "he": "שיטה",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "This method works well.",
+  "exHe": "השיטה הזאת עובדת היטב."
+ },
+ {
+  "id": "migration",
+  "en": "migration",
+  "he": "הגירה",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "Bird migration happens in autumn.",
+  "exHe": "נדידת ציפורים קורית בסתיו."
+ },
+ {
+  "id": "motivation",
+  "en": "motivation",
+  "he": "מוטיבציה",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "I need more motivation.",
+  "exHe": "אני צריך עוד מוטיבציה."
+ },
+ {
+  "id": "mystery",
+  "en": "mystery",
+  "he": "תעלומה",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "The case is a mystery.",
+  "exHe": "התיק הוא תעלומה."
+ },
+ {
+  "id": "narrative",
+  "en": "narrative",
+  "he": "סיפור/נרטיב",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "The narrative of the film is clear.",
+  "exHe": "העלילה של הסרט ברורה."
+ },
+ {
+  "id": "network",
+  "en": "network",
+  "he": "רשת",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "The school has a computer network.",
+  "exHe": "בבית הספר יש רשת מחשבים."
+ },
+ {
+  "id": "objective",
+  "en": "objective",
+  "he": "מטרה",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "Our objective is to win.",
+  "exHe": "המטרה שלנו היא לנצח."
+ },
+ {
+  "id": "obstacle",
+  "en": "obstacle",
+  "he": "מכשול",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "The runner jumps over an obstacle.",
+  "exHe": "הרץ קופץ מעל מכשול."
+ },
+ {
+  "id": "outcome",
+  "en": "outcome",
+  "he": "תוצאה",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "The outcome of the game is a tie.",
+  "exHe": "תוצאת המשחק היא תיקו."
+ },
+ {
+  "id": "paradox",
+  "en": "paradox",
+  "he": "פרדוקס",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "It is a paradox.",
+  "exHe": "זה פרדוקס."
+ },
+ {
+  "id": "participation",
+  "en": "participation",
+  "he": "השתתפות",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "Participation in class is important.",
+  "exHe": "השתתפות בכיתה חשובה."
+ },
+ {
+  "id": "phenomenon",
+  "en": "phenomenon",
+  "he": "תופעה",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "A rainbow is a natural phenomenon.",
+  "exHe": "קשת היא תופעה טבעית."
+ },
+ {
+  "id": "philosophy",
+  "en": "philosophy",
+  "he": "פילוסופיה",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "He studies philosophy.",
+  "exHe": "הוא לומד פילוסופיה."
+ },
+ {
+  "id": "precision",
+  "en": "precision",
+  "he": "דיוק",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "The machine works with precision.",
+  "exHe": "המכונה עובדת בדיוק."
+ },
+ {
+  "id": "prejudice",
+  "en": "prejudice",
+  "he": "דעה קדומה",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "Prejudice is unfair.",
+  "exHe": "דעה קדומה היא לא הוגנת."
+ },
+ {
+  "id": "principle",
+  "en": "principle",
+  "he": "עיקרון",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "It is a matter of principle.",
+  "exHe": "זה עניין של עיקרון."
+ },
+ {
+  "id": "privacy",
+  "en": "privacy",
+  "he": "פרטיות",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "I want some privacy.",
+  "exHe": "אני רוצה קצת פרטיות."
+ },
+ {
+  "id": "procedure",
+  "en": "procedure",
+  "he": "הליך",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "The procedure is simple.",
+  "exHe": "ההליך פשוט."
+ },
+ {
+  "id": "profession",
+  "en": "profession",
+  "he": "מקצוע",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "Teaching is a noble profession.",
+  "exHe": "הוראה היא מקצוע אציל."
+ },
+ {
+  "id": "progress",
+  "en": "progress",
+  "he": "התקדמות",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "I make good progress.",
+  "exHe": "אני מתקדם יפה."
+ },
+ {
+  "id": "proportion",
+  "en": "proportion",
+  "he": "יחס/פרופורציה",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "The proportion of boys and girls is equal.",
+  "exHe": "היחס בין בנים לבנות שווה."
+ },
+ {
+  "id": "prospect",
+  "en": "prospect",
+  "he": "סיכוי/תקווה",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "There is a good prospect of success.",
+  "exHe": "יש סיכוי טוב להצלחה."
+ },
+ {
+  "id": "psychology",
+  "en": "psychology",
+  "he": "פסיכולוגיה",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "She studies psychology.",
+  "exHe": "היא לומדת פסיכולוגיה."
+ },
+ {
+  "id": "quantity",
+  "en": "quantity",
+  "he": "כמות",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "A large quantity of water is needed.",
+  "exHe": "דרושה כמות גדולה של מים."
+ },
+ {
+  "id": "reality",
+  "en": "reality",
+  "he": "מציאות",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "Reality is different from a dream.",
+  "exHe": "המציאות שונה מחלום."
+ },
+ {
+  "id": "reputation",
+  "en": "reputation",
+  "he": "מוניטין",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "The restaurant has a good reputation.",
+  "exHe": "למסעדה יש מוניטין טוב."
+ },
+ {
+  "id": "resistance",
+  "en": "resistance",
+  "he": "התנגדות",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "There is resistance to the change.",
+  "exHe": "יש התנגדות לשינוי."
+ },
+ {
+  "id": "restriction",
+  "en": "restriction",
+  "he": "הגבלה",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "There is a restriction on parking.",
+  "exHe": "יש הגבלה על חניה."
+ },
+ {
+  "id": "revolution",
+  "en": "revolution",
+  "he": "מהפכה",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "The industrial revolution changed the world.",
+  "exHe": "המהפכה התעשייתית שינתה את העולם."
+ },
+ {
+  "id": "routine",
+  "en": "routine",
+  "he": "שגרה",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "I have a morning routine.",
+  "exHe": "יש לי שגרת בוקר."
+ },
+ {
+  "id": "scenario",
+  "en": "scenario",
+  "he": "תרחיש",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "This is the best scenario.",
+  "exHe": "זה התרחיש הטוב ביותר."
+ },
+ {
+  "id": "sector",
+  "en": "sector",
+  "he": "מגזר",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "He works in the public sector.",
+  "exHe": "הוא עובד במגזר הציבורי."
+ },
+ {
+  "id": "security",
+  "en": "security",
+  "he": "ביטחון",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "Security at the airport is strict.",
+  "exHe": "הביטחון בשדה התעופה קפדני."
+ },
+ {
+  "id": "sequence",
+  "en": "sequence",
+  "he": "רצף",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "Follow the sequence of numbers.",
+  "exHe": "עקוב אחרי רצף המספרים."
+ },
+ {
+  "id": "source",
+  "en": "source",
+  "he": "מקור",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "The sun is a source of light.",
+  "exHe": "השמש היא מקור אור."
+ },
+ {
+  "id": "spectrum",
+  "en": "spectrum",
+  "he": "ספקטרום",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "A rainbow has a spectrum of colors.",
+  "exHe": "לקשת יש ספקטרום צבעים."
+ },
+ {
+  "id": "standard",
+  "en": "standard",
+  "he": "סטנדרט",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "The school has high standards.",
+  "exHe": "לבית הספר יש סטנדרטים גבוהים."
+ },
+ {
+  "id": "statistics",
+  "en": "statistics",
+  "he": "סטטיסטיקה",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "The statistics show a rise.",
+  "exHe": "הסטטיסטיקה מראה עלייה."
+ },
+ {
+  "id": "strategy",
+  "en": "strategy",
+  "he": "אסטרטגיה",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "We need a good strategy.",
+  "exHe": "אנחנו צריכים אסטרטגיה טובה."
+ },
+ {
+  "id": "structure",
+  "en": "structure",
+  "he": "מבנה",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "The structure of the building is strong.",
+  "exHe": "המבנה של הבניין חזק."
+ },
+ {
+  "id": "substance",
+  "en": "substance",
+  "he": "חומר",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "Water is a clear substance.",
+  "exHe": "מים הם חומר שקוף."
+ },
+ {
+  "id": "sustainability",
+  "en": "sustainability",
+  "he": "קיימות",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "Sustainability is important for the planet.",
+  "exHe": "קיימות חשובה לכוכב הלכת."
+ },
+ {
+  "id": "symbol",
+  "en": "symbol",
+  "he": "סמל",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "The dove is a symbol of peace.",
+  "exHe": "היונה היא סמל לשלום."
+ },
+ {
+  "id": "sympathy",
+  "en": "sympathy",
+  "he": "אהדה",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "I feel sympathy for her.",
+  "exHe": "אני מרגיש אהדה כלפיה."
+ },
+ {
+  "id": "technique",
+  "en": "technique",
+  "he": "טכניקה",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "I learn a new technique.",
+  "exHe": "אני לומד טכניקה חדשה."
+ },
+ {
+  "id": "temptation",
+  "en": "temptation",
+  "he": "פיתוי",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "It is hard to resist temptation.",
+  "exHe": "קשה לעמוד בפיתוי."
+ },
+ {
+  "id": "tension",
+  "en": "tension",
+  "he": "מתח",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "There is tension in the room.",
+  "exHe": "יש מתח בחדר."
+ },
+ {
+  "id": "tolerance",
+  "en": "tolerance",
+  "he": "סובלנות",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "Tolerance is important.",
+  "exHe": "סובלנות חשובה."
+ },
+ {
+  "id": "transition",
+  "en": "transition",
+  "he": "מעבר",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "The transition to a new school is hard.",
+  "exHe": "המעבר לבית ספר חדש קשה."
+ },
+ {
+  "id": "transparency",
+  "en": "transparency",
+  "he": "שקיפות",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "We want transparency.",
+  "exHe": "אנחנו רוצים שקיפות."
+ },
+ {
+  "id": "unity",
+  "en": "unity",
+  "he": "אחדות",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "The team shows unity.",
+  "exHe": "הקבוצה מראה אחדות."
+ },
+ {
+  "id": "universe",
+  "en": "universe",
+  "he": "יקום",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "The universe is very big.",
+  "exHe": "היקום גדול מאוד."
+ },
+ {
+  "id": "variation",
+  "en": "variation",
+  "he": "וריאציה",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "There is a variation in the recipe.",
+  "exHe": "יש וריאציה במתכון."
+ },
+ {
+  "id": "victim",
+  "en": "victim",
+  "he": "קורבן",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "The victim gets help.",
+  "exHe": "הקורבן מקבל עזרה."
+ },
+ {
+  "id": "virtue",
+  "en": "virtue",
+  "he": "מעלה",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "Patience is a virtue.",
+  "exHe": "סבלנות היא מעלה."
+ },
+ {
+  "id": "vision",
+  "en": "vision",
+  "he": "חזון/ראייה",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "He has a clear vision for the future.",
+  "exHe": "יש לו חזון ברור לעתיד."
+ },
+ {
+  "id": "welfare",
+  "en": "welfare",
+  "he": "רווחה",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "We care about the welfare of animals.",
+  "exHe": "אכפת לנו מרווחת בעלי החיים."
+ },
+ {
+  "id": "willingness",
+  "en": "willingness",
+  "he": "נכונות",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "I appreciate your willingness to help.",
+  "exHe": "אני מעריך את הנכונות שלך לעזור."
+ },
+ {
+  "id": "wisdom",
+  "en": "wisdom",
+  "he": "חוכמה",
+  "level": 5,
+  "topic": "abstract5b",
+  "pos": "noun",
+  "ex": "Grandpa has a lot of wisdom.",
+  "exHe": "לסבא יש הרבה חוכמה."
+ },
+ {
+  "id": "accelerate",
+  "en": "accelerate",
+  "he": "להאיץ",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "The car accelerates on the highway.",
+  "exHe": "המכונית מאיצה בכביש המהיר."
+ },
+ {
+  "id": "accumulate",
+  "en": "accumulate",
+  "he": "לצבור",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "I accumulate coins in a jar.",
+  "exHe": "אני צובר מטבעות בצנצנת."
+ },
+ {
+  "id": "acknowledge",
+  "en": "acknowledge",
+  "he": "להכיר ב-/להודות",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "I acknowledge my mistake.",
+  "exHe": "אני מודה בטעות שלי."
+ },
+ {
+  "id": "acquire",
+  "en": "acquire",
+  "he": "לרכוש",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "He acquires new skills.",
+  "exHe": "הוא רוכש כישורים חדשים."
+ },
+ {
+  "id": "advocate",
+  "en": "advocate",
+  "he": "לתמוך בגלוי",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "She advocates for animal rights.",
+  "exHe": "היא תומכת בזכויות בעלי חיים."
+ },
+ {
+  "id": "allocate",
+  "en": "allocate",
+  "he": "להקצות",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "They allocate money for the school.",
+  "exHe": "הם מקצים כסף לבית הספר."
+ },
+ {
+  "id": "anticipate",
+  "en": "anticipate",
+  "he": "לצפות מראש",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "I anticipate a problem.",
+  "exHe": "אני צופה בעיה."
+ },
+ {
+  "id": "assess",
+  "en": "assess",
+  "he": "להעריך",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "The teacher assesses my work.",
+  "exHe": "המורה מעריכה את העבודה שלי."
+ },
+ {
+  "id": "assign",
+  "en": "assign",
+  "he": "להקצות/למנות",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "The teacher assigns homework.",
+  "exHe": "המורה נותנת שיעורי בית."
+ },
+ {
+  "id": "assist",
+  "en": "assist",
+  "he": "לסייע",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "I assist my mom in the kitchen.",
+  "exHe": "אני מסייע לאמא שלי במטבח."
+ },
+ {
+  "id": "attribute",
+  "en": "attribute",
+  "he": "לייחס",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "I attribute my success to hard work.",
+  "exHe": "אני מייחס את ההצלחה שלי לעבודה קשה."
+ },
+ {
+  "id": "clarify",
+  "en": "clarify",
+  "he": "להבהיר",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "Please clarify your question.",
+  "exHe": "בבקשה הבהר את השאלה שלך."
+ },
+ {
+  "id": "collaborate",
+  "en": "collaborate",
+  "he": "לשתף פעולה",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "We collaborate on the project.",
+  "exHe": "אנחנו משתפים פעולה בפרויקט."
+ },
+ {
+  "id": "commit",
+  "en": "commit",
+  "he": "להתחייב",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "I commit to practice every day.",
+  "exHe": "אני מתחייב להתאמן כל יום."
+ },
+ {
+  "id": "compensate",
+  "en": "compensate",
+  "he": "לפצות",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "They compensate us for the delay.",
+  "exHe": "הם מפצים אותנו על האיחור."
+ },
+ {
+  "id": "comprise",
+  "en": "comprise",
+  "he": "להכיל/להורכב מ-",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "The team comprises ten players.",
+  "exHe": "הקבוצה מורכבת מעשרה שחקנים."
+ },
+ {
+  "id": "conceal",
+  "en": "conceal",
+  "he": "להסתיר",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "He conceals the gift.",
+  "exHe": "הוא מסתיר את המתנה."
+ },
+ {
+  "id": "conclude",
+  "en": "conclude",
+  "he": "להסיק/לסיים",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "We conclude the lesson.",
+  "exHe": "אנחנו מסיימים את השיעור."
+ },
+ {
+  "id": "conduct",
+  "en": "conduct",
+  "he": "לנהל/לערוך",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "We conduct an experiment.",
+  "exHe": "אנחנו עורכים ניסוי."
+ },
+ {
+  "id": "confront",
+  "en": "confront",
+  "he": "להתעמת",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "He confronts his fear.",
+  "exHe": "הוא מתעמת עם הפחד שלו."
+ },
+ {
+  "id": "consume",
+  "en": "consume",
+  "he": "לצרוך",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "We consume a lot of water.",
+  "exHe": "אנחנו צורכים הרבה מים."
+ },
+ {
+  "id": "convert",
+  "en": "convert",
+  "he": "להמיר",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "We convert the file to another format.",
+  "exHe": "אנחנו ממירים את הקובץ לפורמט אחר."
+ },
+ {
+  "id": "cultivate",
+  "en": "cultivate",
+  "he": "לגדל/לטפח",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "Farmers cultivate wheat.",
+  "exHe": "חקלאים מגדלים חיטה."
+ },
+ {
+  "id": "define",
+  "en": "define",
+  "he": "להגדיר",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "Please define this word.",
+  "exHe": "בבקשה הגדר את המילה הזאת."
+ },
+ {
+  "id": "demonstrate",
+  "en": "demonstrate",
+  "he": "להדגים",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "The teacher demonstrates the experiment.",
+  "exHe": "המורה מדגימה את הניסוי."
+ },
+ {
+  "id": "derive",
+  "en": "derive",
+  "he": "להפיק/לנבוע",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "The word derives from Latin.",
+  "exHe": "המילה נובעת מלטינית."
+ },
+ {
+  "id": "detect",
+  "en": "detect",
+  "he": "לגלות/לזהות",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "The machine detects smoke.",
+  "exHe": "המכונה מזהה עשן."
+ },
+ {
+  "id": "devote",
+  "en": "devote",
+  "he": "להקדיש",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "She devotes time to her family.",
+  "exHe": "היא מקדישה זמן למשפחה שלה."
+ },
+ {
+  "id": "diminish",
+  "en": "diminish",
+  "he": "לצמצם/לדעוך",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "The noise diminishes.",
+  "exHe": "הרעש פוחת."
+ },
+ {
+  "id": "display",
+  "en": "display",
+  "he": "להציג",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "The shop displays new shoes.",
+  "exHe": "החנות מציגה נעליים חדשות."
+ },
+ {
+  "id": "dispute",
+  "en": "dispute",
+  "he": "להתווכח/לערער",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "They dispute the result.",
+  "exHe": "הם חולקים על התוצאה."
+ },
+ {
+  "id": "distribute",
+  "en": "distribute",
+  "he": "לחלק",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "We distribute food to families.",
+  "exHe": "אנחנו מחלקים אוכל למשפחות."
+ },
+ {
+  "id": "dominate",
+  "en": "dominate",
+  "he": "לשלוט",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "The team dominates the game.",
+  "exHe": "הקבוצה שולטת במשחק."
+ },
+ {
+  "id": "eliminate",
+  "en": "eliminate",
+  "he": "לחסל/להדיר",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "We eliminate the problem.",
+  "exHe": "אנחנו מסלקים את הבעיה."
+ },
+ {
+  "id": "embrace",
+  "en": "embrace",
+  "he": "לאמץ/לחבק",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "She embraces new ideas.",
+  "exHe": "היא מאמצת רעיונות חדשים."
+ },
+ {
+  "id": "enhance",
+  "en": "enhance",
+  "he": "לשפר",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "Music enhances my mood.",
+  "exHe": "מוזיקה משפרת את מצב הרוח שלי."
+ },
+ {
+  "id": "enforce",
+  "en": "enforce",
+  "he": "לאכוף",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "The police enforce the law.",
+  "exHe": "המשטרה אוכפת את החוק."
+ },
+ {
+  "id": "enrich",
+  "en": "enrich",
+  "he": "להעשיר",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "Reading enriches our language.",
+  "exHe": "קריאה מעשירה את השפה שלנו."
+ },
+ {
+  "id": "evaluate",
+  "en": "evaluate",
+  "he": "להעריך",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "We evaluate the results.",
+  "exHe": "אנחנו מעריכים את התוצאות."
+ },
+ {
+  "id": "evolve",
+  "en": "evolve",
+  "he": "להתפתח",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "Animals evolve over time.",
+  "exHe": "חיות מתפתחות עם הזמן."
+ },
+ {
+  "id": "examine",
+  "en": "examine",
+  "he": "לבחון",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "The doctor examines the patient.",
+  "exHe": "הרופא בוחן את החולה."
+ },
+ {
+  "id": "exceed",
+  "en": "exceed",
+  "he": "לחרוג",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "The cost exceeds our budget.",
+  "exHe": "העלות חורגת מהתקציב שלנו."
+ },
+ {
+  "id": "exclude",
+  "en": "exclude",
+  "he": "להוציא/להדיר",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "Do not exclude anyone from the game.",
+  "exHe": "אל תוציא אף אחד מהמשחק."
+ },
+ {
+  "id": "exhibit",
+  "en": "exhibit",
+  "he": "להציג (בתערוכה)",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "The museum exhibits old paintings.",
+  "exHe": "המוזיאון מציג ציורים ישנים."
+ },
+ {
+  "id": "exploit",
+  "en": "exploit",
+  "he": "לנצל",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "Do not exploit others.",
+  "exHe": "אל תנצל אחרים."
+ },
+ {
+  "id": "expose",
+  "en": "expose",
+  "he": "לחשוף",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "The report exposes the problem.",
+  "exHe": "הדוח חושף את הבעיה."
+ },
+ {
+  "id": "facilitate",
+  "en": "facilitate",
+  "he": "להקל",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "The app facilitates learning.",
+  "exHe": "האפליקציה מקלה על הלמידה."
+ },
+ {
+  "id": "fulfill",
+  "en": "fulfill",
+  "he": "להגשים/למלא",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "She fulfills her dream.",
+  "exHe": "היא מגשימה את החלום שלה."
+ },
+ {
+  "id": "generate",
+  "en": "generate",
+  "he": "לייצר",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "Solar panels generate electricity.",
+  "exHe": "פאנלים סולריים מייצרים חשמל."
+ },
+ {
+  "id": "highlight",
+  "en": "highlight",
+  "he": "להדגיש",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "I highlight the important words.",
+  "exHe": "אני מדגיש את המילים החשובות."
+ },
+ {
+  "id": "illustrate",
+  "en": "illustrate",
+  "he": "להמחיש",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "The picture illustrates the story.",
+  "exHe": "התמונה ממחישה את הסיפור."
+ },
+ {
+  "id": "implement",
+  "en": "implement",
+  "he": "ליישם",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "We implement the new plan.",
+  "exHe": "אנחנו מיישמים את התוכנית החדשה."
+ },
+ {
+  "id": "impose",
+  "en": "impose",
+  "he": "להטיל/לכפות",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "They impose a new rule.",
+  "exHe": "הם מטילים כלל חדש."
+ },
+ {
+  "id": "indicate",
+  "en": "indicate",
+  "he": "לציין/להצביע",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "The sign indicates the exit.",
+  "exHe": "השלט מצביע על היציאה."
+ },
+ {
+  "id": "inherit",
+  "en": "inherit",
+  "he": "לרשת",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "She inherits a house.",
+  "exHe": "היא יורשת בית."
+ },
+ {
+  "id": "initiate",
+  "en": "initiate",
+  "he": "ליזום",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "He initiates a new project.",
+  "exHe": "הוא יוזם פרויקט חדש."
+ },
+ {
+  "id": "integrate",
+  "en": "integrate",
+  "he": "לשלב",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "They integrate new students.",
+  "exHe": "הם משלבים תלמידים חדשים."
+ },
+ {
+  "id": "interpret",
+  "en": "interpret",
+  "he": "לפרש",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "I interpret the poem.",
+  "exHe": "אני מפרש את השיר."
+ },
+ {
+  "id": "isolate",
+  "en": "isolate",
+  "he": "לבודד",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "We isolate the problem.",
+  "exHe": "אנחנו מבודדים את הבעיה."
+ },
+ {
+  "id": "justify",
+  "en": "justify",
+  "he": "להצדיק",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "I cannot justify this mistake.",
+  "exHe": "אני לא יכול להצדיק את הטעות הזאת."
+ },
+ {
+  "id": "undertake",
+  "en": "undertake",
+  "he": "לקחת על עצמו",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "She undertakes a hard task.",
+  "exHe": "היא לוקחת על עצמה משימה קשה."
+ },
+ {
+  "id": "utilize",
+  "en": "utilize",
+  "he": "לנצל/להשתמש",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "We utilize all the space.",
+  "exHe": "אנחנו משתמשים בכל המקום."
+ },
+ {
+  "id": "verify",
+  "en": "verify",
+  "he": "לאמת",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "Please verify the information.",
+  "exHe": "בבקשה אמת את המידע."
+ },
+ {
+  "id": "withdraw",
+  "en": "withdraw",
+  "he": "למשוך/לפרוש",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "He withdraws money from the bank.",
+  "exHe": "הוא מושך כסף מהבנק."
+ },
+ {
+  "id": "withstand",
+  "en": "withstand",
+  "he": "לעמוד בפני",
+  "level": 5,
+  "topic": "verbs5b",
+  "pos": "verb",
+  "ex": "The bridge withstands strong winds.",
+  "exHe": "הגשר עומד בפני רוחות חזקות."
+ },
+ {
+  "id": "abstract",
+  "en": "abstract",
+  "he": "מופשט",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "Love is an abstract idea.",
+  "exHe": "אהבה היא רעיון מופשט."
+ },
+ {
+  "id": "accessible",
+  "en": "accessible",
+  "he": "נגיש",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "The museum is accessible to everyone.",
+  "exHe": "המוזיאון נגיש לכולם."
+ },
+ {
+  "id": "adequate",
+  "en": "adequate",
+  "he": "מספק",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "The food is adequate for everyone.",
+  "exHe": "האוכל מספיק לכולם."
+ },
+ {
+  "id": "ambiguous",
+  "en": "ambiguous",
+  "he": "דו משמעי",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "The sentence is ambiguous.",
+  "exHe": "המשפט דו משמעי."
+ },
+ {
+  "id": "authentic",
+  "en": "authentic",
+  "he": "אותנטי",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "This is an authentic painting.",
+  "exHe": "זה ציור אותנטי."
+ },
+ {
+  "id": "beneficial",
+  "en": "beneficial",
+  "he": "מועיל",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "Exercise is beneficial.",
+  "exHe": "פעילות גופנית מועילה."
+ },
+ {
+  "id": "controversial",
+  "en": "controversial",
+  "he": "שנוי במחלוקת",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "It is a controversial idea.",
+  "exHe": "זה רעיון שנוי במחלוקת."
+ },
+ {
+  "id": "crucial",
+  "en": "crucial",
+  "he": "מכריע",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "This is a crucial moment.",
+  "exHe": "זה רגע מכריע."
+ },
+ {
+  "id": "decisive",
+  "en": "decisive",
+  "he": "החלטי",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "He is a decisive leader.",
+  "exHe": "הוא מנהיג החלטי."
+ },
+ {
+  "id": "delicate",
+  "en": "delicate",
+  "he": "עדין",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "The glass is delicate.",
+  "exHe": "הכוס עדינה."
+ },
+ {
+  "id": "diverse",
+  "en": "diverse",
+  "he": "מגוון",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "The class is diverse.",
+  "exHe": "הכיתה מגוונת."
+ },
+ {
+  "id": "dominant",
+  "en": "dominant",
+  "he": "דומיננטי",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "He has a dominant personality.",
+  "exHe": "יש לו אישיות דומיננטית."
+ },
+ {
+  "id": "ethical",
+  "en": "ethical",
+  "he": "אתי",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "It is not ethical to cheat.",
+  "exHe": "זה לא אתי לרמות."
+ },
+ {
+  "id": "exceptional",
+  "en": "exceptional",
+  "he": "יוצא דופן",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "She is an exceptional student.",
+  "exHe": "היא תלמידה יוצאת דופן."
+ },
+ {
+  "id": "explicit",
+  "en": "explicit",
+  "he": "מפורש",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "The rules are explicit.",
+  "exHe": "הכללים מפורשים."
+ },
+ {
+  "id": "extensive",
+  "en": "extensive",
+  "he": "נרחב",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "He has extensive knowledge.",
+  "exHe": "יש לו ידע נרחב."
+ },
+ {
+  "id": "external",
+  "en": "external",
+  "he": "חיצוני",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "The external wall is white.",
+  "exHe": "הקיר החיצוני לבן."
+ },
+ {
+  "id": "fundamental",
+  "en": "fundamental",
+  "he": "יסודי",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "Reading is a fundamental skill.",
+  "exHe": "קריאה היא מיומנות יסודית."
+ },
+ {
+  "id": "hostile",
+  "en": "hostile",
+  "he": "עוין",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "The dog is hostile to strangers.",
+  "exHe": "הכלב עוין לזרים."
+ },
+ {
+  "id": "implicit",
+  "en": "implicit",
+  "he": "מרומז",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "There is an implicit message.",
+  "exHe": "יש מסר מרומז."
+ },
+ {
+  "id": "inevitable",
+  "en": "inevitable",
+  "he": "בלתי נמנע",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "Change is inevitable.",
+  "exHe": "שינוי הוא בלתי נמנע."
+ },
+ {
+  "id": "inherent",
+  "en": "inherent",
+  "he": "טבוע",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "Curiosity is inherent in children.",
+  "exHe": "סקרנות טבועה בילדים."
+ },
+ {
+  "id": "intense",
+  "en": "intense",
+  "he": "עז",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "The heat is intense.",
+  "exHe": "החום עז."
+ },
+ {
+  "id": "internal",
+  "en": "internal",
+  "he": "פנימי",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "There is an internal problem.",
+  "exHe": "יש בעיה פנימית."
+ },
+ {
+  "id": "legitimate",
+  "en": "legitimate",
+  "he": "לגיטימי",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "It is a legitimate question.",
+  "exHe": "זו שאלה לגיטימית."
+ },
+ {
+  "id": "minimal",
+  "en": "minimal",
+  "he": "מינימלי",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "The cost is minimal.",
+  "exHe": "העלות מינימלית."
+ },
+ {
+  "id": "moderate",
+  "en": "moderate",
+  "he": "מתון",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "The temperature is moderate.",
+  "exHe": "הטמפרטורה מתונה."
+ },
+ {
+  "id": "mutual",
+  "en": "mutual",
+  "he": "הדדי",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "We have a mutual friend.",
+  "exHe": "יש לנו חבר משותף."
+ },
+ {
+  "id": "negligible",
+  "en": "negligible",
+  "he": "זניח",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "The difference is negligible.",
+  "exHe": "ההבדל זניח."
+ },
+ {
+  "id": "noticeable",
+  "en": "noticeable",
+  "he": "בולט",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "There is a noticeable change.",
+  "exHe": "יש שינוי בולט."
+ },
+ {
+  "id": "optimistic",
+  "en": "optimistic",
+  "he": "אופטימי",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "I am optimistic about the future.",
+  "exHe": "אני אופטימי לגבי העתיד."
+ },
+ {
+  "id": "persistent",
+  "en": "persistent",
+  "he": "עקשן/מתמיד",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "She is a persistent student.",
+  "exHe": "היא תלמידה מתמידה."
+ },
+ {
+  "id": "plausible",
+  "en": "plausible",
+  "he": "סביר",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "It is a plausible story.",
+  "exHe": "זה סיפור סביר."
+ },
+ {
+  "id": "pessimistic",
+  "en": "pessimistic",
+  "he": "פסימי",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "He is pessimistic about the test.",
+  "exHe": "הוא פסימי לגבי המבחן."
+ },
+ {
+  "id": "predictable",
+  "en": "predictable",
+  "he": "צפוי",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "The ending is predictable.",
+  "exHe": "הסוף צפוי."
+ },
+ {
+  "id": "preliminary",
+  "en": "preliminary",
+  "he": "ראשוני",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "These are preliminary results.",
+  "exHe": "אלו תוצאות ראשוניות."
+ },
+ {
+  "id": "prominent",
+  "en": "prominent",
+  "he": "בולט/מוביל",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "He is a prominent writer.",
+  "exHe": "הוא סופר בולט."
+ },
+ {
+  "id": "radical",
+  "en": "radical",
+  "he": "קיצוני/מהפכני",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "It is a radical change.",
+  "exHe": "זה שינוי קיצוני."
+ },
+ {
+  "id": "rational",
+  "en": "rational",
+  "he": "רציונלי",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "He makes a rational decision.",
+  "exHe": "הוא מקבל החלטה רציונלית."
+ },
+ {
+  "id": "relevant",
+  "en": "relevant",
+  "he": "רלוונטי",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "This question is relevant.",
+  "exHe": "השאלה הזאת רלוונטית."
+ },
+ {
+  "id": "reluctant",
+  "en": "reluctant",
+  "he": "מסרב/לא מתלהב",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "She is reluctant to go.",
+  "exHe": "היא לא להוטה ללכת."
+ },
+ {
+  "id": "resilient",
+  "en": "resilient",
+  "he": "עמיד/חסין",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "Children are resilient.",
+  "exHe": "ילדים הם עמידים."
+ },
+ {
+  "id": "rigid",
+  "en": "rigid",
+  "he": "נוקשה",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "The rules are rigid.",
+  "exHe": "הכללים נוקשים."
+ },
+ {
+  "id": "scarce",
+  "en": "scarce",
+  "he": "דל/נדיר",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "Water is scarce in the desert.",
+  "exHe": "מים הם נדירים במדבר."
+ },
+ {
+  "id": "skeptical",
+  "en": "skeptical",
+  "he": "ספקן",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "He is skeptical about the story.",
+  "exHe": "הוא ספקן לגבי הסיפור."
+ },
+ {
+  "id": "spontaneous",
+  "en": "spontaneous",
+  "he": "ספונטני",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "It was a spontaneous trip.",
+  "exHe": "זה היה טיול ספונטני."
+ },
+ {
+  "id": "substantial",
+  "en": "substantial",
+  "he": "משמעותי/ניכר",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "There is a substantial difference.",
+  "exHe": "יש הבדל ניכר."
+ },
+ {
+  "id": "subtle",
+  "en": "subtle",
+  "he": "עדין (בקושי מורגש)",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "There is a subtle difference.",
+  "exHe": "יש הבדל עדין."
+ },
+ {
+  "id": "superior",
+  "en": "superior",
+  "he": "עדיף/מעולה",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "This product is superior.",
+  "exHe": "המוצר הזה עדיף."
+ },
+ {
+  "id": "tangible",
+  "en": "tangible",
+  "he": "מוחשי",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "There is tangible progress.",
+  "exHe": "יש התקדמות מוחשית."
+ },
+ {
+  "id": "temporary",
+  "en": "temporary",
+  "he": "זמני",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "This is a temporary job.",
+  "exHe": "זו עבודה זמנית."
+ },
+ {
+  "id": "thorough",
+  "en": "thorough",
+  "he": "יסודי",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "He does a thorough job.",
+  "exHe": "הוא עושה עבודה יסודית."
+ },
+ {
+  "id": "tremendous",
+  "en": "tremendous",
+  "he": "אדיר",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "We have tremendous support.",
+  "exHe": "יש לנו תמיכה אדירה."
+ },
+ {
+  "id": "ultimate",
+  "en": "ultimate",
+  "he": "אולטימטיבי/סופי",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "This is the ultimate goal.",
+  "exHe": "זו המטרה האולטימטיבית."
+ },
+ {
+  "id": "universal",
+  "en": "universal",
+  "he": "אוניברסלי",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "Music is a universal language.",
+  "exHe": "מוזיקה היא שפה אוניברסלית."
+ },
+ {
+  "id": "vague",
+  "en": "vague",
+  "he": "מעורפל",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "His answer is vague.",
+  "exHe": "התשובה שלו מעורפלת."
+ },
+ {
+  "id": "versatile",
+  "en": "versatile",
+  "he": "רב גוני",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "She is a versatile artist.",
+  "exHe": "היא אמנית רב גונית."
+ },
+ {
+  "id": "vital",
+  "en": "vital",
+  "he": "חיוני",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "Water is vital for life.",
+  "exHe": "מים חיוניים לחיים."
+ },
+ {
+  "id": "voluntary",
+  "en": "voluntary",
+  "he": "התנדבותי",
+  "level": 5,
+  "topic": "adj5b",
+  "pos": "adjective",
+  "ex": "The work is voluntary.",
+  "exHe": "העבודה התנדבותית."
  }
 ]

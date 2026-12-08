@@ -120,7 +120,9 @@ export async function loadContent() {
  */
 export function pickDistractors(item, pool, n, { rng = Math.random, extraFilter, preferSame = 1 } = {}) {
   const shuffle = (a) => a.map((v) => [rng(), v]).sort((x, y) => x[0] - y[0]).map((p) => p[1]);
-  let ok = pool.filter((c) => c.key !== item.key && c.kind === item.kind && (!extraFilter || extraFilter(c)));
+  // לא מסיחים שתרגומם זהה לתרגום המילה (happy/glad = שמח): אחרת יש שתי תשובות נכונות
+  const sameMeaning = (c) => (item.he && c.he && c.he === item.he) || (item.en && c.en && c.en.toLowerCase() === item.en.toLowerCase());
+  let ok = pool.filter((c) => c.key !== item.key && c.kind === item.kind && !sameMeaning(c) && (!extraFilter || extraFilter(c)));
   // אותו חלק דיבר (פועל מול פועל): אחרת התשובה "מסתדרת" לבד. רק אם יש מספיק מסיחים כאלה.
   const samePos = ok.filter((c) => (c.pos || 'noun') === (item.pos || 'noun'));
   if (samePos.length >= n) ok = samePos;
