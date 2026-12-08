@@ -854,6 +854,9 @@ test('סצנות מצילום: קובץ קיים, אזורי לחיצה בתוך
       const [cx, cy, w, h] = p.at;
       assert.ok(cx - w / 2 >= -2 && cx + w / 2 <= 102 && cy - h / 2 >= -2 && cy + h / 2 <= 102, `${s.id}/${p.id}: מחוץ לתמונה`);
       assert.ok(w >= 4 && h >= 4, `${s.id}/${p.id}: קטן מדי ללחיצה`);
+      for (const [mx, my, mw, mh] of p.more || []) {
+        assert.ok(mx - mw / 2 >= -2 && mx + mw / 2 <= 102 && my - mh / 2 >= -2 && my + mh / 2 <= 102, `${s.id}/${p.id}: מופע נוסף מחוץ לתמונה`);
+      }
     }
   }
 });

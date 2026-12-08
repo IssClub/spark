@@ -10,7 +10,8 @@ export async function buildScene(scene, wordOf) {
   const root = el('div', { class: `scene scene-${scene.bg || 'svg'}` });
   const spots = new Map();
   let handler = null;
-  const fire = (id) => handler && handler(id);
+  let lastNode = null; // הצומת האחרון שנלחץ (איקס אדום רק עליו)
+  const fire = (id, node = null) => { lastNode = node; if (handler) handler(id); };
 
   if (scene.svg) {
     const res = await fetch(`content/scenes/${scene.svg}`);
@@ -29,15 +30,20 @@ export async function buildScene(scene, wordOf) {
     for (const sp of scene.spots) {
       const word = wordOf(sp.w);
       // לא קטן מדי ללחיצה: לפחות 8% מרוחב התמונה, ובאותו גובה בפיקסלים
-      const [cx, cy, w0, h0] = sp.at;
-      const w = Math.max(w0, 8), h = Math.max(h0, 8 * scene.ratio);
-      const b = el('button', {
-        class: `spot hit ${sp.shape || 'ellipse'}`, type: 'button', 'aria-label': word.en,
-        style: { left: `${cx - w / 2}%`, top: `${cy - h / 2}%`, width: `${w}%`, height: `${h}%` },
-      });
-      b.addEventListener('click', () => fire(sp.id));
-      root.append(b);
-      spots.set(sp.id, { id: sp.id, word, nodes: [b] });
+      const mk = (cls, [bx, by, bw, bh], shape) => {
+        const w2 = Math.max(bw, 8), h2 = Math.max(bh, 8 * scene.ratio);
+        const btn = el('button', {
+          class: `spot hit ${shape || 'ellipse'}${cls}`, type: 'button', 'aria-label': word.en,
+          style: { left: `${bx - w2 / 2}%`, top: `${by - h2 / 2}%`, width: `${w2}%`, height: `${h2}%` },
+        });
+        btn.addEventListener('click', () => fire(sp.id, btn));
+        root.append(btn);
+        return btn;
+      };
+      const b = mk('', sp.at, sp.shape);
+      // עוד מופעים של אותו חפץ (כסאות, שולחנות, עצים): לחיצה עליהם נחשבת נכונה, בלי נקודת רמז נוספת
+      const extra = (sp.more || []).map((m) => mk(' alt', m, m[4] || sp.shape));
+      spots.set(sp.id, { id: sp.id, word, nodes: [b, ...extra] });
     }
   } else {
     for (const o of scene.objects) {
@@ -56,7 +62,8 @@ export async function buildScene(scene, wordOf) {
     mark(id, cls, on = true) { spots.get(id)?.nodes.forEach((n) => n.classList.toggle(cls, on)); },
     /** לחיצה שגויה: איקס אדום קצר על הפריט שנלחץ */
     flashWrong(id) {
-      const nodes = spots.get(id)?.nodes || [];
+      const all = spots.get(id)?.nodes || [];
+      const nodes = lastNode && all.includes(lastNode) ? [lastNode] : all;
       nodes.forEach((n) => n.classList.add('x-mark'));
       setTimeout(() => nodes.forEach((n) => n.classList.remove('x-mark')), 900);
     },
