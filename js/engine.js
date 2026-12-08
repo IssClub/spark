@@ -230,7 +230,9 @@ export function buildPlan({ skills, progress, items, activities, now = new Date(
     const pick = weighted(extraOptions, (o) => 1 / (1 + 2 * (levelOf(o.skill) - lowest)), rng);
     // כמה סוגי תוכן באותה מיומנות: בוחרים אחד (תמונה אינטראקטיבית נבחרת בעדיפות כפולה)
     const chosen = weighted(pick.kinds, (k) => (k.kind === 'scene' ? 2 : 1), rng);
-    newExtra = closest(chosen.list, chosen.n, { mix: !['grammar', 'passage', 'verbform', 'degree', 'opposite', 'scene'].includes(chosen.kind) });
+    // תמונות אמיתיות קודם, ובתוך הקבוצה הבחירה אקראית (קודם הסצנה הראשונה ברשימה נבחרה תמיד)
+    const pool2 = chosen.kind === 'scene' && chosen.list.some((it) => it.photo) ? chosen.list.filter((it) => it.photo) : chosen.list;
+    newExtra = closest(pool2, chosen.n, { mix: !['grammar', 'passage', 'verbform', 'degree', 'opposite'].includes(chosen.kind) });
   }
   // מילים ממשימות הורה: מקדימים אותן. מילים שכבר מוכרות נכנסות לחזרה, ומילים חדשות ללימוד
   const boostSet = new Set(boost);
@@ -386,7 +388,11 @@ export function buildBonusOptions({ skills, progress, items, activities, rng = M
     if (pool.length < min) continue;
     const seen = shuffled(pool.filter((it) => progress.has(it.key)), rng);
     const unseen = pool.filter((it) => !progress.has(it.key)).sort((x, y) => y.level - x.level);
-    const picked = [...seen, ...unseen].slice(0, want);
+    // משחק שבוחר פריט אחד (תמונה אינטראקטיבית, שיחה): קודם מה שעוד לא שיחקו, בסדר אקראי, ותמונות אמיתיות לפני איורים.
+    // אחרת אותו פריט היה חוזר כל פעם, כי רק הוא כבר "נראה".
+    const single = want <= 1;
+    const photoFirst = (list) => [...list.filter((it) => it.photo), ...list.filter((it) => !it.photo)];
+    const picked = (single ? [...photoFirst(shuffled(unseen, rng)), ...photoFirst(seen)] : [...seen, ...unseen]).slice(0, want);
     if (picked.length >= min) out.push({ activity: a, items: picked });
   }
   return shuffled(out, rng);
