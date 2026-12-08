@@ -535,5 +535,15 @@ button.chip-word { border: 0; font: inherit; cursor: pointer; }
   .photo-stage > .scene { grid-column: 1; grid-row: 1 / span 8; }
   .photo-stage > :not(.scene) { grid-column: 2; }
   .photo-stage .eyebrow, .photo-stage .h2 { margin: 0; }
-  .scene.scene-photo { width: auto; height: calc(100vh - 62px); max-width: 68vw; margin: 0; }
+  .scene.scene-photo { width: auto; height: calc(100vh - 72px); height: calc(100dvh - 72px - env(safe-area-inset-bottom)); max-width: 66vw; margin: 0; }
+  body:has(.photo-stage) .session-head { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+  .session-host:has(.photo-stage) { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); padding-bottom: max(8px, env(safe-area-inset-bottom)); }
 }
+
+/* ---- לחיצה שגויה בסצנה: איקס אדום ---- */
+.scene .spot.x-mark { box-shadow: 0 0 0 3px var(--red), 0 0 0 6px rgba(255, 255, 255, .9); background: rgba(255, 227, 234, .55); }
+.scene .spot.hit.x-mark { animation: x-shake .35s; }
+.scene .spot.x-mark::before { content: '✕'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: clamp(22px, 5vw, 42px); font-weight: 800; color: #fff; text-shadow: 0 0 0 var(--red), -2px 0 var(--red), 2px 0 var(--red), 0 2px var(--red), 0 -2px var(--red), 0 0 8px var(--red); }
+.scene-svg .spot.x-mark { filter: drop-shadow(0 0 8px #D6295A); }
+@keyframes x-shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+.tap-hint { margin-top: 6px; color: var(--red); font-weight: 700; font-size: 17px; }
