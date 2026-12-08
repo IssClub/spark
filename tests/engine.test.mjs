@@ -914,3 +914,17 @@ test('audio-session: מבקש playback כברירת מחדל ו-auto כשמכב�
   assert.equal(m.audioSessionSupported(), false);
   assert.doesNotThrow(() => m.applyAudioSession());
 });
+
+// ---------- בחירת קול הקראה נעים ----------
+import { rankVoice, bestVoice, isHighQuality } from '../js/voice.js';
+
+test('voice: מעדיף Premium/Enhanced על קול רגיל, ולא בוחר קולות חידוש', () => {
+  const v = (name, lang = 'en-US', local = true) => ({ name, lang, voiceURI: name, localService: local });
+  const voices = [v('Fred'), v('Samantha'), v('Ava (Premium)'), v('Samantha (Enhanced)'), v('Albert'), v('Daniel', 'en-GB'), v('Carmit', 'he-IL')];
+  assert.equal(bestVoice(voices).name, 'Ava (Premium)');
+  assert.equal(bestVoice(voices.filter((x) => !/Premium/.test(x.name))).name, 'Samantha (Enhanced)');
+  assert.equal(bestVoice(voices.filter((x) => /Fred|Albert|Samantha$|Carmit/.test(x.name))).name, 'Samantha');
+  assert.ok(rankVoice(v('Fred')) < 0, 'קול חידוש מדורג נמוך');
+  assert.equal(bestVoice([v('Carmit', 'he-IL')]), null, 'אין קול אנגלי');
+  assert.ok(isHighQuality(v('Ava (Premium)')) && !isHighQuality(v('Samantha')));
+});
