@@ -120,7 +120,12 @@ async function playScene({ host, ctx, scene, base, share }) {
       tapped = id;
     }
     const ms = Date.now() - t0;
-    view.markTapped(id, ok ? 'ok' : 'bad');
+    if (ok) {
+      view.markTapped(id, 'ok');
+    } else {
+      // טעות שנייה: קודם רואים את האיקס האדום על מה שנלחץ, ואחרי חצי שנייה מבליטים את התשובה הנכונה בסגול (לא אדום ולא ירוק)
+      if (mode === 'tap') { await new Promise((r) => setTimeout(r, 550)); view.clearMarks(); view.spotlight(id); }
+    }
     answers.push({ key: scene.key, correct: scored, ms });
     await verdict(view.spots.get(tapped || id).nodes[0], ok, { say: target.word.en, text: `${target.word.en} = ${target.word.he}` });
     panelBox.replaceChildren();
