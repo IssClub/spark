@@ -519,3 +519,7 @@ button.chip-word { border: 0; font: inherit; cursor: pointer; }
 @keyframes hit-dot { 0%, 100% { transform: scale(1); opacity: .95; } 50% { transform: scale(.7); opacity: .6; } }
 .scene .spot.hit.pulse { animation: hit-pulse .9s ease-in-out infinite; transform: none; }
 @keyframes hit-pulse { 50% { box-shadow: 0 0 0 3px #D93370, 0 0 0 9px rgba(255, 255, 255, .85); } }
+
+/* ---- מסך הבית: בחירת משחק במקום התרגול ---- */
+.btn-pick-game { align-self: center; margin-top: 2px; background: transparent; color: #fff; border: 2px solid rgba(255, 255, 255, .65); border-radius: 999px; padding: 10px 22px; min-height: 44px; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+.btn-pick-game:active { transform: translateY(2px); }
