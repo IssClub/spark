@@ -844,53 +844,53 @@
  },
  {
   "id": "kids_room",
-  "title": "The kids room",
+  "title": "Kids room",
   "he": "חדר ילדים",
-  "level": 2,
+  "level": 1,
   "photo": "kids-room.jpg",
   "ratio": 1.7778,
   "spots": [
    {
-    "id": "sofa",
-    "w": "sofa",
+    "id": "bed",
+    "w": "bed",
     "at": [
-     17,
-     77,
-     34,
-     24
+     19,
+     62,
+     32,
+     38
     ],
     "shape": "rect"
    },
    {
-    "id": "blanket",
-    "w": "blanket",
+    "id": "window",
+    "w": "window",
     "at": [
-     11,
-     84,
-     22,
-     12
+     8.5,
+     30,
+     10,
+     50
     ],
-    "shape": "ellipse"
+    "shape": "rect"
    },
    {
-    "id": "pillow",
-    "w": "pillow",
+    "id": "map",
+    "w": "map",
     "at": [
-     18,
-     68,
-     14,
-     10
+     28.5,
+     30.5,
+     13,
+     26
     ],
-    "shape": "ellipse"
+    "shape": "rect"
    },
    {
-    "id": "giraffe",
-    "w": "giraffe",
+    "id": "clock",
+    "w": "clock",
     "at": [
-     35,
-     38,
-     12,
-     38
+     54.5,
+     23,
+     6,
+     11
     ],
     "shape": "ellipse"
    },
@@ -898,43 +898,98 @@
     "id": "shelf",
     "w": "shelf",
     "at": [
-     24.5,
-     38,
+     55,
+     54,
+     12,
+     55
+    ],
+    "shape": "rect"
+   },
+   {
+    "id": "book",
+    "w": "book",
+    "at": [
+     53,
+     45,
+     6,
+     8
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "guitar",
+    "w": "guitar",
+    "at": [
+     64.5,
+     56,
      8,
+     46
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "picture",
+    "w": "picture",
+    "at": [
+     74,
+     48,
+     10,
+     26
+    ],
+    "shape": "rect"
+   },
+   {
+    "id": "desk",
+    "w": "desk",
+    "at": [
+     86,
+     66,
+     14,
      28
     ],
     "shape": "rect"
    },
    {
-    "id": "rabbit",
-    "w": "rabbit",
+    "id": "chair",
+    "w": "chair",
     "at": [
-     26.5,
-     58,
-     5,
-     8
-    ],
-    "shape": "ellipse"
-   },
-   {
-    "id": "unicorn",
-    "w": "unicorn",
-    "at": [
-     59,
-     30,
-     5,
-     8
-    ],
-    "shape": "ellipse"
-   },
-   {
-    "id": "cloud",
-    "w": "cloud",
-    "at": [
-     47.5,
-     15,
+     79,
+     71,
      10,
-     15
+     22
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "lamp",
+    "w": "lamp",
+    "at": [
+     87,
+     47,
+     9,
+     22
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "globe",
+    "w": "globe",
+    "at": [
+     83.5,
+     49,
+     6,
+     11
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "backpack",
+    "w": "backpack",
+    "at": [
+     74.5,
+     60,
+     6,
+     18
     ],
     "shape": "ellipse"
    },
@@ -942,250 +997,21 @@
     "id": "teddy_bear",
     "w": "teddy_bear",
     "at": [
-     56,
-     80,
-     10,
-     20
-    ],
-    "shape": "ellipse"
-   },
-   {
-    "id": "boy",
-    "w": "boy",
-    "at": [
-     39,
-     82,
-     9,
-     20
-    ],
-    "shape": "ellipse"
-   },
-   {
-    "id": "carpet",
-    "w": "carpet",
-    "at": [
+     23.5,
      52,
-     95,
-     20,
-     8
-    ],
-    "shape": "rect"
-   },
-   {
-    "id": "moon",
-    "w": "moon",
-    "at": [
-     69,
-     94,
-     9,
-     14
-    ],
-    "shape": "ellipse"
-   },
-   {
-    "id": "crib",
-    "w": "crib",
-    "at": [
-     88,
-     82,
-     24,
-     36
-    ],
-    "shape": "rect"
-   },
-   {
-    "id": "heart",
-    "w": "heart",
-    "at": [
-     95.5,
-     17,
      7,
      11
     ],
     "shape": "ellipse"
    },
    {
-    "id": "door",
-    "w": "door",
+    "id": "rocking_horse",
+    "w": "rocking_horse",
     "at": [
-     84.5,
-     40,
-     9,
-     40
-    ],
-    "shape": "rect"
-   },
-   {
-    "id": "picture",
-    "w": "picture",
-    "at": [
-     5,
-     32,
-     10,
-     28
-    ],
-    "shape": "rect"
-   }
-  ]
- },
- {
-  "id": "table_set",
-  "title": "The table",
-  "he": "שולחן ערוך",
-  "level": 1,
-  "photo": "table-set.jpg",
-  "ratio": 0.6667,
-  "spots": [
-   {
-    "id": "table",
-    "w": "table",
-    "at": [
-     85,
-     91,
-     28,
-     14
-    ],
-    "shape": "rect"
-   },
-   {
-    "id": "plant",
-    "w": "plant",
-    "at": [
-     14,
-     17,
-     28,
-     34
-    ],
-    "shape": "ellipse"
-   },
-   {
-    "id": "chair",
-    "w": "chair",
-    "at": [
-     87,
-     33,
-     26,
-     22
-    ],
-    "shape": "ellipse"
-   },
-   {
-    "id": "napkin",
-    "w": "napkin",
-    "at": [
-     22,
-     40,
-     22,
-     21
-    ],
-    "shape": "ellipse"
-   },
-   {
-    "id": "glass",
-    "w": "glass",
-    "at": [
-     59,
-     44,
-     22,
-     33
-    ],
-    "shape": "ellipse"
-   },
-   {
-    "id": "plate",
-    "w": "plate",
-    "at": [
-     46.5,
-     76,
-     62,
-     30
-    ],
-    "shape": "ellipse"
-   },
-   {
-    "id": "fork",
-    "w": "fork",
-    "at": [
-     14,
-     83,
+     35,
+     78,
      16,
-     25
-    ],
-    "shape": "ellipse"
-   },
-   {
-    "id": "spoon",
-    "w": "spoon",
-    "at": [
-     76,
-     70.5,
-     10,
-     21
-    ],
-    "shape": "ellipse"
-   },
-   {
-    "id": "knife",
-    "w": "knife",
-    "at": [
-     91,
-     70,
-     17,
-     19
-    ],
-    "shape": "ellipse"
-   }
-  ]
- },
- {
-  "id": "living_room",
-  "title": "The living room",
-  "he": "סלון",
-  "level": 2,
-  "photo": "living-room.jpg",
-  "ratio": 0.75,
-  "spots": [
-   {
-    "id": "sofa",
-    "w": "sofa",
-    "at": [
-     36,
-     75,
-     72,
-     50
-    ],
-    "shape": "rect"
-   },
-   {
-    "id": "door",
-    "w": "door",
-    "at": [
-     25,
-     18,
-     28,
-     36
-    ],
-    "shape": "rect"
-   },
-   {
-    "id": "curtain",
-    "w": "curtain",
-    "at": [
-     12,
-     18,
-     16,
-     38
-    ],
-    "shape": "rect"
-   },
-   {
-    "id": "pool",
-    "w": "pool",
-    "at": [
-     30,
-     34,
-     20,
-     6
+     24
     ],
     "shape": "ellipse"
    },
@@ -1193,338 +1019,21 @@
     "id": "carpet",
     "w": "carpet",
     "at": [
-     77,
-     78,
-     36,
-     24
-    ],
-    "shape": "rect"
-   },
-   {
-    "id": "table",
-    "w": "table",
-    "at": [
-     54,
-     51,
-     22,
-     22
-    ],
-    "shape": "ellipse"
-   },
-   {
-    "id": "pillow",
-    "w": "pillow",
-    "at": [
-     29,
      58,
-     20,
-     19
-    ],
-    "shape": "ellipse"
-   },
-   {
-    "id": "television",
-    "w": "television",
-    "at": [
-     81,
-     30,
-     28,
-     15
-    ],
-    "shape": "rect"
-   },
-   {
-    "id": "stairs",
-    "w": "stairs",
-    "at": [
-     81,
-     8,
-     38,
-     17
-    ],
-    "shape": "rect"
-   },
-   {
-    "id": "plant",
-    "w": "plant",
-    "at": [
-     53,
-     26,
-     10,
-     17
-    ],
-    "shape": "ellipse"
-   }
-  ]
- },
- {
-  "id": "stationery",
-  "title": "School supplies",
-  "he": "ציוד לבית ספר",
-  "level": 1,
-  "photo": "stationery.jpg",
-  "ratio": 1.5,
-  "spots": [
-   {
-    "id": "book",
-    "w": "book",
-    "at": [
-     20,
-     22,
-     36,
-     38
-    ],
-    "shape": "rect"
-   },
-   {
-    "id": "notebook",
-    "w": "notebook",
-    "at": [
-     72,
-     60,
-     30,
-     55
-    ],
-    "shape": "rect"
-   },
-   {
-    "id": "scissors",
-    "w": "scissors",
-    "at": [
-     46,
-     50,
-     26,
-     48
-    ],
-    "shape": "ellipse"
-   },
-   {
-    "id": "ruler",
-    "w": "ruler",
-    "at": [
-     59,
-     13,
-     26,
-     26
-    ],
-    "shape": "ellipse"
-   },
-   {
-    "id": "coin",
-    "w": "coin",
-    "at": [
-     20,
-     64,
-     7,
-     11
-    ],
-    "shape": "ellipse"
-   },
-   {
-    "id": "pencil",
-    "w": "pencil",
-    "at": [
-     31,
-     90,
-     18,
-     24
-    ],
-    "shape": "ellipse"
-   },
-   {
-    "id": "eraser",
-    "w": "eraser",
-    "at": [
-     97,
-     36,
-     8,
-     14
-    ],
-    "shape": "rect"
-   },
-   {
-    "id": "glasses",
-    "w": "glasses",
-    "at": [
-     96,
-     80,
-     11,
-     22
-    ],
-    "shape": "ellipse"
-   },
-   {
-    "id": "staples",
-    "w": "staples",
-    "at": [
-     90,
-     17,
-     18,
-     25
-    ],
-    "shape": "rect"
-   },
-   {
-    "id": "pen",
-    "w": "pen",
-    "at": [
-     70,
-     5,
-     11,
-     12
-    ],
-    "shape": "ellipse"
-   }
-  ]
- },
- {
-  "id": "desk_top",
-  "title": "On the desk",
-  "he": "על השולחן",
-  "level": 2,
-  "photo": "desk-top.jpg",
-  "ratio": 1.5,
-  "spots": [
-   {
-    "id": "laptop",
-    "w": "laptop",
-    "at": [
-     45.5,
-     31,
-     35,
-     38
-    ],
-    "shape": "rect"
-   },
-   {
-    "id": "keyboard",
-    "w": "keyboard",
-    "at": [
-     46,
-     30,
-     24,
-     16
-    ],
-    "shape": "rect"
-   },
-   {
-    "id": "plant",
-    "w": "plant",
-    "at": [
-     11,
-     14,
-     12,
+     83,
+     29,
      18
     ],
-    "shape": "ellipse"
+    "shape": "rect"
    },
    {
-    "id": "clock",
-    "w": "clock",
+    "id": "basket",
+    "w": "basket",
     "at": [
-     5.5,
-     31.5,
-     12,
-     15
-    ],
-    "shape": "ellipse"
-   },
-   {
-    "id": "cable",
-    "w": "cable",
-    "at": [
-     21,
-     34,
+     4.5,
+     81,
      9,
-     20
-    ],
-    "shape": "ellipse"
-   },
-   {
-    "id": "pencil",
-    "w": "pencil",
-    "at": [
-     84,
-     24,
-     8,
-     22
-    ],
-    "shape": "ellipse"
-   },
-   {
-    "id": "cup",
-    "w": "cup",
-    "at": [
-     93,
-     49,
-     13,
      18
-    ],
-    "shape": "ellipse"
-   },
-   {
-    "id": "mobile_phone",
-    "w": "mobile_phone",
-    "at": [
-     91,
-     69,
-     9,
-     33
-    ],
-    "shape": "rect"
-   },
-   {
-    "id": "watch",
-    "w": "watch",
-    "at": [
-     88.5,
-     93,
-     9,
-     14
-    ],
-    "shape": "ellipse"
-   },
-   {
-    "id": "glasses",
-    "w": "glasses",
-    "at": [
-     15.5,
-     88,
-     14,
-     11
-    ],
-    "shape": "ellipse"
-   },
-   {
-    "id": "notebook",
-    "w": "notebook",
-    "at": [
-     74,
-     77,
-     20,
-     34
-    ],
-    "shape": "rect"
-   },
-   {
-    "id": "picture",
-    "w": "picture",
-    "at": [
-     74,
-     75,
-     11,
-     20
-    ],
-    "shape": "rect"
-   },
-   {
-    "id": "pen",
-    "w": "pen",
-    "at": [
-     17,
-     70,
-     6,
-     22
     ],
     "shape": "ellipse"
    }
@@ -1539,24 +1048,46 @@
   "ratio": 1.7778,
   "spots": [
    {
+    "id": "shower",
+    "w": "shower",
+    "at": [
+     18,
+     48,
+     32,
+     80
+    ],
+    "shape": "rect"
+   },
+   {
+    "id": "window",
+    "w": "window",
+    "at": [
+     53,
+     36,
+     10,
+     38
+    ],
+    "shape": "rect"
+   },
+   {
     "id": "mirror",
     "w": "mirror",
     "at": [
-     37,
-     31,
-     12,
-     37
+     69.5,
+     28,
+     21,
+     41
     ],
-    "shape": "ellipse"
+    "shape": "rect"
    },
    {
     "id": "sink",
     "w": "sink",
     "at": [
-     39,
-     60,
-     18,
-     9
+     66,
+     62,
+     29,
+     15
     ],
     "shape": "rect"
    },
@@ -1564,65 +1095,10 @@
     "id": "tap",
     "w": "tap",
     "at": [
-     38.5,
-     52.5,
-     7,
+     66.5,
+     55.5,
+     6,
      9
-    ],
-    "shape": "ellipse"
-   },
-   {
-    "id": "towel",
-    "w": "towel",
-    "at": [
-     40,
-     75,
-     14,
-     20
-    ],
-    "shape": "rect"
-   },
-   {
-    "id": "bathrobe",
-    "w": "bathrobe",
-    "at": [
-     27,
-     57,
-     9,
-     74
-    ],
-    "shape": "rect"
-   },
-   {
-    "id": "shower",
-    "w": "shower",
-    "at": [
-     63,
-     28,
-     20,
-     52
-    ],
-    "shape": "rect"
-   },
-   {
-    "id": "telephone",
-    "w": "telephone",
-    "at": [
-     20.5,
-     60,
-     7,
-     20
-    ],
-    "shape": "ellipse"
-   },
-   {
-    "id": "toilet_paper",
-    "w": "toilet_paper",
-    "at": [
-     21,
-     91,
-     8,
-     12
     ],
     "shape": "ellipse"
    },
@@ -1630,12 +1106,209 @@
     "id": "soap",
     "w": "soap",
     "at": [
-     46.5,
-     47.5,
-     6,
+     72.5,
+     55.5,
+     5,
      9
     ],
     "shape": "ellipse"
+   },
+   {
+    "id": "plant",
+    "w": "plant",
+    "at": [
+     77,
+     51,
+     6,
+     12
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "toilet",
+    "w": "toilet",
+    "at": [
+     40,
+     70,
+     9,
+     16
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "toilet_paper",
+    "w": "toilet_paper",
+    "at": [
+     43.5,
+     58.5,
+     6,
+     8
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "towel",
+    "w": "towel",
+    "at": [
+     89.5,
+     49,
+     12,
+     33
+    ],
+    "shape": "rect"
+   },
+   {
+    "id": "carpet",
+    "w": "carpet",
+    "at": [
+     57,
+     92,
+     24,
+     14
+    ],
+    "shape": "rect"
+   },
+   {
+    "id": "basket",
+    "w": "basket",
+    "at": [
+     88.5,
+     89,
+     15,
+     22
+    ],
+    "shape": "ellipse"
+   }
+  ]
+ },
+ {
+  "id": "supermarket",
+  "title": "The supermarket",
+  "he": "סופרמרקט",
+  "level": 2,
+  "photo": "supermarket.jpg",
+  "ratio": 1.7778,
+  "spots": [
+   {
+    "id": "refrigerator",
+    "w": "refrigerator",
+    "at": [
+     64,
+     40,
+     8,
+     40
+    ],
+    "shape": "rect"
+   },
+   {
+    "id": "milk",
+    "w": "milk",
+    "at": [
+     72,
+     63,
+     13,
+     24
+    ],
+    "shape": "rect"
+   },
+   {
+    "id": "bread",
+    "w": "bread",
+    "at": [
+     92,
+     25,
+     16,
+     32
+    ],
+    "shape": "rect"
+   },
+   {
+    "id": "banana",
+    "w": "banana",
+    "at": [
+     13,
+     39,
+     11,
+     10
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "apple",
+    "w": "apple",
+    "at": [
+     4.5,
+     40,
+     9,
+     12
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "orange",
+    "w": "orange",
+    "at": [
+     9,
+     50,
+     14,
+     10
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "carrot",
+    "w": "carrot",
+    "at": [
+     24,
+     34.5,
+     7,
+     6
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "broccoli",
+    "w": "broccoli",
+    "at": [
+     31,
+     57,
+     7,
+     6
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "shopping_cart",
+    "w": "shopping_cart",
+    "at": [
+     29,
+     73,
+     24,
+     45
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "basket",
+    "w": "basket",
+    "at": [
+     19.5,
+     72,
+     9,
+     19
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "floor",
+    "w": "floor",
+    "at": [
+     53,
+     85,
+     26,
+     28
+    ],
+    "shape": "rect"
    }
   ]
  },
@@ -1645,27 +1318,38 @@
   "he": "ברחוב",
   "level": 2,
   "photo": "street.jpg",
-  "ratio": 0.5625,
+  "ratio": 1.7778,
   "spots": [
-   {
-    "id": "building",
-    "w": "building",
-    "at": [
-     15,
-     30,
-     30,
-     55
-    ],
-    "shape": "rect"
-   },
    {
     "id": "sky",
     "w": "sky",
     "at": [
-     47,
-     14,
-     30,
+     25,
+     15,
+     40,
      28
+    ],
+    "shape": "rect"
+   },
+   {
+    "id": "bridge",
+    "w": "bridge",
+    "at": [
+     25,
+     49,
+     42,
+     17
+    ],
+    "shape": "rect"
+   },
+   {
+    "id": "building",
+    "w": "building",
+    "at": [
+     56,
+     36,
+     22,
+     62
     ],
     "shape": "rect"
    },
@@ -1673,21 +1357,65 @@
     "id": "balcony",
     "w": "balcony",
     "at": [
-     66,
-     18,
-     8,
-     30
+     77,
+     15,
+     10,
+     25
     ],
     "shape": "rect"
+   },
+   {
+    "id": "bakery",
+    "w": "bakery",
+    "at": [
+     72,
+     53,
+     7,
+     6
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "cafe",
+    "w": "cafe",
+    "at": [
+     78.5,
+     53,
+     6,
+     6
+    ],
+    "shape": "ellipse"
    },
    {
     "id": "tree",
     "w": "tree",
     "at": [
-     24,
-     52,
+     60,
+     60,
+     9,
+     25
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "traffic_light",
+    "w": "traffic_light",
+    "at": [
+     25,
      38,
-     26
+     5,
+     15
+    ],
+    "shape": "rect"
+   },
+   {
+    "id": "bus",
+    "w": "bus",
+    "at": [
+     32,
+     65,
+     15,
+     18
     ],
     "shape": "ellipse"
    },
@@ -1695,32 +1423,43 @@
     "id": "car",
     "w": "car",
     "at": [
-     55,
-     61,
-     19,
-     6
+     47,
+     73.5,
+     15,
+     13
     ],
     "shape": "ellipse"
    },
    {
-    "id": "road",
-    "w": "road",
+    "id": "bicycle",
+    "w": "bicycle",
     "at": [
-     50,
-     87,
-     70,
-     22
+     18,
+     74,
+     9,
+     10
     ],
-    "shape": "rect"
+    "shape": "ellipse"
+   },
+   {
+    "id": "man",
+    "w": "man",
+    "at": [
+     7,
+     69,
+     5.5,
+     14
+    ],
+    "shape": "ellipse"
    },
    {
     "id": "crosswalk",
     "w": "crosswalk",
     "at": [
      66,
-     74,
-     68,
-     8
+     85,
+     62,
+     10
     ],
     "shape": "rect"
    },
@@ -1728,21 +1467,1026 @@
     "id": "sidewalk",
     "w": "sidewalk",
     "at": [
-     10,
-     72,
+     12,
+     88,
+     24,
+     20
+    ],
+    "shape": "rect"
+   },
+   {
+    "id": "flower",
+    "w": "flower",
+    "at": [
+     89,
+     73,
+     18,
+     10
+    ],
+    "shape": "ellipse"
+   }
+  ]
+ },
+ {
+  "id": "airport",
+  "title": "The airport",
+  "he": "בשדה התעופה",
+  "level": 2,
+  "photo": "airport.jpg",
+  "ratio": 1.7778,
+  "spots": [
+   {
+    "id": "window",
+    "w": "window",
+    "at": [
+     58,
+     16,
+     20,
+     26
+    ],
+    "shape": "rect"
+   },
+   {
+    "id": "airplane",
+    "w": "airplane",
+    "at": [
+     68,
+     38,
+     37,
+     26
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "bus",
+    "w": "bus",
+    "at": [
+     82.5,
+     60.5,
+     21,
+     17
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "screen",
+    "w": "screen",
+    "at": [
+     8,
+     27,
      20,
      8
     ],
     "shape": "rect"
    },
    {
-    "id": "bird",
-    "w": "bird",
+    "id": "chair",
+    "w": "chair",
     "at": [
-     87.5,
-     75,
      8,
-     5
+     75,
+     17,
+     40
+    ],
+    "shape": "rect"
+   },
+   {
+    "id": "table",
+    "w": "table",
+    "at": [
+     26,
+     85,
+     18,
+     28
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "suitcase",
+    "w": "suitcase",
+    "at": [
+     37.5,
+     68,
+     11,
+     49
+    ],
+    "shape": "rect"
+   },
+   {
+    "id": "passport",
+    "w": "passport",
+    "at": [
+     22,
+     77,
+     8,
+     8
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "ticket",
+    "w": "ticket",
+    "at": [
+     28.5,
+     77,
+     6,
+     9
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "floor",
+    "w": "floor",
+    "at": [
+     70,
+     90,
+     40,
+     18
+    ],
+    "shape": "rect"
+   }
+  ]
+ },
+ {
+  "id": "cafe",
+  "title": "The cafe",
+  "he": "בית קפה",
+  "level": 2,
+  "photo": "cafe.jpg",
+  "ratio": 1.7778,
+  "spots": [
+   {
+    "id": "shelf",
+    "w": "shelf",
+    "at": [
+     6.5,
+     22,
+     11,
+     8
+    ],
+    "shape": "rect"
+   },
+   {
+    "id": "lamp",
+    "w": "lamp",
+    "at": [
+     25,
+     12,
+     7,
+     17
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "window",
+    "w": "window",
+    "at": [
+     80,
+     22,
+     36,
+     40
+    ],
+    "shape": "rect"
+   },
+   {
+    "id": "board",
+    "w": "board",
+    "at": [
+     40,
+     31,
+     6,
+     12
+    ],
+    "shape": "rect"
+   },
+   {
+    "id": "plant",
+    "w": "plant",
+    "at": [
+     66.5,
+     46,
+     7,
+     12
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "waiter",
+    "w": "waiter",
+    "at": [
+     51,
+     49,
+     13,
+     56
+    ],
+    "shape": "rect"
+   },
+   {
+    "id": "table",
+    "w": "table",
+    "at": [
+     22,
+     93,
+     44,
+     12
+    ],
+    "shape": "rect"
+   },
+   {
+    "id": "menu",
+    "w": "menu",
+    "at": [
+     16,
+     84,
+     15,
+     12
+    ],
+    "shape": "rect"
+   },
+   {
+    "id": "cup",
+    "w": "cup",
+    "at": [
+     28,
+     75,
+     9,
+     12
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "cake",
+    "w": "cake",
+    "at": [
+     38.5,
+     76,
+     8,
+     13
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "fork",
+    "w": "fork",
+    "at": [
+     45.5,
+     80,
+     5,
+     8
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "chair",
+    "w": "chair",
+    "at": [
+     87,
+     80,
+     15,
+     38
+    ],
+    "shape": "rect"
+   }
+  ]
+ },
+ {
+  "id": "office",
+  "title": "The office",
+  "he": "משרד",
+  "level": 2,
+  "photo": "office.jpg",
+  "ratio": 1.7778,
+  "spots": [
+   {
+    "id": "window",
+    "w": "window",
+    "at": [
+     12,
+     20,
+     24,
+     40
+    ],
+    "shape": "rect"
+   },
+   {
+    "id": "picture",
+    "w": "picture",
+    "at": [
+     84.5,
+     12,
+     11,
+     25
+    ],
+    "shape": "rect"
+   },
+   {
+    "id": "plant",
+    "w": "plant",
+    "at": [
+     68,
+     38,
+     12,
+     30
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "shelf",
+    "w": "shelf",
+    "at": [
+     88,
+     56,
+     25,
+     33
+    ],
+    "shape": "rect"
+   },
+   {
+    "id": "lamp",
+    "w": "lamp",
+    "at": [
+     36,
+     33,
+     12,
+     34
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "computer",
+    "w": "computer",
+    "at": [
+     54,
+     36,
+     20,
+     32
+    ],
+    "shape": "rect"
+   },
+   {
+    "id": "chair",
+    "w": "chair",
+    "at": [
+     32,
+     73,
+     30,
+     54
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "desk",
+    "w": "desk",
+    "at": [
+     72,
+     70,
+     26,
+     12
+    ],
+    "shape": "rect"
+   },
+   {
+    "id": "keyboard",
+    "w": "keyboard",
+    "at": [
+     45,
+     57,
+     14,
+     8
+    ],
+    "shape": "rect"
+   },
+   {
+    "id": "mouse",
+    "w": "mouse",
+    "at": [
+     53,
+     61,
+     6,
+     6
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "book",
+    "w": "book",
+    "at": [
+     76,
+     57.5,
+     14,
+     11
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "notebook",
+    "w": "notebook",
+    "at": [
+     62,
+     64.5,
+     18,
+     9
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "pen",
+    "w": "pen",
+    "at": [
+     64,
+     63.5,
+     8,
+     6
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "floor",
+    "w": "floor",
+    "at": [
+     60,
+     94,
+     40,
+     12
+    ],
+    "shape": "rect"
+   }
+  ]
+ },
+ {
+  "id": "park",
+  "title": "The park",
+  "he": "בפארק",
+  "level": 1,
+  "photo": "park.jpg",
+  "ratio": 1.7778,
+  "spots": [
+   {
+    "id": "sky",
+    "w": "sky",
+    "at": [
+     35,
+     8,
+     30,
+     14
+    ],
+    "shape": "rect"
+   },
+   {
+    "id": "cloud",
+    "w": "cloud",
+    "at": [
+     10,
+     23,
+     18,
+     10
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "tree",
+    "w": "tree",
+    "at": [
+     63,
+     36,
+     33,
+     52
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "slide",
+    "w": "slide",
+    "at": [
+     19,
+     58,
+     16,
+     27
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "swing",
+    "w": "swing",
+    "at": [
+     37.5,
+     59,
+     17,
+     18
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "bench",
+    "w": "bench",
+    "at": [
+     52.5,
+     70,
+     13,
+     12
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "bicycle",
+    "w": "bicycle",
+    "at": [
+     77.5,
+     69,
+     11,
+     14
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "ball",
+    "w": "ball",
+    "at": [
+     67,
+     82.5,
+     5,
+     7
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "path",
+    "w": "path",
+    "at": [
+     22,
+     79.5,
+     44,
+     9
+    ],
+    "shape": "rect"
+   },
+   {
+    "id": "grass",
+    "w": "grass",
+    "at": [
+     40,
+     92,
+     70,
+     14
+    ],
+    "shape": "rect"
+   }
+  ]
+ },
+ {
+  "id": "classroom",
+  "title": "The classroom",
+  "he": "כיתה",
+  "level": 1,
+  "photo": "classroom.jpg",
+  "ratio": 1.7778,
+  "spots": [
+   {
+    "id": "window",
+    "w": "window",
+    "at": [
+     16.5,
+     23,
+     14,
+     40
+    ],
+    "shape": "rect"
+   },
+   {
+    "id": "map",
+    "w": "map",
+    "at": [
+     34,
+     31.5,
+     14,
+     21
+    ],
+    "shape": "rect"
+   },
+   {
+    "id": "shelf",
+    "w": "shelf",
+    "at": [
+     19,
+     49,
+     16,
+     13
+    ],
+    "shape": "rect"
+   },
+   {
+    "id": "picture",
+    "w": "picture",
+    "at": [
+     53,
+     31,
+     10,
+     22
+    ],
+    "shape": "rect"
+   },
+   {
+    "id": "board",
+    "w": "board",
+    "at": [
+     77.5,
+     30,
+     39,
+     30
+    ],
+    "shape": "rect"
+   },
+   {
+    "id": "clock",
+    "w": "clock",
+    "at": [
+     74.5,
+     10.5,
+     6,
+     10
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "star",
+    "w": "star",
+    "at": [
+     86.5,
+     33,
+     8,
+     12
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "sun",
+    "w": "sun",
+    "at": [
+     91.5,
+     22,
+     8,
+     12
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "desk",
+    "w": "desk",
+    "at": [
+     55,
+     74,
+     22,
+     16
+    ],
+    "shape": "rect"
+   },
+   {
+    "id": "chair",
+    "w": "chair",
+    "at": [
+     71,
+     76,
+     18,
+     38
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "backpack",
+    "w": "backpack",
+    "at": [
+     41,
+     84,
+     14,
+     32
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "book",
+    "w": "book",
+    "at": [
+     51.5,
+     65,
+     13,
+     7
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "pencil",
+    "w": "pencil",
+    "at": [
+     58.5,
+     67,
+     6,
+     6
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "floor",
+    "w": "floor",
+    "at": [
+     85,
+     92,
+     28,
+     14
+    ],
+    "shape": "rect"
+   }
+  ]
+ },
+ {
+  "id": "living_room",
+  "title": "The living room",
+  "he": "סלון",
+  "level": 2,
+  "photo": "living-room.jpg",
+  "ratio": 1.7778,
+  "spots": [
+   {
+    "id": "carpet",
+    "w": "carpet",
+    "at": [
+     50,
+     85,
+     55,
+     20
+    ],
+    "shape": "rect"
+   },
+   {
+    "id": "curtain",
+    "w": "curtain",
+    "at": [
+     7,
+     45,
+     10,
+     90
+    ],
+    "shape": "rect"
+   },
+   {
+    "id": "window",
+    "w": "window",
+    "at": [
+     18,
+     42,
+     14,
+     55
+    ],
+    "shape": "rect"
+   },
+   {
+    "id": "balcony",
+    "w": "balcony",
+    "at": [
+     16,
+     56,
+     11,
+     22
+    ],
+    "shape": "rect"
+   },
+   {
+    "id": "plant",
+    "w": "plant",
+    "at": [
+     33,
+     55,
+     10,
+     32
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "television",
+    "w": "television",
+    "at": [
+     50,
+     44.5,
+     16,
+     17
+    ],
+    "shape": "rect"
+   },
+   {
+    "id": "table",
+    "w": "table",
+    "at": [
+     53,
+     70,
+     16,
+     20
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "lamp",
+    "w": "lamp",
+    "at": [
+     67,
+     40,
+     9,
+     25
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "picture",
+    "w": "picture",
+    "at": [
+     85,
+     36,
+     12,
+     29
+    ],
+    "shape": "rect"
+   },
+   {
+    "id": "sofa",
+    "w": "sofa",
+    "at": [
+     77,
+     74,
+     40,
+     38
+    ],
+    "shape": "rect"
+   },
+   {
+    "id": "pillow",
+    "w": "pillow",
+    "at": [
+     72,
+     61.5,
+     8,
+     10
+    ],
+    "shape": "ellipse"
+   }
+  ]
+ },
+ {
+  "id": "kitchen",
+  "title": "The kitchen",
+  "he": "מטבח",
+  "level": 1,
+  "photo": "kitchen.jpg",
+  "ratio": 1.7778,
+  "spots": [
+   {
+    "id": "refrigerator",
+    "w": "refrigerator",
+    "at": [
+     23,
+     56,
+     20,
+     70
+    ],
+    "shape": "rect"
+   },
+   {
+    "id": "stove",
+    "w": "stove",
+    "at": [
+     50.5,
+     61,
+     13,
+     24
+    ],
+    "shape": "rect"
+   },
+   {
+    "id": "window",
+    "w": "window",
+    "at": [
+     83.5,
+     30,
+     21,
+     31
+    ],
+    "shape": "rect"
+   },
+   {
+    "id": "plant",
+    "w": "plant",
+    "at": [
+     89,
+     38.5,
+     9,
+     14
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "sink",
+    "w": "sink",
+    "at": [
+     76.5,
+     57,
+     13,
+     12
+    ],
+    "shape": "rect"
+   },
+   {
+    "id": "tap",
+    "w": "tap",
+    "at": [
+     80.5,
+     44.5,
+     6,
+     12
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "lamp",
+    "w": "lamp",
+    "at": [
+     61.5,
+     7,
+     6,
+     12
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "floor",
+    "w": "floor",
+    "at": [
+     15,
+     92,
+     28,
+     15
+    ],
+    "shape": "rect"
+   },
+   {
+    "id": "table",
+    "w": "table",
+    "at": [
+     50,
+     94,
+     50,
+     10
+    ],
+    "shape": "rect"
+   },
+   {
+    "id": "chair",
+    "w": "chair",
+    "at": [
+     77,
+     82,
+     19,
+     36
+    ],
+    "shape": "rect"
+   },
+   {
+    "id": "plate",
+    "w": "plate",
+    "at": [
+     47.5,
+     79,
+     19,
+     12
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "glass",
+    "w": "glass",
+    "at": [
+     62,
+     74,
+     8,
+     14
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "knife",
+    "w": "knife",
+    "at": [
+     52.5,
+     85,
+     11,
+     6
+    ],
+    "shape": "ellipse"
+   },
+   {
+    "id": "spoon",
+    "w": "spoon",
+    "at": [
+     56,
+     87,
+     12,
+     8
     ],
     "shape": "ellipse"
    }
