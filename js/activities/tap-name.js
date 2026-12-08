@@ -37,6 +37,7 @@ async function playScene({ host, ctx, scene, base, share }) {
   }
 
   // ---- שלב ראשון: גילוי. לוחצים ושומעים את השם ----
+  view.setMissHandler(() => { label.textContent = 'לא זיהיתי כלום כאן. נסה על חפץ אחר'; });
   const found = new Set();
   const ready = el('button', { class: 'btn btn-primary lg', type: 'button', style: { marginTop: 'auto' }, disabled: true }, 'מוכן לשחק');
   await new Promise((resolve) => {
@@ -56,6 +57,7 @@ async function playScene({ host, ctx, scene, base, share }) {
   view.clearMarks();
   view.setHandler(null);
   view.el.classList.add('quiz'); // בחידון לא מסמנים איפה אפשר ללחוץ
+  view.setMissHandler(null);
   stage.querySelector('.rotate-hint')?.remove();
 
   // ---- שלב שני: חידון ----
@@ -98,10 +100,15 @@ async function playScene({ host, ctx, scene, base, share }) {
           if (tries >= 2) resolve();
         };
         view.setHandler(handler);
+        view.setMissHandler(() => {
+          prompt.querySelector('.tap-hint')?.remove();
+          prompt.append(el('div', { class: 'tap-hint neutral' }, 'לא זיהיתי חפץ כאן. נסה במקום אחר'));
+        });
       });
       view.setHandler(null);
+      view.setMissHandler(null);
     } else {
-      view.mark(id, 'pulse');
+      view.spotlight(id);
       const others = shuffle([...view.spots.values()].filter((s) => s.id !== id), ctx.rng).slice(0, 2);
       const opts = shuffle([target, ...others], ctx.rng);
       const buttons = opts.map((o) => el('button', { class: 'opt ltr', type: 'button' }, o.word.en));
@@ -113,7 +120,7 @@ async function playScene({ host, ctx, scene, base, share }) {
       tapped = id;
     }
     const ms = Date.now() - t0;
-    view.clearMarks(); view.mark(id, ok ? 'ok' : 'bad');
+    view.markTapped(id, ok ? 'ok' : 'bad');
     answers.push({ key: scene.key, correct: scored, ms });
     await verdict(view.spots.get(tapped || id).nodes[0], ok, { say: target.word.en, text: `${target.word.en} = ${target.word.he}` });
     panelBox.replaceChildren();
