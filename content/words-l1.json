@@ -4915,16 +4915,6 @@
   "exHe": "אני נושף בועה גדולה."
  },
  {
-  "id": "swing_set",
-  "en": "swing set",
-  "he": "מתקן נדנדות",
-  "level": 1,
-  "topic": "toys",
-  "pos": "noun",
-  "ex": "The swing set is in the park.",
-  "exHe": "מתקן הנדנדות בפארק."
- },
- {
   "id": "cards",
   "en": "cards",
   "he": "קלפים",
@@ -5136,16 +5126,6 @@
   "exHe": "אוטובוס בית הספר צהוב."
  },
  {
-  "id": "hospital_room",
-  "en": "hospital room",
-  "he": "חדר בבית חולים",
-  "level": 1,
-  "topic": "city",
-  "pos": "noun",
-  "ex": "The patient is in the hospital room.",
-  "exHe": "החולה בחדר בבית החולים."
- },
- {
   "id": "gym",
   "en": "gym",
   "he": "חדר כושר",
@@ -5287,16 +5267,6 @@
   "exHe": "בגלקסיה שלנו יש הרבה כוכבים."
  },
  {
-  "id": "sunshine",
-  "en": "sunshine",
-  "he": "אור שמש",
-  "level": 1,
-  "topic": "nature",
-  "pos": "noun",
-  "ex": "I like the sunshine.",
-  "exHe": "אני אוהב את אור השמש."
- },
- {
   "id": "shadow",
   "en": "shadow",
   "he": "צל",
@@ -5305,16 +5275,6 @@
   "pos": "noun",
   "ex": "My shadow is long.",
   "exHe": "הצל שלי ארוך."
- },
- {
-  "id": "spring_flower",
-  "en": "spring flower",
-  "he": "פרח אביב",
-  "level": 1,
-  "topic": "nature",
-  "pos": "noun",
-  "ex": "The spring flower is yellow.",
-  "exHe": "פרח האביב צהוב."
  },
  {
   "id": "pebble",
@@ -5493,16 +5453,6 @@
   "pos": "noun",
   "ex": "The engine is loud.",
   "exHe": "המנוע רועש."
- },
- {
-  "id": "bike_lane",
-  "en": "bike lane",
-  "he": "שביל אופניים",
-  "level": 1,
-  "topic": "transport",
-  "pos": "noun",
-  "ex": "I ride in the bike lane.",
-  "exHe": "אני רוכב בשביל האופניים."
  },
  {
   "id": "anchor",
@@ -5866,16 +5816,6 @@
   "ex": "The vampire lives in a dark castle.",
   "exHe": "הערפד גר בטירה חשוכה.",
   "img": "vampire.svg"
- },
- {
-  "id": "baby_sister",
-  "en": "baby sister",
-  "he": "אחות קטנה",
-  "level": 1,
-  "topic": "people",
-  "pos": "noun",
-  "ex": "My baby sister is two years old.",
-  "exHe": "אחותי הקטנה בת שנתיים."
  },
  {
   "id": "twin",
