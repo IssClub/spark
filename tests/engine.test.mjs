@@ -857,3 +857,26 @@ test('סצנות מצילום: קובץ קיים, אזורי לחיצה בתוך
     }
   }
 });
+
+// ---------- פריט בודד במשחקי בונוס: לא תמיד אותו אחד ----------
+test('buildBonusOptions: משחק עם פריט אחד בוחר מה שעוד לא שיחקו, תמונות אמיתיות קודם, ולא חוזר על אותו פריט', () => {
+  const scenes = [
+    ...['a', 'b', 'c'].map((n) => ({ key: `scene:${n}`, kind: 'scene', skill: 'vocabulary', level: 2, title: n })),
+    ...['p1', 'p2', 'p3'].map((n) => ({ key: `scene:${n}`, kind: 'scene', skill: 'vocabulary', level: 2, title: n, photo: `${n}.jpg` })),
+  ];
+  const tap = ACTIVITIES.filter((a) => a.id === 'tap-name');
+  const skills = { vocabulary: 2.5 };
+  const progress = new Map([['scene:a', { reps: 1 }]]); // רק איור אחד כבר שוחק
+  const seenPhotos = new Set();
+  for (let i = 0; i < 30; i++) {
+    const o = buildBonusOptions({ skills, progress, items: scenes, activities: tap, rng: seeded(i + 1) });
+    const pick = o[0].items[0];
+    assert.ok(pick.photo, 'תמונה אמיתית שעוד לא שוחקה קודם');
+    seenPhotos.add(pick.key);
+  }
+  assert.equal(seenPhotos.size, 3, 'כל התמונות מגיעות בתורן');
+  // כשכל התמונות כבר שוחקו, עוברים לסצנות האחרות שעוד לא שוחקו
+  const done = new Map([['scene:a', {}], ['scene:p1', {}], ['scene:p2', {}], ['scene:p3', {}]]);
+  const o2 = buildBonusOptions({ skills, progress: done, items: scenes, activities: tap, rng: seeded(5) });
+  assert.ok(['scene:b', 'scene:c'].includes(o2[0].items[0].key));
+});
