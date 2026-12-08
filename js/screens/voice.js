@@ -1,6 +1,7 @@
 // מסך בחירת קול הקראה: רשימת קולות באנגלית במכשיר, עם האזנה לדוגמה.
 import { el, icons, speak } from '../ui.js';
 import { listVoices, getSavedVoiceUri, saveVoiceUri } from '../voice.js';
+import { playInSilent, setPlayInSilent, audioSessionSupported } from '../audio-session.js';
 
 const SAMPLE = 'Hello! My name is Spark. Let us learn English together.';
 
@@ -34,6 +35,21 @@ export function voiceScreen({ go }) {
   return el('div', { class: 'screen' },
     el('button', { class: 'icon-btn', 'aria-label': 'חזרה', onclick: () => go('home'), html: icons.back() }),
     el('h1', { class: 'h1' }, 'בחירת קול'),
+    silentRow(),
     el('p', { class: 'muted' }, 'לחץ על קול כדי לשמוע אותו ולבחור בו. הבחירה נשמרת במכשיר הזה. הקולות הזמינים תלויים במכשיר.'),
     list);
+}
+
+/** מתג: קול גם כשהטלפון במצב שקט (עובד רק במכשירים שתומכים ב-Audio Session). */
+function silentRow() {
+  const supported = audioSessionSupported();
+  const label = el('span', { style: { flex: 1, textAlign: 'right' } },
+    el('b', {}, 'קול גם במצב שקט'),
+    el('div', { class: 'muted small' }, supported ? 'ההקראה והצלילים יישמעו גם כשמתג השקט של הטלפון דלוק.' : 'המכשיר הזה לא תומך בזה. כדי לשמוע צריך להוציא את הטלפון ממצב שקט.'));
+  const state = el('span', { class: 'voice-check' }, '');
+  const btn = el('button', { class: 'voice-row', type: 'button', disabled: !supported }, state, label);
+  const draw = () => { const on = supported && playInSilent(); btn.classList.toggle('on', on); state.textContent = on ? '✓' : ''; };
+  btn.addEventListener('click', () => { setPlayInSilent(!playInSilent()); draw(); speak('Sound is on.', { rate: 0.85 }); });
+  draw();
+  return btn;
 }

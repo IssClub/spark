@@ -896,3 +896,21 @@ test('pickDistractors: לא מציע מסיח שתרגומו זהה למילה (
     assert.equal(out.length, 3);
   }
 });
+
+// ---------- קול במצב שקט ----------
+test('audio-session: מבקש playback כברירת מחדל ו-auto כשמכבים, ולא נכשל בלי תמיכה', async () => {
+  const store = {};
+  globalThis.localStorage = { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); } };
+  const session = { type: 'auto' };
+  Object.defineProperty(globalThis, 'navigator', { value: { audioSession: session }, configurable: true });
+  const m = await import('../js/audio-session.js');
+  m.applyAudioSession();
+  assert.equal(session.type, 'playback');
+  m.setPlayInSilent(false);
+  assert.equal(session.type, 'auto');
+  m.setPlayInSilent(true);
+  assert.equal(session.type, 'playback');
+  Object.defineProperty(globalThis, 'navigator', { value: {}, configurable: true });
+  assert.equal(m.audioSessionSupported(), false);
+  assert.doesNotThrow(() => m.applyAudioSession());
+});
