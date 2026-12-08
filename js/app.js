@@ -15,6 +15,7 @@ import { parentGateScreen } from './screens/parent-gate.js';
 import { parentScreen } from './screens/parent.js';
 import { taskNewScreen } from './screens/task-new.js';
 import { challengeScreen } from './screens/challenge.js';
+import { leaveLandscape } from './orientation.js';
 import { guestStartScreen } from './screens/guest-start.js';
 import { challengeStatsScreen } from './screens/challenge-stats.js';
 import { challengePickScreen } from './screens/challenge-pick.js';
@@ -46,6 +47,7 @@ const screens = {
 
 /** ניווט: go('start') בודק את המצב ובוחר מסך; כל שם אחר מציג מסך ישירות. */
 function go(name, params) {
+  leaveLandscape(); // יציאה ממסך מלא/נעילה אם נשארו מהמשחק
   if (name === 'start') return start();
   const screen = screens[name];
   render(screen({ go }, params));

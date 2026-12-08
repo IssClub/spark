@@ -28,7 +28,9 @@ export async function buildScene(scene, wordOf) {
     root.append(el('img', { class: 'scene-photo-img', src: `content/scenes/photos/${scene.photo}`, alt: '', draggable: 'false' }));
     for (const sp of scene.spots) {
       const word = wordOf(sp.w);
-      const [cx, cy, w, h] = sp.at;
+      // לא קטן מדי ללחיצה: לפחות 8% מרוחב התמונה, ובאותו גובה בפיקסלים
+      const [cx, cy, w0, h0] = sp.at;
+      const w = Math.max(w0, 8), h = Math.max(h0, 8 * scene.ratio);
       const b = el('button', {
         class: `spot hit ${sp.shape || 'ellipse'}`, type: 'button', 'aria-label': word.en,
         style: { left: `${cx - w / 2}%`, top: `${cy - h / 2}%`, width: `${w}%`, height: `${h}%` },
