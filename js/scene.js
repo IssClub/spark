@@ -54,6 +54,12 @@ export async function buildScene(scene, wordOf) {
     spots,
     setHandler(fn) { handler = fn; },
     mark(id, cls, on = true) { spots.get(id)?.nodes.forEach((n) => n.classList.toggle(cls, on)); },
-    clearMarks() { spots.forEach((sp) => sp.nodes.forEach((n) => n.classList.remove('pulse', 'ok', 'bad', 'lit'))); },
+    /** לחיצה שגויה: איקס אדום קצר על הפריט שנלחץ */
+    flashWrong(id) {
+      const nodes = spots.get(id)?.nodes || [];
+      nodes.forEach((n) => n.classList.add('x-mark'));
+      setTimeout(() => nodes.forEach((n) => n.classList.remove('x-mark')), 900);
+    },
+    clearMarks() { spots.forEach((sp) => sp.nodes.forEach((n) => n.classList.remove('pulse', 'ok', 'bad', 'lit', 'x-mark'))); },
   };
 }

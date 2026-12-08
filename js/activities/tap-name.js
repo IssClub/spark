@@ -5,7 +5,6 @@ import { buildScene } from '../scene.js';
 import { makeVerdict, shuffle } from './kit.js';
 import { canLockLandscape, enterLandscape, leaveLandscape } from '../orientation.js';
 
-const PROMPTS = 5;
 
 export async function play({ host, ctx, items }) {
   const answers = [];
@@ -61,7 +60,7 @@ async function playScene({ host, ctx, scene, base, share }) {
 
   // ---- שלב שני: חידון ----
   ready.remove();
-  const ids = shuffle([...view.spots.keys()], ctx.rng).slice(0, PROMPTS);
+  const ids = shuffle([...view.spots.keys()], ctx.rng); // כל הנקודות בתמונה יוצאות לשאלה
   const answers = [];
   const panelBox = el('div', { style: { marginTop: 'auto' } });
   const prompt = el('div', { class: 'scene-prompt' });
@@ -75,7 +74,8 @@ async function playScene({ host, ctx, scene, base, share }) {
     const mode = k % 2 === 0 ? 'tap' : 'name';
     const t0 = Date.now();
     view.clearMarks();
-    let ok = false;
+    let ok = false; // האם מצא/ענה נכון (מה שמוצג לילד)
+    let scored = false; // האם נכון בניסיון הראשון (מה שנספר בציון)
     let tapped = null;
 
     if (mode === 'tap') {
@@ -85,13 +85,17 @@ async function playScene({ host, ctx, scene, base, share }) {
         el('span', {}, 'לחץ על: '), el('b', { class: 'ltr word-big', style: { fontSize: '28px' } }, target.word.en)));
       setTimeout(say, 250);
       let tries = 0;
-      ok = await new Promise((resolve) => {
+      await new Promise((resolve) => {
         const handler = (spot) => {
-          if (spot === id) { tapped = spot; resolve(tries === 0); return; }
+          if (spot === id) { tapped = spot; ok = true; scored = tries === 0; resolve(); return; }
+          // לחיצה על פריט לא נכון: איקס אדום ורטט מיד, והשאלה ממשיכה
           tries += 1;
           ctx.state.combo = 0;
+          view.flashWrong(spot);
           fx.wrong(view.spots.get(spot).nodes[0]);
-          if (tries >= 2) resolve(false);
+          prompt.querySelector('.tap-hint')?.remove();
+          prompt.append(el('div', { class: 'tap-hint' }, tries >= 2 ? 'לא זה. נראה לך איפה זה.' : 'לא זה. נסה שוב!'));
+          if (tries >= 2) resolve();
         };
         view.setHandler(handler);
       });
@@ -104,12 +108,13 @@ async function playScene({ host, ctx, scene, base, share }) {
       prompt.replaceChildren(el('div', { class: 'tap-q' }, 'איך קוראים לזה?'), el('div', { class: 'opt-grid', style: { gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' } }, buttons));
       const i = await new Promise((resolve) => buttons.forEach((b, idx) => b.addEventListener('click', () => resolve(idx), { once: true })));
       ok = opts[i].id === id;
+      scored = ok;
       buttons.forEach((b, idx) => { b.disabled = true; if (opts[idx].id === id) b.classList.add('ok'); else if (idx === i) b.classList.add('bad'); });
       tapped = id;
     }
     const ms = Date.now() - t0;
     view.clearMarks(); view.mark(id, ok ? 'ok' : 'bad');
-    answers.push({ key: scene.key, correct: ok, ms });
+    answers.push({ key: scene.key, correct: scored, ms });
     await verdict(view.spots.get(tapped || id).nodes[0], ok, { say: target.word.en, text: `${target.word.en} = ${target.word.he}` });
     panelBox.replaceChildren();
   }
