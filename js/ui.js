@@ -67,15 +67,29 @@ export const icons = {
 
 // ---------- הקראה (Web Speech API) ----------
 /** מקריא טקסט באנגלית. rate: 0.85 רגיל, 0.75 למתחילים. לעולם לא זורק שגיאה. */
+let hintShown = false;
 export function speak(text, { rate = 0.85 } = {}) {
   try {
+    const synth = window.speechSynthesis;
+    if (!synth) return;
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'en-US';
     u.rate = rate;
     const voice = selectedVoice();
     if (voice) { u.voice = voice; u.lang = voice.lang; }
-    window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(u);
+    window.__sparkUtterance = u; // שומרים הפניה: בלי זה Safari עלול לאסוף את ההקראה ולהשתיק אותה
+    let started = false;
+    u.onstart = () => { started = true; };
+    const go = () => {
+      try { synth.resume(); synth.speak(u); } catch (e) { /* ממשיכים בשקט */ }
+      // אם אחרי רגע לא התחילה הקראה, נותנים רמז (פעם אחת): לרוב מצב שקט או עוצמת קול
+      setTimeout(() => {
+        if (!started && !synth.speaking && !hintShown) { hintShown = true; toast('לא נשמע קול? בדוק שמצב שקט כבוי ושהעוצמה למעלה'); }
+      }, 2200);
+    };
+    // באייפון, cancel ו-speak ברצף משתיקים את ההקראה החדשה (למשל לחיצה על כפתור שמע בזמן הקראה אוטומטית).
+    // לכן מבטלים רק אם משהו מוקרא כרגע, ומחכים רגע לפני ההקראה החדשה.
+    if (synth.speaking || synth.pending) { synth.cancel(); setTimeout(go, 120); } else go();
   } catch (e) {
     /* אין הקראה במכשיר הזה — ממשיכים בשקט */
   }
