@@ -6747,5 +6747,645 @@
   "pos": "noun",
   "ex": "We work in a group.",
   "exHe": "אנחנו עובדים בקבוצה."
+ },
+ {
+  "id": "idea",
+  "en": "idea",
+  "he": "רעיון",
+  "level": 2,
+  "topic": "abstract2",
+  "pos": "noun",
+  "ex": "I have a good idea.",
+  "exHe": "יש לי רעיון טוב."
+ },
+ {
+  "id": "problem",
+  "en": "problem",
+  "he": "בעיה",
+  "level": 2,
+  "topic": "abstract2",
+  "pos": "noun",
+  "ex": "We have a problem.",
+  "exHe": "יש לנו בעיה."
+ },
+ {
+  "id": "reason",
+  "en": "reason",
+  "he": "סיבה",
+  "level": 2,
+  "topic": "abstract2",
+  "pos": "noun",
+  "ex": "What is the reason?",
+  "exHe": "מה הסיבה?"
+ },
+ {
+  "id": "example",
+  "en": "example",
+  "he": "דוגמה",
+  "level": 2,
+  "topic": "abstract2",
+  "pos": "noun",
+  "ex": "Give me an example.",
+  "exHe": "תן לי דוגמה."
+ },
+ {
+  "id": "difference",
+  "en": "difference",
+  "he": "הבדל",
+  "level": 2,
+  "topic": "abstract2",
+  "pos": "noun",
+  "ex": "What is the difference?",
+  "exHe": "מה ההבדל?"
+ },
+ {
+  "id": "secret",
+  "en": "secret",
+  "he": "סוד",
+  "level": 2,
+  "topic": "abstract2",
+  "pos": "noun",
+  "ex": "I have a secret.",
+  "exHe": "יש לי סוד."
+ },
+ {
+  "id": "luck",
+  "en": "luck",
+  "he": "מזל",
+  "level": 2,
+  "topic": "abstract2",
+  "pos": "noun",
+  "ex": "Good luck!",
+  "exHe": "בהצלחה (מזל טוב)!"
+ },
+ {
+  "id": "chance",
+  "en": "chance",
+  "he": "הזדמנות/סיכוי",
+  "level": 2,
+  "topic": "abstract2",
+  "pos": "noun",
+  "ex": "I have a chance to win.",
+  "exHe": "יש לי סיכוי לנצח."
+ },
+ {
+  "id": "mistake",
+  "en": "mistake",
+  "he": "טעות",
+  "level": 2,
+  "topic": "abstract2",
+  "pos": "noun",
+  "ex": "I make a mistake.",
+  "exHe": "אני עושה טעות."
+ },
+ {
+  "id": "joke",
+  "en": "joke",
+  "he": "בדיחה",
+  "level": 2,
+  "topic": "abstract2",
+  "pos": "noun",
+  "ex": "He tells a joke.",
+  "exHe": "הוא מספר בדיחה."
+ },
+ {
+  "id": "news",
+  "en": "news",
+  "he": "חדשות",
+  "level": 2,
+  "topic": "abstract2",
+  "pos": "noun",
+  "ex": "I have good news.",
+  "exHe": "יש לי חדשות טובות."
+ },
+ {
+  "id": "lie",
+  "en": "lie",
+  "he": "שקר",
+  "level": 2,
+  "topic": "abstract2",
+  "pos": "noun",
+  "ex": "It is a lie.",
+  "exHe": "זה שקר."
+ },
+ {
+  "id": "truth",
+  "en": "truth",
+  "he": "אמת",
+  "level": 2,
+  "topic": "abstract2",
+  "pos": "noun",
+  "ex": "I tell the truth.",
+  "exHe": "אני אומר את האמת."
+ },
+ {
+  "id": "noise",
+  "en": "noise",
+  "he": "רעש",
+  "level": 2,
+  "topic": "abstract2",
+  "pos": "noun",
+  "ex": "I hear a noise.",
+  "exHe": "אני שומע רעש."
+ },
+ {
+  "id": "sound",
+  "en": "sound",
+  "he": "צליל",
+  "level": 2,
+  "topic": "abstract2",
+  "pos": "noun",
+  "ex": "I hear a nice sound.",
+  "exHe": "אני שומע צליל נעים."
+ },
+ {
+  "id": "size",
+  "en": "size",
+  "he": "גודל",
+  "level": 2,
+  "topic": "abstract2",
+  "pos": "noun",
+  "ex": "What size are your shoes?",
+  "exHe": "מה גודל הנעליים שלך?"
+ },
+ {
+  "id": "shape",
+  "en": "shape",
+  "he": "צורה",
+  "level": 2,
+  "topic": "abstract2",
+  "pos": "noun",
+  "ex": "What shape is it?",
+  "exHe": "איזו צורה זו?"
+ },
+ {
+  "id": "number",
+  "en": "number",
+  "he": "מספר",
+  "level": 2,
+  "topic": "abstract2",
+  "pos": "noun",
+  "ex": "My lucky number is seven.",
+  "exHe": "המספר המזל שלי הוא שבע."
+ },
+ {
+  "id": "name",
+  "en": "name",
+  "he": "שם",
+  "level": 2,
+  "topic": "abstract2",
+  "pos": "noun",
+  "ex": "What is your name?",
+  "exHe": "מה שמך?"
+ },
+ {
+  "id": "age",
+  "en": "age",
+  "he": "גיל",
+  "level": 2,
+  "topic": "abstract2",
+  "pos": "noun",
+  "ex": "What is your age?",
+  "exHe": "בן כמה אתה?"
+ },
+ {
+  "id": "life",
+  "en": "life",
+  "he": "חיים",
+  "level": 2,
+  "topic": "abstract2",
+  "pos": "noun",
+  "ex": "Life is beautiful.",
+  "exHe": "החיים יפים."
+ },
+ {
+  "id": "way",
+  "en": "way",
+  "he": "דרך",
+  "level": 2,
+  "topic": "abstract2",
+  "pos": "noun",
+  "ex": "This is the way to school.",
+  "exHe": "זו הדרך לבית הספר."
+ },
+ {
+  "id": "thing",
+  "en": "thing",
+  "he": "דבר",
+  "level": 2,
+  "topic": "abstract2",
+  "pos": "noun",
+  "ex": "What is this thing?",
+  "exHe": "מה הדבר הזה?"
+ },
+ {
+  "id": "part",
+  "en": "part",
+  "he": "חלק",
+  "level": 2,
+  "topic": "abstract2",
+  "pos": "noun",
+  "ex": "This is a part of the story.",
+  "exHe": "זה חלק מהסיפור."
+ },
+ {
+  "id": "side",
+  "en": "side",
+  "he": "צד",
+  "level": 2,
+  "topic": "abstract2",
+  "pos": "noun",
+  "ex": "Look at the other side.",
+  "exHe": "תסתכל על הצד השני."
+ },
+ {
+  "id": "end",
+  "en": "end",
+  "he": "סוף",
+  "level": 2,
+  "topic": "abstract2",
+  "pos": "noun",
+  "ex": "This is the end of the book.",
+  "exHe": "זה סוף הספר."
+ },
+ {
+  "id": "beginning",
+  "en": "beginning",
+  "he": "התחלה",
+  "level": 2,
+  "topic": "abstract2",
+  "pos": "noun",
+  "ex": "This is the beginning.",
+  "exHe": "זו ההתחלה."
+ },
+ {
+  "id": "middle",
+  "en": "middle",
+  "he": "אמצע",
+  "level": 2,
+  "topic": "abstract2",
+  "pos": "noun",
+  "ex": "He stands in the middle.",
+  "exHe": "הוא עומד באמצע."
+ },
+ {
+  "id": "top",
+  "en": "top",
+  "he": "ראש/פסגה",
+  "level": 2,
+  "topic": "abstract2",
+  "pos": "noun",
+  "ex": "The cat is on the top.",
+  "exHe": "החתול למעלה."
+ },
+ {
+  "id": "bottom",
+  "en": "bottom",
+  "he": "תחתית",
+  "level": 2,
+  "topic": "abstract2",
+  "pos": "noun",
+  "ex": "The ball is at the bottom.",
+  "exHe": "הכדור בתחתית."
+ },
+ {
+  "id": "edge",
+  "en": "edge",
+  "he": "קצה",
+  "level": 2,
+  "topic": "abstract2",
+  "pos": "noun",
+  "ex": "Do not stand on the edge.",
+  "exHe": "אל תעמוד על הקצה."
+ },
+ {
+  "id": "center",
+  "en": "center",
+  "he": "מרכז",
+  "level": 2,
+  "topic": "abstract2",
+  "pos": "noun",
+  "ex": "The center of the town is quiet.",
+  "exHe": "מרכז העיירה שקט."
+ },
+ {
+  "id": "level",
+  "en": "level",
+  "he": "רמה",
+  "level": 2,
+  "topic": "abstract2",
+  "pos": "noun",
+  "ex": "I am at a new level.",
+  "exHe": "אני ברמה חדשה."
+ },
+ {
+  "id": "case",
+  "en": "case",
+  "he": "מקרה/תיק",
+  "level": 2,
+  "topic": "abstract2",
+  "pos": "noun",
+  "ex": "In this case, we wait.",
+  "exHe": "במקרה הזה אנחנו מחכים."
+ },
+ {
+  "id": "fact",
+  "en": "fact",
+  "he": "עובדה",
+  "level": 2,
+  "topic": "abstract2",
+  "pos": "noun",
+  "ex": "It is a fact.",
+  "exHe": "זו עובדה."
+ },
+ {
+  "id": "alive",
+  "en": "alive",
+  "he": "חי",
+  "level": 2,
+  "topic": "adjectives2",
+  "pos": "adjective",
+  "ex": "The fish is alive.",
+  "exHe": "הדג חי."
+ },
+ {
+  "id": "asleep",
+  "en": "asleep",
+  "he": "ישן",
+  "level": 2,
+  "topic": "adjectives2",
+  "pos": "adjective",
+  "ex": "The baby is asleep.",
+  "exHe": "התינוק ישן."
+ },
+ {
+  "id": "awake",
+  "en": "awake",
+  "he": "ער",
+  "level": 2,
+  "topic": "adjectives2",
+  "pos": "adjective",
+  "ex": "I am awake.",
+  "exHe": "אני ער."
+ },
+ {
+  "id": "bare",
+  "en": "bare",
+  "he": "חשוף",
+  "level": 2,
+  "topic": "adjectives2",
+  "pos": "adjective",
+  "ex": "I walk with bare feet.",
+  "exHe": "אני הולך עם כפות רגליים חשופות."
+ },
+ {
+  "id": "blank",
+  "en": "blank",
+  "he": "ריק (לא כתוב)",
+  "level": 2,
+  "topic": "adjectives2",
+  "pos": "adjective",
+  "ex": "The page is blank.",
+  "exHe": "הדף ריק."
+ },
+ {
+  "id": "broken",
+  "en": "broken",
+  "he": "שבור",
+  "level": 2,
+  "topic": "adjectives2",
+  "pos": "adjective",
+  "ex": "The window is broken.",
+  "exHe": "החלון שבור."
+ },
+ {
+  "id": "chilly",
+  "en": "chilly",
+  "he": "קריר",
+  "level": 2,
+  "topic": "adjectives2",
+  "pos": "adjective",
+  "ex": "It is chilly outside.",
+  "exHe": "קריר בחוץ."
+ },
+ {
+  "id": "crowded",
+  "en": "crowded",
+  "he": "צפוף",
+  "level": 2,
+  "topic": "adjectives2",
+  "pos": "adjective",
+  "ex": "The bus is crowded.",
+  "exHe": "האוטובוס צפוף."
+ },
+ {
+  "id": "dead",
+  "en": "dead",
+  "he": "מת",
+  "level": 2,
+  "topic": "adjectives2",
+  "pos": "adjective",
+  "ex": "The plant is dead.",
+  "exHe": "הצמח מת."
+ },
+ {
+  "id": "dear",
+  "en": "dear",
+  "he": "יקר",
+  "level": 2,
+  "topic": "adjectives2",
+  "pos": "adjective",
+  "ex": "Dear Mom, I miss you.",
+  "exHe": "אמא יקרה, אני מתגעגע אליך."
+ },
+ {
+  "id": "exciting",
+  "en": "exciting",
+  "he": "מרגש",
+  "level": 2,
+  "topic": "adjectives2",
+  "pos": "adjective",
+  "ex": "The game is exciting.",
+  "exHe": "המשחק מרגש."
+ },
+ {
+  "id": "fantastic",
+  "en": "fantastic",
+  "he": "פנטסטי",
+  "level": 2,
+  "topic": "adjectives2",
+  "pos": "adjective",
+  "ex": "The movie is fantastic.",
+  "exHe": "הסרט פנטסטי."
+ },
+ {
+  "id": "frozen",
+  "en": "frozen",
+  "he": "קפוא",
+  "level": 2,
+  "topic": "adjectives2",
+  "pos": "adjective",
+  "ex": "The pizza is frozen.",
+  "exHe": "הפיצה קפואה."
+ },
+ {
+  "id": "ill",
+  "en": "ill",
+  "he": "חולה",
+  "level": 2,
+  "topic": "adjectives2",
+  "pos": "adjective",
+  "ex": "My sister is ill.",
+  "exHe": "אחותי חולה."
+ },
+ {
+  "id": "interested",
+  "en": "interested",
+  "he": "מתעניין",
+  "level": 2,
+  "topic": "adjectives2",
+  "pos": "adjective",
+  "ex": "I am interested in animals.",
+  "exHe": "אני מתעניין בחיות."
+ },
+ {
+  "id": "lost",
+  "en": "lost",
+  "he": "אבוד",
+  "level": 2,
+  "topic": "adjectives2",
+  "pos": "adjective",
+  "ex": "The dog is lost.",
+  "exHe": "הכלב אבוד."
+ },
+ {
+  "id": "married",
+  "en": "married",
+  "he": "נשוי",
+  "level": 2,
+  "topic": "adjectives2",
+  "pos": "adjective",
+  "ex": "My uncle is married.",
+  "exHe": "דוד שלי נשוי."
+ },
+ {
+  "id": "medium",
+  "en": "medium",
+  "he": "בינוני",
+  "level": 2,
+  "topic": "adjectives2",
+  "pos": "adjective",
+  "ex": "I want a medium size.",
+  "exHe": "אני רוצה גודל בינוני."
+ },
+ {
+  "id": "missing",
+  "en": "missing",
+  "he": "חסר",
+  "level": 2,
+  "topic": "adjectives2",
+  "pos": "adjective",
+  "ex": "One sock is missing.",
+  "exHe": "גרב אחת חסרה."
+ },
+ {
+  "id": "natural",
+  "en": "natural",
+  "he": "טבעי",
+  "level": 2,
+  "topic": "adjectives2",
+  "pos": "adjective",
+  "ex": "The juice is natural.",
+  "exHe": "המיץ טבעי."
+ },
+ {
+  "id": "next",
+  "en": "next",
+  "he": "הבא",
+  "level": 2,
+  "topic": "adjectives2",
+  "pos": "adjective",
+  "ex": "The next bus comes soon.",
+  "exHe": "האוטובוס הבא יגיע בקרוב."
+ },
+ {
+  "id": "other",
+  "en": "other",
+  "he": "אחר",
+  "level": 2,
+  "topic": "adjectives2",
+  "pos": "adjective",
+  "ex": "I want the other one.",
+  "exHe": "אני רוצה את האחר."
+ },
+ {
+  "id": "quick",
+  "en": "quick",
+  "he": "מהיר",
+  "level": 2,
+  "topic": "adjectives2",
+  "pos": "adjective",
+  "ex": "He is a quick runner.",
+  "exHe": "הוא רץ מהיר."
+ },
+ {
+  "id": "real",
+  "en": "real",
+  "he": "אמיתי",
+  "level": 2,
+  "topic": "adjectives2",
+  "pos": "adjective",
+  "ex": "Is it real?",
+  "exHe": "זה אמיתי?"
+ },
+ {
+  "id": "single",
+  "en": "single",
+  "he": "יחיד",
+  "level": 2,
+  "topic": "adjectives2",
+  "pos": "adjective",
+  "ex": "I want a single room.",
+  "exHe": "אני רוצה חדר יחיד."
+ },
+ {
+  "id": "sorry",
+  "en": "sorry",
+  "he": "מצטער",
+  "level": 2,
+  "topic": "adjectives2",
+  "pos": "adjective",
+  "ex": "I am sorry.",
+  "exHe": "אני מצטער."
+ },
+ {
+  "id": "sure",
+  "en": "sure",
+  "he": "בטוח",
+  "level": 2,
+  "topic": "adjectives2",
+  "pos": "adjective",
+  "ex": "I am sure.",
+  "exHe": "אני בטוח."
+ },
+ {
+  "id": "usual",
+  "en": "usual",
+  "he": "רגיל",
+  "level": 2,
+  "topic": "adjectives2",
+  "pos": "adjective",
+  "ex": "It is a usual day.",
+  "exHe": "זה יום רגיל."
+ },
+ {
+  "id": "wooden",
+  "en": "wooden",
+  "he": "עשוי עץ",
+  "level": 2,
+  "topic": "adjectives2",
+  "pos": "adjective",
+  "ex": "The chair is wooden.",
+  "exHe": "הכיסא עשוי עץ."
  }
 ]

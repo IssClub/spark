@@ -883,3 +883,16 @@ test('buildBonusOptions: משחק עם פריט אחד בוחר מה שעוד ל
   const o2 = buildBonusOptions({ skills, progress: done, items: scenes, activities: tap, rng: seeded(5) });
   assert.ok(['scene:b', 'scene:c'].includes(o2[0].items[0].key));
 });
+
+// ---------- מסיחים: בלי מילה עם אותו תרגום ----------
+import { pickDistractors } from '../js/content.js';
+
+test('pickDistractors: לא מציע מסיח שתרגומו זהה למילה (שתי תשובות נכונות)', () => {
+  const mk = (en, he) => ({ key: `word:${en}`, kind: 'word', en, he, topic: 't', pos: 'adjective' });
+  const pool = [mk('happy', 'שמח'), mk('glad', 'שמח'), mk('sad', 'עצוב'), mk('big', 'גדול'), mk('small', 'קטן'), mk('fast', 'מהיר')];
+  for (let i = 0; i < 40; i++) {
+    const out = pickDistractors(pool[0], pool, 3, { rng: seeded(i + 1) });
+    assert.ok(out.every((c) => c.he !== 'שמח'), 'אין מסיח עם אותו תרגום');
+    assert.equal(out.length, 3);
+  }
+});

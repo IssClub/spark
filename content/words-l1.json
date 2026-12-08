@@ -5940,5 +5940,647 @@
   "pos": "noun",
   "ex": "There is a dot on the page.",
   "exHe": "יש נקודה על הדף."
+ },
+ {
+  "id": "rope",
+  "en": "rope",
+  "he": "חבל",
+  "level": 1,
+  "topic": "things",
+  "pos": "noun",
+  "ex": "The rope is long.",
+  "exHe": "החבל ארוך."
+ },
+ {
+  "id": "chain",
+  "en": "chain",
+  "he": "שרשרת (מתכת)",
+  "level": 1,
+  "topic": "things",
+  "pos": "noun",
+  "ex": "The dog has a chain.",
+  "exHe": "לכלב יש שרשרת."
+ },
+ {
+  "id": "bottle",
+  "en": "bottle",
+  "he": "בקבוק",
+  "level": 1,
+  "topic": "things",
+  "pos": "noun",
+  "ex": "The bottle is full of water.",
+  "exHe": "הבקבוק מלא מים.",
+  "img": "bottle.svg"
+ },
+ {
+  "id": "barrel",
+  "en": "barrel",
+  "he": "חבית",
+  "level": 1,
+  "topic": "things",
+  "pos": "noun",
+  "ex": "The barrel is full of water.",
+  "exHe": "החבית מלאה מים."
+ },
+ {
+  "id": "sack",
+  "en": "sack",
+  "he": "שק",
+  "level": 1,
+  "topic": "things",
+  "pos": "noun",
+  "ex": "The sack is heavy.",
+  "exHe": "השק כבד."
+ },
+ {
+  "id": "hook",
+  "en": "hook",
+  "he": "וו",
+  "level": 1,
+  "topic": "things",
+  "pos": "noun",
+  "ex": "The coat is on the hook.",
+  "exHe": "המעיל על הוו."
+ },
+ {
+  "id": "screw",
+  "en": "screw",
+  "he": "בורג",
+  "level": 1,
+  "topic": "things",
+  "pos": "noun",
+  "ex": "I need a screw.",
+  "exHe": "אני צריך בורג."
+ },
+ {
+  "id": "diaper",
+  "en": "diaper",
+  "he": "חיתול",
+  "level": 1,
+  "topic": "things",
+  "pos": "noun",
+  "ex": "The baby has a clean diaper.",
+  "exHe": "לתינוק יש חיתול נקי."
+ },
+ {
+  "id": "pacifier",
+  "en": "pacifier",
+  "he": "מוצץ",
+  "level": 1,
+  "topic": "things",
+  "pos": "noun",
+  "ex": "The baby has a pacifier.",
+  "exHe": "לתינוק יש מוצץ."
+ },
+ {
+  "id": "stroller",
+  "en": "stroller",
+  "he": "עגלת תינוק",
+  "level": 1,
+  "topic": "things",
+  "pos": "noun",
+  "ex": "Mom pushes the stroller.",
+  "exHe": "אמא דוחפת את העגלה."
+ },
+ {
+  "id": "rattle",
+  "en": "rattle",
+  "he": "רעשן",
+  "level": 1,
+  "topic": "things",
+  "pos": "noun",
+  "ex": "The baby has a rattle.",
+  "exHe": "לתינוק יש רעשן."
+ },
+ {
+  "id": "bib",
+  "en": "bib",
+  "he": "סינר תינוק",
+  "level": 1,
+  "topic": "things",
+  "pos": "noun",
+  "ex": "The baby wears a bib.",
+  "exHe": "התינוק לובש סינר."
+ },
+ {
+  "id": "circus",
+  "en": "circus",
+  "he": "קרקס",
+  "level": 1,
+  "topic": "buildings",
+  "pos": "noun",
+  "ex": "We go to the circus.",
+  "exHe": "אנחנו הולכים לקרקס.",
+  "img": "circus.svg"
+ },
+ {
+  "id": "carnival",
+  "en": "carnival",
+  "he": "קרנבל",
+  "level": 1,
+  "topic": "buildings",
+  "pos": "noun",
+  "ex": "The carnival has music.",
+  "exHe": "בקרנבל יש מוזיקה."
+ },
+ {
+  "id": "stage",
+  "en": "stage",
+  "he": "במה",
+  "level": 1,
+  "topic": "buildings",
+  "pos": "noun",
+  "ex": "The singer is on the stage.",
+  "exHe": "הזמר על הבמה."
+ },
+ {
+  "id": "theater",
+  "en": "theater",
+  "he": "תיאטרון",
+  "level": 1,
+  "topic": "buildings",
+  "pos": "noun",
+  "ex": "We go to the theater.",
+  "exHe": "אנחנו הולכים לתיאטרון."
+ },
+ {
+  "id": "palace",
+  "en": "palace",
+  "he": "ארמון",
+  "level": 1,
+  "topic": "buildings",
+  "pos": "noun",
+  "ex": "The king lives in a palace.",
+  "exHe": "המלך גר בארמון."
+ },
+ {
+  "id": "cabin",
+  "en": "cabin",
+  "he": "בקתה",
+  "level": 1,
+  "topic": "buildings",
+  "pos": "noun",
+  "ex": "We sleep in a cabin.",
+  "exHe": "אנחנו ישנים בבקתה."
+ },
+ {
+  "id": "igloo",
+  "en": "igloo",
+  "he": "איגלו",
+  "level": 1,
+  "topic": "buildings",
+  "pos": "noun",
+  "ex": "The igloo is made of ice.",
+  "exHe": "האיגלו עשוי קרח."
+ },
+ {
+  "id": "cottage",
+  "en": "cottage",
+  "he": "קוטג'",
+  "level": 1,
+  "topic": "buildings",
+  "pos": "noun",
+  "ex": "The cottage is near the forest.",
+  "exHe": "הקוטג' ליד היער."
+ },
+ {
+  "id": "apartment",
+  "en": "apartment",
+  "he": "דירה",
+  "level": 1,
+  "topic": "buildings",
+  "pos": "noun",
+  "ex": "We live in an apartment.",
+  "exHe": "אנחנו גרים בדירה."
+ },
+ {
+  "id": "skyscraper",
+  "en": "skyscraper",
+  "he": "גורד שחקים",
+  "level": 1,
+  "topic": "buildings",
+  "pos": "noun",
+  "ex": "The skyscraper is very tall.",
+  "exHe": "גורד השחקים גבוה מאוד."
+ },
+ {
+  "id": "harbor",
+  "en": "harbor",
+  "he": "נמל",
+  "level": 1,
+  "topic": "buildings",
+  "pos": "noun",
+  "ex": "The ships are in the harbor.",
+  "exHe": "הספינות בנמל."
+ },
+ {
+  "id": "dock",
+  "en": "dock",
+  "he": "רציף נמל",
+  "level": 1,
+  "topic": "buildings",
+  "pos": "noun",
+  "ex": "The boat is at the dock.",
+  "exHe": "הסירה ברציף."
+ },
+ {
+  "id": "pier",
+  "en": "pier",
+  "he": "מזח",
+  "level": 1,
+  "topic": "buildings",
+  "pos": "noun",
+  "ex": "We walk on the pier.",
+  "exHe": "אנחנו הולכים על המזח."
+ },
+ {
+  "id": "farmhouse",
+  "en": "farmhouse",
+  "he": "בית חווה",
+  "level": 1,
+  "topic": "buildings",
+  "pos": "noun",
+  "ex": "The farmhouse is red.",
+  "exHe": "בית החווה אדום."
+ },
+ {
+  "id": "sausage",
+  "en": "sausage",
+  "he": "נקניק",
+  "level": 1,
+  "topic": "food2",
+  "pos": "noun",
+  "ex": "I eat a sausage for lunch.",
+  "exHe": "אני אוכל נקניק לארוחת צהריים."
+ },
+ {
+  "id": "tuna",
+  "en": "tuna",
+  "he": "טונה",
+  "level": 1,
+  "topic": "food2",
+  "pos": "noun",
+  "ex": "I eat tuna with bread.",
+  "exHe": "אני אוכל טונה עם לחם."
+ },
+ {
+  "id": "bun",
+  "en": "bun",
+  "he": "לחמנייה",
+  "level": 1,
+  "topic": "food2",
+  "pos": "noun",
+  "ex": "I eat a bun with cheese.",
+  "exHe": "אני אוכל לחמנייה עם גבינה."
+ },
+ {
+  "id": "cracker",
+  "en": "cracker",
+  "he": "קרקר",
+  "level": 1,
+  "topic": "food2",
+  "pos": "noun",
+  "ex": "I eat a cracker with cheese.",
+  "exHe": "אני אוכל קרקר עם גבינה."
+ },
+ {
+  "id": "chips",
+  "en": "chips",
+  "he": "חטיף תפוצ'יפס",
+  "level": 1,
+  "topic": "food2",
+  "pos": "noun",
+  "ex": "I eat chips at the party.",
+  "exHe": "אני אוכל תפוצ'יפס במסיבה."
+ },
+ {
+  "id": "peanut_butter",
+  "en": "peanut butter",
+  "he": "חמאת בוטנים",
+  "level": 1,
+  "topic": "food2",
+  "pos": "noun",
+  "ex": "I put peanut butter on the bread.",
+  "exHe": "אני שם חמאת בוטנים על הלחם."
+ },
+ {
+  "id": "cheesecake",
+  "en": "cheesecake",
+  "he": "עוגת גבינה",
+  "level": 1,
+  "topic": "food2",
+  "pos": "noun",
+  "ex": "We eat cheesecake on Shavuot.",
+  "exHe": "אנחנו אוכלים עוגת גבינה בשבועות."
+ },
+ {
+  "id": "marshmallow",
+  "en": "marshmallow",
+  "he": "מרשמלו",
+  "level": 1,
+  "topic": "food2",
+  "pos": "noun",
+  "ex": "I roast a marshmallow on the fire.",
+  "exHe": "אני צולה מרשמלו על האש."
+ },
+ {
+  "id": "gum",
+  "en": "gum",
+  "he": "מסטיק",
+  "level": 1,
+  "topic": "food2",
+  "pos": "noun",
+  "ex": "I chew gum.",
+  "exHe": "אני לועס מסטיק."
+ },
+ {
+  "id": "almond",
+  "en": "almond",
+  "he": "שקד",
+  "level": 1,
+  "topic": "food2",
+  "pos": "noun",
+  "ex": "I eat an almond.",
+  "exHe": "אני אוכל שקד."
+ },
+ {
+  "id": "walnut",
+  "en": "walnut",
+  "he": "אגוז מלך",
+  "level": 1,
+  "topic": "food2",
+  "pos": "noun",
+  "ex": "The walnut is hard.",
+  "exHe": "אגוז המלך קשה."
+ },
+ {
+  "id": "pistachio",
+  "en": "pistachio",
+  "he": "פיסטוק",
+  "level": 1,
+  "topic": "food2",
+  "pos": "noun",
+  "ex": "I like pistachio ice cream.",
+  "exHe": "אני אוהב גלידת פיסטוק."
+ },
+ {
+  "id": "raisin",
+  "en": "raisin",
+  "he": "צימוק",
+  "level": 1,
+  "topic": "food2",
+  "pos": "noun",
+  "ex": "I put raisins in the cake.",
+  "exHe": "אני שם צימוקים בעוגה."
+ },
+ {
+  "id": "tofu",
+  "en": "tofu",
+  "he": "טופו",
+  "level": 1,
+  "topic": "food2",
+  "pos": "noun",
+  "ex": "Tofu is made from soy.",
+  "exHe": "טופו עשוי מסויה."
+ },
+ {
+  "id": "lasagna",
+  "en": "lasagna",
+  "he": "לזניה",
+  "level": 1,
+  "topic": "food2",
+  "pos": "noun",
+  "ex": "We eat lasagna for dinner.",
+  "exHe": "אנחנו אוכלים לזניה לארוחת ערב."
+ },
+ {
+  "id": "pasta",
+  "en": "pasta",
+  "he": "פסטה",
+  "level": 1,
+  "topic": "food2",
+  "pos": "noun",
+  "ex": "I eat pasta with sauce.",
+  "exHe": "אני אוכל פסטה עם רוטב."
+ },
+ {
+  "id": "porridge",
+  "en": "porridge",
+  "he": "דייסה",
+  "level": 1,
+  "topic": "food2",
+  "pos": "noun",
+  "ex": "I eat porridge in the morning.",
+  "exHe": "אני אוכל דייסה בבוקר."
+ },
+ {
+  "id": "cornflakes",
+  "en": "cornflakes",
+  "he": "קורנפלקס",
+  "level": 1,
+  "topic": "food2",
+  "pos": "noun",
+  "ex": "I eat cornflakes with milk.",
+  "exHe": "אני אוכל קורנפלקס עם חלב."
+ },
+ {
+  "id": "syrup",
+  "en": "syrup",
+  "he": "סירופ",
+  "level": 1,
+  "topic": "food2",
+  "pos": "noun",
+  "ex": "I put syrup on the pancake.",
+  "exHe": "אני שם סירופ על הפנקייק."
+ },
+ {
+  "id": "cream_cheese",
+  "en": "cream cheese",
+  "he": "גבינת שמנת",
+  "level": 1,
+  "topic": "food2",
+  "pos": "noun",
+  "ex": "I put cream cheese on the bagel.",
+  "exHe": "אני שם גבינת שמנת על הבייגל."
+ },
+ {
+  "id": "cottage_cheese",
+  "en": "cottage cheese",
+  "he": "גבינת קוטג'",
+  "level": 1,
+  "topic": "food2",
+  "pos": "noun",
+  "ex": "I eat cottage cheese for breakfast.",
+  "exHe": "אני אוכל גבינת קוטג' בארוחת בוקר."
+ },
+ {
+  "id": "tahini",
+  "en": "tahini",
+  "he": "טחינה",
+  "level": 1,
+  "topic": "food2",
+  "pos": "noun",
+  "ex": "I eat hummus with tahini.",
+  "exHe": "אני אוכל חומוס עם טחינה."
+ },
+ {
+  "id": "smoothie",
+  "en": "smoothie",
+  "he": "שייק פירות",
+  "level": 1,
+  "topic": "food2",
+  "pos": "noun",
+  "ex": "I drink a fruit smoothie.",
+  "exHe": "אני שותה שייק פירות."
+ },
+ {
+  "id": "sparkling_water",
+  "en": "sparkling water",
+  "he": "מים מוגזים",
+  "level": 1,
+  "topic": "food2",
+  "pos": "noun",
+  "ex": "I drink sparkling water.",
+  "exHe": "אני שותה מים מוגזים."
+ },
+ {
+  "id": "panther",
+  "en": "panther",
+  "he": "פנתר",
+  "level": 1,
+  "topic": "animals3",
+  "pos": "noun",
+  "ex": "The panther is black.",
+  "exHe": "הפנתר שחור."
+ },
+ {
+  "id": "lynx",
+  "en": "lynx",
+  "he": "שונר",
+  "level": 1,
+  "topic": "animals3",
+  "pos": "noun",
+  "ex": "The lynx lives in the forest.",
+  "exHe": "השונר חי ביער."
+ },
+ {
+  "id": "bull",
+  "en": "bull",
+  "he": "שור (זכר)",
+  "level": 1,
+  "topic": "animals3",
+  "pos": "noun",
+  "ex": "The bull is strong.",
+  "exHe": "השור חזק."
+ },
+ {
+  "id": "mule",
+  "en": "mule",
+  "he": "פרד",
+  "level": 1,
+  "topic": "animals3",
+  "pos": "noun",
+  "ex": "The mule carries heavy bags.",
+  "exHe": "הפרד נושא תיקים כבדים."
+ },
+ {
+  "id": "cub",
+  "en": "cub",
+  "he": "גור (של חיית בר)",
+  "level": 1,
+  "topic": "animals3",
+  "pos": "noun",
+  "ex": "The lion cub plays.",
+  "exHe": "גור האריות משחק."
+ },
+ {
+  "id": "foal",
+  "en": "foal",
+  "he": "סייח",
+  "level": 1,
+  "topic": "animals3",
+  "pos": "noun",
+  "ex": "The foal is next to its mother.",
+  "exHe": "הסייח ליד אמא שלו."
+ },
+ {
+  "id": "bunny",
+  "en": "bunny",
+  "he": "ארנבון",
+  "level": 1,
+  "topic": "animals3",
+  "pos": "noun",
+  "ex": "The bunny eats a carrot.",
+  "exHe": "הארנבון אוכל גזר."
+ },
+ {
+  "id": "duckling",
+  "en": "duckling",
+  "he": "ברווזון",
+  "level": 1,
+  "topic": "animals3",
+  "pos": "noun",
+  "ex": "The duckling swims.",
+  "exHe": "הברווזון שוחה."
+ },
+ {
+  "id": "tadpole",
+  "en": "tadpole",
+  "he": "ראשן",
+  "level": 1,
+  "topic": "animals3",
+  "pos": "noun",
+  "ex": "The tadpole becomes a frog.",
+  "exHe": "הראשן הופך לצפרדע."
+ },
+ {
+  "id": "seahorse",
+  "en": "seahorse",
+  "he": "סוסון ים",
+  "level": 1,
+  "topic": "animals3",
+  "pos": "noun",
+  "ex": "The seahorse is small.",
+  "exHe": "סוסון הים קטן."
+ },
+ {
+  "id": "clownfish",
+  "en": "clownfish",
+  "he": "דג ליצן",
+  "level": 1,
+  "topic": "animals3",
+  "pos": "noun",
+  "ex": "The clownfish is orange.",
+  "exHe": "דג הליצן כתום."
+ },
+ {
+  "id": "sparrow",
+  "en": "sparrow",
+  "he": "דרור",
+  "level": 1,
+  "topic": "animals3",
+  "pos": "noun",
+  "ex": "The sparrow sits on the roof.",
+  "exHe": "הדרור יושב על הגג."
+ },
+ {
+  "id": "hawk",
+  "en": "hawk",
+  "he": "נץ",
+  "level": 1,
+  "topic": "animals3",
+  "pos": "noun",
+  "ex": "The hawk flies high.",
+  "exHe": "הנץ עף גבוה."
+ },
+ {
+  "id": "bumblebee",
+  "en": "bumblebee",
+  "he": "דבורת בומבוס",
+  "level": 1,
+  "topic": "animals3",
+  "pos": "noun",
+  "ex": "The bumblebee is big.",
+  "exHe": "דבורת הבומבוס גדולה."
  }
 ]

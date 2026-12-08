@@ -4328,5 +4328,1605 @@
   "pos": "verb",
   "ex": "I work out at the gym.",
   "exHe": "אני מתאמן בחדר הכושר."
+ },
+ {
+  "id": "ambition",
+  "en": "ambition",
+  "he": "שאיפה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "She has a big ambition.",
+  "exHe": "יש לה שאיפה גדולה."
+ },
+ {
+  "id": "anxiety",
+  "en": "anxiety",
+  "he": "חרדה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "He feels anxiety before the exam.",
+  "exHe": "הוא מרגיש חרדה לפני המבחן."
+ },
+ {
+  "id": "appearance",
+  "en": "appearance",
+  "he": "מראה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "Her appearance is neat.",
+  "exHe": "המראה שלה מסודר."
+ },
+ {
+  "id": "assignment",
+  "en": "assignment",
+  "he": "משימה/עבודה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "I finish the assignment.",
+  "exHe": "אני מסיים את העבודה."
+ },
+ {
+  "id": "atmosphere",
+  "en": "atmosphere",
+  "he": "אווירה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The atmosphere at the party is nice.",
+  "exHe": "האווירה במסיבה נעימה."
+ },
+ {
+  "id": "attraction",
+  "en": "attraction",
+  "he": "אטרקציה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The zoo is a popular attraction.",
+  "exHe": "גן החיות הוא אטרקציה פופולרית."
+ },
+ {
+  "id": "audience",
+  "en": "audience",
+  "he": "קהל",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The audience claps.",
+  "exHe": "הקהל מוחא כפיים."
+ },
+ {
+  "id": "boundary",
+  "en": "boundary",
+  "he": "גבול",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The fence is the boundary of the yard.",
+  "exHe": "הגדר היא הגבול של החצר."
+ },
+ {
+  "id": "brand",
+  "en": "brand",
+  "he": "מותג",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "This is a famous brand.",
+  "exHe": "זה מותג מפורסם."
+ },
+ {
+  "id": "burden",
+  "en": "burden",
+  "he": "נטל",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The bag is a heavy burden.",
+  "exHe": "התיק הוא נטל כבד."
+ },
+ {
+  "id": "campaign",
+  "en": "campaign",
+  "he": "קמפיין",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "They start a new campaign.",
+  "exHe": "הם מתחילים קמפיין חדש."
+ },
+ {
+  "id": "candidate",
+  "en": "candidate",
+  "he": "מועמד",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The candidate speaks to the people.",
+  "exHe": "המועמד מדבר אל האנשים."
+ },
+ {
+  "id": "ceremony",
+  "en": "ceremony",
+  "he": "טקס",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "We go to the ceremony.",
+  "exHe": "אנחנו הולכים לטקס."
+ },
+ {
+  "id": "clue",
+  "en": "clue",
+  "he": "רמז",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The detective finds a clue.",
+  "exHe": "הבלש מוצא רמז."
+ },
+ {
+  "id": "comfort",
+  "en": "comfort",
+  "he": "נוחות",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "I enjoy the comfort of my bed.",
+  "exHe": "אני נהנה מהנוחות של המיטה שלי."
+ },
+ {
+  "id": "comment",
+  "en": "comment",
+  "he": "הערה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "I write a comment.",
+  "exHe": "אני כותב הערה."
+ },
+ {
+  "id": "committee",
+  "en": "committee",
+  "he": "ועדה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The committee meets today.",
+  "exHe": "הוועדה נפגשת היום."
+ },
+ {
+  "id": "competitor",
+  "en": "competitor",
+  "he": "מתחרה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "He is a strong competitor.",
+  "exHe": "הוא מתחרה חזק."
+ },
+ {
+  "id": "concern",
+  "en": "concern",
+  "he": "דאגה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "I feel a concern about the weather.",
+  "exHe": "אני מרגיש דאגה לגבי מזג האוויר."
+ },
+ {
+  "id": "condition",
+  "en": "condition",
+  "he": "תנאי/מצב",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The road is in a bad condition.",
+  "exHe": "הכביש במצב רע."
+ },
+ {
+  "id": "confusion",
+  "en": "confusion",
+  "he": "בלבול",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "There is confusion in the room.",
+  "exHe": "יש בלבול בחדר."
+ },
+ {
+  "id": "connection",
+  "en": "connection",
+  "he": "קשר",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "I have a good connection with my friend.",
+  "exHe": "יש לי קשר טוב עם החבר שלי."
+ },
+ {
+  "id": "contact",
+  "en": "contact",
+  "he": "קשר/מגע",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "I keep in contact with my cousin.",
+  "exHe": "אני שומר על קשר עם בן הדוד שלי."
+ },
+ {
+  "id": "contest",
+  "en": "contest",
+  "he": "תחרות",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "I join the contest.",
+  "exHe": "אני מצטרף לתחרות."
+ },
+ {
+  "id": "contract",
+  "en": "contract",
+  "he": "חוזה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "They sign a contract.",
+  "exHe": "הם חותמים על חוזה."
+ },
+ {
+  "id": "conversation",
+  "en": "conversation",
+  "he": "שיחה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "We have a long conversation.",
+  "exHe": "אנחנו מנהלים שיחה ארוכה."
+ },
+ {
+  "id": "creature",
+  "en": "creature",
+  "he": "יצור",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The creature lives in the sea.",
+  "exHe": "היצור חי בים."
+ },
+ {
+  "id": "crowd",
+  "en": "crowd",
+  "he": "קהל/המון",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "A crowd is in the street.",
+  "exHe": "המון אנשים ברחוב."
+ },
+ {
+  "id": "curiosity",
+  "en": "curiosity",
+  "he": "סקרנות",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "Curiosity helps us learn.",
+  "exHe": "סקרנות עוזרת לנו ללמוד."
+ },
+ {
+  "id": "debt",
+  "en": "debt",
+  "he": "חוב",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "He pays his debt.",
+  "exHe": "הוא משלם את החוב שלו."
+ },
+ {
+  "id": "departure",
+  "en": "departure",
+  "he": "יציאה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The departure time is six.",
+  "exHe": "שעת היציאה היא שש."
+ },
+ {
+  "id": "description",
+  "en": "description",
+  "he": "תיאור",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "I write a description of my room.",
+  "exHe": "אני כותב תיאור של החדר שלי."
+ },
+ {
+  "id": "detail",
+  "en": "detail",
+  "he": "פרט",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "I remember every detail.",
+  "exHe": "אני זוכר כל פרט."
+ },
+ {
+  "id": "dialogue",
+  "en": "dialogue",
+  "he": "דו שיח",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "We read a dialogue.",
+  "exHe": "אנחנו קוראים דו שיח."
+ },
+ {
+  "id": "disaster",
+  "en": "disaster",
+  "he": "אסון",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The flood is a disaster.",
+  "exHe": "השיטפון הוא אסון."
+ },
+ {
+  "id": "discussion",
+  "en": "discussion",
+  "he": "דיון",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "We have a discussion.",
+  "exHe": "אנחנו מנהלים דיון."
+ },
+ {
+  "id": "document",
+  "en": "document",
+  "he": "מסמך",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "I print the document.",
+  "exHe": "אני מדפיס את המסמך."
+ },
+ {
+  "id": "drama",
+  "en": "drama",
+  "he": "דרמה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "We watch a drama.",
+  "exHe": "אנחנו צופים בדרמה."
+ },
+ {
+  "id": "editor",
+  "en": "editor",
+  "he": "עורך",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The editor reads the article.",
+  "exHe": "העורך קורא את הכתבה."
+ },
+ {
+  "id": "effect",
+  "en": "effect",
+  "he": "השפעה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The medicine has a good effect.",
+  "exHe": "לתרופה יש השפעה טובה."
+ },
+ {
+  "id": "enemy",
+  "en": "enemy",
+  "he": "אויב",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The wolf is an enemy of the sheep.",
+  "exHe": "הזאב הוא אויב של הכבשים."
+ },
+ {
+  "id": "entertainment",
+  "en": "entertainment",
+  "he": "בידור",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The movie is good entertainment.",
+  "exHe": "הסרט הוא בידור טוב."
+ },
+ {
+  "id": "equipment",
+  "en": "equipment",
+  "he": "ציוד",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "We buy new equipment.",
+  "exHe": "אנחנו קונים ציוד חדש."
+ },
+ {
+  "id": "error",
+  "en": "error",
+  "he": "שגיאה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The computer shows an error.",
+  "exHe": "המחשב מציג שגיאה."
+ },
+ {
+  "id": "event",
+  "en": "event",
+  "he": "אירוע",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "It is a big event.",
+  "exHe": "זה אירוע גדול."
+ },
+ {
+  "id": "excitement",
+  "en": "excitement",
+  "he": "התרגשות",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The kids feel excitement.",
+  "exHe": "הילדים מרגישים התרגשות."
+ },
+ {
+  "id": "exhibition",
+  "en": "exhibition",
+  "he": "תערוכה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "We visit an art exhibition.",
+  "exHe": "אנחנו מבקרים בתערוכת אמנות."
+ },
+ {
+  "id": "expense",
+  "en": "expense",
+  "he": "הוצאה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The trip is a big expense.",
+  "exHe": "הטיול הוא הוצאה גדולה."
+ },
+ {
+  "id": "explanation",
+  "en": "explanation",
+  "he": "הסבר",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "I need an explanation.",
+  "exHe": "אני צריך הסבר."
+ },
+ {
+  "id": "fault",
+  "en": "fault",
+  "he": "אשמה/פגם",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "It is my fault.",
+  "exHe": "זו אשמתי."
+ },
+ {
+  "id": "feedback",
+  "en": "feedback",
+  "he": "משוב",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The teacher gives feedback.",
+  "exHe": "המורה נותנת משוב."
+ },
+ {
+  "id": "fee",
+  "en": "fee",
+  "he": "דמי כניסה/תשלום",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The entrance fee is ten shekels.",
+  "exHe": "דמי הכניסה עשרה שקלים."
+ },
+ {
+  "id": "figure",
+  "en": "figure",
+  "he": "דמות/מספר",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "I see a figure in the dark.",
+  "exHe": "אני רואה דמות בחושך."
+ },
+ {
+  "id": "flavor",
+  "en": "flavor",
+  "he": "טעם",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "I like the flavor of mango.",
+  "exHe": "אני אוהב את הטעם של מנגו."
+ },
+ {
+  "id": "gap",
+  "en": "gap",
+  "he": "פער",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "There is a gap between the two houses.",
+  "exHe": "יש פער בין שני הבתים."
+ },
+ {
+  "id": "gesture",
+  "en": "gesture",
+  "he": "מחווה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "He makes a kind gesture.",
+  "exHe": "הוא עושה מחווה נחמדה."
+ },
+ {
+  "id": "heritage",
+  "en": "heritage",
+  "he": "מורשת",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "We love our heritage.",
+  "exHe": "אנחנו אוהבים את המורשת שלנו."
+ },
+ {
+  "id": "hero",
+  "en": "hero",
+  "he": "גיבור",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The firefighter is a hero.",
+  "exHe": "הכבאי הוא גיבור."
+ },
+ {
+  "id": "honesty",
+  "en": "honesty",
+  "he": "כנות",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "Honesty is important.",
+  "exHe": "כנות חשובה."
+ },
+ {
+  "id": "hunger",
+  "en": "hunger",
+  "he": "רעב",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The children feel hunger.",
+  "exHe": "הילדים מרגישים רעב."
+ },
+ {
+  "id": "image",
+  "en": "image",
+  "he": "תמונה/דימוי",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The image is clear.",
+  "exHe": "התמונה ברורה."
+ },
+ {
+  "id": "impression",
+  "en": "impression",
+  "he": "רושם",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "He makes a good impression.",
+  "exHe": "הוא עושה רושם טוב."
+ },
+ {
+  "id": "incident",
+  "en": "incident",
+  "he": "תקרית",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "There is an incident at the park.",
+  "exHe": "יש תקרית בפארק."
+ },
+ {
+  "id": "individual",
+  "en": "individual",
+  "he": "יחיד",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "Each individual is different.",
+  "exHe": "כל יחיד שונה."
+ },
+ {
+  "id": "instrument",
+  "en": "instrument",
+  "he": "כלי (נגינה/מדידה)",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The piano is a musical instrument.",
+  "exHe": "הפסנתר הוא כלי נגינה."
+ },
+ {
+  "id": "invitation",
+  "en": "invitation",
+  "he": "הזמנה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "I get an invitation to the party.",
+  "exHe": "אני מקבל הזמנה למסיבה."
+ },
+ {
+  "id": "label",
+  "en": "label",
+  "he": "תווית",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "I read the label.",
+  "exHe": "אני קורא את התווית."
+ },
+ {
+  "id": "landmark",
+  "en": "landmark",
+  "he": "ציון דרך",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The tower is a famous landmark.",
+  "exHe": "המגדל הוא ציון דרך מפורסם."
+ },
+ {
+  "id": "layer",
+  "en": "layer",
+  "he": "שכבה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The cake has three layers.",
+  "exHe": "לעוגה שלוש שכבות."
+ },
+ {
+  "id": "limit",
+  "en": "limit",
+  "he": "מגבלה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The speed limit is fifty.",
+  "exHe": "מגבלת המהירות היא חמישים."
+ },
+ {
+  "id": "loyalty",
+  "en": "loyalty",
+  "he": "נאמנות",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "Dogs show loyalty.",
+  "exHe": "כלבים מראים נאמנות."
+ },
+ {
+  "id": "luxury",
+  "en": "luxury",
+  "he": "יוקרה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The hotel is a luxury.",
+  "exHe": "המלון הוא יוקרה."
+ },
+ {
+  "id": "machine",
+  "en": "machine",
+  "he": "מכונה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The machine washes clothes.",
+  "exHe": "המכונה שוטפת בגדים."
+ },
+ {
+  "id": "material",
+  "en": "material",
+  "he": "חומר",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The material is soft.",
+  "exHe": "החומר רך."
+ },
+ {
+  "id": "maximum",
+  "en": "maximum",
+  "he": "מקסימום",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The maximum speed is high.",
+  "exHe": "המהירות המרבית גבוהה."
+ },
+ {
+  "id": "meaning",
+  "en": "meaning",
+  "he": "משמעות",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "What is the meaning of this word?",
+  "exHe": "מהי המשמעות של המילה הזאת?"
+ },
+ {
+  "id": "membership",
+  "en": "membership",
+  "he": "חברות",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "I have a gym membership.",
+  "exHe": "יש לי מנוי לחדר כושר."
+ },
+ {
+  "id": "minimum",
+  "en": "minimum",
+  "he": "מינימום",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The minimum age is ten.",
+  "exHe": "הגיל המינימלי הוא עשר."
+ },
+ {
+  "id": "mission",
+  "en": "mission",
+  "he": "משימה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The mission is dangerous.",
+  "exHe": "המשימה מסוכנת."
+ },
+ {
+  "id": "mixture",
+  "en": "mixture",
+  "he": "תערובת",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The cake mixture is ready.",
+  "exHe": "תערובת העוגה מוכנה."
+ },
+ {
+  "id": "model",
+  "en": "model",
+  "he": "דגם/מודל",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "He builds a model plane.",
+  "exHe": "הוא בונה דגם של מטוס."
+ },
+ {
+  "id": "monument",
+  "en": "monument",
+  "he": "אנדרטה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The monument is in the square.",
+  "exHe": "האנדרטה בכיכר."
+ },
+ {
+  "id": "necessity",
+  "en": "necessity",
+  "he": "הכרח",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "Water is a necessity.",
+  "exHe": "מים הם הכרח."
+ },
+ {
+  "id": "nonsense",
+  "en": "nonsense",
+  "he": "שטויות",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "That is nonsense.",
+  "exHe": "זה שטויות."
+ },
+ {
+  "id": "nutrition",
+  "en": "nutrition",
+  "he": "תזונה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "Good nutrition is important.",
+  "exHe": "תזונה טובה חשובה."
+ },
+ {
+  "id": "occasion",
+  "en": "occasion",
+  "he": "אירוע/הזדמנות",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "It is a special occasion.",
+  "exHe": "זו הזדמנות מיוחדת."
+ },
+ {
+  "id": "option",
+  "en": "option",
+  "he": "אפשרות",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "We have two options.",
+  "exHe": "יש לנו שתי אפשרויות."
+ },
+ {
+  "id": "outfit",
+  "en": "outfit",
+  "he": "תלבושת",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "I wear a new outfit.",
+  "exHe": "אני לובש תלבושת חדשה."
+ },
+ {
+  "id": "panic",
+  "en": "panic",
+  "he": "בהלה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "There is panic in the street.",
+  "exHe": "יש בהלה ברחוב."
+ },
+ {
+  "id": "partner",
+  "en": "partner",
+  "he": "שותף",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "He works with a partner.",
+  "exHe": "הוא עובד עם שותף."
+ },
+ {
+  "id": "passion",
+  "en": "passion",
+  "he": "תשוקה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "She has a passion for music.",
+  "exHe": "יש לה תשוקה למוזיקה."
+ },
+ {
+  "id": "pause",
+  "en": "pause",
+  "he": "הפסקה קצרה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "There is a pause in the music.",
+  "exHe": "יש הפסקה במוזיקה."
+ },
+ {
+  "id": "penalty",
+  "en": "penalty",
+  "he": "עונש/פנדל",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The player gets a penalty.",
+  "exHe": "השחקן מקבל פנדל."
+ },
+ {
+  "id": "performance",
+  "en": "performance",
+  "he": "הופעה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The performance starts at eight.",
+  "exHe": "ההופעה מתחילה בשמונה."
+ },
+ {
+  "id": "personality",
+  "en": "personality",
+  "he": "אישיות",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "She has a nice personality.",
+  "exHe": "יש לה אישיות נעימה."
+ },
+ {
+  "id": "pity",
+  "en": "pity",
+  "he": "רחמים/חבל",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "It is a pity.",
+  "exHe": "חבל."
+ },
+ {
+  "id": "policy",
+  "en": "policy",
+  "he": "מדיניות",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The school has a new policy.",
+  "exHe": "לבית הספר יש מדיניות חדשה."
+ },
+ {
+  "id": "portion",
+  "en": "portion",
+  "he": "מנה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "I want a big portion.",
+  "exHe": "אני רוצה מנה גדולה."
+ },
+ {
+  "id": "possession",
+  "en": "possession",
+  "he": "רכוש",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "My bag is my possession.",
+  "exHe": "התיק שלי הוא רכוש שלי."
+ },
+ {
+  "id": "praise",
+  "en": "praise",
+  "he": "שבח",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The teacher gives praise.",
+  "exHe": "המורה נותנת שבח."
+ },
+ {
+  "id": "prize",
+  "en": "prize",
+  "he": "פרס",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "I win a prize.",
+  "exHe": "אני זוכה בפרס."
+ },
+ {
+  "id": "process",
+  "en": "process",
+  "he": "תהליך",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "Learning is a long process.",
+  "exHe": "למידה היא תהליך ארוך."
+ },
+ {
+  "id": "proof",
+  "en": "proof",
+  "he": "הוכחה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "I need proof.",
+  "exHe": "אני צריך הוכחה."
+ },
+ {
+  "id": "property",
+  "en": "property",
+  "he": "רכוש/נכס",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "This is private property.",
+  "exHe": "זה רכוש פרטי."
+ },
+ {
+  "id": "purchase",
+  "en": "purchase",
+  "he": "רכישה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "I make a purchase.",
+  "exHe": "אני עושה רכישה."
+ },
+ {
+  "id": "queue",
+  "en": "queue",
+  "he": "תור",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "We stand in a queue.",
+  "exHe": "אנחנו עומדים בתור."
+ },
+ {
+  "id": "rank",
+  "en": "rank",
+  "he": "דרגה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "He has a high rank.",
+  "exHe": "יש לו דרגה גבוהה."
+ },
+ {
+  "id": "rate",
+  "en": "rate",
+  "he": "שיעור/קצב",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The rate is low.",
+  "exHe": "השיעור נמוך."
+ },
+ {
+  "id": "reaction",
+  "en": "reaction",
+  "he": "תגובה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "His reaction is funny.",
+  "exHe": "התגובה שלו מצחיקה."
+ },
+ {
+  "id": "recovery",
+  "en": "recovery",
+  "he": "החלמה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The recovery takes a week.",
+  "exHe": "ההחלמה לוקחת שבוע."
+ },
+ {
+  "id": "refund",
+  "en": "refund",
+  "he": "החזר כספי",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "I ask for a refund.",
+  "exHe": "אני מבקש החזר כספי."
+ },
+ {
+  "id": "regulation",
+  "en": "regulation",
+  "he": "תקנה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "There is a new regulation.",
+  "exHe": "יש תקנה חדשה."
+ },
+ {
+  "id": "relief",
+  "en": "relief",
+  "he": "הקלה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "It is a relief.",
+  "exHe": "זו הקלה."
+ },
+ {
+  "id": "remark",
+  "en": "remark",
+  "he": "הערה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "I make a remark.",
+  "exHe": "אני עושה הערה."
+ },
+ {
+  "id": "rent",
+  "en": "rent",
+  "he": "שכר דירה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "We pay the rent.",
+  "exHe": "אנחנו משלמים שכר דירה."
+ },
+ {
+  "id": "reply",
+  "en": "reply",
+  "he": "תשובה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "I wait for a reply.",
+  "exHe": "אני מחכה לתשובה."
+ },
+ {
+  "id": "report",
+  "en": "report",
+  "he": "דוח",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "I write a report.",
+  "exHe": "אני כותב דוח."
+ },
+ {
+  "id": "resident",
+  "en": "resident",
+  "he": "תושב",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "He is a resident of this town.",
+  "exHe": "הוא תושב העיירה הזאת."
+ },
+ {
+  "id": "response",
+  "en": "response",
+  "he": "תגובה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "I get a quick response.",
+  "exHe": "אני מקבל תגובה מהירה."
+ },
+ {
+  "id": "role",
+  "en": "role",
+  "he": "תפקיד",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "She plays the main role.",
+  "exHe": "היא משחקת את התפקיד הראשי."
+ },
+ {
+  "id": "scene",
+  "en": "scene",
+  "he": "סצנה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "This is my favorite scene.",
+  "exHe": "זו הסצנה האהובה עליי."
+ },
+ {
+  "id": "section",
+  "en": "section",
+  "he": "חלק/מדור",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "I read the sports section.",
+  "exHe": "אני קורא את מדור הספורט."
+ },
+ {
+  "id": "selection",
+  "en": "selection",
+  "he": "מבחר",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The shop has a big selection.",
+  "exHe": "בחנות יש מבחר גדול."
+ },
+ {
+  "id": "session",
+  "en": "session",
+  "he": "מפגש",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "We have a practice session.",
+  "exHe": "יש לנו מפגש אימון."
+ },
+ {
+  "id": "setting",
+  "en": "setting",
+  "he": "סביבה/הגדרה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The setting of the story is a village.",
+  "exHe": "סביבת הסיפור היא כפר."
+ },
+ {
+  "id": "shame",
+  "en": "shame",
+  "he": "בושה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "I feel shame.",
+  "exHe": "אני מרגיש בושה."
+ },
+ {
+  "id": "signal",
+  "en": "signal",
+  "he": "אות",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The signal is weak.",
+  "exHe": "האות חלש."
+ },
+ {
+  "id": "situation",
+  "en": "situation",
+  "he": "מצב",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The situation is difficult.",
+  "exHe": "המצב קשה."
+ },
+ {
+  "id": "slogan",
+  "en": "slogan",
+  "he": "סיסמה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The slogan is easy.",
+  "exHe": "הסיסמה קלה."
+ },
+ {
+  "id": "statement",
+  "en": "statement",
+  "he": "הצהרה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "He makes a statement.",
+  "exHe": "הוא מוציא הצהרה."
+ },
+ {
+  "id": "status",
+  "en": "status",
+  "he": "מעמד/סטטוס",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "What is your status?",
+  "exHe": "מהו הסטטוס שלך?"
+ },
+ {
+  "id": "studio",
+  "en": "studio",
+  "he": "סטודיו",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The singer is in the studio.",
+  "exHe": "הזמר באולפן."
+ },
+ {
+  "id": "surface",
+  "en": "surface",
+  "he": "משטח",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The surface is smooth.",
+  "exHe": "המשטח חלק."
+ },
+ {
+  "id": "symptom",
+  "en": "symptom",
+  "he": "סימפטום",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "A fever is a symptom.",
+  "exHe": "חום הוא סימפטום."
+ },
+ {
+  "id": "system",
+  "en": "system",
+  "he": "מערכת",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The school has a new system.",
+  "exHe": "לבית הספר מערכת חדשה."
+ },
+ {
+  "id": "target",
+  "en": "target",
+  "he": "מטרה/יעד",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The arrow hits the target.",
+  "exHe": "החץ פוגע במטרה."
+ },
+ {
+  "id": "task",
+  "en": "task",
+  "he": "משימה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "I finish the task.",
+  "exHe": "אני מסיים את המשימה."
+ },
+ {
+  "id": "temper",
+  "en": "temper",
+  "he": "מזג",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "He has a bad temper.",
+  "exHe": "יש לו מזג רע."
+ },
+ {
+  "id": "term",
+  "en": "term",
+  "he": "מונח",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "I learn a new term.",
+  "exHe": "אני לומד מונח חדש."
+ },
+ {
+  "id": "theme",
+  "en": "theme",
+  "he": "נושא",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The theme of the party is space.",
+  "exHe": "נושא המסיבה הוא חלל."
+ },
+ {
+  "id": "thrill",
+  "en": "thrill",
+  "he": "התרגשות עזה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "It is a thrill to ride the roller coaster.",
+  "exHe": "זו התרגשות לרכוב על רכבת הרים."
+ },
+ {
+  "id": "tone",
+  "en": "tone",
+  "he": "טון",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "He speaks in a kind tone.",
+  "exHe": "הוא מדבר בטון נעים."
+ },
+ {
+  "id": "topic",
+  "en": "topic",
+  "he": "נושא",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The topic of the lesson is animals.",
+  "exHe": "נושא השיעור הוא חיות."
+ },
+ {
+  "id": "trace",
+  "en": "trace",
+  "he": "עקבות",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "There is no trace of the cat.",
+  "exHe": "אין עקבות של החתול."
+ },
+ {
+  "id": "track",
+  "en": "track",
+  "he": "מסלול/עקבות",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The runner is on the track.",
+  "exHe": "הרץ על המסלול."
+ },
+ {
+  "id": "training",
+  "en": "training",
+  "he": "אימון",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "We have training every week.",
+  "exHe": "יש לנו אימון כל שבוע."
+ },
+ {
+  "id": "trial",
+  "en": "trial",
+  "he": "ניסוי/משפט",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "It is a trial period.",
+  "exHe": "זו תקופת ניסיון."
+ },
+ {
+  "id": "trick",
+  "en": "trick",
+  "he": "תעלול",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The magician does a trick.",
+  "exHe": "הקוסם עושה תעלול."
+ },
+ {
+  "id": "tune",
+  "en": "tune",
+  "he": "מנגינה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "I hum a tune.",
+  "exHe": "אני מזמזם מנגינה."
+ },
+ {
+  "id": "type",
+  "en": "type",
+  "he": "סוג",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "What type of book is it?",
+  "exHe": "איזה סוג של ספר זה?"
+ },
+ {
+  "id": "unit",
+  "en": "unit",
+  "he": "יחידה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "A meter is a unit of length.",
+  "exHe": "מטר הוא יחידת אורך."
+ },
+ {
+  "id": "value",
+  "en": "value",
+  "he": "ערך",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The value of the ring is high.",
+  "exHe": "הערך של הטבעת גבוה."
+ },
+ {
+  "id": "version",
+  "en": "version",
+  "he": "גרסה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "This is the new version.",
+  "exHe": "זו הגרסה החדשה."
+ },
+ {
+  "id": "violence",
+  "en": "violence",
+  "he": "אלימות",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "We say no to violence.",
+  "exHe": "אנחנו אומרים לא לאלימות."
+ },
+ {
+  "id": "visitor",
+  "en": "visitor",
+  "he": "מבקר",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "We have a visitor.",
+  "exHe": "יש לנו מבקר."
+ },
+ {
+  "id": "weakness",
+  "en": "weakness",
+  "he": "חולשה",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "His weakness is sweets.",
+  "exHe": "החולשה שלו היא ממתקים."
+ },
+ {
+  "id": "welcome",
+  "en": "welcome",
+  "he": "קבלת פנים",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "They give us a warm welcome.",
+  "exHe": "הם מקבלים אותנו בחום."
+ },
+ {
+  "id": "width",
+  "en": "width",
+  "he": "רוחב",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The width of the table is one meter.",
+  "exHe": "רוחב השולחן הוא מטר."
+ },
+ {
+  "id": "witness",
+  "en": "witness",
+  "he": "עד",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The witness tells the truth.",
+  "exHe": "העד אומר את האמת."
+ },
+ {
+  "id": "worth",
+  "en": "worth",
+  "he": "שווי",
+  "level": 4,
+  "topic": "nouns4b",
+  "pos": "noun",
+  "ex": "The painting has great worth.",
+  "exHe": "לציור יש שווי רב."
  }
 ]
