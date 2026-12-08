@@ -548,3 +548,12 @@ button.chip-word { border: 0; font: inherit; cursor: pointer; }
 @keyframes x-shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
 .tap-hint { margin-top: 6px; color: var(--red); font-weight: 700; font-size: 17px; }
 .scene .spot.hit.alt::after { display: none; } /* מופעים נוספים של אותו חפץ: בלי נקודת רמז */
+
+/* ---- שאלת שם: הבלטת החפץ והחשכת השאר ---- */
+.scene.dim .spot.hit.spotlight { z-index: 6; box-shadow: 0 0 0 3px var(--primary), 0 0 0 6px rgba(255, 255, 255, .95), 0 0 0 100vmax rgba(20, 16, 46, .55); background: transparent; animation: none; }
+.scene.dim .spot.hit.spotlight.ok { box-shadow: 0 0 0 3px var(--mint), 0 0 0 6px rgba(255, 255, 255, .95), 0 0 0 100vmax rgba(20, 16, 46, .35); }
+.scene.dim .spot.hit.spotlight.bad { box-shadow: 0 0 0 3px var(--red), 0 0 0 6px rgba(255, 255, 255, .95), 0 0 0 100vmax rgba(20, 16, 46, .35); }
+/* ---- לחיצה על מקום ריק: גלים ---- */
+.tap-ripple { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, .95); box-shadow: 0 0 0 2px rgba(108, 59, 245, .55); pointer-events: none; animation: ripple .6s ease-out forwards; z-index: 7; }
+@keyframes ripple { to { transform: scale(3.2); opacity: 0; } }
+.tap-hint.neutral { color: var(--ink-2); }
