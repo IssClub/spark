@@ -21,6 +21,22 @@ export async function buildScene(scene, wordOf) {
       nodes.forEach((n) => { n.classList.add('spot'); n.addEventListener('click', () => fire(sp.id)); });
       spots.set(sp.id, { id: sp.id, word: wordOf(sp.w), nodes });
     }
+  } else if (scene.photo) {
+    // צילום אמיתי עם אזורי לחיצה שקופים. at = [מרכז x, מרכז y, רוחב, גובה] באחוזים מהתמונה
+    root.classList.add('scene-photo');
+    root.style.setProperty('--ratio', String(scene.ratio));
+    root.append(el('img', { class: 'scene-photo-img', src: `content/scenes/photos/${scene.photo}`, alt: '', draggable: 'false' }));
+    for (const sp of scene.spots) {
+      const word = wordOf(sp.w);
+      const [cx, cy, w, h] = sp.at;
+      const b = el('button', {
+        class: `spot hit ${sp.shape || 'ellipse'}`, type: 'button', 'aria-label': word.en,
+        style: { left: `${cx - w / 2}%`, top: `${cy - h / 2}%`, width: `${w}%`, height: `${h}%` },
+      });
+      b.addEventListener('click', () => fire(sp.id));
+      root.append(b);
+      spots.set(sp.id, { id: sp.id, word, nodes: [b] });
+    }
   } else {
     for (const o of scene.objects) {
       const word = wordOf(o.w);

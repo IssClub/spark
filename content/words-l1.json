@@ -2698,5 +2698,35 @@
   "img": "yo_yo.svg",
   "ex": "The yo-yo goes up and down.",
   "exHe": "היו-יו עולה ויורד."
+ },
+ {
+  "id": "fork",
+  "en": "fork",
+  "he": "מזלג",
+  "level": 1,
+  "topic": "food",
+  "pos": "noun",
+  "ex": "I eat with a fork.",
+  "exHe": "אני אוכל עם מזלג."
+ },
+ {
+  "id": "knife",
+  "en": "knife",
+  "he": "סכין",
+  "level": 1,
+  "topic": "food",
+  "pos": "noun",
+  "ex": "Be careful with the knife.",
+  "exHe": "תיזהר עם הסכין."
+ },
+ {
+  "id": "eraser",
+  "en": "eraser",
+  "he": "מחק",
+  "level": 1,
+  "topic": "school",
+  "pos": "noun",
+  "ex": "I use an eraser to fix my mistake.",
+  "exHe": "אני משתמש במחק כדי לתקן את הטעות."
  }
 ]

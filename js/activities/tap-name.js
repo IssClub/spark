@@ -47,6 +47,7 @@ async function playScene({ host, ctx, scene, base, share }) {
   });
   view.clearMarks();
   view.setHandler(null);
+  view.el.classList.add('quiz'); // בחידון לא מסמנים איפה אפשר ללחוץ
 
   // ---- שלב שני: חידון ----
   ready.remove();

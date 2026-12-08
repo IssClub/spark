@@ -2937,5 +2937,75 @@
   "pos": "noun",
   "ex": "I have ten toes.",
   "exHe": "יש לי עשר אצבעות ברגליים."
+ },
+ {
+  "id": "crib",
+  "en": "crib",
+  "he": "עריסה",
+  "level": 3,
+  "topic": "home",
+  "pos": "noun",
+  "ex": "The baby sleeps in the crib.",
+  "exHe": "התינוק ישן בעריסה."
+ },
+ {
+  "id": "staples",
+  "en": "staples",
+  "he": "סיכות מהדק",
+  "level": 3,
+  "topic": "school",
+  "pos": "noun",
+  "ex": "The staples are in a small box.",
+  "exHe": "סיכות המהדק נמצאות בקופסה קטנה."
+ },
+ {
+  "id": "mobile_phone",
+  "en": "mobile phone",
+  "he": "טלפון נייד",
+  "level": 3,
+  "topic": "technology",
+  "pos": "noun",
+  "ex": "My mobile phone is on the desk.",
+  "exHe": "הטלפון הנייד שלי על השולחן."
+ },
+ {
+  "id": "cable",
+  "en": "cable",
+  "he": "כבל",
+  "level": 3,
+  "topic": "technology",
+  "pos": "noun",
+  "ex": "I need a cable to charge my phone.",
+  "exHe": "אני צריך כבל כדי לטעון את הטלפון."
+ },
+ {
+  "id": "bathrobe",
+  "en": "bathrobe",
+  "he": "חלוק רחצה",
+  "level": 3,
+  "topic": "clothes",
+  "pos": "noun",
+  "ex": "I wear a bathrobe after the shower.",
+  "exHe": "אני לובש חלוק רחצה אחרי המקלחת."
+ },
+ {
+  "id": "balcony",
+  "en": "balcony",
+  "he": "מרפסת",
+  "level": 3,
+  "topic": "home",
+  "pos": "noun",
+  "ex": "We sit on the balcony in the evening.",
+  "exHe": "אנחנו יושבים במרפסת בערב."
+ },
+ {
+  "id": "crosswalk",
+  "en": "crosswalk",
+  "he": "מעבר חצייה",
+  "level": 3,
+  "topic": "transport",
+  "pos": "noun",
+  "ex": "Cross the street at the crosswalk.",
+  "exHe": "חוצים את הכביש במעבר החצייה."
  }
 ]
