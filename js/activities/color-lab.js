@@ -1,6 +1,6 @@
 // Color Lab — מעבדת צבעים: שומעים צבע, מזהים צבע של חפץ, "צובעים" תמונה אפורה, ומערבבים צבעים.
 import { el, icons } from '../ui.js';
-import { runQuiz, shuffle, waitForChoice } from './kit.js';
+import { runQuiz, shuffle, waitForChoice, makeSpeakable } from './kit.js';
 
 export const play = ({ host, ctx, items }) =>
   runQuiz({ host, ctx, items: items.filter((it) => it.topic === 'colors'), ask, min: 4, max: 7, variants: 2 });
@@ -73,6 +73,7 @@ async function ask({ stage, item, ctx, verdict, t0, avoid }) {
     if (opts[k].key === item.key) b.classList.add('ok'); else if (k === i) b.classList.add('bad');
   });
   if (revealPic && ok) revealPic.classList.add('colored'); // התמונה "נצבעת"
+  if (asCircles) makeSpeakable(buttons, opts, ctx, colorName);
   await verdict(buttons[i], ok, { say: name, text: ok ? `${name} = ${item.he}` : `הצבע הנכון: ${name} = ${item.he}` });
   return { correct: ok, ms, variant: mode };
 }

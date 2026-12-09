@@ -82,6 +82,15 @@ export async function runQuiz({ host, ctx, items, ask, min = 4, max = 8, retry =
   return { total: answers.length, correct, avgMs, answers };
 }
 
+/** אחרי שענו, כפתורי התמונות נשארים לחיצים: לחיצה על תמונה מקריאה את המילה שלה (בלי כפתור רמקול). */
+export function makeSpeakable(buttons, opts, ctx, textOf = (o) => o.en) {
+  buttons.forEach((b, i) => {
+    b.disabled = false;
+    b.classList.add('speakable');
+    b.addEventListener('click', () => { fx.tap(); ctx.speak(textOf(opts[i])); });
+  });
+}
+
 /** שורה ב"אפשרויות": מחכה ללחיצה על אחד הכפתורים ומחזיר את האינדקס שלו. */
 export const waitForChoice = (buttons) =>
   new Promise((resolve) => buttons.forEach((b, i) => b.addEventListener('click', () => resolve(i), { once: true })));

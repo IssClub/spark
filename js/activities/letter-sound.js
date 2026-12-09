@@ -1,6 +1,6 @@
 // Letter Sound — רואים אות, שומעים את הצליל, ובוחרים תמונה שמתחילה בו.
 import { el, icons } from '../ui.js';
-import { runQuiz, shuffle, waitForChoice } from './kit.js';
+import { runQuiz, shuffle, waitForChoice, makeSpeakable } from './kit.js';
 
 export const play = ({ host, ctx, items }) => runQuiz({ host, ctx, items, ask, min: 4, max: 6 });
 
@@ -38,6 +38,7 @@ async function ask({ stage, item, ctx, verdict, t0 }) {
     if (opts[idx] === right) b.classList.add('ok');
     else if (idx === i) b.classList.add('bad');
   });
+  makeSpeakable(buttons, opts, ctx);
   ctx.speak(opts[i].en, { delay: 700 });
   await verdict(buttons[i], ok, {
     text: ok

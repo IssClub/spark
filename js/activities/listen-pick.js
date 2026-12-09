@@ -1,7 +1,7 @@
 // Listen & Pick — שומעים מילה ובוחרים: תמונה (אם יש) או את המילה הכתובה.
 import { el, icons } from '../ui.js';
 import { pickDistractors } from '../content.js';
-import { runQuiz, shuffle, waitForChoice } from './kit.js';
+import { runQuiz, shuffle, waitForChoice, makeSpeakable } from './kit.js';
 
 export const play = ({ host, ctx, items }) => runQuiz({ host, ctx, items, ask });
 
@@ -29,6 +29,7 @@ async function ask({ stage, item, ctx, verdict, t0 }) {
     if (opts[idx].key === item.key) b.classList.add('ok');
     else if (idx === i) b.classList.add('bad');
   });
+  if (pics) makeSpeakable(buttons, opts, ctx); // לחיצה על תמונה מקריאה את המילה
   await verdict(buttons[i], ok, {
     text: ok ? `${item.en} = ${item.he}` : `זה היה ${item.en}, ${item.he}. נחזור על זה.`,
   });
