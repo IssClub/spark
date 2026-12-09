@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """מחבר תיקייה של תמונות (id.jpg) למילים: מעתיק ל-content/img/ ומוסיף שדה photo לכל מילה.
-שימוש: python3 tools/add_photos.py <תיקייה> [--force]
+שימוש: python3 tools/add_photos.py <תיקייה> [--force] [--trust-dups]
 בודק: שם הקובץ הוא id של מילה קיימת, גודל סביר, ושאין תמונה כמעט זהה לתמונה אחרת (מונע מארזים שבהם התמונות לא תואמות לשמות).
 """
 import sys, os, json, glob, shutil
@@ -21,7 +21,7 @@ def near_dup(a, b, tol=0.04):
 
 
 def main():
-    src = sys.argv[1]; force = '--force' in sys.argv
+    src = sys.argv[1]; force = '--force' in sys.argv; trust = '--trust-dups' in sys.argv  # תמונות על רקע לבן דומות ב-aHash; להשתמש רק אחרי בדיקה בעין
     files = {}
     for n in range(1, 6):
         p = os.path.join(ROOT, 'content', f'words-l{n}.json')
@@ -42,7 +42,7 @@ def main():
         if im.size[0] < 200 or im.size[1] < 200: problems.append(f'{f}: קטנה מדי {im.size}'); continue
         h = ahash(path)
         dup = next((o for o, oh in {**hashes, **batch}.items() if o != f'{i}.jpg' and near_dup(h, oh)), None)
-        if dup: problems.append(f'{f}: נראית זהה כמעט לגמרי ל-{dup} (ייתכן שהתמונה לא תואמת לשם)'); continue
+        if dup and not trust: problems.append(f'{f}: נראית זהה כמעט לגמרי ל-{dup} (ייתכן שהתמונה לא תואמת לשם)'); continue
         batch[f'{i}.jpg'] = h; ok.append((f, i))
     if problems and not force:
         print('בעיות (לא חוברו כלום, אפשר --force להתעלם):'); print('\n'.join(problems)); sys.exit(1)
