@@ -26,6 +26,13 @@ function getCtx() {
   }
 }
 
+/** צליל "פעמון": צליל בסיסי עם הרמוניות שנעלמות לאט, נעים ומרגיש כמו הצלחה. */
+function bell(c, { freq, t = 0, dur = 0.5, gain = 0.16 }) {
+  tone(c, { freq, t, dur, gain });
+  tone(c, { freq: freq * 2, t, dur: dur * 0.7, gain: gain * 0.35 });
+  tone(c, { freq: freq * 3, t, dur: dur * 0.4, gain: gain * 0.12 });
+}
+
 /** צליל בודד עם פתיחה וסגירה רכות (בלי "קליק"). */
 function tone(c, { freq, t = 0, dur = 0.15, type = 'sine', gain = 0.2, slideTo }) {
   const osc = c.createOscillator();
@@ -47,7 +54,8 @@ const N = { c5: 523, d5: 587, e5: 659, g5: 784, a5: 880, c6: 1047, e6: 1319, g6:
 
 const SOUNDS = {
   tap: [{ freq: 520, dur: 0.05, type: 'triangle', gain: 0.1 }],
-  correct: [{ freq: N.e5, dur: 0.12 }, { freq: N.a5, t: 0.09, dur: 0.22 }],
+  // הצלחה: שלושה פעמונים עולים (מי, סול, דו גבוה) עם נצנוץ בסוף
+  correct: [{ bell: true, freq: N.e5, dur: 0.35 }, { bell: true, freq: N.g5, t: 0.09, dur: 0.35 }, { bell: true, freq: N.c6, t: 0.18, dur: 0.75, gain: 0.18 }, { freq: N.e6 * 2, t: 0.34, dur: 0.3, gain: 0.04 }],
   // טעות: צליל נמוך ורך, לא מעניש
   wrong: [{ freq: 330, slideTo: 220, dur: 0.28, type: 'triangle', gain: 0.14 }],
   win: [
@@ -63,7 +71,7 @@ export function play(name) {
   const c = getCtx();
   const notes = SOUNDS[name];
   if (!c || !notes) return;
-  for (const n of notes) tone(c, n);
+  for (const n of notes) (n.bell ? bell : tone)(c, n);
 }
 
 /** צליל קומבו: עולה בצליל עם כל תשובה נכונה ברצף. */
@@ -75,3 +83,12 @@ export function playCombo(streak) {
   tone(c, { freq: scale[i], dur: 0.14 });
   tone(c, { freq: scale[i] * 2, t: 0.07, dur: 0.18, gain: 0.1 });
 }
+
+// באייפון ההקשר חייב להיפתח בתוך נגיעה. פותחים אותו בנגיעה הראשונה, כדי שצלילי הצלחה שמתנגנים אחר כך (אחרי await) יישמעו.
+function unlock() {
+  if (ctx && ctx.state === 'running') return;
+  const c = getCtx();
+  if (!c) return;
+  try { const b = c.createBuffer(1, 1, 22050); const s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(0); } catch (e) { /* לא קריטי */ }
+}
+if (typeof window !== 'undefined') window.addEventListener('pointerdown', unlock, { once: false, passive: true, capture: true });

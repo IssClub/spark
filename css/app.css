@@ -563,3 +563,7 @@ button.chip-word { border: 0; font: inherit; cursor: pointer; }
   .photo-stage .name-opts { grid-template-columns: 1fr !important; gap: 8px; }
   .photo-stage .name-opts .opt { min-height: 44px; padding-top: 6px; padding-bottom: 6px; }
 }
+
+/* תמונה שאחרי תשובה נשארת לחיצה (מקריאה את המילה) */
+.pic-opt.speakable:not(:disabled) { cursor: pointer; }
+.pic-opt.speakable:active { transform: scale(.96); }
