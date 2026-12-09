@@ -8,7 +8,7 @@ import { loadContent } from '../content.js';
 import { generatePlacementQuestions } from '../placement-gen.js';
 import { SKILL_LABELS } from '../constants.js';
 
-const wordImg = (id) => `content/img/${id}.svg`;
+const wordImg = (id) => (id.includes('.') ? `content/img/${id}` : `content/img/${id}.svg`); // תמונות אמיתיות כוללות סיומת
 const rand = Math.random;
 
 export function placementScreen({ go }) {

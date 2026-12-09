@@ -59,7 +59,7 @@ export async function buildScene(scene, wordOf) {
     for (const o of scene.objects) {
       const word = wordOf(o.w);
       const b = el('button', { class: 'spot obj', type: 'button', 'aria-label': word.en, style: { left: `${o.x}%`, top: `${o.y}%`, width: `${o.s}%` } },
-        el('img', { src: word.img, alt: '' }));
+        el('img', { src: word.icon || word.img, alt: '' })); // בסצנות מאוירות האיור הקטן, לא הצילום
       b.addEventListener('click', () => fire(o.w));
       root.append(b);
       spots.set(o.w, { id: o.w, word, nodes: [b] });

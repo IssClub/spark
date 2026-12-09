@@ -217,6 +217,7 @@ test('תוכן: מזהים ייחודיים, שדות מלאים, חלק דיב�
     assert.ok(w.en && w.he && w.ex && w.exHe && w.topic, w.id);
     if (w.pos) assert.ok(POS.has(w.pos), `${w.id}: ${w.pos}`);
     if (w.img) assert.ok(fs.existsSync(`content/img/${w.img}`), `${w.id}: חסר קובץ תמונה`);
+    if (w.photo) assert.ok(fs.existsSync(`content/img/${w.photo}`), `${w.id}: חסר קובץ צילום`);
   }
   const imgs = all.filter((w) => w.img).map((w) => fs.readFileSync(`content/img/${w.img}`, 'utf8'));
   assert.equal(new Set(imgs).size, imgs.length, 'שתי מילים עם אותה תמונה בדיוק');
