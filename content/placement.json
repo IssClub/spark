@@ -4,7 +4,7 @@
   "skill": "phonics",
   "level": 1,
   "ask": "איזו תמונה מתחילה בצליל B?",
-  "say": "The letter B.",
+  "say": "B.",
   "options": [
    {
     "img": "sun"

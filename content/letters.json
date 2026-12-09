@@ -5,7 +5,7 @@
   "lower": "a",
   "hintHe": "אֶ",
   "word": "apple",
-  "say": "A. A is for apple."
+  "say": "A.|A is for apple."
  },
  {
   "id": "b",
@@ -13,7 +13,7 @@
   "lower": "b",
   "hintHe": "ב",
   "word": "ball",
-  "say": "B. B is for ball."
+  "say": "B.|B is for ball."
  },
  {
   "id": "c",
@@ -21,7 +21,7 @@
   "lower": "c",
   "hintHe": "ק",
   "word": "cat",
-  "say": "C. C is for cat."
+  "say": "C.|C is for cat."
  },
  {
   "id": "d",
@@ -29,7 +29,7 @@
   "lower": "d",
   "hintHe": "ד",
   "word": "dog",
-  "say": "D. D is for dog."
+  "say": "D.|D is for dog."
  },
  {
   "id": "e",
@@ -37,7 +37,7 @@
   "lower": "e",
   "hintHe": "אֶ",
   "word": "egg",
-  "say": "E. E is for egg."
+  "say": "E.|E is for egg."
  },
  {
   "id": "f",
@@ -45,7 +45,7 @@
   "lower": "f",
   "hintHe": "פ",
   "word": "fish",
-  "say": "F. F is for fish."
+  "say": "F.|F is for fish."
  },
  {
   "id": "g",
@@ -53,7 +53,7 @@
   "lower": "g",
   "hintHe": "ג",
   "word": "grapes",
-  "say": "G. G is for grapes."
+  "say": "G.|G is for grapes."
  },
  {
   "id": "h",
@@ -61,7 +61,7 @@
   "lower": "h",
   "hintHe": "ה",
   "word": "house",
-  "say": "H. H is for house."
+  "say": "H.|H is for house."
  },
  {
   "id": "i",
@@ -69,7 +69,7 @@
   "lower": "i",
   "hintHe": "אִ",
   "word": "insect",
-  "say": "I. I is for insect."
+  "say": "I.|I is for insect."
  },
  {
   "id": "j",
@@ -77,7 +77,7 @@
   "lower": "j",
   "hintHe": "ג'",
   "word": "juice",
-  "say": "J. J is for juice."
+  "say": "J.|J is for juice."
  },
  {
   "id": "k",
@@ -85,7 +85,7 @@
   "lower": "k",
   "hintHe": "ק",
   "word": "key",
-  "say": "K. K is for key."
+  "say": "K.|K is for key."
  },
  {
   "id": "l",
@@ -93,7 +93,7 @@
   "lower": "l",
   "hintHe": "ל",
   "word": "lion",
-  "say": "L. L is for lion."
+  "say": "L.|L is for lion."
  },
  {
   "id": "m",
@@ -101,7 +101,7 @@
   "lower": "m",
   "hintHe": "מ",
   "word": "milk",
-  "say": "M. M is for milk."
+  "say": "M.|M is for milk."
  },
  {
   "id": "n",
@@ -109,7 +109,7 @@
   "lower": "n",
   "hintHe": "נ",
   "word": "nose",
-  "say": "N. N is for nose."
+  "say": "N.|N is for nose."
  },
  {
   "id": "o",
@@ -117,7 +117,7 @@
   "lower": "o",
   "hintHe": "אוֹ",
   "word": "orange",
-  "say": "O. O is for orange."
+  "say": "O.|O is for orange."
  },
  {
   "id": "p",
@@ -125,7 +125,7 @@
   "lower": "p",
   "hintHe": "פּ",
   "word": "pig",
-  "say": "P. P is for pig."
+  "say": "P.|P is for pig."
  },
  {
   "id": "q",
@@ -133,7 +133,7 @@
   "lower": "q",
   "hintHe": "קוו",
   "word": "queen",
-  "say": "Q. Q is for queen."
+  "say": "Q.|Q is for queen."
  },
  {
   "id": "r",
@@ -141,7 +141,7 @@
   "lower": "r",
   "hintHe": "ר",
   "word": "rabbit",
-  "say": "R. R is for rabbit."
+  "say": "R.|R is for rabbit."
  },
  {
   "id": "s",
@@ -149,7 +149,7 @@
   "lower": "s",
   "hintHe": "ס",
   "word": "sun",
-  "say": "S. S is for sun."
+  "say": "S.|S is for sun."
  },
  {
   "id": "t",
@@ -157,7 +157,7 @@
   "lower": "t",
   "hintHe": "ט",
   "word": "tree",
-  "say": "T. T is for tree."
+  "say": "T.|T is for tree."
  },
  {
   "id": "u",
@@ -165,7 +165,7 @@
   "lower": "u",
   "hintHe": "אַ",
   "word": "umbrella",
-  "say": "U. U is for umbrella."
+  "say": "U.|U is for umbrella."
  },
  {
   "id": "v",
@@ -173,7 +173,7 @@
   "lower": "v",
   "hintHe": "ו",
   "word": "violin",
-  "say": "V. V is for violin."
+  "say": "V.|V is for violin."
  },
  {
   "id": "w",
@@ -181,7 +181,7 @@
   "lower": "w",
   "hintHe": "וו",
   "word": "watermelon",
-  "say": "W. W is for watermelon."
+  "say": "W.|W is for watermelon."
  },
  {
   "id": "x",
@@ -189,7 +189,7 @@
   "lower": "x",
   "hintHe": "קס",
   "word": "x_ray",
-  "say": "X. X is for X-ray."
+  "say": "X.|X is for X-ray."
  },
  {
   "id": "y",
@@ -197,7 +197,7 @@
   "lower": "y",
   "hintHe": "י",
   "word": "yo_yo",
-  "say": "Y. Y is for yo-yo."
+  "say": "Y.|Y is for yo-yo."
  },
  {
   "id": "z",
@@ -205,6 +205,6 @@
   "lower": "z",
   "hintHe": "ז",
   "word": "zebra",
-  "say": "Z. Z is for zebra."
+  "say": "Z.|Z is for zebra."
  }
 ]
