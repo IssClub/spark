@@ -25,6 +25,11 @@ export async function runSession({ host, profile, setProgress, isAborted }) {
   const openTasks = await listTasks(profile.id).catch(() => []);
   const boost = openTasks.flatMap((t) => { const p = parseTask(t); return p.type === 'words' ? p.keys : []; });
   const recent = await loadRecentActivities(profile.id);
+  // מצב ניסיון לתמונות אמיתיות: פותחים את האפליקציה עם ?photos=1 והשיעור כולל מילים שיש להן צילום
+  if (typeof location !== 'undefined' && new URLSearchParams(location.search).has('photos')) {
+    const withPhoto = content.items.filter((it) => it.kind === 'word' && /\.jpg$/.test(it.img || ''));
+    boost.push(...withPhoto.sort(() => Math.random() - 0.5).slice(0, 4).map((it) => it.key));
+  }
   const plan = buildPlan({ skills, progress, items: content.items, activities: ACTIVITIES, now: startedAt, boost, recent });
   if (plan.empty) return { empty: true };
 
