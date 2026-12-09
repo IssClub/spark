@@ -7,7 +7,8 @@
   "topic": "animals",
   "img": "cat.svg",
   "ex": "The cat is sleeping.",
-  "exHe": "החתול ישן."
+  "exHe": "החתול ישן.",
+  "photo": "cat.jpg"
  },
  {
   "id": "dog",
@@ -17,7 +18,8 @@
   "topic": "animals",
   "img": "dog.svg",
   "ex": "The dog runs fast.",
-  "exHe": "הכלב רץ מהר."
+  "exHe": "הכלב רץ מהר.",
+  "photo": "dog.jpg"
  },
  {
   "id": "pig",
@@ -28,7 +30,8 @@
   "img": "pig.svg",
   "ex": "The pig is pink.",
   "exHe": "החזיר ורוד.",
-  "color": "pink"
+  "color": "pink",
+  "photo": "pig.jpg"
  },
  {
   "id": "cow",
@@ -38,7 +41,8 @@
   "topic": "animals",
   "img": "cow.svg",
   "ex": "The cow gives milk.",
-  "exHe": "הפרה נותנת חלב."
+  "exHe": "הפרה נותנת חלב.",
+  "photo": "cow.jpg"
  },
  {
   "id": "chicken",
@@ -48,7 +52,8 @@
   "topic": "animals",
   "img": "chicken.svg",
   "ex": "The chicken is on the farm.",
-  "exHe": "התרנגולת בחווה."
+  "exHe": "התרנגולת בחווה.",
+  "photo": "chicken.jpg"
  },
  {
   "id": "duck",
@@ -58,7 +63,8 @@
   "topic": "animals",
   "img": "duck.svg",
   "ex": "The duck can swim.",
-  "exHe": "הברווז יודע לשחות."
+  "exHe": "הברווז יודע לשחות.",
+  "photo": "duck.jpg"
  },
  {
   "id": "fish",
@@ -68,7 +74,8 @@
   "topic": "animals",
   "img": "fish.svg",
   "ex": "The fish is in the water.",
-  "exHe": "הדג בתוך המים."
+  "exHe": "הדג בתוך המים.",
+  "photo": "fish.jpg"
  },
  {
   "id": "bird",
@@ -78,7 +85,8 @@
   "topic": "animals",
   "img": "bird.svg",
   "ex": "The bird can fly.",
-  "exHe": "הציפור יודעת לעוף."
+  "exHe": "הציפור יודעת לעוף.",
+  "photo": "bird.jpg"
  },
  {
   "id": "frog",
@@ -89,7 +97,8 @@
   "img": "frog.svg",
   "ex": "The frog jumps.",
   "exHe": "הצפרדע קופצת.",
-  "color": "green"
+  "color": "green",
+  "photo": "frog.jpg"
  },
  {
   "id": "bee",
@@ -100,7 +109,8 @@
   "img": "bee.svg",
   "ex": "The bee likes flowers.",
   "exHe": "הדבורה אוהבת פרחים.",
-  "color": "yellow"
+  "color": "yellow",
+  "photo": "bee.jpg"
  },
  {
   "id": "rabbit",
@@ -110,7 +120,8 @@
   "topic": "animals",
   "img": "rabbit.svg",
   "ex": "The rabbit eats a carrot.",
-  "exHe": "הארנב אוכל גזר."
+  "exHe": "הארנב אוכל גזר.",
+  "photo": "rabbit.jpg"
  },
  {
   "id": "lion",
@@ -120,7 +131,8 @@
   "topic": "animals",
   "img": "lion.svg",
   "ex": "The lion is big.",
-  "exHe": "האריה גדול."
+  "exHe": "האריה גדול.",
+  "photo": "lion.jpg"
  },
  {
   "id": "monkey",
@@ -131,7 +143,8 @@
   "img": "monkey.svg",
   "ex": "The monkey eats a banana.",
   "exHe": "הקוף אוכל בננה.",
-  "color": "brown"
+  "color": "brown",
+  "photo": "monkey.jpg"
  },
  {
   "id": "horse",
@@ -141,7 +154,8 @@
   "topic": "animals",
   "img": "horse.svg",
   "ex": "I see a horse.",
-  "exHe": "אני רואה סוס."
+  "exHe": "אני רואה סוס.",
+  "photo": "horse.jpg"
  },
  {
   "id": "sheep",
@@ -151,7 +165,8 @@
   "topic": "animals",
   "img": "sheep.svg",
   "ex": "The sheep is white.",
-  "exHe": "הכבשה לבנה."
+  "exHe": "הכבשה לבנה.",
+  "photo": "sheep.jpg"
  },
  {
   "id": "mouse",
@@ -161,7 +176,8 @@
   "topic": "animals",
   "img": "mouse.svg",
   "ex": "The mouse is small.",
-  "exHe": "העכבר קטן."
+  "exHe": "העכבר קטן.",
+  "photo": "mouse.jpg"
  },
  {
   "id": "bear",
@@ -172,7 +188,8 @@
   "img": "bear.svg",
   "ex": "The bear is strong.",
   "exHe": "הדוב חזק.",
-  "color": "brown"
+  "color": "brown",
+  "photo": "bear.jpg"
  },
  {
   "id": "elephant",
@@ -183,7 +200,8 @@
   "img": "elephant.svg",
   "ex": "The elephant is very big.",
   "exHe": "הפיל גדול מאוד.",
-  "color": "gray"
+  "color": "gray",
+  "photo": "elephant.jpg"
  },
  {
   "id": "fox",
@@ -194,7 +212,8 @@
   "img": "fox.svg",
   "ex": "The fox is orange.",
   "exHe": "השועל כתום.",
-  "color": "orange"
+  "color": "orange",
+  "photo": "fox.jpg"
  },
  {
   "id": "snake",
@@ -205,7 +224,8 @@
   "img": "snake.svg",
   "ex": "The snake is long.",
   "exHe": "הנחש ארוך.",
-  "color": "green"
+  "color": "green",
+  "photo": "snake.jpg"
  },
  {
   "id": "apple",
@@ -216,7 +236,8 @@
   "img": "apple.svg",
   "ex": "I eat an apple every day.",
   "exHe": "אני אוכל תפוח כל יום.",
-  "color": "red"
+  "color": "red",
+  "photo": "apple.jpg"
  },
  {
   "id": "banana",
@@ -227,7 +248,8 @@
   "img": "banana.svg",
   "ex": "The banana is yellow.",
   "exHe": "הבננה צהובה.",
-  "color": "yellow"
+  "color": "yellow",
+  "photo": "banana.jpg"
  },
  {
   "id": "orange",
@@ -238,7 +260,8 @@
   "img": "orange.svg",
   "ex": "The orange is sweet.",
   "exHe": "התפוז מתוק.",
-  "color": "orange"
+  "color": "orange",
+  "photo": "orange.jpg"
  },
  {
   "id": "strawberry",
@@ -249,7 +272,8 @@
   "img": "strawberry.svg",
   "ex": "The strawberry is red.",
   "exHe": "התות אדום.",
-  "color": "red"
+  "color": "red",
+  "photo": "strawberry.jpg"
  },
  {
   "id": "grapes",
@@ -260,7 +284,8 @@
   "img": "grapes.svg",
   "ex": "The grapes are sweet.",
   "exHe": "הענבים מתוקים.",
-  "color": "purple"
+  "color": "purple",
+  "photo": "grapes.jpg"
  },
  {
   "id": "lemon",
@@ -271,7 +296,8 @@
   "img": "lemon.svg",
   "ex": "The lemon is sour.",
   "exHe": "הלימון חמוץ.",
-  "color": "yellow"
+  "color": "yellow",
+  "photo": "lemon.jpg"
  },
  {
   "id": "tomato",
@@ -282,7 +308,8 @@
   "img": "tomato.svg",
   "ex": "The tomato is round.",
   "exHe": "העגבנייה עגולה.",
-  "color": "red"
+  "color": "red",
+  "photo": "tomato.jpg"
  },
  {
   "id": "carrot",
@@ -293,7 +320,8 @@
   "img": "carrot.svg",
   "ex": "Rabbits like carrots.",
   "exHe": "ארנבים אוהבים גזר.",
-  "color": "orange"
+  "color": "orange",
+  "photo": "carrot.jpg"
  },
  {
   "id": "potato",
@@ -303,7 +331,8 @@
   "topic": "food",
   "img": "potato.svg",
   "ex": "He eats a potato.",
-  "exHe": "הוא אוכל תפוח אדמה."
+  "exHe": "הוא אוכל תפוח אדמה.",
+  "photo": "potato.jpg"
  },
  {
   "id": "bread",
@@ -313,7 +342,8 @@
   "topic": "food",
   "img": "bread.svg",
   "ex": "We buy bread every day.",
-  "exHe": "אנחנו קונים לחם כל יום."
+  "exHe": "אנחנו קונים לחם כל יום.",
+  "photo": "bread.jpg"
  },
  {
   "id": "cheese",
