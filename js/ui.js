@@ -66,12 +66,28 @@ export const icons = {
 };
 
 // ---------- הקראה (Web Speech API) ----------
-/** מקריא טקסט באנגלית. rate: 0.85 רגיל, 0.75 למתחילים. לעולם לא זורק שגיאה. */
+/**
+ * מקריא טקסט באנגלית. rate: 0.85 רגיל, 0.75 למתחילים. לעולם לא זורק שגיאה.
+ * "A|A is for apple": חלקים מופרדים ב-| מוקראים בזה אחר זה, עם הפסקה קצרה ביניהם (gap במילישניות).
+ */
 let hintShown = false;
-export function speak(text, { rate = 0.85 } = {}) {
+let seqToken = 0; // הקראה חדשה מבטלת רצף שמתנגן
+export function speak(text, { rate = 0.85, gap = 850 } = {}) {
+  const parts = String(text).split('|').map((x) => x.trim()).filter(Boolean);
+  const token = ++seqToken;
+  const play = (i) => {
+    if (token !== seqToken || i >= parts.length) return;
+    speakOne(parts[i], rate, () => { if (i + 1 < parts.length) setTimeout(() => play(i + 1), gap); });
+  };
+  play(0);
+}
+
+function speakOne(text, rate, onDone) {
+  let finished = false;
+  const done = () => { if (finished) return; finished = true; onDone?.(); };
   try {
     const synth = window.speechSynthesis;
-    if (!synth) return;
+    if (!synth) return done();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'en-US';
     u.rate = rate;
@@ -81,8 +97,12 @@ export function speak(text, { rate = 0.85 } = {}) {
     window.__sparkUtterance = u; // שומרים הפניה: בלי זה Safari עלול לאסוף את ההקראה ולהשתיק אותה
     let started = false;
     u.onstart = () => { started = true; };
+    u.onend = done;
+    u.onerror = done;
     const go = () => {
-      try { synth.resume(); synth.speak(u); } catch (e) { /* ממשיכים בשקט */ }
+      try { synth.resume(); synth.speak(u); } catch (e) { done(); }
+      // אם onend לא מגיע (קורה בחלק מהמכשירים), ממשיכים לפי אורך משוער
+      setTimeout(done, 1500 + text.length * 110 / rate);
       // אם אחרי רגע לא התחילה הקראה, נותנים רמז (פעם אחת): לרוב מצב שקט או עוצמת קול
       setTimeout(() => {
         if (!started && !synth.speaking && !hintShown) { hintShown = true; toast('לא נשמע קול? בדוק שמצב שקט כבוי ושהעוצמה למעלה'); }
@@ -92,7 +112,7 @@ export function speak(text, { rate = 0.85 } = {}) {
     // לכן מבטלים רק אם משהו מוקרא כרגע, ומחכים רגע לפני ההקראה החדשה.
     if (synth.speaking || synth.pending) { synth.cancel(); setTimeout(go, 120); } else go();
   } catch (e) {
-    /* אין הקראה במכשיר הזה — ממשיכים בשקט */
+    done(); /* אין הקראה במכשיר הזה — ממשיכים בשקט */
   }
 }
 
