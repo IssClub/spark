@@ -567,3 +567,6 @@ button.chip-word { border: 0; font: inherit; cursor: pointer; }
 /* תמונה שאחרי תשובה נשארת לחיצה (מקריאה את המילה) */
 .pic-opt.speakable:not(:disabled) { cursor: pointer; }
 .pic-opt.speakable:active { transform: scale(.96); }
+
+/* תמונות אמיתיות (צילומים ריבועיים על רקע לבן) */
+.pic-card img, .pic-opt img { object-fit: contain; border-radius: 14px; }

@@ -7,7 +7,8 @@
   "topic": "animals",
   "img": "cat.svg",
   "ex": "The cat is sleeping.",
-  "exHe": "החתול ישן."
+  "exHe": "החתול ישן.",
+  "photo": "cat.jpg"
  },
  {
   "id": "dog",
@@ -17,7 +18,8 @@
   "topic": "animals",
   "img": "dog.svg",
   "ex": "The dog runs fast.",
-  "exHe": "הכלב רץ מהר."
+  "exHe": "הכלב רץ מהר.",
+  "photo": "dog.jpg"
  },
  {
   "id": "pig",
@@ -28,7 +30,8 @@
   "img": "pig.svg",
   "ex": "The pig is pink.",
   "exHe": "החזיר ורוד.",
-  "color": "pink"
+  "color": "pink",
+  "photo": "pig.jpg"
  },
  {
   "id": "cow",
@@ -38,7 +41,8 @@
   "topic": "animals",
   "img": "cow.svg",
   "ex": "The cow gives milk.",
-  "exHe": "הפרה נותנת חלב."
+  "exHe": "הפרה נותנת חלב.",
+  "photo": "cow.jpg"
  },
  {
   "id": "chicken",
@@ -48,7 +52,8 @@
   "topic": "animals",
   "img": "chicken.svg",
   "ex": "The chicken is on the farm.",
-  "exHe": "התרנגולת בחווה."
+  "exHe": "התרנגולת בחווה.",
+  "photo": "chicken.jpg"
  },
  {
   "id": "duck",
@@ -58,7 +63,8 @@
   "topic": "animals",
   "img": "duck.svg",
   "ex": "The duck can swim.",
-  "exHe": "הברווז יודע לשחות."
+  "exHe": "הברווז יודע לשחות.",
+  "photo": "duck.jpg"
  },
  {
   "id": "fish",
@@ -68,7 +74,8 @@
   "topic": "animals",
   "img": "fish.svg",
   "ex": "The fish is in the water.",
-  "exHe": "הדג בתוך המים."
+  "exHe": "הדג בתוך המים.",
+  "photo": "fish.jpg"
  },
  {
   "id": "bird",
@@ -78,7 +85,8 @@
   "topic": "animals",
   "img": "bird.svg",
   "ex": "The bird can fly.",
-  "exHe": "הציפור יודעת לעוף."
+  "exHe": "הציפור יודעת לעוף.",
+  "photo": "bird.jpg"
  },
  {
   "id": "frog",
@@ -89,7 +97,8 @@
   "img": "frog.svg",
   "ex": "The frog jumps.",
   "exHe": "הצפרדע קופצת.",
-  "color": "green"
+  "color": "green",
+  "photo": "frog.jpg"
  },
  {
   "id": "bee",
@@ -100,7 +109,8 @@
   "img": "bee.svg",
   "ex": "The bee likes flowers.",
   "exHe": "הדבורה אוהבת פרחים.",
-  "color": "yellow"
+  "color": "yellow",
+  "photo": "bee.jpg"
  },
  {
   "id": "rabbit",

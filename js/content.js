@@ -21,7 +21,9 @@ registerKind('word', (w) => ({
   value: w.value, // מספרים: הערך המספרי (לפעילות Number Match)
   ordinal: w.ordinal || false,
   color: w.color, // צבע האובייקט (לפעילות Color Lab)
-  img: w.img ? `content/img/${w.img}` : null, // מילים מופשטות (פעלים, תארים) בלי תמונה
+  // תמונה אמיתית (photo) קודמת לאיור הקטן (img). icon = האיור הקטן, לסצנות מאוירות ולצבעים.
+  img: w.photo ? `content/img/${w.photo}` : (w.img ? `content/img/${w.img}` : null), // מילים מופשטות (פעלים, תארים) בלי תמונה
+  icon: w.img ? `content/img/${w.img}` : null,
 }));
 
 registerKind('letter', (l, i) => ({
