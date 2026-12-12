@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { hasHebrew, checkOutgoing, mergeMessages, MAX_LEN } from '../js/chat-logic.js';
+import { hasHebrew, checkOutgoing, mergeMessages, suggestionFor, applySuggestions, MAX_LEN } from '../js/chat-logic.js';
 
 test('זיהוי עברית', () => {
   assert.equal(hasHebrew('hello'), false);
@@ -25,4 +25,16 @@ test('מיזוג הודעות: בלי כפילויות ומסודר לפי זמ�
   const a = [{ id: '1', created_at: '2026-01-01T10:00:00Z' }, { id: '3', created_at: '2026-01-01T12:00:00Z' }];
   const b = [{ id: '2', created_at: '2026-01-01T11:00:00Z' }, { id: '3', created_at: '2026-01-01T12:00:00Z' }];
   assert.deepEqual(mergeMessages(a, b).map((m) => m.id), ['1', '2', '3']);
+});
+
+const M = (offset, length, value, cat = 'GRAMMAR') => ({ offset, length, replacements: [{ value }], rule: { id: 'X', category: { id: cat } } });
+test('תיקון: מחיל הצעות מהסוף להתחלה', () => {
+  // "i has a dog" -> "I have a dog" (שתי התאמות)
+  assert.equal(applySuggestions('i has a dog', [M(0, 1, 'I'), M(2, 3, 'have')]), 'I have a dog');
+});
+test('תיקון: מתעלם מסגנון, מהתאמות בלי הצעה ומחפיפות', () => {
+  assert.equal(suggestionFor('hello', [M(0, 5, 'Hi', 'STYLE')]), null);
+  assert.equal(suggestionFor('hello', [{ offset: 0, length: 5, replacements: [], rule: { id: 'X', category: { id: 'TYPOS' } } }]), null);
+  assert.equal(suggestionFor('abc def', []), null);
+  assert.equal(applySuggestions('abcdef', [M(0, 4, 'X'), M(2, 3, 'Y')]), 'abYf'); // החופפת נדלגת
 });

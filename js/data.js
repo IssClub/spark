@@ -190,16 +190,21 @@ export async function declineChallenge(id) {
   await run(supabase.from('challenges').update({ status: 'declined' }).eq('id', id));
 }
 
-// ---------- צ'אט משפחתי (messages; to_profile_id ריק = כל המשפחה) ----------
-/** 100 ההודעות האחרונות בצ'אט המשפחתי, מהישנה לחדשה. */
-export async function listFamilyMessages() {
-  const rows = await run(supabase.from('messages').select('id, from_profile_id, body, created_at')
-    .is('to_profile_id', null).order('created_at', { ascending: false }).limit(100));
+// ---------- צ'אט משפחתי (messages; to_profile_id ריק = כל המשפחה, אחרת שיחה בין שניים) ----------
+const MSG_COLS = 'id, from_profile_id, to_profile_id, body, correction, created_at';
+
+/** 100 ההודעות האחרונות, מהישנה לחדשה. withId ריק = צ'אט משפחתי; אחרת השיחה הפרטית בין meId ל-withId. */
+export async function listMessages(meId, withId = null) {
+  let q = supabase.from('messages').select(MSG_COLS);
+  q = withId
+    ? q.or(`and(from_profile_id.eq.${meId},to_profile_id.eq.${withId}),and(from_profile_id.eq.${withId},to_profile_id.eq.${meId})`)
+    : q.is('to_profile_id', null);
+  const rows = await run(q.order('created_at', { ascending: false }).limit(100));
   return rows.reverse();
 }
 
-export async function sendFamilyMessage(fromProfileId, body) {
-  await run(supabase.from('messages').insert({ family_id: familyId(), from_profile_id: fromProfileId, to_profile_id: null, body }));
+export async function sendMessage(fromProfileId, toProfileId, body, correction = null) {
+  await run(supabase.from('messages').insert({ family_id: familyId(), from_profile_id: fromProfileId, to_profile_id: toProfileId || null, body, correction }));
 }
 
 /** מחיקה: מותרת רק למנהל המשפחה (RLS). */
