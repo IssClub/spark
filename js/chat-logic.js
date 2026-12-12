@@ -1,0 +1,27 @@
+// chat-logic.js — כללי הצ'אט המשפחתי (לוגיקה טהורה, נבדקת ב-tests/chat.test.mjs).
+// הצ'אט הוא לתרגול אנגלית: עברית נחסמת, אלא אם פתחו אותה בכוונה (כפתור נסתר), ולהורה מותרת תמיד.
+
+export const MAX_LEN = 500;
+export const HOLD_MS = 3000; // לחיצה ארוכה על האווטאר פותחת עברית להודעה אחת
+
+const HEBREW = /[֐-׿]/;
+export const hasHebrew = (text) => HEBREW.test(text || '');
+
+/**
+ * בודק הודעה לפני שליחה.
+ * מחזיר { ok:true, body } או { ok:false, reason: 'empty' | 'long' | 'hebrew' }.
+ */
+export function checkOutgoing(text, { isParent = false, hebrewUnlocked = false } = {}) {
+  const body = (text || '').trim();
+  if (!body) return { ok: false, reason: 'empty' };
+  if (body.length > MAX_LEN) return { ok: false, reason: 'long' };
+  if (hasHebrew(body) && !isParent && !hebrewUnlocked) return { ok: false, reason: 'hebrew' };
+  return { ok: true, body };
+}
+
+/** מיזוג רשימת הודעות חדשה לקיימת לפי id, מסודר מהישנה לחדשה. */
+export function mergeMessages(oldList, newList) {
+  const byId = new Map();
+  for (const m of [...oldList, ...newList]) byId.set(m.id, m);
+  return [...byId.values()].sort((a, b) => (a.created_at < b.created_at ? -1 : a.created_at > b.created_at ? 1 : 0));
+}

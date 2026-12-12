@@ -73,6 +73,11 @@ export function homeScreen({ go }) {
     el('div', { style: { textAlign: 'right', flex: 1 } },
       el('div', { class: 'h3', style: { fontSize: '18px' } }, 'תרגול שיחה'),
       el('div', { class: 'small muted' }, 'שיחה קצרה באנגלית, בקצב שלך')));
+  const chatCard = el('button', { class: 'card dlg-card', type: 'button', onclick: () => go('chat') },
+    el('div', { style: { fontSize: '40px', width: '64px', textAlign: 'center' } }, '💬'),
+    el('div', { style: { textAlign: 'right', flex: 1 } },
+      el('div', { class: 'h3', style: { fontSize: '18px' } }, 'צ\'אט משפחתי'),
+      el('div', { class: 'small muted' }, 'כותבים הודעות באנגלית לכל המשפחה')));
   const taskBox = el('div');
   const guest = isGuest();
   if (!guest) fillTasks(taskBox, profile, go);
@@ -84,6 +89,7 @@ export function homeScreen({ go }) {
     xpCard,
     practice,
     dialogueCard,
+    !guest && chatCard,
     taskBox,
     challengeBox,
     needsPlacement && el('button', { class: 'link-btn', style: { alignSelf: 'center' }, onclick: () => go('session') }, 'לדלג למבחן ולהתחיל לתרגל'),
