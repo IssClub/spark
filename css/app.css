@@ -607,3 +607,7 @@ button.chip-word { border: 0; font: inherit; cursor: pointer; }
 .chat-modal-card .btn { width: auto; padding-inline: 20px; }
 .chat-err { background: #FFE0E0; color: #B3261E; border-bottom: 2px wavy #D93025; border-radius: 3px; padding: 0 1px; }
 .chat-suggest-orig { font-size: 17px; }
+.chat-ico { position: relative; font-size: 40px; width: 64px; text-align: center; }
+.chat-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 5px; margin-inline-start: 6px; border-radius: 999px; background: #E5334A; color: #fff; font-size: 12px; font-weight: 700; line-height: 1; box-sizing: border-box; }
+.chat-badge[hidden] { display: none; }
+.chat-badge.big { position: absolute; top: -4px; inset-inline-start: 2px; min-width: 24px; height: 24px; font-size: 14px; margin: 0; border: 2px solid #fff; }

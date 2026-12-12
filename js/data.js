@@ -211,3 +211,10 @@ export async function sendMessage(fromProfileId, toProfileId, body, correction =
 export async function deleteMessage(id) {
   await run(supabase.from('messages').delete().eq('id', id));
 }
+
+/** ההודעות האחרונות מאחרים שמיועדות לי (לכל המשפחה או פרטיות אליי), לספירת הודעות חדשות. */
+export async function listIncoming(meId) {
+  return run(supabase.from('messages').select('id, from_profile_id, to_profile_id, created_at')
+    .neq('from_profile_id', meId).or(`to_profile_id.is.null,to_profile_id.eq.${meId}`)
+    .order('created_at', { ascending: false }).limit(100));
+}

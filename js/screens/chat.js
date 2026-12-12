@@ -3,8 +3,9 @@
 import { el, icons, toast, friendlyError } from '../ui.js';
 import { avatarNode } from '../avatars.js';
 import { session, getActiveProfile, isAdmin } from '../auth.js';
-import { listMessages, sendMessage, deleteMessage } from '../data.js';
-import { checkOutgoing, mergeMessages, suggestionFor, errorSpans, markSegments, hasHebrew, HOLD_MS, MAX_LEN } from '../chat-logic.js';
+import { listMessages, sendMessage, deleteMessage, listIncoming } from '../data.js';
+import { getSeen, markSeen } from '../chat-seen.js';
+import { checkOutgoing, mergeMessages, unreadByKey, suggestionFor, errorSpans, markSegments, hasHebrew, HOLD_MS, MAX_LEN } from '../chat-logic.js';
 import { checkEnglish } from '../languagetool.js';
 
 const POLL_MS = 5000;
@@ -60,11 +61,18 @@ export function chatScreen({ go }, params = {}) {
   const relock = () => { hebrewUnlocked = false; note.textContent = isParent ? 'הורה: אפשר לכתוב גם בעברית.' : NOTE_EN; };
 
   // ---- בורר שיחה ----
+  let unread = {};
+  const keyOf = (id) => id || 'family';
   function paintTabs() {
-    const tab = (id, label, p) => el('button', { class: `chat-tab ${withId === id ? 'on' : ''}`, type: 'button', onclick: () => open(id) }, p && avatarNode(p, 22), label);
+    const tab = (id, label, p) => el('button', { class: `chat-tab ${withId === id ? 'on' : ''}`, type: 'button', onclick: () => open(id) },
+      p && avatarNode(p, 22), label, unread[keyOf(id)] > 0 && withId !== id && el('span', { class: 'chat-badge' }, unread[keyOf(id)] > 9 ? '9+' : unread[keyOf(id)]));
     tabs.replaceChildren(tab(null, 'כל המשפחה'), ...others.map((p) => tab(p.id, p.display_name, p)));
   }
+  async function refreshUnread() {
+    try { unread = unreadByKey(await listIncoming(me.id), me.id, getSeen(me.id)); paintTabs(); } catch { /* בסבב הבא */ }
+  }
   function open(id) {
+    markSeen(me.id, keyOf(id)); delete unread[keyOf(id)];
     withId = id; messages = []; hideSuggest(); paintTabs(); paint(true); refresh();
   }
 
@@ -95,6 +103,7 @@ export function chatScreen({ go }, params = {}) {
       const nearEnd = list.scrollHeight - list.scrollTop - list.clientHeight < 80;
       const changed = fresh.length !== messages.length || fresh.at(-1)?.id !== messages.at(-1)?.id || !list.childElementCount;
       messages = fresh;
+      markSeen(me.id, keyOf(withId)); // השיחה פתוחה: מה שהגיע נחשב נקרא
       if (changed) paint(nearEnd || !list.childElementCount);
     } catch { /* כשל רשת זמני: מנסים שוב בסבב הבא */ }
   }
@@ -153,7 +162,7 @@ export function chatScreen({ go }, params = {}) {
     tabs, note, list, suggest,
     el('div', { class: 'chat-compose' }, input, send));
 
-  paintTabs(); refresh();
-  const timer = setInterval(() => { if (!node.isConnected) return clearInterval(timer); refresh(); }, POLL_MS);
+  markSeen(me.id, keyOf(withId)); paintTabs(); refresh(); refreshUnread();
+  const timer = setInterval(() => { if (!node.isConnected) return clearInterval(timer); refresh(); refreshUnread(); }, POLL_MS);
   return node;
 }

@@ -4,6 +4,9 @@ import { el, icons } from '../ui.js';
 import { avatarNode } from '../avatars.js';
 import { session, getActiveProfile, clearActiveProfile, overallLevel } from '../auth.js';
 import { isGuest, exitGuest } from '../guest.js';
+import { listIncoming } from '../data.js';
+import { getSeen } from '../chat-seen.js';
+import { unreadByKey, totalUnread } from '../chat-logic.js';
 import { XP_PER_RANK } from '../constants.js';
 import { listTasks, loadTaskContext, setTaskStatus, awardXp } from '../data.js';
 import { parseTask, evaluateTask, dueLabel, TASK_XP } from '../tasks.js';
@@ -73,13 +76,15 @@ export function homeScreen({ go }) {
     el('div', { style: { textAlign: 'right', flex: 1 } },
       el('div', { class: 'h3', style: { fontSize: '18px' } }, 'תרגול שיחה'),
       el('div', { class: 'small muted' }, 'שיחה קצרה באנגלית, בקצב שלך')));
+  const chatBadge = el('span', { class: 'chat-badge big', hidden: true });
   const chatCard = el('button', { class: 'card dlg-card', type: 'button', onclick: () => go('chat') },
-    el('div', { style: { fontSize: '40px', width: '64px', textAlign: 'center' } }, '💬'),
+    el('div', { class: 'chat-ico' }, '💬', chatBadge),
     el('div', { style: { textAlign: 'right', flex: 1 } },
       el('div', { class: 'h3', style: { fontSize: '18px' } }, 'צ\'אט משפחתי'),
       el('div', { class: 'small muted' }, 'כותבים הודעות באנגלית לכל המשפחה')));
   const taskBox = el('div');
   const guest = isGuest();
+  if (!guest) watchChatBadge(chatBadge, profile);
   if (!guest) fillTasks(taskBox, profile, go);
   const challengeBox = el('div');
   if (!guest) fillChallenges(challengeBox, profile, go);
@@ -173,3 +178,16 @@ async function fillChallenges(box, profile, go) {
   } catch (e) { box.replaceChildren(); }
 }
 
+
+/** בועת הודעות חדשות על כרטיס הצ'אט: נבדקת בפתיחה ובכל 20 שניות כל עוד המסך פתוח. */
+function watchChatBadge(badge, profile) {
+  const check = async () => {
+    if (!badge.isConnected) return clearInterval(timer);
+    try {
+      const n = totalUnread(unreadByKey(await listIncoming(profile.id), profile.id, getSeen(profile.id)));
+      badge.hidden = n === 0; badge.textContent = n > 9 ? '9+' : String(n);
+    } catch { /* בלי רשת: בלי בועה */ }
+  };
+  const timer = setInterval(check, 20000);
+  check();
+}
