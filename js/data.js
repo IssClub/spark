@@ -189,3 +189,20 @@ export async function completeChallenge(id, toScore) {
 export async function declineChallenge(id) {
   await run(supabase.from('challenges').update({ status: 'declined' }).eq('id', id));
 }
+
+// ---------- צ'אט משפחתי (messages; to_profile_id ריק = כל המשפחה) ----------
+/** 100 ההודעות האחרונות בצ'אט המשפחתי, מהישנה לחדשה. */
+export async function listFamilyMessages() {
+  const rows = await run(supabase.from('messages').select('id, from_profile_id, body, created_at')
+    .is('to_profile_id', null).order('created_at', { ascending: false }).limit(100));
+  return rows.reverse();
+}
+
+export async function sendFamilyMessage(fromProfileId, body) {
+  await run(supabase.from('messages').insert({ family_id: familyId(), from_profile_id: fromProfileId, to_profile_id: null, body }));
+}
+
+/** מחיקה: מותרת רק למנהל המשפחה (RLS). */
+export async function deleteMessage(id) {
+  await run(supabase.from('messages').delete().eq('id', id));
+}
