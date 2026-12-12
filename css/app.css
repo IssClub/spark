@@ -605,3 +605,5 @@ button.chip-word { border: 0; font: inherit; cursor: pointer; }
 .chat-modal { position: fixed; inset: 0; background: rgba(42,27,77,.45); display: flex; align-items: center; justify-content: center; padding: 24px; z-index: 50; }
 .chat-modal-card { display: flex; flex-direction: column; gap: 16px; text-align: center; max-width: 340px; }
 .chat-modal-card .btn { width: auto; padding-inline: 20px; }
+.chat-err { background: #FFE0E0; color: #B3261E; border-bottom: 2px wavy #D93025; border-radius: 3px; padding: 0 1px; }
+.chat-suggest-orig { font-size: 17px; }
