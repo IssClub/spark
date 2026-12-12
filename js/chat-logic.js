@@ -25,3 +25,29 @@ export function mergeMessages(oldList, newList) {
   for (const m of [...oldList, ...newList]) byId.set(m.id, m);
   return [...byId.values()].sort((a, b) => (a.created_at < b.created_at ? -1 : a.created_at > b.created_at ? 1 : 0));
 }
+
+// ---------- תיקון עדין (LanguageTool) ----------
+const SKIP_CATEGORIES = new Set(['STYLE', 'TYPOGRAPHY', 'REDUNDANCY', 'PUNCTUATION', 'WHITESPACE']);
+
+/** משאיר רק תיקוני איות ודקדוק שיש להם הצעה (בלי סגנון וניקוד, כדי לא להציף ילדים). */
+export function usefulMatches(matches) {
+  return (matches || []).filter((m) => m.replacements?.length && !SKIP_CATEGORIES.has(m.rule?.category?.id) && m.rule?.id !== 'WHITESPACE_RULE');
+}
+
+/** מחיל את ההצעה הראשונה של כל התאמה (מהסוף להתחלה, בלי חפיפות). */
+export function applySuggestions(text, matches) {
+  let out = text;
+  let limit = Infinity;
+  for (const m of [...usefulMatches(matches)].sort((a, b) => b.offset - a.offset)) {
+    if (m.offset + m.length > limit) continue;
+    out = out.slice(0, m.offset) + m.replacements[0].value + out.slice(m.offset + m.length);
+    limit = m.offset;
+  }
+  return out;
+}
+
+/** המחרוזת המתוקנת, או null אם אין מה לתקן. */
+export function suggestionFor(text, matches) {
+  const fixed = applySuggestions(text, matches);
+  return fixed !== text ? fixed : null;
+}
