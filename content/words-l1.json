@@ -456,7 +456,8 @@
   "topic": "body",
   "img": "ear.svg",
   "ex": "The rabbit has long ears.",
-  "exHe": "לארנב יש אוזניים ארוכות."
+  "exHe": "לארנב יש אוזניים ארוכות.",
+  "photo": "ear.jpg"
  },
  {
   "id": "nose",
@@ -466,7 +467,8 @@
   "topic": "body",
   "img": "nose.svg",
   "ex": "I smell with my nose.",
-  "exHe": "אני מריח עם האף שלי."
+  "exHe": "אני מריח עם האף שלי.",
+  "photo": "nose.jpg"
  },
  {
   "id": "mouth",
@@ -476,7 +478,8 @@
   "topic": "body",
   "img": "mouth.svg",
   "ex": "I open my mouth.",
-  "exHe": "אני פותח את הפה שלי."
+  "exHe": "אני פותח את הפה שלי.",
+  "photo": "mouth.jpg"
  },
  {
   "id": "tongue",
@@ -486,7 +489,8 @@
   "topic": "body",
   "img": "tongue.svg",
   "ex": "The tongue is in my mouth.",
-  "exHe": "הלשון בתוך הפה שלי."
+  "exHe": "הלשון בתוך הפה שלי.",
+  "photo": "tongue.jpg"
  },
  {
   "id": "tooth",
@@ -496,7 +500,8 @@
   "topic": "body",
   "img": "tooth.svg",
   "ex": "My tooth hurts.",
-  "exHe": "השן שלי כואבת."
+  "exHe": "השן שלי כואבת.",
+  "photo": "tooth.jpg"
  },
  {
   "id": "hand",
@@ -506,7 +511,8 @@
   "topic": "body",
   "img": "hand.svg",
   "ex": "I have a pen in my hand.",
-  "exHe": "יש לי עט ביד."
+  "exHe": "יש לי עט ביד.",
+  "photo": "hand.jpg"
  },
  {
   "id": "finger",
@@ -516,7 +522,8 @@
   "topic": "body",
   "img": "finger.svg",
   "ex": "I have ten fingers.",
-  "exHe": "יש לי עשר אצבעות."
+  "exHe": "יש לי עשר אצבעות.",
+  "photo": "finger.jpg"
  },
  {
   "id": "arm",
@@ -526,7 +533,8 @@
   "topic": "body",
   "img": "arm.svg",
   "ex": "My arm is strong.",
-  "exHe": "הזרוע שלי חזקה."
+  "exHe": "הזרוע שלי חזקה.",
+  "photo": "arm.jpg"
  },
  {
   "id": "leg",
@@ -536,7 +544,8 @@
   "topic": "body",
   "img": "leg.svg",
   "ex": "The table has four legs.",
-  "exHe": "לשולחן יש ארבע רגליים."
+  "exHe": "לשולחן יש ארבע רגליים.",
+  "photo": "leg.jpg"
  },
  {
   "id": "foot",
@@ -546,7 +555,8 @@
   "topic": "body",
   "img": "foot.svg",
   "ex": "My foot is small.",
-  "exHe": "כף הרגל שלי קטנה."
+  "exHe": "כף הרגל שלי קטנה.",
+  "photo": "foot.jpg"
  },
  {
   "id": "heart",
@@ -557,7 +567,8 @@
   "img": "heart.svg",
   "ex": "My heart is beating.",
   "exHe": "הלב שלי פועם.",
-  "color": "red"
+  "color": "red",
+  "photo": "heart.jpg"
  },
  {
   "id": "brain",
@@ -567,7 +578,8 @@
   "topic": "body",
   "img": "brain.svg",
   "ex": "We think with the brain.",
-  "exHe": "אנחנו חושבים עם המוח."
+  "exHe": "אנחנו חושבים עם המוח.",
+  "photo": "brain.jpg"
  },
  {
   "id": "turtle",
@@ -578,7 +590,8 @@
   "img": "turtle.svg",
   "ex": "The turtle is slow.",
   "exHe": "הצב איטי.",
-  "color": "green"
+  "color": "green",
+  "photo": "turtle.jpg"
  },
  {
   "id": "butterfly",
@@ -588,7 +601,8 @@
   "topic": "animals",
   "img": "butterfly.svg",
   "ex": "The butterfly is beautiful.",
-  "exHe": "הפרפר יפה."
+  "exHe": "הפרפר יפה.",
+  "photo": "butterfly.jpg"
  },
  {
   "id": "spider",
@@ -598,7 +612,8 @@
   "topic": "animals",
   "img": "spider.svg",
   "ex": "The spider has eight legs.",
-  "exHe": "לעכביש יש שמונה רגליים."
+  "exHe": "לעכביש יש שמונה רגליים.",
+  "photo": "spider.jpg"
  },
  {
   "id": "ant",
@@ -608,7 +623,8 @@
   "topic": "animals",
   "img": "ant.svg",
   "ex": "The ant is very small.",
-  "exHe": "הנמלה קטנה מאוד."
+  "exHe": "הנמלה קטנה מאוד.",
+  "photo": "ant.jpg"
  },
  {
   "id": "owl",
@@ -618,7 +634,8 @@
   "topic": "animals",
   "img": "owl.svg",
   "ex": "The owl sleeps in the day.",
-  "exHe": "הינשוף ישן ביום."
+  "exHe": "הינשוף ישן ביום.",
+  "photo": "owl.jpg"
  },
  {
   "id": "tiger",
@@ -629,7 +646,8 @@
   "img": "tiger.svg",
   "ex": "The tiger is strong.",
   "exHe": "הנמר חזק.",
-  "color": "orange"
+  "color": "orange",
+  "photo": "tiger.jpg"
  },
  {
   "id": "giraffe",
@@ -639,7 +657,8 @@
   "topic": "animals",
   "img": "giraffe.svg",
   "ex": "The giraffe has a long neck.",
-  "exHe": "לג'ירפה יש צוואר ארוך."
+  "exHe": "לג'ירפה יש צוואר ארוך.",
+  "photo": "giraffe.jpg"
  },
  {
   "id": "zebra",
@@ -649,7 +668,8 @@
   "topic": "animals",
   "img": "zebra.svg",
   "ex": "The zebra has black and white stripes.",
-  "exHe": "לזברה יש פסים שחורים ולבנים."
+  "exHe": "לזברה יש פסים שחורים ולבנים.",
+  "photo": "zebra.jpg"
  },
  {
   "id": "kangaroo",
@@ -864,7 +884,8 @@
   "topic": "animals",
   "img": "peacock.svg",
   "ex": "The peacock has beautiful feathers.",
-  "exHe": "לטווס יש נוצות יפות."
+  "exHe": "לטווס יש נוצות יפות.",
+  "photo": "peacock.jpg"
  },
  {
   "id": "bat",
@@ -874,7 +895,8 @@
   "topic": "animals",
   "img": "bat.svg",
   "ex": "The bat sleeps in a cave.",
-  "exHe": "העטלף ישן במערה."
+  "exHe": "העטלף ישן במערה.",
+  "photo": "bat.jpg"
  },
  {
   "id": "pizza",
@@ -884,7 +906,8 @@
   "topic": "food",
   "img": "pizza.svg",
   "ex": "We eat pizza on Friday.",
-  "exHe": "אנחנו אוכלים פיצה ביום שישי."
+  "exHe": "אנחנו אוכלים פיצה ביום שישי.",
+  "photo": "pizza.jpg"
  },
  {
   "id": "sandwich",
@@ -894,7 +917,8 @@
   "topic": "food",
   "img": "sandwich.svg",
   "ex": "I eat a sandwich at school.",
-  "exHe": "אני אוכל כריך בבית הספר."
+  "exHe": "אני אוכל כריך בבית הספר.",
+  "photo": "sandwich.jpg"
  },
  {
   "id": "hamburger",
@@ -904,7 +928,8 @@
   "topic": "food",
   "img": "hamburger.svg",
   "ex": "He wants a hamburger.",
-  "exHe": "הוא רוצה המבורגר."
+  "exHe": "הוא רוצה המבורגר.",
+  "photo": "hamburger.jpg"
  },
  {
   "id": "cookie",
@@ -914,7 +939,8 @@
   "topic": "food",
   "img": "cookie.svg",
   "ex": "I like cookies.",
-  "exHe": "אני אוהב עוגיות."
+  "exHe": "אני אוהב עוגיות.",
+  "photo": "cookie.jpg"
  },
  {
   "id": "ice_cream",
@@ -924,7 +950,8 @@
   "topic": "food",
   "img": "ice_cream.svg",
   "ex": "I like ice cream in summer.",
-  "exHe": "אני אוהב גלידה בקיץ."
+  "exHe": "אני אוהב גלידה בקיץ.",
+  "photo": "ice_cream.jpg"
  },
  {
   "id": "candy",
@@ -934,7 +961,8 @@
   "topic": "food",
   "img": "candy.svg",
   "ex": "The candy is sweet.",
-  "exHe": "הסוכרייה מתוקה."
+  "exHe": "הסוכרייה מתוקה.",
+  "photo": "candy.jpg"
  },
  {
   "id": "pear",
@@ -945,7 +973,8 @@
   "img": "pear.svg",
   "ex": "The pear is green.",
   "exHe": "האגס ירוק.",
-  "color": "green"
+  "color": "green",
+  "photo": "pear.jpg"
  },
  {
   "id": "watermelon",
@@ -955,7 +984,8 @@
   "topic": "food",
   "img": "watermelon.svg",
   "ex": "We eat watermelon in summer.",
-  "exHe": "אנחנו אוכלים אבטיח בקיץ."
+  "exHe": "אנחנו אוכלים אבטיח בקיץ.",
+  "photo": "watermelon.jpg"
  },
  {
   "id": "pineapple",
@@ -966,7 +996,8 @@
   "img": "pineapple.svg",
   "ex": "The pineapple is sweet.",
   "exHe": "האננס מתוק.",
-  "color": "yellow"
+  "color": "yellow",
+  "photo": "pineapple.jpg"
  },
  {
   "id": "peach",
@@ -976,7 +1007,8 @@
   "topic": "food",
   "img": "peach.svg",
   "ex": "The peach is soft.",
-  "exHe": "האפרסק רך."
+  "exHe": "האפרסק רך.",
+  "photo": "peach.jpg"
  },
  {
   "id": "cherries",
@@ -987,7 +1019,8 @@
   "img": "cherries.svg",
   "ex": "The cherries are red.",
   "exHe": "הדובדבנים אדומים.",
-  "color": "red"
+  "color": "red",
+  "photo": "cherries.jpg"
  },
  {
   "id": "corn",
@@ -998,7 +1031,8 @@
   "img": "corn.svg",
   "ex": "The corn is yellow.",
   "exHe": "התירס צהוב.",
-  "color": "yellow"
+  "color": "yellow",
+  "photo": "corn.jpg"
  },
  {
   "id": "cucumber",
@@ -1009,7 +1043,8 @@
   "img": "cucumber.svg",
   "ex": "I put a cucumber in the salad.",
   "exHe": "אני שם מלפפון בסלט.",
-  "color": "green"
+  "color": "green",
+  "photo": "cucumber.jpg"
  },
  {
   "id": "broccoli",
@@ -1020,7 +1055,8 @@
   "img": "broccoli.svg",
   "ex": "Broccoli is healthy.",
   "exHe": "ברוקולי בריא.",
-  "color": "green"
+  "color": "green",
+  "photo": "broccoli.jpg"
  },
  {
   "id": "onion",
@@ -1030,7 +1066,8 @@
   "topic": "food",
   "img": "onion.svg",
   "ex": "The onion is in the soup.",
-  "exHe": "הבצל במרק."
+  "exHe": "הבצל במרק.",
+  "photo": "onion.jpg"
  },
  {
   "id": "honey",
@@ -1040,7 +1077,8 @@
   "topic": "food",
   "img": "honey.svg",
   "ex": "Bees make honey.",
-  "exHe": "דבורים מייצרות דבש."
+  "exHe": "דבורים מייצרות דבש.",
+  "photo": "honey.jpg"
  },
  {
   "id": "butter",
@@ -1050,7 +1088,8 @@
   "topic": "food",
   "img": "butter.svg",
   "ex": "I put butter on the bread.",
-  "exHe": "אני שם חמאה על הלחם."
+  "exHe": "אני שם חמאה על הלחם.",
+  "photo": "butter.jpg"
  },
  {
   "id": "tea",
@@ -1060,7 +1099,8 @@
   "topic": "food",
   "img": "tea.svg",
   "ex": "My grandmother drinks tea.",
-  "exHe": "סבתא שלי שותה תה."
+  "exHe": "סבתא שלי שותה תה.",
+  "photo": "tea.jpg"
  },
  {
   "id": "coffee",
@@ -1070,7 +1110,8 @@
   "topic": "food",
   "img": "coffee.svg",
   "ex": "My father drinks coffee.",
-  "exHe": "אבא שלי שותה קפה."
+  "exHe": "אבא שלי שותה קפה.",
+  "photo": "coffee.jpg"
  },
  {
   "id": "juice",
@@ -1080,7 +1121,8 @@
   "topic": "food",
   "img": "juice.svg",
   "ex": "I drink juice at lunch.",
-  "exHe": "אני שותה מיץ בארוחת צהריים."
+  "exHe": "אני שותה מיץ בארוחת צהריים.",
+  "photo": "juice.jpg"
  },
  {
   "id": "salad",
@@ -1090,7 +1132,8 @@
   "topic": "food",
   "img": "salad.svg",
   "ex": "We eat salad every day.",
-  "exHe": "אנחנו אוכלים סלט כל יום."
+  "exHe": "אנחנו אוכלים סלט כל יום.",
+  "photo": "salad.jpg"
  },
  {
   "id": "spaghetti",
@@ -1100,7 +1143,8 @@
   "topic": "food",
   "img": "spaghetti.svg",
   "ex": "I like spaghetti with cheese.",
-  "exHe": "אני אוהב ספגטי עם גבינה."
+  "exHe": "אני אוהב ספגטי עם גבינה.",
+  "photo": "spaghetti.jpg"
  },
  {
   "id": "pancake",
@@ -1110,7 +1154,8 @@
   "topic": "food",
   "img": "pancake.svg",
   "ex": "I eat a pancake with honey.",
-  "exHe": "אני אוכל פנקייק עם דבש."
+  "exHe": "אני אוכל פנקייק עם דבש.",
+  "photo": "pancake.jpg"
  },
  {
   "id": "popcorn",
@@ -1120,7 +1165,8 @@
   "topic": "food",
   "img": "popcorn.svg",
   "ex": "We eat popcorn at the movies.",
-  "exHe": "אנחנו אוכלים פופקורן בקולנוע."
+  "exHe": "אנחנו אוכלים פופקורן בקולנוע.",
+  "photo": "popcorn.jpg"
  },
  {
   "id": "mango",
@@ -1130,7 +1176,8 @@
   "topic": "food",
   "img": "mango.svg",
   "ex": "The mango is sweet.",
-  "exHe": "המנגו מתוק."
+  "exHe": "המנגו מתוק.",
+  "photo": "mango.jpg"
  },
  {
   "id": "avocado",
@@ -1141,7 +1188,8 @@
   "img": "avocado.svg",
   "ex": "The avocado is green.",
   "exHe": "האבוקדו ירוק.",
-  "color": "green"
+  "color": "green",
+  "photo": "avocado.jpg"
  },
  {
   "id": "coconut",
@@ -1151,7 +1199,8 @@
   "topic": "food",
   "img": "coconut.svg",
   "ex": "The coconut is hard.",
-  "exHe": "הקוקוס קשה."
+  "exHe": "הקוקוס קשה.",
+  "photo": "coconut.jpg"
  },
  {
   "id": "peanut",
@@ -1161,7 +1210,8 @@
   "topic": "food",
   "img": "peanut.svg",
   "ex": "The monkey likes peanuts.",
-  "exHe": "הקוף אוהב בוטנים."
+  "exHe": "הקוף אוהב בוטנים.",
+  "photo": "peanut.jpg"
  },
  {
   "id": "meat",
@@ -1271,7 +1321,8 @@
   "topic": "home",
   "img": "sofa.svg",
   "ex": "We sit on the sofa.",
-  "exHe": "אנחנו יושבים על הספה."
+  "exHe": "אנחנו יושבים על הספה.",
+  "photo": "sofa.jpg"
  },
  {
   "id": "light_bulb",
@@ -1301,7 +1352,8 @@
   "topic": "home",
   "img": "clock.svg",
   "ex": "The clock is on the wall.",
-  "exHe": "השעון על הקיר."
+  "exHe": "השעון על הקיר.",
+  "photo": "clock.jpg"
  },
  {
   "id": "bathtub",
@@ -1451,7 +1503,8 @@
   "topic": "home",
   "img": "mirror.svg",
   "ex": "I look in the mirror.",
-  "exHe": "אני מסתכל במראה."
+  "exHe": "אני מסתכל במראה.",
+  "photo": "mirror.jpg"
  },
  {
   "id": "bucket",
@@ -2767,7 +2820,8 @@
   "topic": "home",
   "pos": "noun",
   "ex": "The lamp is on the desk.",
-  "exHe": "המנורה על השולחן."
+  "exHe": "המנורה על השולחן.",
+  "photo": "lamp.jpg"
  },
  {
   "id": "basket",
@@ -4152,7 +4206,8 @@
   "topic": "furniture",
   "pos": "noun",
   "ex": "My clothes are in the wardrobe.",
-  "exHe": "הבגדים שלי בארון הבגדים."
+  "exHe": "הבגדים שלי בארון הבגדים.",
+  "photo": "wardrobe.jpg"
  },
  {
   "id": "cupboard",
