@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { hasHebrew, checkOutgoing, mergeMessages, suggestionFor, applySuggestions, MAX_LEN } from '../js/chat-logic.js';
+import { hasHebrew, checkOutgoing, mergeMessages, suggestionFor, applySuggestions, errorSpans, markSegments, unreadByKey, totalUnread, MAX_LEN } from '../js/chat-logic.js';
 
 test('זיהוי עברית', () => {
   assert.equal(hasHebrew('hello'), false);
@@ -37,4 +37,27 @@ test('תיקון: מתעלם מסגנון, מהתאמות בלי הצעה ומח
   assert.equal(suggestionFor('hello', [{ offset: 0, length: 5, replacements: [], rule: { id: 'X', category: { id: 'TYPOS' } } }]), null);
   assert.equal(suggestionFor('abc def', []), null);
   assert.equal(applySuggestions('abcdef', [M(0, 4, 'X'), M(2, 3, 'Y')]), 'abYf'); // החופפת נדלגת
+});
+
+test('סימון טעויות: מיקומים וקטעים', () => {
+  const spans = errorSpans('i has a dog', [M(0, 1, 'I'), M(2, 3, 'have'), M(5, 0, 'x')]);
+  assert.deepEqual(spans, [[0, 1], [2, 3], [5, 1]]);
+  assert.deepEqual(markSegments('i has a dog', [[0, 1], [2, 3]]), [
+    { text: 'i', bad: true }, { text: ' ', bad: false }, { text: 'has', bad: true }, { text: ' a dog', bad: false }]);
+  assert.deepEqual(markSegments('ok', []), [{ text: 'ok', bad: false }]);
+});
+
+test('הודעות חדשות: רק מאחרים, רק אליי, ורק אחרי הפתיחה האחרונה', () => {
+  const t = (n) => new Date(1000 * n).toISOString();
+  const msgs = [
+    { from_profile_id: 'a', to_profile_id: null, created_at: t(10) },   // משפחה, חדשה
+    { from_profile_id: 'a', to_profile_id: null, created_at: t(1) },    // לפני הפתיחה
+    { from_profile_id: 'me', to_profile_id: null, created_at: t(20) },  // שלי
+    { from_profile_id: 'a', to_profile_id: 'me', created_at: t(30) },   // פרטית אליי
+    { from_profile_id: 'a', to_profile_id: 'b', created_at: t(40) },    // פרטית לאחר
+  ];
+  const by = unreadByKey(msgs, 'me', { __init: 5000 });
+  assert.deepEqual(by, { family: 1, a: 1 });
+  assert.equal(totalUnread(by), 2);
+  assert.deepEqual(unreadByKey(msgs, 'me', { __init: 5000, family: 15000, a: 35000 }), {});
 });
