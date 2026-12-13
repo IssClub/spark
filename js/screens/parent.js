@@ -1,8 +1,9 @@
 // מסך הורה: דוח שבועי לכל לומד (ימי תרגול, דקות, מילים חדשות, מיומנויות, תובנה, מילים קשות).
-import { el, icons, loadingScreen, friendlyError } from '../ui.js';
+import { el, icons, loadingScreen, friendlyError, toast } from '../ui.js';
 import { avatarNode } from '../avatars.js';
 import { session, isAdmin } from '../auth.js';
-import { loadReportData, listTasks, loadTaskContext, setTaskStatus } from '../data.js';
+import { loadReportData, listTasks, loadTaskContext, setTaskStatus, loadFamilyGoal, saveFamilyGoal } from '../data.js';
+import { weekKey, defaultTarget, GOAL_STEP } from '../goal.js';
 import { evaluateTask, dueLabel } from '../tasks.js';
 import { loadContent } from '../content.js';
 import { itemLabel } from '../constants.js';
@@ -11,6 +12,7 @@ import { buildReport, weekRange } from '../report.js';
 const TONE = { good: 'var(--mint)', weak: 'var(--pink)', mid: 'var(--primary)' };
 
 export function parentScreen({ go }) {
+  let goalTarget = null; // היעד השבועי הנוכחי (null = ברירת מחדל)
   const root = el('div', { class: 'screen', style: { gap: '14px' } }, loadingScreen('טוען את הדוח...'));
   load();
   return root;
@@ -18,7 +20,8 @@ export function parentScreen({ go }) {
   async function load() {
     try {
       const { start } = weekRange();
-      const [data, content] = await Promise.all([loadReportData(start), loadContent()]);
+      const [data, content, goalRow] = await Promise.all([loadReportData(start), loadContent(), loadFamilyGoal(weekKey()).catch(() => null)]);
+      goalTarget = goalRow?.target ?? null;
       const labelOf = (id) => { const it = content.byKey.get(id); return it ? itemLabel(it) : null; };
       const taskLists = await Promise.all(session.profiles.map(async (p) => {
         const all = await listTasks(p.id, ['open', 'done']).catch(() => []);
@@ -48,6 +51,26 @@ export function parentScreen({ go }) {
     }
   }
 
+  /** קביעת יעד שבועי משפחתי (להורה מחובר בלבד): כפתורי + ו- בקפיצות של 50, ושמירה. */
+  function goalCard() {
+    const learners = session.profiles.filter((p) => p.kind !== 'parent').length;
+    let value = goalTarget ?? defaultTarget(learners);
+    const num = el('b', { class: 'ltr', style: { fontSize: '22px', minWidth: '56px', textAlign: 'center' } }, String(value));
+    const step = (d) => { value = Math.max(GOAL_STEP, value + d); num.textContent = String(value); };
+    const save = el('button', { class: 'btn btn-primary', type: 'button', style: { width: 'auto', padding: '8px 18px' }, onclick: async () => {
+      save.disabled = true;
+      try { await saveFamilyGoal(weekKey(), value); goalTarget = value; toast('היעד השבועי נשמר'); } catch (e) { toast(friendlyError(e), { error: true }); }
+      save.disabled = false;
+    } }, 'שמירה');
+    return el('div', { class: 'card', style: { display: 'flex', flexDirection: 'column', gap: '8px' } },
+      el('b', {}, 'מטרה משפחתית לשבוע'),
+      el('div', { class: 'small muted' }, 'כמה תשובות נכונות כל המשפחה צריכה לצבור ביחד (ראשון עד שבת)'),
+      el('div', { style: { display: 'flex', alignItems: 'center', gap: '10px' } },
+        el('button', { class: 'chip-btn', type: 'button', onclick: () => step(-GOAL_STEP) }, '−'), num,
+        el('button', { class: 'chip-btn', type: 'button', onclick: () => step(GOAL_STEP) }, '+'), save),
+      goalTarget == null && el('div', { class: 'small muted' }, `לא נקבע יעד: משתמשים בברירת מחדל (${defaultTarget(learners)})`));
+  }
+
   function draw(reports, active) {
     const label = reports[0]?.report.range.label ?? weekRange().label;
     const tab = (id, text) => el('button', { class: 'ptab' + (active === id ? ' on' : ''), type: 'button', onclick: () => draw(reports, id) }, text);
@@ -58,7 +81,7 @@ export function parentScreen({ go }) {
       el('div', { class: 'top-row' },
         el('button', { class: 'icon-btn', type: 'button', 'aria-label': 'חזרה', onclick: () => go('home'), html: icons.back() }),
         el('div', { style: { flex: 1 } }, el('h1', { class: 'h2' }, 'מסך הורה'), el('div', { class: 'small muted' }, `השבוע: ${label}`))),
-      tabs, body,
+      tabs, goalCard(), body,
       isAdmin() && el('button', { class: 'btn btn-ghost', type: 'button', onclick: () => go('addProfile') }, 'הוספת לומד'));
   }
 }

@@ -4,7 +4,10 @@ import { el, icons } from '../ui.js';
 import { avatarNode } from '../avatars.js';
 import { session, getActiveProfile, clearActiveProfile, overallLevel } from '../auth.js';
 import { isGuest, exitGuest } from '../guest.js';
-import { listIncoming } from '../data.js';
+import { listIncoming, loadFamilyGoal, loadWeekCorrect } from '../data.js';
+import { weekKey, defaultTarget, sumCorrect, goalStatus, bonusDue, GOAL_BONUS_XP } from '../goal.js';
+import { weekRange } from '../report.js';
+import { fx } from '../fx/index.js';
 import { getSeen } from '../chat-seen.js';
 import { unreadByKey, totalUnread } from '../chat-logic.js';
 import { XP_PER_RANK } from '../constants.js';
@@ -85,6 +88,8 @@ export function homeScreen({ go }) {
   const taskBox = el('div');
   const guest = isGuest();
   if (!guest) watchChatBadge(chatBadge, profile);
+  const goalBox = el('div');
+  if (!guest) fillGoal(goalBox, profile);
   if (!guest) fillTasks(taskBox, profile, go);
   const challengeBox = el('div');
   if (!guest) fillChallenges(challengeBox, profile, go);
@@ -95,6 +100,7 @@ export function homeScreen({ go }) {
     practice,
     dialogueCard,
     !guest && chatCard,
+    goalBox,
     taskBox,
     challengeBox,
     needsPlacement && el('button', { class: 'link-btn', style: { alignSelf: 'center' }, onclick: () => go('session') }, 'לדלג למבחן ולהתחיל לתרגל'),
@@ -189,4 +195,31 @@ function watchChatBadge(badge, profile) {
   };
   check(); // בפעם הראשונה המסך עוד לא מוצג, לכן הבדיקה אינה תלויה ב-isConnected
   const timer = setInterval(() => { if (!badge.isConnected) return clearInterval(timer); check(); }, 20000);
+}
+
+/** כרטיס המטרה המשפחתית: התקדמות משותפת, תורמים, וחגיגה (עם בונוס XP פעם אחת) כשהושגה. */
+async function fillGoal(box, profile) {
+  try {
+    const wk = weekKey();
+    const [goal, rows] = await Promise.all([loadFamilyGoal(wk), loadWeekCorrect(weekRange().start)]);
+    const learners = session.profiles.filter((p) => p.kind !== 'parent').length;
+    const sums = sumCorrect(rows);
+    const st = goalStatus(goal?.target ?? defaultTarget(learners), sums);
+    const claimKey = `spark.goalBonus.${profile.id}.${wk}`;
+    let bonusLine = null;
+    if (bonusDue(st, sums.byProfile[profile.id] || 0, localStorage.getItem(claimKey))) {
+      localStorage.setItem(claimKey, '1');
+      awardXp(profile.id, GOAL_BONUS_XP).catch(() => localStorage.removeItem(claimKey));
+      fx.win();
+      bonusLine = el('div', { class: 'small', style: { fontWeight: 700, color: '#0F8A6F' } }, `🎉 המשפחה הגיעה ליעד! קיבלת ${GOAL_BONUS_XP} XP`);
+    }
+    const names = st.top.slice(0, 3).map((t) => `${session.profiles.find((p) => p.id === t.id)?.display_name || '?'} ${t.n}`).join(' · ');
+    box.replaceChildren(el('div', { class: 'card', style: { display: 'flex', flexDirection: 'column', gap: '8px' } },
+      el('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' } },
+        el('b', {}, 'המטרה של המשפחה השבוע'), el('span', { class: 'small muted ltr' }, `${st.total} / ${st.target}`)),
+      el('div', { class: 'bar' }, el('i', { style: { width: `${st.pct}%` } })),
+      st.done ? el('div', { class: 'small', style: { fontWeight: 700 } }, 'המטרה הושגה! כל הכבוד לכולם') : el('div', { class: 'small muted' }, `עוד ${st.left} תשובות נכונות ביחד`),
+      names && el('div', { class: 'small muted' }, `תורמים: ${names}`),
+      bonusLine));
+  } catch { /* בלי רשת: בלי כרטיס */ }
 }

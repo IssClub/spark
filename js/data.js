@@ -218,3 +218,22 @@ export async function listIncoming(meId) {
     .neq('from_profile_id', meId).or(`to_profile_id.is.null,to_profile_id.eq.${meId}`)
     .order('created_at', { ascending: false }).limit(100));
 }
+
+// ---------- מטרה משפחתית שבועית ----------
+/** שורת היעד של השבוע (או null). weekKey = YYYY-MM-DD של יום ראשון. */
+export async function loadFamilyGoal(weekKey) {
+  if (isGuest()) return null;
+  const rows = await run(supabase.from('family_goals').select('target').eq('week_start', weekKey).eq('metric', 'correct_answers').limit(1));
+  return rows[0] || null;
+}
+
+export async function saveFamilyGoal(weekKey, target) {
+  await run(supabase.from('family_goals').upsert(
+    { family_id: familyId(), week_start: weekKey, metric: 'correct_answers', target },
+    { onConflict: 'family_id,week_start,metric' }));
+}
+
+/** התשובות הנכונות של כל המשפחה מתחילת השבוע (שורות מקוצרות, לסיכום). */
+export async function loadWeekCorrect(weekStart) {
+  return run(supabase.from('activity_results').select('profile_id, items_correct').gte('created_at', weekStart.toISOString()).limit(5000));
+}
