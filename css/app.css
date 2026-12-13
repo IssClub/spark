@@ -611,3 +611,5 @@ button.chip-word { border: 0; font: inherit; cursor: pointer; }
 .chat-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 5px; margin-inline-start: 6px; border-radius: 999px; background: #E5334A; color: #fff; font-size: 12px; font-weight: 700; line-height: 1; box-sizing: border-box; }
 .chat-badge[hidden] { display: none; }
 .chat-badge.big { position: absolute; top: -4px; inset-inline-start: 2px; min-width: 24px; height: 24px; font-size: 14px; margin: 0; border: 2px solid #fff; }
+.video-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #000; }
+.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
