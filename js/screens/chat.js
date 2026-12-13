@@ -3,8 +3,9 @@
 import { el, icons, toast, friendlyError } from '../ui.js';
 import { avatarNode } from '../avatars.js';
 import { session, getActiveProfile, isAdmin } from '../auth.js';
-import { listMessages, sendMessage, deleteMessage } from '../data.js';
-import { checkOutgoing, mergeMessages, suggestionFor, hasHebrew, HOLD_MS, MAX_LEN } from '../chat-logic.js';
+import { listMessages, sendMessage, deleteMessage, listIncoming } from '../data.js';
+import { getSeen, markSeen } from '../chat-seen.js';
+import { checkOutgoing, mergeMessages, unreadByKey, suggestionFor, errorSpans, markSegments, hasHebrew, HOLD_MS, MAX_LEN } from '../chat-logic.js';
 import { checkEnglish } from '../languagetool.js';
 
 const POLL_MS = 5000;
@@ -60,11 +61,18 @@ export function chatScreen({ go }, params = {}) {
   const relock = () => { hebrewUnlocked = false; note.textContent = isParent ? 'הורה: אפשר לכתוב גם בעברית.' : NOTE_EN; };
 
   // ---- בורר שיחה ----
+  let unread = {};
+  const keyOf = (id) => id || 'family';
   function paintTabs() {
-    const tab = (id, label, p) => el('button', { class: `chat-tab ${withId === id ? 'on' : ''}`, type: 'button', onclick: () => open(id) }, p && avatarNode(p, 22), label);
+    const tab = (id, label, p) => el('button', { class: `chat-tab ${withId === id ? 'on' : ''}`, type: 'button', onclick: () => open(id) },
+      p && avatarNode(p, 22), label, unread[keyOf(id)] > 0 && withId !== id && el('span', { class: 'chat-badge' }, unread[keyOf(id)] > 9 ? '9+' : unread[keyOf(id)]));
     tabs.replaceChildren(tab(null, 'כל המשפחה'), ...others.map((p) => tab(p.id, p.display_name, p)));
   }
+  async function refreshUnread() {
+    try { unread = unreadByKey(await listIncoming(me.id), me.id, getSeen(me.id)); paintTabs(); } catch { /* בסבב הבא */ }
+  }
   function open(id) {
+    markSeen(me.id, keyOf(id)); delete unread[keyOf(id)];
     withId = id; messages = []; hideSuggest(); paintTabs(); paint(true); refresh();
   }
 
@@ -77,7 +85,7 @@ export function chatScreen({ go }, params = {}) {
       !mine && avatarNode(who || { display_name: '?', avatar: null, id: m.from_profile_id }, 32),
       el('div', { class: `chat-bubble ${mine ? 'me' : 'pc'}` },
         !mine && !withId && el('div', { class: 'chat-who' }, who?.display_name || '?'),
-        el('div', { class: 'chat-body', dir: 'auto' }, m.body),
+        el('div', { class: 'chat-body', dir: 'auto' }, m.correction?.spans ? marked(m.body, m.correction.spans) : m.body),
         m.correction?.suggested && el('div', { class: 'chat-fix', dir: 'ltr' }, `💡 ${m.correction.suggested}`),
         el('div', { class: 'chat-time' }, time,
           canDelete && el('button', { class: 'link-btn chat-del', type: 'button', 'aria-label': 'מחיקה', onclick: () => dialog('למחוק את ההודעה?', 'מחק', () => remove(m)) }, ' מחק'))));
@@ -95,6 +103,7 @@ export function chatScreen({ go }, params = {}) {
       const nearEnd = list.scrollHeight - list.scrollTop - list.clientHeight < 80;
       const changed = fresh.length !== messages.length || fresh.at(-1)?.id !== messages.at(-1)?.id || !list.childElementCount;
       messages = fresh;
+      markSeen(me.id, keyOf(withId)); // השיחה פתוחה: מה שהגיע נחשב נקרא
       if (changed) paint(nearEnd || !list.childElementCount);
     } catch { /* כשל רשת זמני: מנסים שוב בסבב הבא */ }
   }
@@ -104,6 +113,7 @@ export function chatScreen({ go }, params = {}) {
   }
 
   // ---- שליחה, עם תיקון עדין ----
+  const marked = (text, spans) => markSegments(text, spans).map((g) => (g.bad ? el('span', { class: 'chat-err' }, g.text) : g.text));
   const hideSuggest = () => { suggest.hidden = true; suggest.replaceChildren(); };
   async function deliver(body, correction) {
     busy = true; send.disabled = true;
@@ -124,16 +134,20 @@ export function chatScreen({ go }, params = {}) {
     }
     if (hasHebrew(check.body)) return deliver(check.body, null); // עברית: אין מה לבדוק
     busy = true; send.disabled = true; send.textContent = '…';
-    const fixed = suggestionFor(check.body, await checkEnglish(check.body));
+    const matches = await checkEnglish(check.body);
+    const fixed = suggestionFor(check.body, matches);
+    const spans = errorSpans(check.body, matches);
     busy = false; send.disabled = false; send.textContent = 'שלח';
     if (!fixed) return deliver(check.body, null);
     suggest.hidden = false;
     suggest.replaceChildren(
+      el('div', { class: 'small muted' }, 'כתבת (הטעות מסומנת):'),
+      el('div', { class: 'chat-suggest-orig', dir: 'ltr' }, marked(check.body, spans)),
       el('div', { class: 'small muted' }, 'אולי כדאי לכתוב ככה:'),
       el('div', { class: 'chat-suggest-text', dir: 'ltr' }, fixed),
       el('div', { class: 'chat-suggest-btns' },
         el('button', { class: 'btn btn-primary', type: 'button', onclick: () => deliver(fixed, null) }, 'שלח את התיקון'),
-        el('button', { class: 'btn btn-ghost', type: 'button', onclick: () => deliver(check.body, { suggested: fixed }) }, 'שלח כמו שכתבתי'),
+        el('button', { class: 'btn btn-ghost', type: 'button', onclick: () => deliver(check.body, { suggested: fixed, spans }) }, 'שלח כמו שכתבתי'),
         el('button', { class: 'link-btn', type: 'button', onclick: () => { hideSuggest(); input.focus(); } }, 'לערוך')));
   }
 
@@ -148,7 +162,7 @@ export function chatScreen({ go }, params = {}) {
     tabs, note, list, suggest,
     el('div', { class: 'chat-compose' }, input, send));
 
-  paintTabs(); refresh();
-  const timer = setInterval(() => { if (!node.isConnected) return clearInterval(timer); refresh(); }, POLL_MS);
+  markSeen(me.id, keyOf(withId)); paintTabs(); refresh(); refreshUnread();
+  const timer = setInterval(() => { if (!node.isConnected) return clearInterval(timer); refresh(); refreshUnread(); }, POLL_MS);
   return node;
 }
