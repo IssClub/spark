@@ -182,12 +182,11 @@ async function fillChallenges(box, profile, go) {
 /** בועת הודעות חדשות על כרטיס הצ'אט: נבדקת בפתיחה ובכל 20 שניות כל עוד המסך פתוח. */
 function watchChatBadge(badge, profile) {
   const check = async () => {
-    if (!badge.isConnected) return clearInterval(timer);
     try {
       const n = totalUnread(unreadByKey(await listIncoming(profile.id), profile.id, getSeen(profile.id)));
       badge.hidden = n === 0; badge.textContent = n > 9 ? '9+' : String(n);
     } catch { /* בלי רשת: בלי בועה */ }
   };
-  const timer = setInterval(check, 20000);
-  check();
+  check(); // בפעם הראשונה המסך עוד לא מוצג, לכן הבדיקה אינה תלויה ב-isConnected
+  const timer = setInterval(() => { if (!badge.isConnected) return clearInterval(timer); check(); }, 20000);
 }
