@@ -7,6 +7,7 @@ import { isGuest, exitGuest } from '../guest.js';
 import { listIncoming, loadFamilyGoal, loadWeekCorrect } from '../data.js';
 import { weekKey, defaultTarget, sumCorrect, goalStatus, bonusDue, GOAL_BONUS_XP } from '../goal.js';
 import { weekRange } from '../report.js';
+import { loadVideos } from './videos.js';
 import { fx } from '../fx/index.js';
 import { getSeen } from '../chat-seen.js';
 import { unreadByKey, totalUnread } from '../chat-logic.js';
@@ -88,6 +89,8 @@ export function homeScreen({ go }) {
   const taskBox = el('div');
   const guest = isGuest();
   if (!guest) watchChatBadge(chatBadge, profile);
+  const videoBox = el('div');
+  fillVideo(videoBox, go);
   const goalBox = el('div');
   if (!guest) fillGoal(goalBox, profile);
   if (!guest) fillTasks(taskBox, profile, go);
@@ -100,6 +103,7 @@ export function homeScreen({ go }) {
     practice,
     dialogueCard,
     !guest && chatCard,
+    videoBox,
     goalBox,
     taskBox,
     challengeBox,
@@ -222,4 +226,15 @@ async function fillGoal(box, profile) {
       names && el('div', { class: 'small muted' }, `תורמים: ${names}`),
       bonusLine));
   } catch { /* בלי רשת: בלי כרטיס */ }
+}
+
+/** כרטיס "סרטון באנגלית": מופיע רק כשיש סרטונים ב-content/videos.json. */
+async function fillVideo(box, go) {
+  const videos = await loadVideos();
+  if (!videos.length) return;
+  box.replaceChildren(el('button', { class: 'card dlg-card', type: 'button', onclick: () => go('videos') },
+    el('div', { style: { fontSize: '40px', width: '64px', textAlign: 'center' } }, '🎬'),
+    el('div', { style: { textAlign: 'right', flex: 1 } },
+      el('div', { class: 'h3', style: { fontSize: '18px' } }, 'סרטון באנגלית'),
+      el('div', { class: 'small muted' }, 'צופים ועונים על שאלות'))));
 }

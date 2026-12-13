@@ -23,6 +23,7 @@ import { challengePickScreen } from './screens/challenge-pick.js';
 import { gamesScreen } from './screens/games.js';
 import { dialogueScreen } from './screens/dialogue.js';
 import { chatScreen } from './screens/chat.js';
+import { videosScreen } from './screens/videos.js';
 import { fxDemoScreen } from './screens/fx-demo.js';
 
 const screens = {
@@ -45,6 +46,7 @@ const screens = {
   dialogue: dialogueScreen,
   games: gamesScreen,
   chat: chatScreen,
+  videos: videosScreen,
   fxDemo: fxDemoScreen,
 };
 
