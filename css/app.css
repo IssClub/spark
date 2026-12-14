@@ -613,3 +613,13 @@ button.chip-word { border: 0; font: inherit; cursor: pointer; }
 .chat-badge.big { position: absolute; top: -4px; inset-inline-start: 2px; min-width: 24px; height: 24px; font-size: 14px; margin: 0; border: 2px solid #fff; }
 .video-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #000; }
 .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* ---- הדמיות (הפכים והשוואות) ---- */
+.vis-row { display: flex; justify-content: center; align-items: flex-end; gap: 14px; }
+.vis-panel { flex: 1 1 0; max-width: 120px; display: flex; flex-direction: column; align-items: center; gap: 4px; background: #fff; border-radius: 20px; padding: 8px 6px 6px; box-shadow: var(--soft-shadow); }
+.vis-art { width: 100%; height: 92px; display: flex; align-items: flex-end; justify-content: center; }
+.vis-art img { max-width: 100%; object-fit: contain; }
+.vis-panel.top { outline: 3px solid #F5C542; }
+.vis-cap { min-height: 18px; font-size: 14px; font-weight: 700; color: var(--primary); text-align: center; }
+.vis-hint .vis-panel { max-width: 84px; padding: 4px; }
+.vis-hint .vis-art { height: 66px; }
