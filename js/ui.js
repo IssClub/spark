@@ -141,6 +141,8 @@ export function friendlyError(e) {
   if (/email not confirmed/i.test(msg)) return 'האימייל עוד לא אומת. בדוק את המייל ולחץ על הקישור';
   if (/user already registered/i.test(msg)) return 'האימייל הזה כבר רשום. נסה להתחבר';
   if (/signups? (are )?(not allowed|disabled)/i.test(msg)) return 'ההרשמה עוד לא פתוחה. פנה למנהל';
+  if (/same password|different from the old/i.test(msg)) return 'הסיסמה החדשה זהה לישנה. בחר סיסמה אחרת';
+  if (/otp_expired|expired|invalid.*(token|link)/i.test(msg)) return 'הקישור פג תוקף או כבר נוצל. בקש קישור חדש';
   if (/rate limit|too many requests|over_email_send_rate_limit/i.test(msg)) return 'נשלחו יותר מדי בקשות. נסה שוב בעוד שעה';
   if (/password should be|weak password/i.test(msg)) return 'הסיסמה חלשה מדי. נסה סיסמה ארוכה יותר';
   if (/only the family admin/i.test(msg)) return 'רק מנהל המשפחה יכול לעשות את זה';
