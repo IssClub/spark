@@ -3,6 +3,7 @@ import { el, render, loadingScreen, friendlyError } from './ui.js';
 import { supabase } from './supabase.js';
 import { session, restoreSession, loadFamily, loadProfiles, getActiveProfile } from './auth.js';
 import { loginScreen } from './screens/login.js';
+import { signupScreen } from './screens/signup.js';
 import { createFamilyScreen } from './screens/create-family.js';
 import { profilesScreen } from './screens/profiles.js';
 import { pinScreen } from './screens/pin.js';
@@ -28,6 +29,7 @@ import { fxDemoScreen } from './screens/fx-demo.js';
 
 const screens = {
   login: loginScreen,
+  signup: signupScreen,
   createFamily: createFamilyScreen,
   profiles: profilesScreen,
   pin: pinScreen,

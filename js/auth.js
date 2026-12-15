@@ -26,6 +26,21 @@ export async function signIn(email, password) {
   session.user = data.user;
 }
 
+/**
+ * הרשמת הורה חדש. מחזיר { exists } אם האימייל כבר רשום, או { needsConfirm } אם נשלח מייל אימות
+ * (כשהאימות כבוי ב-Supabase נכנסים ישר: needsConfirm=false).
+ */
+export async function signUp(email, password) {
+  const { data, error } = await supabase.auth.signUp({
+    email, password, options: { emailRedirectTo: location.origin + location.pathname },
+  });
+  if (error) throw error;
+  // כשהאימייל כבר רשום Supabase לא מחזיר שגיאה (נגד ניחוש כתובות), אלא משתמש בלי זהויות
+  if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) return { exists: true };
+  if (data.session) { session.user = data.user; return { needsConfirm: false }; }
+  return { needsConfirm: true };
+}
+
 export async function signOut() {
   try { await supabase.auth.signOut(); } catch (e) { /* ממשיכים ומנקים מקומית */ }
   session.user = null;

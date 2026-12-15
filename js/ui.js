@@ -138,7 +138,11 @@ export function setBusy(button, busy, busyText) {
 export function friendlyError(e) {
   const msg = String(e?.message || e || '');
   if (/invalid login credentials/i.test(msg)) return 'אימייל או סיסמה שגויים';
-  if (/email not confirmed/i.test(msg)) return 'האימייל עוד לא אומת';
+  if (/email not confirmed/i.test(msg)) return 'האימייל עוד לא אומת. בדוק את המייל ולחץ על הקישור';
+  if (/user already registered/i.test(msg)) return 'האימייל הזה כבר רשום. נסה להתחבר';
+  if (/signups? (are )?(not allowed|disabled)/i.test(msg)) return 'ההרשמה עוד לא פתוחה. פנה למנהל';
+  if (/rate limit|too many requests|over_email_send_rate_limit/i.test(msg)) return 'נשלחו יותר מדי בקשות. נסה שוב בעוד שעה';
+  if (/password should be|weak password/i.test(msg)) return 'הסיסמה חלשה מדי. נסה סיסמה ארוכה יותר';
   if (/only the family admin/i.test(msg)) return 'רק מנהל המשפחה יכול לעשות את זה';
   if (/already belongs to a family/i.test(msg)) return 'המשתמש הזה כבר שייך למשפחה';
   if (/pin must be/i.test(msg)) return 'הקוד חייב להיות בדיוק 4 ספרות';
