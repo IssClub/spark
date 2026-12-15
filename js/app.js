@@ -3,6 +3,9 @@ import { el, render, loadingScreen, friendlyError } from './ui.js';
 import { supabase } from './supabase.js';
 import { session, restoreSession, loadFamily, loadProfiles, getActiveProfile } from './auth.js';
 import { loginScreen } from './screens/login.js';
+import { forgotScreen, resetScreen } from './screens/reset.js';
+import { parseAuthHash } from './signup-logic.js';
+import { startRecovery } from './auth.js';
 import { signupScreen } from './screens/signup.js';
 import { createFamilyScreen } from './screens/create-family.js';
 import { profilesScreen } from './screens/profiles.js';
@@ -30,6 +33,8 @@ import { fxDemoScreen } from './screens/fx-demo.js';
 const screens = {
   login: loginScreen,
   signup: signupScreen,
+  forgot: forgotScreen,
+  resetPassword: resetScreen,
   createFamily: createFamilyScreen,
   profiles: profilesScreen,
   pin: pinScreen,
@@ -66,6 +71,14 @@ function go(name, params) {
 async function start() {
   render(loadingScreen());
   try {
+    // חזרה מקישור איפוס סיסמה במייל: מתחברים עם האסימונים ומציגים מסך סיסמה חדשה
+    const link = parseAuthHash(location.hash);
+    if (link.type || link.error) history.replaceState(null, '', location.pathname + location.search);
+    if (link.type === 'recovery' && link.access_token) {
+      await startRecovery(link);
+      return go('resetPassword');
+    }
+    if (link.error) return render(forgotScreen({ go }, { notice: 'הקישור פג תוקף או כבר נוצל. בקש קישור חדש.' }));
     await restoreSession();
     if (!session.user) return go('login');
     await loadFamily();

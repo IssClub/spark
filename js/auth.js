@@ -41,6 +41,24 @@ export async function signUp(email, password) {
   return { needsConfirm: true };
 }
 
+/** שולח מייל איפוס סיסמה. לא חושף אם האימייל רשום (המסך מציג תמיד את אותה הודעה). */
+export async function requestPasswordReset(email) {
+  const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+  if (error) throw error;
+}
+
+/** מתחבר עם האסימונים מקישור האיפוס, כדי שאפשר יהיה להגדיר סיסמה חדשה. */
+export async function startRecovery({ access_token, refresh_token }) {
+  const { data, error } = await supabase.auth.setSession({ access_token, refresh_token });
+  if (error) throw error;
+  session.user = data.user;
+}
+
+export async function setNewPassword(password) {
+  const { error } = await supabase.auth.updateUser({ password });
+  if (error) throw error;
+}
+
 export async function signOut() {
   try { await supabase.auth.signOut(); } catch (e) { /* ממשיכים ומנקים מקומית */ }
   session.user = null;

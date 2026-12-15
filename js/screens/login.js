@@ -33,6 +33,7 @@ export function loginScreen({ go }) {
       submit,
     ),
     el('button', { class: 'link-btn', type: 'button', style: { alignSelf: 'center' }, onclick: () => go('signup') }, 'הורה חדש? הרשמה'),
+    el('button', { class: 'link-btn', type: 'button', style: { alignSelf: 'center' }, onclick: () => go('forgot') }, 'שכחתי סיסמה'),
     el('div', { class: 'divider small muted', style: { textAlign: 'center', marginTop: '8px' } }, 'או'),
     el('button', { class: 'btn btn-outline', type: 'button', onclick: () => go('guestStart') }, 'נסה בלי להירשם'),
     el('p', { class: 'small muted', style: { textAlign: 'center' } }, 'מצב אורח: אפשר לנסות את המבחן והתרגול. שום דבר לא נשמר.'),
