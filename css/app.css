@@ -623,3 +623,49 @@ button.chip-word { border: 0; font: inherit; cursor: pointer; }
 .vis-cap { min-height: 18px; font-size: 14px; font-weight: 700; color: var(--primary); text-align: center; }
 .vis-hint .vis-panel { max-width: 84px; padding: 4px; }
 .vis-hint .vis-art { height: 66px; }
+
+/* ---- מסכי הדרכה ---- */
+.onb { gap: 16px; }
+.onb-top { display: flex; justify-content: space-between; align-items: center; min-height: 30px; }
+.onb-dots { display: flex; gap: 6px; }
+.onb-dots span { display: block; height: 8px; width: 8px; border-radius: 4px; background: var(--line-2); }
+.onb-dots span.on { width: 24px; background: var(--primary); }
+.onb-art { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 12px; min-height: 0; }
+.onb-text { display: flex; flex-direction: column; gap: 8px; }
+.onb-card { background: #fff; border-radius: 24px; box-shadow: var(--soft-shadow); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.onb-row { display: flex; align-items: center; gap: 12px; }
+.onb-row.between { justify-content: space-between; }
+.onb-num { flex: none; width: 28px; height: 28px; border-radius: 50%; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; }
+.onb-pin { display: flex; gap: 6px; justify-content: center; }
+.onb-pin span { width: 10px; height: 10px; border-radius: 50%; }
+.onb-bar { height: 10px; border-radius: 5px; background: var(--track); overflow: hidden; }
+.onb-bar i { display: block; height: 100%; border-radius: 5px; }
+.onb-practice { background: var(--primary); color: #fff; border-radius: 28px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+.onb-practice b { font-size: 22px; }
+.onb-go { background: var(--yellow); color: var(--ink); text-align: center; border-radius: 999px; padding: 12px 0; font-size: 19px; font-weight: 700; box-shadow: 0 4px 0 var(--yellow-shadow); }
+.onb-logo { position: relative; height: 330px; display: flex; align-items: center; justify-content: center; }
+.onb-logo-disc { width: 250px; height: 250px; border-radius: 50%; background: #fff; box-shadow: var(--soft-shadow); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+.onb-logo-disc b { font-size: 40px; }
+.onb-sticker { position: absolute; border-radius: 18px; padding: 8px 14px; font-size: 21px; font-weight: 700; }
+.onb-sticker.a { top: 18px; right: 6px; background: var(--yellow); transform: rotate(8deg); }
+.onb-sticker.b { bottom: 26px; left: 4px; background: var(--primary); color: #fff; transform: rotate(-7deg); }
+.onb-family { display: flex; flex-direction: column; align-items: center; }
+.onb-family .onb-card { width: 290px; text-align: center; }
+.onb-line.v { width: 3px; height: 26px; background: var(--line); }
+.onb-line.h { width: 260px; height: 3px; background: var(--line); }
+.onb-people { display: flex; justify-content: center; gap: 6px; margin-bottom: 12px; }
+.onb-person { width: 92px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.onb-add { display: flex; flex-direction: column; gap: 12px; }
+.onb-add .pos-chip { align-self: center; }
+.onb-field { display: flex; flex-direction: column; gap: 4px; }
+.onb-field span { font-size: 13px; font-weight: 600; }
+.onb-field div { background: #fff; border: 2px solid var(--line); border-radius: 999px; padding: 9px 16px; font-size: 15px; }
+.onb-btn { background: var(--primary); color: #fff; text-align: center; border-radius: 999px; padding: 11px 0; font-size: 17px; font-weight: 600; box-shadow: 0 4px 0 var(--primary-shadow); margin-top: 4px; }
+.onb-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.onb-grid .onb-card { align-items: center; text-align: center; gap: 6px; padding: 14px 10px; }
+.onb-tips { display: flex; flex-direction: column; gap: 12px; }
+.onb-hello { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.onb-streak { background: var(--flame-bg); color: var(--flame-ink); border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: 18px; }
+.onb-bub { max-width: 76%; border-radius: 18px; padding: 9px 14px; font-size: 16px; }
+.onb-bub.pc { align-self: flex-end; background: var(--lilac); }
+.onb-bub.me { align-self: flex-start; background: var(--mint-bg); color: var(--mint-ink); }

@@ -6,6 +6,8 @@ import { loginScreen } from './screens/login.js';
 import { forgotScreen, resetScreen } from './screens/reset.js';
 import { parseAuthHash } from './signup-logic.js';
 import { startRecovery } from './auth.js';
+import { onboardingScreen } from './screens/onboarding.js';
+import { wantsChildIntro, childKey, parentKey } from './onboarding-logic.js';
 import { signupScreen } from './screens/signup.js';
 import { createFamilyScreen } from './screens/create-family.js';
 import { profilesScreen } from './screens/profiles.js';
@@ -33,6 +35,7 @@ import { fxDemoScreen } from './screens/fx-demo.js';
 const screens = {
   login: loginScreen,
   signup: signupScreen,
+  onboarding: onboardingScreen,
   forgot: forgotScreen,
   resetPassword: resetScreen,
   createFamily: createFamilyScreen,
@@ -64,9 +67,16 @@ addEventListener('pointerdown', applyAudioSession, { once: true }); // לחיצ�
 function go(name, params) {
   leaveLandscape(); // יציאה ממסך מלא/נעילה אם נשארו מהמשחק
   if (name === 'start') return start();
+  // הדרכה לילד חדש: פעם אחת, לפני המסך הראשון שלו
+  if (name === 'home' && !session.guest) {
+    const p = getActiveProfile();
+    if (p && wantsChildIntro(p, safeGet(childKey(p.id)))) return render(onboardingScreen({ go }, { flow: 'child', next: 'home' }));
+  }
   const screen = screens[name];
   render(screen({ go }, params));
 }
+
+const safeGet = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
 
 async function start() {
   render(loadingScreen());
@@ -82,7 +92,7 @@ async function start() {
     await restoreSession();
     if (!session.user) return go('login');
     await loadFamily();
-    if (!session.member) return go('createFamily');
+    if (!session.member) return safeGet(parentKey(session.user.id)) ? go('createFamily') : render(onboardingScreen({ go }, { flow: 'parent', next: 'createFamily' }));
     await loadProfiles();
     go(getActiveProfile() ? 'home' : 'profiles');
   } catch (e) {
