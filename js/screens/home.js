@@ -113,6 +113,7 @@ export function homeScreen({ go }) {
         ? el('button', { class: 'link-btn', onclick: () => { exitGuest(); go('login'); } }, 'יציאה ממצב אורח')
         : el('button', { class: 'link-btn', onclick: () => { clearActiveProfile(); go('profiles'); } }, 'החלפת פרופיל'),
       el('button', { class: 'link-btn', onclick: () => go('voice') }, 'בחירת קול'),
+      !guest && el('button', { class: 'link-btn', onclick: () => go('onboarding', { flow: profile.kind === 'parent' ? 'parent' : 'child', next: 'home' }) }, 'איך זה עובד'),
       !guest && el('button', { class: 'link-btn', onclick: () => go('parentGate') }, 'מסך הורה'),
       el('div', { class: 'small muted', style: { opacity: .7 } }, `גרסה ${APP_VERSION}`),
     ),
