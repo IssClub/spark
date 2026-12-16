@@ -669,3 +669,5 @@ button.chip-word { border: 0; font: inherit; cursor: pointer; }
 .onb-bub { max-width: 76%; border-radius: 18px; padding: 9px 14px; font-size: 16px; }
 .onb-bub.pc { align-self: flex-end; background: var(--lilac); }
 .onb-bub.me { align-self: flex-start; background: var(--mint-bg); color: var(--mint-ink); }
+.btn.danger { background: var(--red); color: #fff; box-shadow: 0 4px 0 #A3173F; }
+.btn.danger:disabled { opacity: .6; }
