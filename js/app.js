@@ -67,6 +67,8 @@ addEventListener('pointerdown', applyAudioSession, { once: true }); // לחיצ�
 function go(name, params) {
   leaveLandscape(); // יציאה ממסך מלא/נעילה אם נשארו מהמשחק
   if (name === 'start') return start();
+  // אין פרופיל פעיל (למשל נמחק עכשיו): חוזרים לבחירת פרופיל במקום לקרוס
+  if (name === 'home' && !getActiveProfile()) return go('profiles');
   // הדרכה לילד חדש: פעם אחת, לפני המסך הראשון שלו
   if (name === 'home' && !session.guest) {
     const p = getActiveProfile();
