@@ -237,3 +237,13 @@ export async function saveFamilyGoal(weekKey, target) {
 export async function loadWeekCorrect(weekStart) {
   return run(supabase.from('activity_results').select('profile_id, items_correct').gte('created_at', weekStart.toISOString()).limit(5000));
 }
+
+// ---------- מחיקת פרופיל ----------
+/** מוחק פרופיל וכל מה שקשור אליו (התקדמות, תוצאות, משימות, הודעות) לצמיתות. רק מנהל המשפחה (RLS). */
+export async function deleteProfile(profileId) {
+  const rows = await run(supabase.from('profiles').delete().eq('id', profileId).select('id'));
+  if (!rows.length) throw new Error('only the family admin can delete'); // RLS מסנן בשקט: 0 שורות = לא נמחק
+  const i = session.profiles.findIndex((p) => p.id === profileId);
+  if (i >= 0) session.profiles.splice(i, 1);
+  delete session.skills[profileId];
+}

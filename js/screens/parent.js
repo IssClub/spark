@@ -1,8 +1,9 @@
 // מסך הורה: דוח שבועי לכל לומד (ימי תרגול, דקות, מילים חדשות, מיומנויות, תובנה, מילים קשות).
-import { el, icons, loadingScreen, friendlyError, toast } from '../ui.js';
+import { el, icons, loadingScreen, friendlyError, toast, field } from '../ui.js';
 import { avatarNode } from '../avatars.js';
-import { session, isAdmin } from '../auth.js';
-import { loadReportData, listTasks, loadTaskContext, setTaskStatus, loadFamilyGoal, saveFamilyGoal } from '../data.js';
+import { session, isAdmin, clearActiveProfile, getActiveProfile } from '../auth.js';
+import { loadReportData, listTasks, loadTaskContext, setTaskStatus, loadFamilyGoal, saveFamilyGoal, deleteProfile } from '../data.js';
+import { canDeleteProfile, nameMatches } from '../profile-delete.js';
 import { weekKey, defaultTarget, GOAL_STEP } from '../goal.js';
 import { evaluateTask, dueLabel } from '../tasks.js';
 import { loadContent } from '../content.js';
@@ -114,7 +115,37 @@ function childView({ profile, report: r, tasks }, go, reload) {
           t.status === 'open' ? el('button', { class: 'link-btn', type: 'button', onclick: async () => { await setTaskStatus(t.id, 'cancelled'); reload(); } }, 'ביטול') : el('span', { style: { color: 'var(--mint)', fontWeight: 700 } }, '✓'))))
         : el('span', { class: 'small muted' }, 'עדיין לא נשלחו משימות.')),
     el('div', { class: 'small muted', style: { textAlign: 'center' } },
-      `${profile.display_name}: רצף ${profile.current_streak} ימים · ${profile.xp} XP${r.accuracy !== null ? ` · הצלחה ${Math.round(r.accuracy * 100)}% השבוע` : ''}`));
+      `${profile.display_name}: רצף ${profile.current_streak} ימים · ${profile.xp} XP${r.accuracy !== null ? ` · הצלחה ${Math.round(r.accuracy * 100)}% השבוע` : ''}`),
+    deleteBlock(profile, reload));
+}
+
+/** מחיקת פרופיל: כפתור קטן בתחתית, וחלון שדורש להקליד את שם הפרופיל לפני המחיקה. */
+function deleteBlock(profile, reload) {
+  const verdict = canDeleteProfile({ profile, profiles: session.profiles, userId: session.user?.id, admin: isAdmin() });
+  if (!verdict.ok) return el('div', { class: 'small muted', style: { textAlign: 'center' } }, verdict.reason);
+  const open = () => {
+    const typed = el('input', { class: 'input', type: 'text', autocomplete: 'off', placeholder: profile.display_name });
+    const error = el('p', { class: 'form-error', role: 'alert' });
+    const go = el('button', { class: 'btn danger', type: 'button', style: { width: 'auto', padding: '10px 20px' }, onclick: async () => {
+      error.textContent = '';
+      if (!nameMatches(profile.display_name, typed.value)) { error.textContent = 'השם לא תואם'; return; }
+      go.disabled = true;
+      try {
+        await deleteProfile(profile.id);
+        if (getActiveProfile()?.id === profile.id) clearActiveProfile();
+        box.remove(); toast('הפרופיל נמחק'); reload();
+      } catch (e) { error.textContent = friendlyError(e); go.disabled = false; }
+    } }, 'מחיקה לצמיתות');
+    const box = el('div', { class: 'chat-modal', role: 'dialog' }, el('div', { class: 'card chat-modal-card' },
+      el('b', { style: { fontSize: '20px' } }, `למחוק את ${profile.display_name}?`),
+      el('p', { style: { margin: 0, textAlign: 'right' } }, 'כל ההתקדמות, התוצאות, המשימות וההודעות הפרטיות של הפרופיל יימחקו לצמיתות, ואי אפשר לשחזר אותן.'),
+      field(`כדי לאשר, כתוב את השם: ${profile.display_name}`, typed), error,
+      el('div', { style: { display: 'flex', gap: '10px', justifyContent: 'center' } }, go,
+        el('button', { class: 'btn btn-ghost', type: 'button', onclick: () => box.remove() }, 'ביטול'))));
+    document.body.append(box);
+  };
+  return el('div', { style: { textAlign: 'center' } },
+    el('button', { class: 'link-btn', type: 'button', style: { color: 'var(--red-ink)' }, onclick: open }, `מחיקת הפרופיל של ${profile.display_name}`));
 }
 
 function allView(reports, open) {
