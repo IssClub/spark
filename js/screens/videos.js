@@ -1,7 +1,7 @@
 // סרטונים באנגלית: הילד רואה סרטונים לפי הגיל שלו. אחרי שעבר בהצלחה את כולם, קבוצת הגיל הבאה מוצגת נעולה,
 // ופתיחתה דורשת אישור הורה (קוד הורה + הסבר על התוכן). XP על תשובות נכונות.
 import { el, icons, toast } from '../ui.js';
-import { getActiveProfile } from '../auth.js';
+import { getActiveProfile, session } from '../auth.js';
 import { awardXp } from '../data.js';
 import { fx } from '../fx/index.js';
 import { videoProblems, embedUrl, scoreAnswers } from '../video-logic.js';
@@ -17,9 +17,18 @@ export async function loadVideos() {
   } catch { return []; }
 }
 
-/** מה הפרופיל רשאי לראות: { open, locked }. */
+/** רמת האנגלית לסרטונים: ממוצע הקשבה וקריאה (ואם אין, ממוצע כל המיומנויות). */
+export function videoLevelOf(profile) {
+  const sk = session.skills[profile.id] || {};
+  const pick = [sk.listening, sk.reading].filter((x) => typeof x === 'number');
+  const all = Object.values(sk).filter((x) => typeof x === 'number');
+  const list = pick.length ? pick : all;
+  return list.length ? list.reduce((a, b) => a + b, 0) / list.length : 1;
+}
+
+/** מה הפרופיל רשאי לראות לפי גיל ורמה: { open, locked }. */
 export const accessFor = (profile, videos) =>
-  videoAccess({ videos, age: ageOf(profile), results: loadResults(profile.id), approvals: loadApprovals(profile.id) });
+  videoAccess({ videos, age: ageOf(profile), level: videoLevelOf(profile), results: loadResults(profile.id), approvals: loadApprovals(profile.id) });
 
 export function videosScreen({ go }) {
   const me = getActiveProfile();
@@ -39,7 +48,7 @@ export function videosScreen({ go }) {
         `${passed(results[v.yt]) ? '✓ עברת' : 'נסית'}: ${results[v.yt].correct}/${results[v.yt].total}`));
     root.replaceChildren(back(), el('h1', { class: 'h1' }, 'סרטונים באנגלית'),
       el('p', { class: 'muted' }, 'צופים, ואז עונים על שאלות. אפשר להפעיל כתוביות בנגן.'),
-      ...(open.length ? open.map((v) => card(v, false)) : [el('p', { class: 'muted' }, 'עוד אין סרטונים מתאימים. בקרוב!')]),
+      ...(open.length ? open.map((v) => card(v, false)) : [el('p', { class: 'muted' }, 'כרגע אין סרטונים מתאימים לגיל ולרמה שלך. ככל שתתקדם בתרגול יופיעו עוד סרטונים.')]),
       locked.length && el('div', { class: 'small muted', style: { marginTop: '6px' } }, 'עברת בהצלחה את כל הסרטונים שלך! הסרטונים הבאים מיועדים לגיל גבוה יותר ודורשים אישור הורה:'),
       ...locked.map((v) => card(v, true)));
   }
