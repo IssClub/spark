@@ -73,8 +73,8 @@ export function videosScreen({ go }) {
     const player = el('iframe', {
       src: embedUrl(v.yt), title: v.title, allow: 'accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen', allowfullscreen: true, loading: 'lazy' });
     const frame = el('div', { class: 'video-frame' }, player);
-    // מסך מלא = מסך מלא אמיתי של הנגן עצמו. באייפון אי אפשר לבקש אותו מהדף (נשתמש בכפתור המסך המלא שבתוך הנגן),
-    // ושכבה משלנו נחתכה שם, ולכן אין שכבה: בסיבוב לרוחב הנגן פשוט מתכווץ כך שייכנס כולו במסך.
+    // מסך מלא = מסך מלא אמיתי של הנגן עצמו (אנדרואיד/מחשב). באייפון המסך המלא של המערכת לא מציג כתוביות, ושכבה משלנו נחתכה,
+    // ולכן בסיבוב לרוחב הנגן ממלא את המסך בתוך הדף (עם הכתוביות של יוטיוב).
     const canFull = typeof player.requestFullscreen === 'function';
     const fullBtn = el('button', { class: 'btn btn-ghost', type: 'button', onclick: async () => {
       try { await player.requestFullscreen(); await screen.orientation?.lock?.('landscape').catch(() => {}); } catch { /* הנגן יטפל בכפתור שלו */ }
@@ -84,7 +84,7 @@ export function videosScreen({ go }) {
       el('button', { class: 'icon-btn', type: 'button', 'aria-label': 'חזרה', onclick: () => list(videos), html: icons.back() }),
       el('h1', { class: 'h2' }, v.title),
       frame,
-      canFull ? fullBtn : el('div', { class: 'small muted', style: { textAlign: 'center' } }, 'למסך מלא: לחץ על סמל המסך המלא בתוך הנגן (ואז אפשר לסובב את הטלפון)'),
+      canFull ? fullBtn : el('div', { class: 'small muted', style: { textAlign: 'center' } }, 'למסך גדול עם כתוביות: סובב את הטלפון לרוחב. (מסך מלא של הנגן באייפון לא מציג כתוביות.)'),
       left
         ? el('div', { class: 'small muted', style: { textAlign: 'center' } }, `עוד ${left} ${left === 1 ? 'פעם' : 'פעמים'} להשלים את הסרטון (${Math.min(ROUND_SIZE, v.questions.length)} שאלות בכל פעם)`)
         : el('div', { class: 'small muted', style: { textAlign: 'center' } }, 'השלמת את הסרטון בכל הפעמים. אפשר לצפות שוב, בלי שאלות ובלי XP.'),
