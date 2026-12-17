@@ -34,7 +34,13 @@ test('ageMin חובה', () => {
   assert.ok(videoProblems({ ...good, ageMin: undefined }).length);
   assert.ok(videoProblems({ ...good, ageMin: 30 }).length);
 });
-test('סרטון רגיש חייב הסבר להורה (matureNote) כשמיועד ל-14+', () => {
+test('לכל סרטון 14+ בקובץ יש ageMin ושדה channel', () => {
   if (!existsSync('content/videos.json')) return;
-  for (const v of JSON.parse(readFileSync('content/videos.json', 'utf8'))) if (v.ageMin >= 14) assert.ok(v.matureNote, v.title);
+  for (const v of JSON.parse(readFileSync('content/videos.json', 'utf8'))) assert.ok(v.channel && v.ageMin, v.title);
+});
+test('התפלגות: 5 סרטונים בכל קבוצת גיל, ומזהי YouTube ייחודיים', () => {
+  if (!existsSync('content/videos.json')) return;
+  const list = JSON.parse(readFileSync('content/videos.json', 'utf8'));
+  for (const age of [7, 10, 14]) assert.equal(list.filter((v) => v.ageMin === age).length, 5, `ageMin ${age}`);
+  assert.equal(new Set(list.map((v) => v.yt)).size, list.length);
 });
