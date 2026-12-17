@@ -31,7 +31,7 @@ import { gamesScreen } from './screens/games.js';
 import { dialogueScreen } from './screens/dialogue.js';
 import { chatScreen } from './screens/chat.js';
 import { menuScreen } from './screens/menu.js';
-import { inboxScreen } from './screens/inbox.js';
+import { avatarPickScreen } from './screens/avatar-pick.js';
 import { videosScreen } from './screens/videos.js';
 import { videoApproveScreen } from './screens/video-approve.js';
 import { fxDemoScreen } from './screens/fx-demo.js';
@@ -63,7 +63,7 @@ const screens = {
   chat: chatScreen,
   videos: videosScreen,
   menu: menuScreen,
-  inbox: inboxScreen,
+  avatarPick: avatarPickScreen,
   videoApprove: videoApproveScreen,
   fxDemo: fxDemoScreen,
 };

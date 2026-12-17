@@ -21,7 +21,8 @@ export function dialogueScreen({ go }) {
   const node = el('div', { style: { display: 'flex', flexDirection: 'column', flex: 1 } },
     el('div', { class: 'session-head' },
       el('button', { class: 'icon-btn', type: 'button', 'aria-label': 'יציאה', onclick: exit, html: icons.close() }),
-      el('div', { class: 'bar thick mint', style: { flex: 1 } }, fill)),
+      el('div', { class: 'bar thick mint', style: { flex: 1 } }, fill),
+      el('button', { class: 'chip-btn', type: 'button', onclick: () => { aborted = true; go('voice', { back: 'dialogue' }); } }, 'קול')),
     host);
   if (overallLevel(profile.id) === 1) node.dataset.beginner = '1';
   run().catch((e) => { if (!aborted) { console.error(e); toast(friendlyError(e), { error: true }); go('home'); } });

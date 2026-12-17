@@ -5,7 +5,7 @@ import { playInSilent, setPlayInSilent, audioSessionSupported } from '../audio-s
 
 const SAMPLE = 'Hello! My name is Spark. Let us learn English together.';
 
-export function voiceScreen({ go }) {
+export function voiceScreen({ go }, params = {}) {
   const list = el('div', { style: { display: 'flex', flexDirection: 'column', gap: '10px' } },
     el('div', { class: 'muted' }, 'טוען קולות...'));
   const nameOf = (v) => `${v.name.replace(/^(Microsoft|Google)\s+/i, '')} (${v.lang})`;
@@ -37,7 +37,7 @@ export function voiceScreen({ go }) {
   listVoices().then(draw);
 
   return el('div', { class: 'screen' },
-    el('button', { class: 'icon-btn', 'aria-label': 'חזרה', onclick: () => go('home'), html: icons.back() }),
+    el('button', { class: 'icon-btn', 'aria-label': 'חזרה', onclick: () => go(params.back || 'home'), html: icons.back() }),
     el('h1', { class: 'h1' }, 'בחירת קול'),
     silentRow(),
     el('p', { class: 'muted' }, 'לחץ על קול כדי לשמוע אותו ולבחור בו. הבחירה נשמרת במכשיר הזה. הקולות הזמינים תלויים במכשיר.'),

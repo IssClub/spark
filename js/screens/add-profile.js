@@ -1,12 +1,12 @@
 // הוספת לומד חדש (מנהל בלבד): שם, שנת לידה, צבע, סוג, PIN.
 import { el, icons, field, setBusy, friendlyError, toast } from '../ui.js';
-import { AVATAR_COLORS, AVATAR_KEYS } from '../avatars.js';
+import { avatarNode, AVATAR_CHARS } from '../avatars.js';
 import { rpc } from '../supabase.js';
 import { loadProfiles } from '../auth.js';
 
 export function addProfileScreen({ go }) {
   const thisYear = new Date().getFullYear();
-  let avatar = AVATAR_KEYS[Math.floor(Math.random() * AVATAR_KEYS.length)];
+  let avatar = `c:${AVATAR_CHARS[Math.floor(Math.random() * AVATAR_CHARS.length)]}`;
   let kind = 'learner';
 
   const name = el('input', { class: 'input', maxlength: 30, placeholder: 'למשל: עמית' });
@@ -15,12 +15,11 @@ export function addProfileScreen({ go }) {
   const error = el('p', { class: 'form-error', role: 'alert' });
   const submit = el('button', { class: 'btn btn-primary lg', type: 'submit' }, 'הוספה');
 
-  const swatches = AVATAR_KEYS.map((key) => {
+  const swatches = AVATAR_CHARS.map((key) => {
     const b = el('button', {
-      class: 'swatch' + (key === avatar ? ' on' : ''), type: 'button', 'aria-label': key,
-      style: { background: AVATAR_COLORS[key] },
-      onclick: () => { avatar = key; swatches.forEach((s) => s.classList.toggle('on', s === b)); },
-    });
+      class: 'avatar-opt' + (`c:${key}` === avatar ? ' on' : ''), type: 'button', 'aria-label': key,
+      onclick: () => { avatar = `c:${key}`; swatches.forEach((x) => x.classList.toggle('on', x === b)); },
+    }, avatarNode({ avatar: `c:${key}`, display_name: key }, 52));
     return b;
   });
 
@@ -64,7 +63,7 @@ export function addProfileScreen({ go }) {
       field('שם', name),
       field('שנת לידה', year, 'משמשת להתאמת העיצוב והשאלות הראשונות'),
       field('סוג', el('div', { class: 'seg' }, kindBtns)),
-      field('צבע', el('div', { class: 'swatches' }, swatches)),
+      field('אווטאר', el('div', { class: 'avatar-grid small' }, swatches)),
       field('קוד אישי', pin, 'ארבע ספרות. הלומד יזין אותו בכל כניסה'),
       error,
       submit,

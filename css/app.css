@@ -713,3 +713,26 @@ button.chip-word { border: 0; font: inherit; cursor: pointer; }
 .menu-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; background: #fff; border: 0; border-radius: 18px; box-shadow: var(--soft-shadow); padding: 16px; font: inherit; color: var(--ink); cursor: pointer; }
 .menu-label { font-size: 17px; font-weight: 600; }
 .pill-count[hidden] { display: none; }
+
+/* ---- תיקוני מסך בית, משחקים ואווטארים (1.68) ---- */
+.home-hero { flex: 0 0 auto; justify-content: flex-start; gap: 12px; }
+.home-tiles { flex: 1; }
+.home-tile { align-items: center; justify-content: center; text-align: center; gap: 6px; }
+.home-tile b { font-size: 18px; }
+.tile-ico { display: flex; justify-content: center; }
+.tile-ico .chat-badge.big { top: -6px; left: -12px; }
+.avatar-btn { border: 0; background: none; padding: 0; cursor: pointer; border-radius: 50%; flex: none; }
+.avatar-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; justify-items: center; }
+.avatar-grid.small { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.avatar-opt { border: 3px solid transparent; background: none; border-radius: 50%; padding: 2px; cursor: pointer; }
+.avatar-opt.on { border-color: var(--primary); }
+.avatar img { display: block; }
+.avatar { display: flex; align-items: center; justify-content: center; }
+.pop-overlay { position: fixed; inset: 0; z-index: 70; background: rgba(42, 27, 77, .45); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.pop-card { width: 100%; max-width: 380px; max-height: 80dvh; overflow-y: auto; background: var(--bg); border-radius: 26px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.pop-head { display: flex; justify-content: space-between; align-items: center; }
+.pop-body { display: flex; flex-direction: column; gap: 10px; }
+.bonus-grid.compact { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.bonus-grid.compact .bonus-card { min-height: 84px; border-radius: 20px; font-size: 14px; gap: 4px; padding: 6px 4px; }
+.play-big { width: 76px; height: 76px; margin: 0 auto; }
+.dlg-pc { gap: 12px; }
