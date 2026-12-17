@@ -9,7 +9,11 @@ test('ago', () => {
   assert.equal(ago('2026-12-17T11:59:40Z', now), 'עכשיו');
   assert.equal(ago('2026-12-17T11:25:00Z', now), 'לפני 35 דקות');
   assert.equal(ago('2026-12-17T09:00:00Z', now), 'לפני 3 שעות');
-  assert.equal(ago('2026-12-16T12:00:00Z', now), 'לפני 1 יום');
+  assert.equal(ago('2026-12-16T12:00:00Z', now), 'לפני יום');
+  assert.equal(ago('2026-12-15T12:00:00Z', now), 'לפני יומיים');
+  assert.equal(ago('2026-12-17T11:59:00Z', now), 'לפני דקה');
+  assert.equal(ago('2026-12-17T11:00:00Z', now), 'לפני שעה');
+  assert.equal(ago('2026-12-17T10:00:00Z', now), 'לפני שעתיים');
   assert.equal(ago('2026-12-10T12:00:00Z', now), 'לפני 7 ימים');
 });
 test('גובה עמודות', () => {
