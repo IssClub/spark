@@ -5,11 +5,11 @@ export function ago(iso, now = new Date()) {
   if (!iso) return '—';
   const min = Math.max(0, Math.round((now - new Date(iso)) / 60000));
   if (min < 1) return 'עכשיו';
-  if (min < 60) return `לפני ${min} דקות`;
+  if (min < 60) return min === 1 ? 'לפני דקה' : min === 2 ? 'לפני 2 דקות' : `לפני ${min} דקות`;
   const h = Math.round(min / 60);
-  if (h < 24) return `לפני ${h} שעות`;
+  if (h < 24) return h === 1 ? 'לפני שעה' : h === 2 ? 'לפני שעתיים' : `לפני ${h} שעות`;
   const d = Math.round(h / 24);
-  return `לפני ${d} ${d === 1 ? 'יום' : 'ימים'}`;
+  return d === 1 ? 'לפני יום' : d === 2 ? 'לפני יומיים' : `לפני ${d} ימים`;
 }
 
 /** גובה עמודה באחוזים (לפחות 4% כשיש ערך, כדי שיהיה נראה). */
