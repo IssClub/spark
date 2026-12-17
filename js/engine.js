@@ -6,7 +6,14 @@ export const LEVEL_MAX = 5.99;
 export const clampLevel = (x) => Math.min(LEVEL_MAX, Math.max(LEVEL_MIN, x));
 
 // ---------- כללי התאמת רמה (SPEC §6, ניתנים לכיול) ----------
-export const RULES = { up: 0.15, down: -0.10, upAbove: 0.85, downBelow: 0.60, minAnswers: 3 };
+// ירידה לפי חומרה: מתחת ל-60% ירידה רגילה; מתחת ל-50% ירידה כפולה ומעלה; מתחת ל-35% ירידה חדה (כדי שמי שנתקע ירד רמה תוך סשנים בודדים)
+export const RULES = { up: 0.15, down: -0.10, upAbove: 0.85, downBelow: 0.60, minAnswers: 3, steps: [[0.35, -0.40], [0.50, -0.25]] };
+
+/** כמה להוריד לפי אחוז ההצלחה: 0 אם אין סיבה לרדת. */
+export function downDelta(accuracy) {
+  for (const [below, delta] of RULES.steps) if (accuracy < below) return delta;
+  return accuracy < RULES.downBelow ? RULES.down : 0;
+}
 
 /**
  * אחרי פעילות: האם לעלות/להישאר/לרדת. הביצועים קובעים כשהם סותרים את הדירוג העצמי.
@@ -16,7 +23,7 @@ export function adjustLevel(level, { correct, total, selfRating }) {
   if (!total || total < RULES.minAnswers) return { level, delta: 0, outcome: 'stay', conflict: false };
   const accuracy = correct / total;
   let delta = 0;
-  if (selfRating === 'hard' || accuracy < RULES.downBelow) delta = RULES.down;
+  if (selfRating === 'hard' || accuracy < RULES.downBelow) delta = Math.min(RULES.down, downDelta(accuracy));
   else if (accuracy > RULES.upAbove) delta = RULES.up;
   const conflict = (selfRating === 'easy' && accuracy < RULES.downBelow);
   const next = clampLevel(Math.round((level + delta) * 100) / 100);
