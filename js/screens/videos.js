@@ -1,9 +1,12 @@
-// סרטונים באנגלית: בוחרים סרטון, צופים (YouTube בהטמעה), ועונים על שאלות הבנה. XP על תשובות נכונות.
+// סרטונים באנגלית: הילד רואה סרטונים לפי הגיל שלו. אחרי שעבר בהצלחה את כולם, קבוצת הגיל הבאה מוצגת נעולה,
+// ופתיחתה דורשת אישור הורה (קוד הורה + הסבר על התוכן). XP על תשובות נכונות.
 import { el, icons, toast } from '../ui.js';
 import { getActiveProfile } from '../auth.js';
 import { awardXp } from '../data.js';
 import { fx } from '../fx/index.js';
 import { videoProblems, embedUrl, scoreAnswers } from '../video-logic.js';
+import { videoAccess, ageOf, passed } from '../video-access.js';
+import { loadResults, loadApprovals, saveResult } from '../video-store.js';
 
 /** רשימת הסרטונים התקינים מ-content/videos.json (אין קובץ או שגיאה = רשימה ריקה). */
 export async function loadVideos() {
@@ -14,7 +17,12 @@ export async function loadVideos() {
   } catch { return []; }
 }
 
+/** מה הפרופיל רשאי לראות: { open, locked }. */
+export const accessFor = (profile, videos) =>
+  videoAccess({ videos, age: ageOf(profile), results: loadResults(profile.id), approvals: loadApprovals(profile.id) });
+
 export function videosScreen({ go }) {
+  const me = getActiveProfile();
   const root = el('div', { class: 'screen', style: { gap: '14px' } });
   const back = () => el('button', { class: 'icon-btn', type: 'button', 'aria-label': 'חזרה', onclick: () => go('home'), html: icons.back() });
   root.append(back(), el('p', { class: 'muted' }, 'רגע...'));
@@ -22,13 +30,29 @@ export function videosScreen({ go }) {
   return root;
 
   function list(videos) {
+    const { open, locked } = accessFor(me, videos);
+    const results = loadResults(me.id);
+    const card = (v, lockedCard) => el('button', { class: 'card dlg-pick' + (lockedCard ? ' vid-locked' : ''), type: 'button', onclick: () => (lockedCard ? request(videos, v) : watch(videos, v)) },
+      el('div', { class: 'h3', style: { fontSize: '18px' } }, (lockedCard ? '🔒 ' : '') + v.title),
+      el('div', { class: 'small muted' }, `${v.titleHe || ''}${v.titleHe ? ' · ' : ''}${lockedCard ? `לגילאי ${v.ageMin}+ · דורש אישור הורה` : `רמה ${v.level ?? 1} · ${v.questions.length} שאלות`}`),
+      !lockedCard && results[v.yt] && el('div', { class: 'small', style: { color: passed(results[v.yt]) ? 'var(--mint)' : 'var(--ink-2)', fontWeight: 700 } },
+        `${passed(results[v.yt]) ? '✓ עברת' : 'נסית'}: ${results[v.yt].correct}/${results[v.yt].total}`));
     root.replaceChildren(back(), el('h1', { class: 'h1' }, 'סרטונים באנגלית'),
       el('p', { class: 'muted' }, 'צופים, ואז עונים על שאלות. אפשר להפעיל כתוביות בנגן.'),
-      ...(videos.length
-        ? videos.map((v) => el('button', { class: 'card dlg-pick', type: 'button', onclick: () => watch(videos, v) },
-            el('div', { class: 'h3', style: { fontSize: '18px' } }, v.title),
-            el('div', { class: 'small muted' }, `${v.titleHe || ''}${v.titleHe ? ' · ' : ''}רמה ${v.level ?? 1} · ${v.questions.length} שאלות`)))
-        : [el('p', { class: 'muted' }, 'עוד אין סרטונים. בקרוב!')]));
+      ...(open.length ? open.map((v) => card(v, false)) : [el('p', { class: 'muted' }, 'עוד אין סרטונים מתאימים. בקרוב!')]),
+      locked.length && el('div', { class: 'small muted', style: { marginTop: '6px' } }, 'עברת בהצלחה את כל הסרטונים שלך! הסרטונים הבאים מיועדים לגיל גבוה יותר ודורשים אישור הורה:'),
+      ...locked.map((v) => card(v, true)));
+  }
+
+  function request(videos, v) {
+    root.replaceChildren(
+      el('button', { class: 'icon-btn', type: 'button', 'aria-label': 'חזרה', onclick: () => list(videos), html: icons.back() }),
+      el('h1', { class: 'h2' }, v.title),
+      el('div', { class: 'card', style: { display: 'flex', flexDirection: 'column', gap: '10px' } },
+        el('b', {}, `הסרטון הזה מיועד לגילאי ${v.ageMin} ומעלה`),
+        el('p', { style: { margin: 0 } }, 'הנושא והשפה מתקדמים יותר, ויכול להיות שיש בו תוכן שלא תמיד מתאים לגילך. כדי לצפות בו צריך אישור של הורה.')),
+      el('button', { class: 'btn btn-primary', type: 'button', onclick: () => go('parentGate', { next: 'videoApprove', nextParams: { yt: v.yt }, back: 'videos' }) }, 'העבר להורה לאישור'),
+      el('button', { class: 'btn btn-ghost', type: 'button', onclick: () => list(videos) }, 'לא עכשיו'));
   }
 
   function watch(videos, v) {
@@ -65,11 +89,14 @@ export function videosScreen({ go }) {
     };
     const finish = async () => {
       const r = scoreAnswers(v.questions, answers);
-      if (r.xp) awardXp(getActiveProfile().id, r.xp).catch(() => toast('לא הצלחנו לשמור את ה-XP', { error: true }));
+      saveResult(me.id, v.yt, r.correct, r.total);
+      if (r.xp) awardXp(me.id, r.xp).catch(() => toast('לא הצלחנו לשמור את ה-XP', { error: true }));
       if (r.perfect) fx.win();
+      const ok = passed({ correct: r.correct, total: r.total });
       root.replaceChildren(
-        el('h1', { class: 'h1' }, r.perfect ? 'מעולה!' : 'כל הכבוד!'),
+        el('h1', { class: 'h1' }, r.perfect ? 'מעולה!' : ok ? 'כל הכבוד!' : 'כמעט!'),
         el('p', {}, `${r.correct} מתוך ${r.total} נכונות, ו-${r.xp} XP`),
+        !ok && el('p', { class: 'muted' }, 'כדי להיחשב "עברת בהצלחה" צריך לפחות 75% נכונות. אפשר לצפות ולנסות שוב.'),
         el('button', { class: 'btn btn-primary', type: 'button', onclick: () => list(videos) }, 'לסרטונים'),
         el('button', { class: 'btn btn-ghost', type: 'button', onclick: () => go('home') }, 'לבית'));
     };

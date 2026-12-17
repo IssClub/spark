@@ -7,6 +7,7 @@ export function videoProblems(v) {
   const out = [];
   if (!YT_ID.test(v?.yt || '')) out.push('yt: מזהה YouTube לא תקין');
   if (!v?.title) out.push('title חסר');
+  if (!Number.isInteger(v?.ageMin) || v.ageMin < 5 || v.ageMin > 18) out.push('ageMin: גיל מינימום (5–18) חסר');
   if (!Array.isArray(v?.questions) || !v.questions.length) out.push('אין שאלות');
   for (const [i, q] of (v?.questions || []).entries()) {
     if (!q.q) out.push(`שאלה ${i + 1}: טקסט חסר`);

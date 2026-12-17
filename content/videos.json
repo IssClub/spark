@@ -45,7 +45,9 @@
     ],
     "answer": 1
    }
-  ]
+  ],
+  "ageMin": 7,
+  "channel": "The Fable Cottage"
  },
  {
   "yt": "9Q2t6o5TlwI",
@@ -93,7 +95,9 @@
     ],
     "answer": 2
    }
-  ]
+  ],
+  "ageMin": 7,
+  "channel": "The Fable Cottage"
  },
  {
   "yt": "VLpSxHwfU04",
@@ -151,7 +155,9 @@
     ],
     "answer": 1
    }
-  ]
+  ],
+  "ageMin": 10,
+  "channel": "SciShow Kids"
  },
  {
   "yt": "z5G4NCwWUxY",
@@ -209,7 +215,9 @@
     ],
     "answer": 2
    }
-  ]
+  ],
+  "ageMin": 10,
+  "channel": "Crash Course Kids"
  },
  {
   "yt": "dqONk48l5vY",
@@ -267,7 +275,10 @@
     ],
     "answer": 1
    }
-  ]
+  ],
+  "ageMin": 14,
+  "channel": "TED-Ed",
+  "matureNote": "בסרטון מוזכרים מוות של אדם שלא ישן, מחלה גנטית נדירה וקטלנית, הזיות ואשליות (\"הלוצינציות\"), וכן נושאים ביולוגיים מורכבים. הוא מיועד לבני 14 ומעלה."
  },
  {
   "yt": "zQGOcOUBi6s",
@@ -325,6 +336,9 @@
     ],
     "answer": 0
    }
-  ]
+  ],
+  "ageMin": 14,
+  "channel": "Kurzgesagt",
+  "matureNote": "בסרטון מוזכרים מוות של תאים ואזכור של \"התאבדות\" כמונח ביולוגי לתאים, זיהומים ופציעה, וביולוגיה מורכבת מאוד באנגלית מתקדמת. הוא מיועד לבני 14 ומעלה."
  }
 ]
