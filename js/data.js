@@ -260,3 +260,21 @@ export async function loadAdminOverview() {
   if (error) throw error;
   return data;
 }
+
+// ---------- שליטה ידנית של ההורה ברמה ----------
+/** קובע רמה למיומנות של פרופיל (1.00 עד 5.99) ומעדכן את העותק המקומי. */
+export async function setSkillLevel(profileId, skill, level) {
+  const value = Math.min(5.99, Math.max(1, Math.round(level * 100) / 100));
+  const rows = await run(supabase.from('skill_levels').update({ level: value }).eq('profile_id', profileId).eq('skill', skill).select('skill'));
+  if (!rows.length) throw new Error('only the family admin can change levels');
+  if (session.skills[profileId]) session.skills[profileId][skill] = value;
+  return value;
+}
+
+/** מבקש מבחן מיקום מחדש: בכניסה הבאה של הפרופיל התרגול יתחיל במבחן. */
+export async function requestPlacementRetest(profileId) {
+  const rows = await run(supabase.from('profiles').update({ placement_done: false }).eq('id', profileId).select('id'));
+  if (!rows.length) throw new Error('only the family admin can change levels');
+  const local = session.profiles.find((p) => p.id === profileId);
+  if (local) local.placement_done = false;
+}

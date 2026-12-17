@@ -474,7 +474,7 @@ h1, h2, h3, p { margin: 0; }
 .ptabs { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0; }
 .ptab { flex: none; min-height: 44px; padding: 0 20px; border: 2px solid var(--line); border-radius: 999px; background: #fff; font: inherit; font-size: 16px; font-weight: 600; color: var(--ink); }
 .ptab.on { background: var(--primary); border-color: var(--primary); color: #fff; }
-.skill-row { display: grid; grid-template-columns: 110px 1fr 36px; align-items: center; gap: 10px; font-size: 14px; }
+.skill-row { display: grid; grid-template-columns: 110px 1fr 36px auto; align-items: center; gap: 10px; font-size: 14px; }
 .all-row { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; font: inherit; color: var(--ink); }
 
 /* ---------- משימות ---------- */
@@ -679,3 +679,5 @@ button.chip-word { border: 0; font: inherit; cursor: pointer; }
 .adm-n { font-size: 11px; font-weight: 700; color: var(--primary); min-height: 13px; }
 .adm-d { font-size: 9px; color: var(--ink-2); }
 .adm-fam { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; }
+.lvl-btns { display: flex; gap: 4px; }
+.lvl-btns .chip-btn { padding: 2px 10px; min-width: 32px; }

@@ -2,7 +2,7 @@
 import { el, icons, loadingScreen, friendlyError, toast, field } from '../ui.js';
 import { avatarNode } from '../avatars.js';
 import { session, isAdmin, clearActiveProfile, getActiveProfile } from '../auth.js';
-import { loadReportData, listTasks, loadTaskContext, setTaskStatus, loadFamilyGoal, saveFamilyGoal, deleteProfile, isPlatformAdmin } from '../data.js';
+import { loadReportData, listTasks, loadTaskContext, setTaskStatus, loadFamilyGoal, saveFamilyGoal, deleteProfile, isPlatformAdmin, setSkillLevel, requestPlacementRetest } from '../data.js';
 import { canDeleteProfile, nameMatches } from '../profile-delete.js';
 import { weekKey, defaultTarget, GOAL_STEP } from '../goal.js';
 import { evaluateTask, dueLabel } from '../tasks.js';
@@ -101,7 +101,9 @@ function childView({ profile, report: r, tasks }, go, reload) {
       ...r.skills.map((k) => el('div', { class: 'skill-row' },
         el('span', {}, k.name),
         el('div', { class: 'bar' }, el('i', { style: { width: `${k.pct}%`, background: TONE[k.tone] } })),
-        el('span', { class: 'ltr', style: { fontWeight: 700 } }, k.level.toFixed(1))))),
+        el('span', { class: 'ltr', style: { fontWeight: 700 } }, k.level.toFixed(1)),
+        isAdmin() && levelButtons(profile, k, reload))),
+      isAdmin() && retestButton(profile, reload)),
     el('div', { class: 'note' }, el('span', { html: icons.spark(26, r.insight.tone === 'good' ? '#0F8A6F' : '#6C3BF5'), style: { flex: 'none' } }), el('div', {}, r.insight.text)),
     el('div', { class: 'card', style: { display: 'flex', flexDirection: 'column', gap: '10px' } },
       el('b', {}, 'מילים שקשות'),
@@ -120,6 +122,24 @@ function childView({ profile, report: r, tasks }, go, reload) {
     el('div', { class: 'small muted', style: { textAlign: 'center' } },
       `${profile.display_name}: רצף ${profile.current_streak} ימים · ${profile.xp} XP${r.accuracy !== null ? ` · הצלחה ${Math.round(r.accuracy * 100)}% השבוע` : ''}`),
     deleteBlock(profile, reload));
+}
+
+/** כפתורי − ו+ לשינוי ידני של רמת מיומנות (קפיצה של 0.5). */
+function levelButtons(profile, k, reload) {
+  const change = async (d) => {
+    try { await setSkillLevel(profile.id, k.skill, k.level + d); reload(); } catch (e) { toast(friendlyError(e), { error: true }); }
+  };
+  return el('span', { class: 'lvl-btns' },
+    el('button', { class: 'chip-btn', type: 'button', 'aria-label': `הורדת רמה: ${k.name}`, onclick: () => change(-0.5) }, '−'),
+    el('button', { class: 'chip-btn', type: 'button', 'aria-label': `העלאת רמה: ${k.name}`, onclick: () => change(0.5) }, '+'));
+}
+
+function retestButton(profile, reload) {
+  return el('div', { class: 'small muted', style: { display: 'flex', flexDirection: 'column', gap: '6px', alignItems: 'flex-start' } },
+    el('span', {}, 'הרמה מתעדכנת אוטומטית. אפשר גם לשנות ידנית עם − ו+, או לבקש מבחן מיקום מחדש.'),
+    el('button', { class: 'btn-outline', type: 'button', onclick: async () => {
+      try { await requestPlacementRetest(profile.id); toast(`בכניסה הבאה של ${profile.display_name} יתחיל מבחן מיקום`); reload(); } catch (e) { toast(friendlyError(e), { error: true }); }
+    } }, 'בקש מבחן מיקום מחדש'));
 }
 
 /** מחיקת פרופיל: כפתור קטן בתחתית, וחלון שדורש להקליד את שם הפרופיל לפני המחיקה. */

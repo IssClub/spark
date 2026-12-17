@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
 import {
-  adjustLevel, createSrs, buildPlan, nextStreak, xpFor, pickActivity, localDate, ratingMessage,
+  adjustLevel, downDelta, RULES, createSrs, buildPlan, nextStreak, xpFor, pickActivity, localDate, ratingMessage,
 } from '../js/engine.js';
 import { ACTIVITIES } from '../js/activities/catalog.js';
 
@@ -928,4 +928,24 @@ test('voice: מעדיף Premium/Enhanced על קול רגיל, ולא בוחר �
   assert.ok(rankVoice(v('Fred')) < 0, 'קול חידוש מדורג נמוך');
   assert.equal(bestVoice([v('Carmit', 'he-IL')]), null, 'אין קול אנגלי');
   assert.ok(isHighQuality(v('Ava (Premium)')) && !isHighQuality(v('Samantha')));
+});
+
+test('downDelta: ירידה לפי חומרה', () => {
+  assert.equal(downDelta(0.7), 0);
+  assert.equal(downDelta(0.55), RULES.down);
+  assert.equal(downDelta(0.4), -0.25);
+  assert.equal(downDelta(0.2), -0.4);
+});
+test('adjustLevel: הצלחה נמוכה מאוד מורידה חזק, ו"קשה" לא מחליש את הירידה', () => {
+  assert.equal(adjustLevel(3, { correct: 2, total: 10, selfRating: 'ok' }).level, 2.6);
+  assert.equal(adjustLevel(3, { correct: 4, total: 10, selfRating: 'ok' }).level, 2.75);
+  assert.equal(adjustLevel(3, { correct: 2, total: 10, selfRating: 'hard' }).level, 2.6);
+  assert.equal(adjustLevel(1.1, { correct: 0, total: 10, selfRating: 'ok' }).level, 1); // לא מתחת ל-1
+});
+test('משתמש שנתקע ברמה גבוהה מדי יורד רמה שלמה תוך כמה סשנים, ומשתמש מתאים לא יורד', () => {
+  const sessionsToDrop = (start, acc) => { let lvl = start; let n = 0; while (lvl > start - 1 && n < 40) { lvl = adjustLevel(lvl, { correct: Math.round(acc * 10), total: 10, selfRating: 'ok' }).level; n += 1; } return n; };
+  assert.ok(sessionsToDrop(3.6, 0.3) <= 3, 'הצלחה של 30%: עד 3 סשנים');
+  assert.ok(sessionsToDrop(3.6, 0.4) <= 4, 'הצלחה של 40%: עד 4 סשנים');
+  assert.ok(sessionsToDrop(3.6, 0.5) >= 8, 'הצלחה של 50% (קרוב לגבול): ירידה איטית כמו קודם');
+  assert.equal(adjustLevel(3, { correct: 7, total: 10, selfRating: 'ok' }).level, 3); // 70%: נשאר
 });
