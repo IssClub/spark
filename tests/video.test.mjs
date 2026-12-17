@@ -68,3 +68,12 @@ test('ערבוב תשובות שומר על התשובה הנכונה', () => {
   const q = { q: 'x', options: ['right', 'w1', 'w2'], answer: 0 };
   for (let k = 0; k < 20; k++) { const s = shuffleOptions(q); assert.equal(s.options[s.answer], 'right'); assert.deepEqual([...s.options].sort(), ['right', 'w1', 'w2']); }
 });
+
+test('גודל בנקי השאלות: 10 לסיפורים (7-9), 15 לשאר, בלי שאלות כפולות ובלי כפילות באפשרויות', () => {
+  if (!existsSync('content/videos.json')) return;
+  for (const v of JSON.parse(readFileSync('content/videos.json', 'utf8'))) {
+    assert.ok(v.questions.length >= (v.ageMin >= 10 ? 15 : 10), `${v.title}: ${v.questions.length}`);
+    assert.equal(new Set(v.questions.map((q) => q.q)).size, v.questions.length, `${v.title}: שאלות כפולות`);
+    for (const q of v.questions) assert.equal(new Set(q.options).size, 3, `${v.title}: ${q.q}`);
+  }
+});

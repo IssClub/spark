@@ -46,6 +46,66 @@
     ],
     "answer": 1,
     "qHe": "מה המוסר של הסיפור?"
+   },
+   {
+    "q": "What does the dog do after he grabs the bone?",
+    "options": [
+     "He hides it under a tree",
+     "He eats it at once",
+     "He happily runs home"
+    ],
+    "answer": 2,
+    "qHe": "מה הכלב עושה אחרי שהוא תופס את העצם?"
+   },
+   {
+    "q": "Which places does the dog run past?",
+    "options": [
+     "The shop and the farm",
+     "The train station and the school",
+     "The library and the zoo"
+    ],
+    "answer": 1,
+    "qHe": "על יד אילו מקומות הכלב רץ?"
+   },
+   {
+    "q": "What does the dog think about the other dog's bone?",
+    "options": [
+     "That it is not a real bone",
+     "That it is smaller than his own",
+     "That it is bigger than his own"
+    ],
+    "answer": 2,
+    "qHe": "מה הכלב חושב על העצם של הכלב השני?"
+   },
+   {
+    "q": "Why does the dog jump off the bridge?",
+    "options": [
+     "He wants to steal the other dog's bone",
+     "He wants to go for a swim",
+     "He wants to wash his bone"
+    ],
+    "answer": 0,
+    "qHe": "למה הכלב קופץ מהגשר?"
+   },
+   {
+    "q": "Who is the \"other dog\" really?",
+    "options": [
+     "His own reflection",
+     "A dog from the park",
+     "A cat in the water"
+    ],
+    "answer": 0,
+    "qHe": "מי הוא \"הכלב השני\" באמת?"
+   },
+   {
+    "q": "How does the dog feel at the end of the story?",
+    "options": [
+     "Warm and full",
+     "Happy with two bones",
+     "Wet and cold, with no bone"
+    ],
+    "answer": 2,
+    "qHe": "איך הכלב מרגיש בסוף הסיפור?"
    }
   ]
  },
@@ -96,6 +156,66 @@
     ],
     "answer": 1,
     "qHe": "מה המוסר של הסיפור?"
+   },
+   {
+    "q": "What does the first hiker want to eat?",
+    "options": [
+     "A sweet, juicy, yellow pear",
+     "A big, crunchy, red apple",
+     "A banana"
+    ],
+    "answer": 1,
+    "qHe": "מה המטייל הראשון רוצה לאכול?"
+   },
+   {
+    "q": "Why are the hikers tired and hungry?",
+    "options": [
+     "They swam in a lake",
+     "They climbed a mountain",
+     "They have been walking all day"
+    ],
+    "answer": 2,
+    "qHe": "למה המטיילים עייפים ורעבים?"
+   },
+   {
+    "q": "What does one hiker call the tree when there is no fruit?",
+    "options": [
+     "A pear tree",
+     "A magic tree",
+     "A useless oak tree"
+    ],
+    "answer": 2,
+    "qHe": "איך אחד המטיילים קורא לעץ כשאין פרי?"
+   },
+   {
+    "q": "What happens to the sky?",
+    "options": [
+     "It gets very bright",
+     "It turns red",
+     "It turns grey and it starts to rain"
+    ],
+    "answer": 2,
+    "qHe": "מה קורה לשמיים?"
+   },
+   {
+    "q": "What do the hikers use to make a campfire?",
+    "options": [
+     "Old branches under the oak tree",
+     "Their jackets",
+     "Apples and pears"
+    ],
+    "answer": 0,
+    "qHe": "במה המטיילים משתמשים כדי להדליק מדורה?"
+   },
+   {
+    "q": "Why do the hikers make a fire?",
+    "options": [
+     "They want to scare animals away",
+     "They want to cook an apple",
+     "They are cold"
+    ],
+    "answer": 2,
+    "qHe": "למה המטיילים מדליקים אש?"
    }
   ]
  },
@@ -146,6 +266,66 @@
     ],
     "answer": 2,
     "qHe": "מה המוסר של הסיפור?"
+   },
+   {
+    "q": "What does Mr Bear find in his cupboard?",
+    "options": [
+     "No honey",
+     "A big stick",
+     "A bee"
+    ],
+    "answer": 0,
+    "qHe": "מה מר דוב מוצא בארון שלו?"
+   },
+   {
+    "q": "What does the bee say to Mr Bear?",
+    "options": [
+     "\"Go away! This is not your honey!\"",
+     "\"I will help you find honey!\"",
+     "\"Come in, have some honey!\""
+    ],
+    "answer": 0,
+    "qHe": "מה הדבורה אומרת למר דוב?"
+   },
+   {
+    "q": "Why does Mr Bear think he can take the honey?",
+    "options": [
+     "He says the bee is his friend",
+     "He says he is bigger and stronger than the bee",
+     "He says the honey is his"
+    ],
+    "answer": 1,
+    "qHe": "למה מר דוב חושב שהוא יכול לקחת את הדבש?"
+   },
+   {
+    "q": "What does Mr Bear use to try to hit the bee?",
+    "options": [
+     "A big stick",
+     "A hat",
+     "A bucket"
+    ],
+    "answer": 0,
+    "qHe": "במה מר דוב משתמש כדי לנסות להכות את הדבורה?"
+   },
+   {
+    "q": "Who is waiting for Mr Bear at home?",
+    "options": [
+     "His mother",
+     "The bee",
+     "Mrs Bear"
+    ],
+    "answer": 2,
+    "qHe": "מי מחכה למר דוב בבית?"
+   },
+   {
+    "q": "Where is the honey at home?",
+    "options": [
+     "In the cupboard, behind the flour",
+     "In the forest",
+     "Under the bed"
+    ],
+    "answer": 0,
+    "qHe": "איפה הדבש בבית?"
    }
   ]
  },
@@ -206,6 +386,56 @@
     ],
     "answer": 1,
     "qHe": "מה המוסר של הסיפור?"
+   },
+   {
+    "q": "Which of these does the wind say he can do?",
+    "options": [
+     "Cook an egg on a sidewalk",
+     "Melt all the snow on the mountains",
+     "Push ships across the ocean"
+    ],
+    "answer": 2,
+    "qHe": "מה מהבאים הרוח אומרת שהיא יכולה לעשות?"
+   },
+   {
+    "q": "Which of these does the sun say she can do?",
+    "options": [
+     "Blow trees to the ground",
+     "Make hurricanes",
+     "Dry up an entire lake"
+    ],
+    "answer": 2,
+    "qHe": "מה מהבאים השמש אומרת שהיא יכולה לעשות?"
+   },
+   {
+    "q": "What is the man wearing?",
+    "options": [
+     "A winter jacket",
+     "A raincoat",
+     "A hat and sunglasses"
+    ],
+    "answer": 0,
+    "qHe": "מה האיש לובש?"
+   },
+   {
+    "q": "Who goes first in the contest?",
+    "options": [
+     "The man",
+     "The wind",
+     "The sun"
+    ],
+    "answer": 1,
+    "qHe": "מי הולך ראשון בתחרות?"
+   },
+   {
+    "q": "What does the wind turn the rain into?",
+    "options": [
+     "Snow",
+     "Fog",
+     "Hail"
+    ],
+    "answer": 0,
+    "qHe": "לְמה הרוח הופכת את הגשם?"
    }
   ]
  },
@@ -256,6 +486,66 @@
     ],
     "answer": 0,
     "qHe": "מה המוסר של הסיפור?"
+   },
+   {
+    "q": "Where is the fox walking?",
+    "options": [
+     "Across a field of snow",
+     "Along the beach",
+     "Through the woods"
+    ],
+    "answer": 2,
+    "qHe": "איפה השועל הולך?"
+   },
+   {
+    "q": "Where is the crow sitting?",
+    "options": [
+     "On the highest branch of a tree",
+     "On a fence",
+     "On a roof"
+    ],
+    "answer": 0,
+    "qHe": "איפה העורבת יושבת?"
+   },
+   {
+    "q": "Why does the fox want the cheese?",
+    "options": [
+     "He is hungry, and he thinks it is his breakfast",
+     "He wants to put it in the river",
+     "He wants to give it to a friend"
+    ],
+    "answer": 0,
+    "qHe": "למה השועל רוצה את הגבינה?"
+   },
+   {
+    "q": "How does the crow act at first when the fox speaks to her?",
+    "options": [
+     "She is suspicious and says nothing",
+     "She flies away",
+     "She sings at once"
+    ],
+    "answer": 0,
+    "qHe": "איך העורבת מתנהגת בהתחלה כשהשועל מדבר אליה?"
+   },
+   {
+    "q": "What does the fox say about the crow's feathers?",
+    "options": [
+     "They are so dirty",
+     "They are so shiny",
+     "They are so small"
+    ],
+    "answer": 1,
+    "qHe": "מה השועל אומר על הנוצות של העורבת?"
+   },
+   {
+    "q": "What does the fox say he can tell everyone the crow is?",
+    "options": [
+     "The fastest bird",
+     "The queen of all birds",
+     "The biggest bird"
+    ],
+    "answer": 1,
+    "qHe": "מה השועל אומר שהוא יוכל לספר לכולם שהעורבת היא?"
    }
   ]
  },
@@ -316,6 +606,106 @@
     ],
     "answer": 1,
     "qHe": "איך הטייסים שולטים בכיוון המטוס?"
+   },
+   {
+    "q": "Where are Squeaks and the host going?",
+    "options": [
+     "To the beach",
+     "To a farm",
+     "To a museum"
+    ],
+    "answer": 2,
+    "qHe": "לאן סקוויקס והמנחה נוסעים?"
+   },
+   {
+    "q": "How does Squeaks feel about the trip?",
+    "options": [
+     "Very sleepy",
+     "A little nervous",
+     "Angry"
+    ],
+    "answer": 1,
+    "qHe": "איך סקוויקס מרגיש לגבי הנסיעה?"
+   },
+   {
+    "q": "What is true about an airplane's wings?",
+    "options": [
+     "The airplane does not flap them, but it needs them to fly",
+     "The airplane flaps them like a bird",
+     "The airplane does not need them"
+    ],
+    "answer": 0,
+    "qHe": "מה נכון לגבי כנפי מטוס?"
+   },
+   {
+    "q": "Who turns on the engines when the airplane is ready to take off?",
+    "options": [
+     "The airport workers",
+     "The pilot",
+     "The passengers"
+    ],
+    "answer": 1,
+    "qHe": "מי מפעיל את המנועים כשהמטוס מוכן להמראה?"
+   },
+   {
+    "q": "What do the engines push the airplane along the ground on?",
+    "options": [
+     "Rails",
+     "Little wheels",
+     "Skis"
+    ],
+    "answer": 1,
+    "qHe": "על מה המנועים דוחפים את המטוס על הקרקע?"
+   },
+   {
+    "q": "What is air pressure?",
+    "options": [
+     "The sound of the engines",
+     "The speed of the wind",
+     "The push that air puts on things, including down on us all the time"
+    ],
+    "answer": 2,
+    "qHe": "מהו לחץ אוויר?"
+   },
+   {
+    "q": "Why does the air over the top of the wing have to move faster?",
+    "options": [
+     "It has to get over the rounded top edge",
+     "The engines blow it",
+     "The wheels push it"
+    ],
+    "answer": 0,
+    "qHe": "למה האוויר מעל הכנף צריך לנוע מהר יותר?"
+   },
+   {
+    "q": "Who controls how high the airplane is lifted?",
+    "options": [
+     "The pilots",
+     "The passengers",
+     "The air"
+    ],
+    "answer": 0,
+    "qHe": "מי שולט בגובה שאליו המטוס מורם?"
+   },
+   {
+    "q": "What can the special panels on the wings and tail do?",
+    "options": [
+     "Change the way air moves around the wings",
+     "Make the engines louder",
+     "Turn the wheels"
+    ],
+    "answer": 0,
+    "qHe": "מה הלוחות המיוחדים בכנפיים ובזנב יכולים לעשות?"
+   },
+   {
+    "q": "How does understanding something help Squeaks?",
+    "options": [
+     "It can make it a lot less scary",
+     "It makes the trip shorter",
+     "It makes him hungry"
+    ],
+    "answer": 0,
+    "qHe": "איך הבנה של משהו עוזרת לסקוויקס?"
    }
   ]
  },
@@ -376,6 +766,106 @@
     ],
     "answer": 1,
     "qHe": "אילו עצים נשארים ירוקים כל הסתיו והחורף?"
+   },
+   {
+    "q": "What are pigments?",
+    "options": [
+     "Colorful chemicals inside the leaves",
+     "Tiny insects on the leaves",
+     "Parts of the tree's roots"
+    ],
+    "answer": 0,
+    "qHe": "מהם פיגמנטים?"
+   },
+   {
+    "q": "Which colors do the other pigments in leaves have?",
+    "options": [
+     "Red, yellow, orange and even purple",
+     "Only blue",
+     "Only black and white"
+    ],
+    "answer": 0,
+    "qHe": "איזה צבעים יש לפיגמנטים האחרים בעלים?"
+   },
+   {
+    "q": "Which foods does the host say contain these pigments?",
+    "options": [
+     "Eggs, cheese and fish",
+     "Bread, rice and milk",
+     "Carrots, cabbage and cherries"
+    ],
+    "answer": 2,
+    "qHe": "אילו מאכלים לפי המנחה מכילים את הפיגמנטים האלה?"
+   },
+   {
+    "q": "Which pigment is the only one that helps the plant make sugar?",
+    "options": [
+     "Purple pigment",
+     "Chlorophyll",
+     "Carotene"
+    ],
+    "answer": 1,
+    "qHe": "איזה פיגמנט הוא היחיד שעוזר לצמח לייצר סוכר?"
+   },
+   {
+    "q": "Why is there so much more chlorophyll than other pigments?",
+    "options": [
+     "It is cheaper for the tree",
+     "It is the only pigment that grows",
+     "Its job is so important"
+    ],
+    "answer": 2,
+    "qHe": "למה יש הרבה יותר כלורופיל מפיגמנטים אחרים?"
+   },
+   {
+    "q": "What do leaves use light energy to make?",
+    "options": [
+     "Sugars",
+     "Water",
+     "Wind"
+    ],
+    "answer": 0,
+    "qHe": "מה העלים משתמשים באנרגיית האור כדי לייצר?"
+   },
+   {
+    "q": "What happens to the energy the leaves made as winter approaches?",
+    "options": [
+     "It flows into the tree and gets stashed away",
+     "It stays in the leaves on the ground",
+     "It goes into the air"
+    ],
+    "answer": 0,
+    "qHe": "מה קורה לאנרגיה שהעלים יצרו כשהחורף מתקרב?"
+   },
+   {
+    "q": "When does the tree grow new leaves?",
+    "options": [
+     "When the leaves fall",
+     "When the days start to get longer and warmer",
+     "In the middle of winter"
+    ],
+    "answer": 1,
+    "qHe": "מתי העץ מצמיח עלים חדשים?"
+   },
+   {
+    "q": "What does the host say about the red, yellow and orange colors?",
+    "options": [
+     "They were there all along",
+     "They come from the rain",
+     "They are painted on in autumn"
+    ],
+    "answer": 0,
+    "qHe": "מה המנחה אומר על הצבעים האדום, הצהוב והכתום?"
+   },
+   {
+    "q": "What happens to the days as summer turns into fall?",
+    "options": [
+     "They get shorter",
+     "They stay the same",
+     "They get longer"
+    ],
+    "answer": 0,
+    "qHe": "מה קורה לימים כשהקיץ הופך לסתיו?"
    }
   ]
  },
@@ -436,6 +926,106 @@
     ],
     "answer": 1,
     "qHe": "איך טעם פול קקאו?"
+   },
+   {
+    "q": "What is Squeaks dressed as for Halloween?",
+    "options": [
+     "A pumpkin",
+     "A lion",
+     "A scientist"
+    ],
+    "answer": 1,
+    "qHe": "במה סקוויקס מחופש להאלווין?"
+   },
+   {
+    "q": "Why are cacao trees picky about where they grow?",
+    "options": [
+     "They need lots of heat and water",
+     "They need very dry soil",
+     "They need lots of snow"
+    ],
+    "answer": 0,
+    "qHe": "למה עצי קקאו בררנים לגבי המקום שבו הם גדלים?"
+   },
+   {
+    "q": "Why does the cacao tree stay close to the ground?",
+    "options": [
+     "People cut it down",
+     "It does not do well in bright sun, so it grows in the shade of taller trees",
+     "It is too heavy to grow tall"
+    ],
+    "answer": 1,
+    "qHe": "למה עץ הקקאו נשאר קרוב לאדמה?"
+   },
+   {
+    "q": "What color are the flowers of the cacao tree?",
+    "options": [
+     "White",
+     "Yellow",
+     "Red"
+    ],
+    "answer": 0,
+    "qHe": "באיזה צבע הפרחים של עץ הקקאו?"
+   },
+   {
+    "q": "How long can it take for the pods to be ready?",
+    "options": [
+     "Two years",
+     "Six months",
+     "One week"
+    ],
+    "answer": 1,
+    "qHe": "כמה זמן יכול לקחת עד שהתרמילים מוכנים?"
+   },
+   {
+    "q": "What do people do with the beans and pulp after scooping them out?",
+    "options": [
+     "Put them in big wooden boxes and leave them for about a week",
+     "Put them straight into ovens",
+     "Throw them away"
+    ],
+    "answer": 0,
+    "qHe": "מה עושים עם הפולים והציפה אחרי שמוציאים אותם?"
+   },
+   {
+    "q": "What happens to the white pulp during that week?",
+    "options": [
+     "It grows into new trees",
+     "It turns into chocolate",
+     "It turns into liquid"
+    ],
+    "answer": 2,
+    "qHe": "מה קורה לציפה הלבנה במהלך אותו שבוע?"
+   },
+   {
+    "q": "What do they do to the inside of the beans at the factory?",
+    "options": [
+     "They smash and grind it until it is a thin paste",
+     "They plant it",
+     "They freeze it"
+    ],
+    "answer": 0,
+    "qHe": "מה עושים לפנים של הפולים במפעל?"
+   },
+   {
+    "q": "What does the factory mix the paste with to make a chocolate bar?",
+    "options": [
+     "Salt and water",
+     "Flour and eggs",
+     "Sugar and milk"
+    ],
+    "answer": 2,
+    "qHe": "במה המפעל מערבב את המחית כדי להכין חפיסת שוקולד?"
+   },
+   {
+    "q": "What is a mold?",
+    "options": [
+     "A bowl that is specially shaped like a chocolate bar",
+     "A big oven",
+     "A kind of cacao pod"
+    ],
+    "answer": 0,
+    "qHe": "מהו תבנית (mold)?"
    }
   ]
  },
@@ -496,6 +1086,106 @@
      "The cool atmosphere"
     ],
     "answer": 2
+   },
+   {
+    "q": "What does the host say about the glass of water?",
+    "options": [
+     "It came from a bottle in a store",
+     "It is brand new",
+     "It has been around the world many times"
+    ],
+    "answer": 2,
+    "qHe": "מה המנחה אומר על כוס המים?"
+   },
+   {
+    "q": "What does the water cycle explain?",
+    "options": [
+     "How to make clouds in a kitchen",
+     "Why the Sun is hot",
+     "The way water moves on, above and below the Earth"
+    ],
+    "answer": 2,
+    "qHe": "מה מחזור המים מסביר?"
+   },
+   {
+    "q": "Which three states can water be in?",
+    "options": [
+     "Ice, oil and steam",
+     "Rain, snow and fog",
+     "Ice, liquid water and water vapor"
+    ],
+    "answer": 2,
+    "qHe": "באילו שלושה מצבים מים יכולים להיות?"
+   },
+   {
+    "q": "What is an example of evaporation?",
+    "options": [
+     "Water falling as rain",
+     "Drying off in the hot Sun after a dip in the pool",
+     "Ice melting in a freezer"
+    ],
+    "answer": 1,
+    "qHe": "מה דוגמה לאידוי?"
+   },
+   {
+    "q": "What happens to water vapor as it rises higher into the atmosphere?",
+    "options": [
+     "It gets hotter",
+     "It cools",
+     "It disappears"
+    ],
+    "answer": 1,
+    "qHe": "מה קורה לאדי מים כשהם עולים גבוה באטמוספרה?"
+   },
+   {
+    "q": "What are clouds made of?",
+    "options": [
+     "Smoke from factories",
+     "Cotton",
+     "Small drops of condensed water"
+    ],
+    "answer": 2,
+    "qHe": "ממה עשויים עננים?"
+   },
+   {
+    "q": "How many cloud droplets does it take to make one raindrop?",
+    "options": [
+     "Two",
+     "Millions",
+     "Ten"
+    ],
+    "answer": 1,
+    "qHe": "כמה טיפות ענן צריך כדי ליצור טיפת גשם אחת?"
+   },
+   {
+    "q": "What can happen to water after it falls to the ground?",
+    "options": [
+     "It can run to streams and rivers and join the ocean, or soak into the ground",
+     "It always goes straight back to the clouds",
+     "It disappears for ever"
+    ],
+    "answer": 0,
+    "qHe": "מה יכול לקרות למים אחרי שהם נופלים לאדמה?"
+   },
+   {
+    "q": "What do we have the water cycle to thank for?",
+    "options": [
+     "Weather events like hurricanes, blizzards and rain storms",
+     "The light of the Sun",
+     "The tides of the sea"
+    ],
+    "answer": 0,
+    "qHe": "על מה אנחנו אסירי תודה למחזור המים?"
+   },
+   {
+    "q": "In the kitchen experiment, what does the hot water represent?",
+    "options": [
+     "The clouds",
+     "The rain",
+     "Water that has been heated by the Sun"
+    ],
+    "answer": 2,
+    "qHe": "בניסוי במטבח, מה מייצגים המים החמים?"
    }
   ]
  },
@@ -556,6 +1246,106 @@
     ],
     "answer": 1,
     "qHe": "מהם כוכבים נופלים באמת?"
+   },
+   {
+    "q": "What is gravity?",
+    "options": [
+     "The force that keeps us from flying off the surface of the Earth",
+     "A kind of light",
+     "The wind in space"
+    ],
+    "answer": 0,
+    "qHe": "מהו כוח המשיכה?"
+   },
+   {
+    "q": "Where does gravity pull things?",
+    "options": [
+     "Toward the Sun",
+     "Toward the Earth's center",
+     "Straight up"
+    ],
+    "answer": 1,
+    "qHe": "לאן כוח המשיכה מושך דברים?"
+   },
+   {
+    "q": "Which scientist found that gravity also depends on how far apart two objects are?",
+    "options": [
+     "Albert Einstein",
+     "Isaac Newton",
+     "Galileo"
+    ],
+    "answer": 1,
+    "qHe": "איזה מדען גילה שכוח המשיכה תלוי גם במרחק בין שני עצמים?"
+   },
+   {
+    "q": "Which objects have gravity between them?",
+    "options": [
+     "Only things in space",
+     "Any objects that have mass",
+     "Only planets"
+    ],
+    "answer": 1,
+    "qHe": "בין אילו עצמים יש כוח משיכה?"
+   },
+   {
+    "q": "What do objects with a greater mass have?",
+    "options": [
+     "A stronger pull of gravity",
+     "A weaker pull of gravity",
+     "No gravity at all"
+    ],
+    "answer": 0,
+    "qHe": "מה יש לעצמים עם מסה גדולה יותר?"
+   },
+   {
+    "q": "In the model, what do the globe and the marble represent?",
+    "options": [
+     "Two planets",
+     "The Sun and the Moon",
+     "The Earth and a piece of space rock"
+    ],
+    "answer": 2,
+    "qHe": "במודל, מה מייצגים הגלובוס והגולה?"
+   },
+   {
+    "q": "What happens to the pull of gravity when two objects get closer together?",
+    "options": [
+     "It gets weaker",
+     "It gets stronger",
+     "It disappears"
+    ],
+    "answer": 1,
+    "qHe": "מה קורה לכוח המשיכה כששני עצמים מתקרבים?"
+   },
+   {
+    "q": "Does the Moon pull on a spaceship as strongly as the Earth does?",
+    "options": [
+     "No, the Moon has no gravity",
+     "Yes, exactly the same",
+     "No, the Moon has a smaller mass and less pull"
+    ],
+    "answer": 2,
+    "qHe": "האם הירח מושך חללית בחוזקה כמו כדור הארץ?"
+   },
+   {
+    "q": "What happens when the ship gets closer to the Moon than the Earth?",
+    "options": [
+     "The Moon's gravity pulls the ship toward it, so the astronauts can land",
+     "The ship falls back to the Earth",
+     "The ship stops moving"
+    ],
+    "answer": 0,
+    "qHe": "מה קורה כשהחללית קרובה לירח יותר מאשר לכדור הארץ?"
+   },
+   {
+    "q": "What does the host joke that you could name after the host?",
+    "options": [
+     "A star",
+     "A crater",
+     "A planet"
+    ],
+    "answer": 1,
+    "qHe": "מה אפשר לקרוא על שם המנחה, לפי הבדיחה?"
    }
   ]
  },
@@ -611,6 +1401,96 @@
      "One hour"
     ],
     "answer": 0
+   },
+   {
+    "q": "What two kinds of neural tissue do our brains have?",
+    "options": [
+     "Red matter and blue matter",
+     "Grey matter and white matter",
+     "Muscle and bone"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What does the grey matter do?",
+    "options": [
+     "It pumps blood",
+     "It processes information in the brain",
+     "It stores fat"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What is white matter mostly made of?",
+    "options": [
+     "Muscle cells",
+     "Water and salt",
+     "Fatty tissue and nerve fibers"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "What do some studies in mice suggest about repetition?",
+    "options": [
+     "It makes the brain smaller",
+     "It makes the muscles remember",
+     "It increases the layers of myelin that insulate the axons"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Do muscles themselves have memory, according to the video?",
+    "options": [
+     "No, it may be the myelination of neural pathways instead",
+     "Only the muscles of athletes do",
+     "Yes, muscles remember every move"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Which words describe effective practice?",
+    "options": [
+     "Long, relaxed, and repeating what is easy",
+     "Fast, loud, and with no breaks",
+     "Consistent, intensely focused, and targeting weaknesses at the edge of one's abilities"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "What is one tip for effective practice?",
+    "options": [
+     "Start out slowly or in slow-motion",
+     "Start at top speed",
+     "Practice only when you feel like it"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "How many hours a week do many top athletes, musicians and dancers spend on their craft?",
+    "options": [
+     "50-60 hours",
+     "100-110 hours",
+     "5-6 hours"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "How do many elite performers divide their practice time?",
+    "options": [
+     "Into multiple daily practice sessions of limited duration",
+     "Only on weekends",
+     "Into one very long session"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Which were the root of most distractions in the study?",
+    "options": [
+     "Hunger and thirst",
+     "Noise from the street",
+     "Laptops, smartphones, and particularly Facebook"
+    ],
+    "answer": 2
    }
   ]
  },
@@ -664,6 +1544,96 @@
      "It is not visible to animals",
      "Very few nanostructures scatter only violet, and its energetic wavelengths are easily absorbed by pigments",
      "It only exists at night"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Which two factors drive the rarity of color in nature?",
+    "options": [
+     "Light and sound",
+     "Physics and evolution",
+     "Heat and cold"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Which kind of colors are most naturally occurring colors?",
+    "options": [
+     "Structural colors",
+     "Colors made by screens",
+     "Absorption-based colors"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Which pigment absorbs blue and red wavelengths to produce green?",
+    "options": [
+     "Chlorophyll",
+     "Melanin",
+     "Carotenoid"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "When do carotenoids become visible?",
+    "options": [
+     "Only at night",
+     "Each fall, when chlorophyll gets broken down",
+     "Each spring, when new leaves grow"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "About how many types of carotenoids are there?",
+    "options": [
+     "About 11",
+     "Over 1,100",
+     "Exactly 2"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Which is the most common structural color?",
+    "options": [
+     "Blue",
+     "Red",
+     "Violet"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "What do fruits and flowers that appear blue actually have?",
+    "options": [
+     "Blue pigments",
+     "No pigments at all",
+     "Pigments that are red or purple"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "What does the video say about animals and rocks that scatter red light?",
+    "options": [
+     "Almost all of them do",
+     "Only a handful do, and none scatter red light exclusively",
+     "They scatter blue light too, so they look blue"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What is purple, compared with violet?",
+    "options": [
+     "Purple is the same as violet",
+     "Purple has a higher energy than violet",
+     "Purple is a combination of red and blue light, while violet is a small part of the spectrum"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Which butterfly has iridescent violet wings?",
+    "options": [
+     "The blue morpho",
+     "The purple emperor",
+     "The monarch"
     ],
     "answer": 1
    }
@@ -721,6 +1691,96 @@
      "By adding a condition: if one person remains unpaired, add 1"
     ],
     "answer": 2
+   },
+   {
+    "q": "How does the narrator count the people in a room?",
+    "options": [
+     "He asks each person to count",
+     "He points at each person, one at a time, and counts up from 0",
+     "He counts them all at once in his head"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What is pseudocode?",
+    "options": [
+     "A secret language of computers",
+     "A kind of virus",
+     "English-like syntax that resembles a programming language"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "What does the first line \"Let n equal 0\" do?",
+    "options": [
+     "It starts a loop",
+     "It declares a variable called n and sets its value to zero",
+     "It stops the algorithm"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Why is the variable called n?",
+    "options": [
+     "Because n is the only letter a computer can use",
+     "Because it stands for \"nobody\"",
+     "It is just a convention: it could have been called almost anything"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "What does the indentation of line 3 show?",
+    "options": [
+     "That line 3 is the step that repeats",
+     "That line 3 is the end of the algorithm",
+     "That line 3 is a mistake"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "What happens in the first algorithm when there are zero people in the room?",
+    "options": [
+     "Line 3 does not execute, and n stays zero, which is correct",
+     "The algorithm counts forever",
+     "The algorithm crashes"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "How much faster is counting two people at a time?",
+    "options": [
+     "The same speed",
+     "Ten times as fast",
+     "Twice as fast"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "What does it mean that an algorithm is \"buggy\"?",
+    "options": [
+     "It is very old",
+     "It has a mistake",
+     "It is very fast"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What is a branch, in the new pseudocode?",
+    "options": [
+     "A type of variable",
+     "A condition that only executes in some cases",
+     "A kind of loop"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Who can follow an algorithm?",
+    "options": [
+     "Both computers and humans",
+     "Only programmers",
+     "Only computers"
+    ],
+    "answer": 0
    }
   ]
  },
@@ -776,6 +1836,96 @@
      "Pressure, temperature and chemical environment"
     ],
     "answer": 2
+   },
+   {
+    "q": "What drives the groundwater toward the surface at Yellowstone?",
+    "options": [
+     "The heat from the young igneous rocks",
+     "The Moon",
+     "The wind"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Into how many families does a crystalline material's atomic arrangement fall?",
+    "options": [
+     "Six",
+     "Twenty",
+     "Two"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Which of these has a crystalline structure, according to the video?",
+    "options": [
+     "Fog",
+     "Plain air",
+     "Sugar"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Which atoms make up galena?",
+    "options": [
+     "Lead and sulfur",
+     "Silicon and oxygen",
+     "Carbon and hydrogen"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "What is the signature shape of a quartz crystal?",
+    "options": [
+     "A flat sheet",
+     "A six-sided column with pointed tips",
+     "A cube"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Into which shapes can diamonds grow?",
+    "options": [
+     "Either cubes or octahedrons",
+     "Only spheres",
+     "Only the shapes of jewelry"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "At which temperatures do diamonds tend to grow into cubes?",
+    "options": [
+     "Higher temperatures",
+     "Any temperature, it makes no difference",
+     "Lower temperatures"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Do diamonds naturally grow into the shapes found in jewelry?",
+    "options": [
+     "Yes, they grow that way in the mantle",
+     "Yes, but only in glass",
+     "No, those diamonds have been cut to showcase sparkle and clarity"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "What is special about turquoise?",
+    "options": [
+     "It is made of glass",
+     "It always grows into cubes",
+     "It does not grow into any discernible geometric shape in most conditions"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Where do crystals have powerful applications, according to the video?",
+    "options": [
+     "In materials science and medicine",
+     "In weather forecasting",
+     "In cooking"
+    ],
+    "answer": 0
    }
   ]
  },
@@ -831,6 +1981,96 @@
      "Counting backwards"
     ],
     "answer": 0
+   },
+   {
+    "q": "Which rule are most of us warned not to break?",
+    "options": [
+     "Don't add negative numbers",
+     "Don't divide by zero",
+     "Don't multiply by ten"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What is ten divided by one-millionth?",
+    "options": [
+     "One-tenth",
+     "One million",
+     "10 million"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "What is the difference between \"tends toward infinity\" and \"equals infinity\"?",
+    "options": [
+     "Infinity is a number that you can reach by dividing",
+     "There is no difference",
+     "Dividing 10 by numbers that tend toward zero gives answers that tend toward infinity, which is not the same as being equal to it"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Dividing by a number is essentially the reverse of what?",
+    "options": [
+     "Adding it",
+     "Multiplying by it",
+     "Subtracting it"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What is the multiplicative inverse of 10?",
+    "options": [
+     "Minus ten",
+     "Ten",
+     "One-tenth"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "What is the product of any number and its multiplicative inverse?",
+    "options": [
+     "Always zero",
+     "Always one",
+     "Always ten"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What would the multiplicative inverse of zero need to do?",
+    "options": [
+     "Give one when multiplied by zero",
+     "Give zero when multiplied by one",
+     "Be a negative number"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "What is the Riemann sphere?",
+    "options": [
+     "Something that involves dividing by zero by a different method",
+     "A kind of calculator",
+     "A famous equation"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "When could \"one equals two\" be mathematically valid?",
+    "options": [
+     "If we only used even numbers",
+     "If one, two, and every other number were equal to zero",
+     "If we counted backwards"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What does the video encourage at the end?",
+    "options": [
+     "Avoiding math completely",
+     "Never breaking any math rules",
+     "Experimenting with breaking mathematical rules to invent fun new worlds"
+    ],
+    "answer": 2
    }
   ]
  }
