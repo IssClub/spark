@@ -72,17 +72,38 @@ export function videosScreen({ go }) {
       src: embedUrl(v.yt), title: v.title, allow: 'accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen', allowfullscreen: true, loading: 'lazy' }));
     const exit = el('button', { class: 'vid-exit', type: 'button', 'aria-label': 'יציאה ממסך מלא', onclick: () => setFull(false) }, '✕ סגירה');
     frame.append(exit);
-    // מסך מלא: קודם מסך מלא אמיתי של הנגן עצמו (הנגן של יוטיוב יודע להתאים את עצמו למסך), ובמכשיר שלא תומך
-    // (למשל אייפון) שכבת CSS שממלאת את המסך בקופסה בדיוק ביחס 16:9, בלי חיתוך.
+    // מסך מלא: במכשיר שתומך, מסך מלא אמיתי של הנגן עצמו. אחרת (אייפון) שכבה שחורה שממלאת את המסך, והנגן בתוכה
+    // בגודל שמחושב ב-JS מהגודל האמיתי של השכבה (בלי תלות ביחידות vh/dvh ובלי טרנספורם), ביחס 16:9 וממורכז בתוך אזורי הבטיחות.
     const player = frame.querySelector('iframe');
-    async function setFull(on) {
-      if (!on) { frame.classList.remove('vid-full'); try { screen.orientation?.unlock?.(); if (document.fullscreenElement) await document.exitFullscreen(); } catch { /* אין מה לשחרר */ } return; }
-      if (player.requestFullscreen) {
-        try { await player.requestFullscreen(); await screen.orientation?.lock?.('landscape').catch(() => {}); return; } catch { /* ננסה שכבת CSS */ }
-      }
-      frame.classList.add('vid-full');
+    let manual = false;
+    const isFull = () => frame.classList.contains('vid-full');
+    function fit() {
+      if (!isFull()) return;
+      const cs = getComputedStyle(frame);
+      const cw = frame.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      const ch = frame.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      const w = Math.floor(Math.min(cw, (ch * 16) / 9));
+      player.style.width = `${w}px`; player.style.height = `${Math.floor((w * 9) / 16)}px`;
     }
+    function enter() { frame.classList.add('vid-full'); requestAnimationFrame(fit); }
+    function leave() { manual = false; frame.classList.remove('vid-full'); player.style.width = ''; player.style.height = ''; }
+    async function setFull(on) {
+      if (!on) { leave(); try { screen.orientation?.unlock?.(); if (document.fullscreenElement) await document.exitFullscreen(); } catch { /* אין מה לשחרר */ } return; }
+      if (player.requestFullscreen) {
+        try { await player.requestFullscreen(); await screen.orientation?.lock?.('landscape').catch(() => {}); return; } catch { /* ננסה שכבה */ }
+      }
+      manual = true; enter();
+    }
+    // סיבוב הטלפון לרוחב: מסך מלא אוטומטי; חזרה לאורך: יציאה (אלא אם נכנסו ידנית)
+    const onResize = () => {
+      if (!frame.isConnected) { removeEventListener('resize', onResize); removeEventListener('orientationchange', onTurn); return; }
+      const landscape = innerWidth > innerHeight && innerHeight < 520;
+      if (landscape && !isFull()) enter(); else if (!landscape && isFull() && !manual) leave(); else fit();
+    };
+    const onTurn = () => setTimeout(onResize, 300);
+    addEventListener('resize', onResize); addEventListener('orientationchange', onTurn);
     document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) { try { screen.orientation?.unlock?.(); } catch { /* ok */ } } });
+    setTimeout(onResize, 50); // אם כבר מסובבים לרוחב
     root.replaceChildren(
       el('button', { class: 'icon-btn', type: 'button', 'aria-label': 'חזרה', onclick: () => list(videos), html: icons.back() }),
       el('h1', { class: 'h2' }, v.title),
