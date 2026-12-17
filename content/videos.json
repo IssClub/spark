@@ -1,0 +1,344 @@
+[
+ {
+  "yt": "TgnjPudDyLk",
+  "title": "The Dog and his Bone",
+  "titleHe": "הכלב והעצם",
+  "level": 1,
+  "questions": [
+   {
+    "q": "Where does the dog find the bone?",
+    "qHe": "איפה הכלב מוצא את העצם?",
+    "options": [
+     "In a trash can",
+     "In the park",
+     "On a bridge"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "What does the dog see in the water?",
+    "qHe": "מה הכלב רואה במים?",
+    "options": [
+     "A fish with a bone",
+     "Another dog with a bone",
+     "A boat"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What happens when the dog barks?",
+    "qHe": "מה קורה כשהכלב נובח?",
+    "options": [
+     "The other dog runs away",
+     "He finds a bigger bone",
+     "His bone drops into the water"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "What is the moral of the story?",
+    "qHe": "מה המוסר של הסיפור?",
+    "options": [
+     "Dogs love water",
+     "Be happy with what you have",
+     "Always run home fast"
+    ],
+    "answer": 1
+   }
+  ],
+  "ageMin": 7,
+  "channel": "The Fable Cottage"
+ },
+ {
+  "yt": "9Q2t6o5TlwI",
+  "title": "The Bear and the Bee",
+  "titleHe": "הדוב והדבורה",
+  "level": 2,
+  "questions": [
+   {
+    "q": "Why does Mr Bear go to the forest?",
+    "qHe": "למה מר דוב הולך ליער?",
+    "options": [
+     "To find honey",
+     "To meet Mrs Bear",
+     "To buy a stick"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Where does the first bee sting Mr Bear?",
+    "qHe": "איפה הדבורה הראשונה עוקצת את הדוב?",
+    "options": [
+     "On his ear",
+     "On his elbow",
+     "On his nose"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "What happens after he smashes the beehive?",
+    "qHe": "מה קורה אחרי שהוא מנפץ את הכוורת?",
+    "options": [
+     "Thousands of bees chase him",
+     "The bees say sorry",
+     "The honey falls down"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "What is the moral of the story?",
+    "qHe": "מה המוסר של הסיפור?",
+    "options": [
+     "Bears should never eat honey",
+     "Small animals are always faster",
+     "A hot temper always gets you into trouble"
+    ],
+    "answer": 2
+   }
+  ],
+  "ageMin": 7,
+  "channel": "The Fable Cottage"
+ },
+ {
+  "yt": "VLpSxHwfU04",
+  "title": "How Airplanes Fly",
+  "titleHe": "איך מטוסים עפים",
+  "level": 3,
+  "questions": [
+   {
+    "q": "What is thrust?",
+    "qHe": "מהו thrust?",
+    "options": [
+     "The air that pushes down on us",
+     "The push from the engines that moves the plane forward",
+     "The special panels on the wings"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What is the shape of an airplane wing?",
+    "qHe": "מה צורת הכנף של מטוס?",
+    "options": [
+     "Flat on the bottom and rounded on the top",
+     "Rounded on the bottom and flat on the top",
+     "Flat on both sides"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Why does the air push the wing up?",
+    "qHe": "למה האוויר דוחף את הכנף למעלה?",
+    "options": [
+     "The engines flap the wings",
+     "The wheels push against the ground",
+     "The slower air under the wing pushes more than the faster air above it"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "What is the force that lifts the airplane called?",
+    "qHe": "איך נקרא הכוח שמרים את המטוס?",
+    "options": [
+     "Lift",
+     "Thrust",
+     "Speed"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "How do pilots control where the airplane goes?",
+    "qHe": "איך הטייסים שולטים בכיוון המטוס?",
+    "options": [
+     "With the wheels",
+     "With the engines and special panels on the wings and tail",
+     "By flapping the wings"
+    ],
+    "answer": 1
+   }
+  ],
+  "ageMin": 10,
+  "channel": "SciShow Kids"
+ },
+ {
+  "yt": "z5G4NCwWUxY",
+  "title": "The Great Aqua Adventure (the water cycle)",
+  "titleHe": "מחזור המים",
+  "level": 4,
+  "questions": [
+   {
+    "q": "What gives energy to the water cycle?",
+    "qHe": "מה נותן אנרגיה למחזור המים?",
+    "options": [
+     "The wind",
+     "The Sun",
+     "The ocean floor"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What is evaporation?",
+    "qHe": "מהי אידוי (evaporation)?",
+    "options": [
+     "Liquid water turning into water vapor",
+     "Water vapor turning into rain",
+     "Snow turning into ice"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "What happens during condensation?",
+    "qHe": "מה קורה בעיבוי (condensation)?",
+    "options": [
+     "Water soaks into the ground",
+     "Rain falls from the clouds",
+     "Water vapor cools and turns into drops that form clouds"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "What is precipitation?",
+    "qHe": "מהי משקעים (precipitation)?",
+    "options": [
+     "Water falling from clouds as rain, snow, sleet or hail",
+     "Water rising from the ocean",
+     "Water moving under the ground"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "In the kitchen experiment, what does the plastic wrap with ice cubes represent?",
+    "qHe": "בניסוי במטבח, מה מייצגת עטיפת הניילון עם קוביות הקרח?",
+    "options": [
+     "The Sun",
+     "The ocean",
+     "The cool atmosphere"
+    ],
+    "answer": 2
+   }
+  ],
+  "ageMin": 10,
+  "channel": "Crash Course Kids"
+ },
+ {
+  "yt": "dqONk48l5vY",
+  "title": "What would happen if you didn't sleep?",
+  "titleHe": "מה יקרה אם לא נישן?",
+  "level": 5,
+  "questions": [
+   {
+    "q": "How long did Randy Gardner stay awake?",
+    "qHe": "כמה זמן רנדי גרדנר נשאר ער?",
+    "options": [
+     "48 hours",
+     "3 days",
+     "264 hours (11 days)"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "According to the video, how many hours of sleep do adolescents need each night?",
+    "qHe": "לפי הסרטון, כמה שעות שינה צריכים מתבגרים בלילה?",
+    "options": [
+     "About ten",
+     "Seven to eight",
+     "Four to five"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "As this chemical builds up in the brain, it increases the urge to sleep. What is it?",
+    "qHe": "כשהחומר הזה מצטבר במוח, הוא מגביר את הצורך לישון. מהו?",
+    "options": [
+     "Caffeine",
+     "Cerebrospinal fluid",
+     "Adenosine"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "How does caffeine work?",
+    "qHe": "איך קפאין פועל?",
+    "options": [
+     "It blocks adenosine's receptor pathways",
+     "It repairs DNA",
+     "It slows down the heart rate"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "What is the glymphatic system?",
+    "qHe": "מהי המערכת הגלימפטית?",
+    "options": [
+     "A system that makes us feel tired",
+     "A clean-up system that removes waste from the brain and is more active during sleep",
+     "A pathway that carries oxygen to the muscles"
+    ],
+    "answer": 1
+   }
+  ],
+  "ageMin": 14,
+  "channel": "TED-Ed",
+  "matureNote": "בסרטון מוזכרים מוות של אדם שלא ישן, מחלה גנטית נדירה וקטלנית, הזיות ואשליות (\"הלוצינציות\"), וכן נושאים ביולוגיים מורכבים. הוא מיועד לבני 14 ומעלה."
+ },
+ {
+  "yt": "zQGOcOUBi6s",
+  "title": "The Immune System Explained: Bacteria Infection",
+  "titleHe": "מערכת החיסון: זיהום חיידקי",
+  "level": 6,
+  "questions": [
+   {
+    "q": "What is the first barrier of the immune system?",
+    "qHe": "מהו המחסום הראשון של מערכת החיסון?",
+    "options": [
+     "The blood",
+     "The skin",
+     "The lymph node"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Why do neutrophils evolve to die after about five days?",
+    "qHe": "למה נויטרופילים \"מתים\" אחרי כחמישה ימים?",
+    "options": [
+     "They run out of energy",
+     "They turn into macrophages",
+     "To prevent them from causing too much damage"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "What does the dendritic cell do?",
+    "qHe": "מה עושה התא הדנדריטי?",
+    "options": [
+     "It collects parts of the enemy, shows them on its surface, and looks for a matching helper T cell",
+     "It produces antibodies",
+     "It swallows up to 100 intruders"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "What do B cells produce?",
+    "qHe": "מה תאי B מייצרים?",
+    "options": [
+     "Memory cells",
+     "Millions of antibodies",
+     "Healthy skin cells"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Why do memory cells stay behind after the infection?",
+    "qHe": "למה תאי הזיכרון נשארים אחרי הזיהום?",
+    "options": [
+     "To be ready to fight the same enemy if it comes back",
+     "To heal the wound",
+     "To make the body swell"
+    ],
+    "answer": 0
+   }
+  ],
+  "ageMin": 14,
+  "channel": "Kurzgesagt",
+  "matureNote": "בסרטון מוזכרים מוות של תאים ואזכור של \"התאבדות\" כמונח ביולוגי לתאים, זיהומים ופציעה, וביולוגיה מורכבת מאוד באנגלית מתקדמת. הוא מיועד לבני 14 ומעלה."
+ }
+]

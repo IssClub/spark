@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { videoProblems, embedUrl, scoreAnswers, XP_PER_CORRECT } from '../js/video-logic.js';
 import { readFileSync, existsSync } from 'node:fs';
 
-const good = { yt: 'dQw4w9WgXcQ', title: 'T', questions: [{ q: 'Q?', options: ['a', 'b', 'c'], answer: 1 }] };
+const good = { yt: 'dQw4w9WgXcQ', title: 'T', ageMin: 7, questions: [{ q: 'Q?', options: ['a', 'b', 'c'], answer: 1 }] };
 test('רשומה תקינה', () => assert.deepEqual(videoProblems(good), []));
 test('מזהי YouTube שגויים נדחים', () => {
   assert.ok(videoProblems({ ...good, yt: 'short' }).length);
@@ -28,4 +28,13 @@ test('ניקוד', () => {
 test('אם קיים content/videos.json, כל הרשומות בו תקינות', () => {
   if (!existsSync('content/videos.json')) return;
   for (const v of JSON.parse(readFileSync('content/videos.json', 'utf8'))) assert.deepEqual(videoProblems(v), [], v.title);
+});
+
+test('ageMin חובה', () => {
+  assert.ok(videoProblems({ ...good, ageMin: undefined }).length);
+  assert.ok(videoProblems({ ...good, ageMin: 30 }).length);
+});
+test('סרטון רגיש חייב הסבר להורה (matureNote) כשמיועד ל-14+', () => {
+  if (!existsSync('content/videos.json')) return;
+  for (const v of JSON.parse(readFileSync('content/videos.json', 'utf8'))) if (v.ageMin >= 14) assert.ok(v.matureNote, v.title);
 });

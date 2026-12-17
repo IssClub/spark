@@ -31,6 +31,7 @@ import { gamesScreen } from './screens/games.js';
 import { dialogueScreen } from './screens/dialogue.js';
 import { chatScreen } from './screens/chat.js';
 import { videosScreen } from './screens/videos.js';
+import { videoApproveScreen } from './screens/video-approve.js';
 import { fxDemoScreen } from './screens/fx-demo.js';
 
 const screens = {
@@ -59,6 +60,7 @@ const screens = {
   games: gamesScreen,
   chat: chatScreen,
   videos: videosScreen,
+  videoApprove: videoApproveScreen,
   fxDemo: fxDemoScreen,
 };
 
