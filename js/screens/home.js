@@ -2,8 +2,8 @@
 // הכרטיסים של אתגר ומטרה משפחתית מוסתרים עד שלב 3 של הפרויקט (SPEC §13).
 import { el, icons } from '../ui.js';
 import { avatarNode } from '../avatars.js';
-import { session, getActiveProfile, clearActiveProfile, overallLevel } from '../auth.js';
-import { isGuest, exitGuest } from '../guest.js';
+import { session, getActiveProfile, overallLevel } from '../auth.js';
+import { isGuest } from '../guest.js';
 import { listIncoming, loadFamilyGoal, loadWeekCorrect } from '../data.js';
 import { weekKey, defaultTarget, sumCorrect, goalStatus, bonusDue, GOAL_BONUS_XP } from '../goal.js';
 import { weekRange } from '../report.js';
@@ -16,7 +16,6 @@ import { listTasks, loadTaskContext, setTaskStatus, awardXp } from '../data.js';
 import { parseTask, evaluateTask, dueLabel, TASK_XP } from '../tasks.js';
 import { toast } from '../ui.js';
 import { listChallenges } from '../data.js';
-import { APP_VERSION } from '../version.js';
 import { isOpenChallenge, challengeWinner } from '../challenge.js';
 
 // מתהפך ל-true כשהמסך המתאים נבנה (מבחן מיקום: שלב 6, סשן: שלב 5)
@@ -26,104 +25,104 @@ export function homeScreen({ go }) {
   const profile = getActiveProfile();
   const level = overallLevel(profile.id);
   const vocab = session.skills[profile.id]?.vocabulary;
+  const guest = isGuest();
 
   const rank = Math.floor(profile.xp / XP_PER_RANK) + 1;
   const xpInRank = profile.xp % XP_PER_RANK;
-
   const subtitle = profile.placement_done
     ? `רמה ${level} · אוצר מילים ${(vocab ?? 1).toFixed(1)}`
     : `רמה ${level} · עוד בלי מבחן מיקום`;
 
   const header = el('div', { class: 'top-row' },
-    avatarNode(profile, 52),
-    el('div', { style: { flex: 1 } },
-      el('div', { class: 'h2', style: { fontSize: '22px' } }, `היי ${profile.display_name}!`),
-      el('div', { class: 'small muted' }, subtitle),
-    ),
+    avatarNode(profile, 46),
+    el('div', { style: { flex: 1, minWidth: 0 } },
+      el('div', { class: 'h2', style: { fontSize: '21px' } }, `היי ${profile.display_name}!`),
+      el('div', { class: 'small muted' }, subtitle)),
     el('span', { class: 'pill flame', 'aria-label': 'ימים ברצף', html: icons.flame() + `<span>${profile.current_streak}</span>` }),
-  );
+    el('button', { class: 'menu-btn', type: 'button', 'aria-label': 'תפריט', onclick: () => go('menu') }, '⋮'));
 
-  const xpCard = el('div', { class: 'card', style: { borderRadius: '28px', display: 'flex', flexDirection: 'column', gap: '8px', padding: '14px 16px' } },
+  const xpSlim = el('div', { class: 'xp-slim' },
     el('div', { class: 'small muted', style: { display: 'flex', justifyContent: 'space-between' } },
-      el('span', {}, `דרגה ${rank}`),
-      el('span', { class: 'ltr' }, `${xpInRank} / ${XP_PER_RANK} XP`),
-    ),
-    el('div', { class: 'bar' }, el('i', { style: { width: Math.round((xpInRank / XP_PER_RANK) * 100) + '%' } })),
-  );
+      el('span', {}, `דרגה ${rank}`), el('span', { class: 'ltr' }, `${xpInRank} / ${XP_PER_RANK} XP`)),
+    el('div', { class: 'bar' }, el('i', { style: { width: Math.round((xpInRank / XP_PER_RANK) * 100) + '%' } })));
 
-  const step = (n, text) => el('div', { class: 'step' }, el('span', { class: 'step-num' }, n), text);
   const needsPlacement = !profile.placement_done && READY.placement;
   const ready = needsPlacement ? READY.placement : READY.session;
-
-  const practice = el('div', { class: 'card purple big practice' },
+  const chip = (n, text) => el('span', { class: 'chip-step' }, el('b', {}, n), text);
+  const practice = el('div', { class: 'card purple practice home-hero' },
     el('div', { class: 'head' },
-      el('span', { class: 'h3', style: { fontSize: '20px' } }, needsPlacement ? 'נתחיל במבחן קצר' : 'התרגול של היום'),
-      el('span', { class: 'small', style: { color: '#F3EEFF' } }, needsPlacement ? 'כ-4 דקות' : 'כ-10 דקות'),
-    ),
+      el('span', { class: 'h3', style: { fontSize: '21px' } }, needsPlacement ? 'נתחיל במבחן קצר' : 'התרגול של היום'),
+      el('span', { class: 'small', style: { color: '#F3EEFF' } }, needsPlacement ? 'כ-4 דקות' : 'בערך 10 דקות')),
     needsPlacement
-      ? el('p', { style: { fontSize: '15px', lineHeight: 1.5 } }, 'כמה שאלות כמו משחק, כדי ש-Spark יכיר אותך ויתאים לך את התרגול.')
-      : el('div', { class: 'steps' },
-          step(1, 'חזרה על מילים מהימים האחרונים'),
-          step(2, 'מילים חדשות'),
-          step(3, 'משחק'),
-        ),
-    el('button', {
-      class: 'btn btn-yellow lg', style: { marginTop: '4px' }, disabled: !ready,
-      onclick: () => go(needsPlacement ? 'placement' : 'session'),
-    }, 'בוא נתחיל'),
-    !ready && el('div', { class: 'soon' }, 'בקרוב'),
-    el('button', { class: 'btn-pick-game', type: 'button', onclick: () => go('games') }, 'או: בחירת משחק'),
-  );
+      ? el('p', { style: { fontSize: '15px', lineHeight: 1.45, margin: 0 } }, 'כמה שאלות כמו משחק, כדי ש-Spark יכיר אותך ויתאים לך את התרגול.')
+      : el('div', { class: 'chips-steps' }, chip(1, 'חזרה'), chip(2, 'מילים חדשות'), chip(3, 'משחק')),
+    el('button', { class: 'btn btn-yellow lg', disabled: !ready, onclick: () => go(needsPlacement ? 'placement' : 'session') }, 'בוא נתחיל'),
+    needsPlacement && el('button', { class: 'link-btn', type: 'button', style: { color: '#F3EEFF', alignSelf: 'center' }, onclick: () => go('session') }, 'לדלג למבחן ולהתחיל לתרגל'));
 
-  const dialogueCard = el('button', { class: 'card dlg-card', type: 'button', onclick: () => go('dialogue') },
-    el('img', { src: 'content/img/chat-pair.svg', alt: '', width: 64, height: 64 }),
-    el('div', { style: { textAlign: 'right', flex: 1 } },
-      el('div', { class: 'h3', style: { fontSize: '18px' } }, 'תרגול שיחה'),
-      el('div', { class: 'small muted' }, 'שיחה קצרה באנגלית, בקצב שלך')));
+  // אריחים: משחקים, שיחה, צ'אט (עם בועה), סרטונים (רק כשיש סרטונים מתאימים)
+  const tile = (icon, label, sub, onclick, extra) => el('button', { class: 'home-tile', type: 'button', onclick },
+    el('span', { class: 'tile-ico' }, el('img', { src: `content/img/${icon}.svg`, alt: '', width: 36, height: 36 }), extra),
+    el('b', {}, label), el('span', { class: 'small muted' }, sub));
   const chatBadge = el('span', { class: 'chat-badge big', hidden: true });
-  const chatCard = el('button', { class: 'card dlg-card', type: 'button', onclick: () => go('chat') },
-    el('div', { class: 'chat-ico' }, '💬', chatBadge),
-    el('div', { style: { textAlign: 'right', flex: 1 } },
-      el('div', { class: 'h3', style: { fontSize: '18px' } }, 'צ\'אט משפחתי'),
-      el('div', { class: 'small muted' }, 'כותבים הודעות באנגלית לכל המשפחה')));
-  const taskBox = el('div');
-  const guest = isGuest();
+  const tiles = el('div', { class: 'home-tiles' },
+    tile('game', 'משחקים', 'בוחרים משחק בעצמם', () => go('games')),
+    tile('chat-pair', 'שיחה', 'באנגלית, בקול', () => go('dialogue')),
+    !guest && tile('envelope', 'צ\'אט משפחתי', 'הודעות באנגלית', () => go('chat'), chatBadge));
+  loadVideos().then((videos) => {
+    const { open, locked } = accessFor(profile, videos);
+    if (open.length || locked.length) tiles.append(tile('movie', 'סרטונים', 'צופים ועונים', () => go('videos')));
+  });
   if (!guest) watchChatBadge(chatBadge, profile);
-  const videoBox = el('div');
-  fillVideo(videoBox, go, profile);
-  const goalBox = el('div');
-  if (!guest) fillGoal(goalBox, profile);
-  if (!guest) fillTasks(taskBox, profile, go);
-  const challengeBox = el('div');
-  if (!guest) fillChallenges(challengeBox, profile, go);
-  const node = el('div', { class: 'screen', style: { paddingTop: 'calc(env(safe-area-inset-top) + 48px)' } },
+
+  // שורה אחת: משימות, אתגרים ומטרה משפחתית (הפרטים במסך נפרד)
+  const pill = (label) => { const count = el('span', { class: 'pill-count', hidden: true }); return { node: el('button', { class: 'home-pill', type: 'button', onclick: () => go('inbox') }, label, count), count }; };
+  const pTasks = pill('משימות'); const pChal = pill('אתגרים'); const pGoal = pill('מטרה');
+  const pills = el('div', { class: 'home-pills' }, pTasks.node, pChal.node, pGoal.node);
+  if (!guest) loadHomeSummary(profile).then((sum) => {
+    const set = (p, n) => { p.count.hidden = !n; p.count.textContent = String(n); };
+    set(pTasks, sum.tasks); set(pChal, sum.challenges);
+    pGoal.count.hidden = false; pGoal.count.textContent = `${sum.goalPct}%`; pGoal.count.classList.add('green');
+  });
+
+  const node = el('div', { class: 'screen home-one' },
     header,
-    guest && el('div', { class: 'card', style: { background: '#FFF2CC', color: '#8A5300', fontSize: '15px', padding: '10px 14px' } }, 'מצב אורח: ההתקדמות לא נשמרת, וברענון הכול מתחיל מחדש.'),
-    xpCard,
-    practice,
-    dialogueCard,
-    !guest && chatCard,
-    videoBox,
-    goalBox,
-    taskBox,
-    challengeBox,
-    needsPlacement && el('button', { class: 'link-btn', style: { alignSelf: 'center' }, onclick: () => go('session') }, 'לדלג למבחן ולהתחיל לתרגל'),
-    el('div', { style: { marginTop: 'auto', textAlign: 'center' } },
-      guest
-        ? el('button', { class: 'link-btn', onclick: () => { exitGuest(); go('login'); } }, 'יציאה ממצב אורח')
-        : el('button', { class: 'link-btn', onclick: () => { clearActiveProfile(); go('profiles'); } }, 'החלפת פרופיל'),
-      el('button', { class: 'link-btn', onclick: () => go('voice') }, 'בחירת קול'),
-      !guest && el('button', { class: 'link-btn', onclick: () => go('onboarding', { flow: profile.kind === 'parent' ? 'parent' : 'child', next: 'home' }) }, 'איך זה עובד'),
-      !guest && el('button', { class: 'link-btn', onclick: () => go('parentGate') }, 'מסך הורה'),
-      el('div', { class: 'small muted', style: { opacity: .7 } }, `גרסה ${APP_VERSION}`),
-    ),
-  );
+    guest && el('div', { class: 'card', style: { background: '#FFF2CC', color: '#8A5300', fontSize: '14px', padding: '8px 12px' } }, 'מצב אורח: ההתקדמות לא נשמרת.'),
+    xpSlim, practice, tiles, !guest && pills);
   if (level === 1) node.dataset.beginner = '1';
   return node;
 }
 
+/** סיכום למסך הבית: כמה משימות פתוחות, אתגרים ממתינים, ואחוז המטרה המשפחתית (וחגיגה עם בונוס אם הושגה). */
+async function loadHomeSummary(profile) {
+  const out = { tasks: 0, challenges: 0, goalPct: 0 };
+  try { out.tasks = (await listTasks(profile.id)).length; } catch { /* ללא רשת */ }
+  try {
+    if (session.profiles.length > 1) out.challenges = (await listChallenges(profile.id)).incoming.filter((c) => isOpenChallenge(c)).length;
+  } catch { /* ללא רשת */ }
+  try { out.goalPct = (await computeGoal(profile)).st.pct; } catch { /* ללא רשת */ }
+  return out;
+}
+
+/** מצב המטרה המשפחתית של השבוע, ותביעת בונוס XP פעם אחת (עם חגיגה). */
+async function computeGoal(profile) {
+  const wk = weekKey();
+  const [goal, rows] = await Promise.all([loadFamilyGoal(wk), loadWeekCorrect(weekRange().start)]);
+  const learners = session.profiles.filter((p) => p.kind !== 'parent').length;
+  const sums = sumCorrect(rows);
+  const st = goalStatus(goal?.target ?? defaultTarget(learners), sums);
+  const claimKey = `spark.goalBonus.${profile.id}.${wk}`;
+  let bonus = false;
+  if (bonusDue(st, sums.byProfile[profile.id] || 0, localStorage.getItem(claimKey))) {
+    localStorage.setItem(claimKey, '1');
+    awardXp(profile.id, GOAL_BONUS_XP).catch(() => localStorage.removeItem(claimKey));
+    fx.win(); toast(`🎉 המשפחה הגיעה ליעד! קיבלת ${GOAL_BONUS_XP} XP`);
+    bonus = true;
+  }
+  return { st, sums, bonus };
+}
+
 /** משימות פתוחות מההורים: כותרת, התקדמות, ומשימה חופשית עם כפתור "ביצעתי". */
-async function fillTasks(box, profile, go) {
+export async function fillTasks(box, profile, go) {
   try {
     const tasks = await listTasks(profile.id);
     if (!tasks.length) { box.replaceChildren(); return; }
@@ -154,7 +153,7 @@ const seenIds = () => { try { return JSON.parse(localStorage.getItem(SEEN_KEY) |
 const markSeen = (id) => { try { localStorage.setItem(SEEN_KEY, JSON.stringify([...seenIds(), id].slice(-100))); } catch (e) { /* לא קריטי */ } };
 
 /** אתגרים: מה שקיבלתי (לקבל), תוצאות של אתגרים ששלחתי, וכפתור לשלוח אתגר חדש. */
-async function fillChallenges(box, profile, go) {
+export async function fillChallenges(box, profile, go) {
   const byId = (id) => session.profiles.find((p) => p.id === id);
   const sendBtn = el('button', { class: 'btn-outline', type: 'button', style: { alignSelf: 'center' }, onclick: () => go('challengePick') }, 'שלח אתגר');
   try {
@@ -202,41 +201,16 @@ function watchChatBadge(badge, profile) {
   const timer = setInterval(() => { if (!badge.isConnected) return clearInterval(timer); check(); }, 20000);
 }
 
-/** כרטיס המטרה המשפחתית: התקדמות משותפת, תורמים, וחגיגה (עם בונוס XP פעם אחת) כשהושגה. */
-async function fillGoal(box, profile) {
+/** כרטיס המטרה המשפחתית (במסך משימות ואתגרים): התקדמות משותפת ותורמים. */
+export async function fillGoal(box, profile) {
   try {
-    const wk = weekKey();
-    const [goal, rows] = await Promise.all([loadFamilyGoal(wk), loadWeekCorrect(weekRange().start)]);
-    const learners = session.profiles.filter((p) => p.kind !== 'parent').length;
-    const sums = sumCorrect(rows);
-    const st = goalStatus(goal?.target ?? defaultTarget(learners), sums);
-    const claimKey = `spark.goalBonus.${profile.id}.${wk}`;
-    let bonusLine = null;
-    if (bonusDue(st, sums.byProfile[profile.id] || 0, localStorage.getItem(claimKey))) {
-      localStorage.setItem(claimKey, '1');
-      awardXp(profile.id, GOAL_BONUS_XP).catch(() => localStorage.removeItem(claimKey));
-      fx.win();
-      bonusLine = el('div', { class: 'small', style: { fontWeight: 700, color: '#0F8A6F' } }, `🎉 המשפחה הגיעה ליעד! קיבלת ${GOAL_BONUS_XP} XP`);
-    }
+    const { st } = await computeGoal(profile);
     const names = st.top.slice(0, 3).map((t) => `${session.profiles.find((p) => p.id === t.id)?.display_name || '?'} ${t.n}`).join(' · ');
     box.replaceChildren(el('div', { class: 'card', style: { display: 'flex', flexDirection: 'column', gap: '8px' } },
       el('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' } },
         el('b', {}, 'המטרה של המשפחה השבוע'), el('span', { class: 'small muted ltr' }, `${st.total} / ${st.target}`)),
       el('div', { class: 'bar' }, el('i', { style: { width: `${st.pct}%` } })),
       st.done ? el('div', { class: 'small', style: { fontWeight: 700 } }, 'המטרה הושגה! כל הכבוד לכולם') : el('div', { class: 'small muted' }, `עוד ${st.left} תשובות נכונות ביחד`),
-      names && el('div', { class: 'small muted' }, `תורמים: ${names}`),
-      bonusLine));
+      names && el('div', { class: 'small muted' }, `תורמים: ${names}`)));
   } catch { /* בלי רשת: בלי כרטיס */ }
-}
-
-/** כרטיס "סרטון באנגלית": מופיע רק כשיש סרטונים ב-content/videos.json. */
-async function fillVideo(box, go, profile) {
-  const videos = await loadVideos();
-  const { open, locked } = accessFor(profile, videos);
-  if (!open.length && !locked.length) return;
-  box.replaceChildren(el('button', { class: 'card dlg-card', type: 'button', onclick: () => go('videos') },
-    el('div', { style: { fontSize: '40px', width: '64px', textAlign: 'center' } }, '🎬'),
-    el('div', { style: { textAlign: 'right', flex: 1 } },
-      el('div', { class: 'h3', style: { fontSize: '18px' } }, 'סרטון באנגלית'),
-      el('div', { class: 'small muted' }, 'צופים ועונים על שאלות'))));
 }
