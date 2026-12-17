@@ -733,7 +733,7 @@ button.chip-word { border: 0; font: inherit; cursor: pointer; }
 
 /* סרטון בסיבוב לרוחב: הנגן מתכווץ כך שייכנס כולו במסך (בלי גלילה ובלי חיתוך) */
 @media (orientation: landscape) and (max-height: 520px) {
-  .video-watch { padding-top: calc(env(safe-area-inset-top) + 8px); gap: 8px; }
-  .video-watch h1 { display: none; }
-  .video-frame { width: auto; height: 70vh; aspect-ratio: 16 / 9; margin: 0 auto; }
+  .video-watch { padding-top: calc(env(safe-area-inset-top) + 4px); gap: 8px; }
+  .video-watch h1, .video-watch > .icon-btn { display: none; }
+  .video-frame { width: auto; height: 90vh; aspect-ratio: 16 / 9; align-self: center; }
 }
