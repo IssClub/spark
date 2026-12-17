@@ -34,7 +34,7 @@ export function homeScreen({ go }) {
     : `רמה ${level} · עוד בלי מבחן מיקום`;
 
   const header = el('div', { class: 'top-row' },
-    avatarNode(profile, 46),
+    guest ? avatarNode(profile, 46) : el('button', { class: 'avatar-btn', type: 'button', 'aria-label': 'שינוי אווטאר', onclick: () => go('avatarPick') }, avatarNode(profile, 46)),
     el('div', { style: { flex: 1, minWidth: 0 } },
       el('div', { class: 'h2', style: { fontSize: '21px' } }, `היי ${profile.display_name}!`),
       el('div', { class: 'small muted' }, subtitle)),
@@ -48,20 +48,20 @@ export function homeScreen({ go }) {
 
   const needsPlacement = !profile.placement_done && READY.placement;
   const ready = needsPlacement ? READY.placement : READY.session;
-  const chip = (n, text) => el('span', { class: 'chip-step' }, el('b', {}, n), text);
+  const step = (n, text) => el('div', { class: 'step' }, el('span', { class: 'step-num' }, n), text);
   const practice = el('div', { class: 'card purple practice home-hero' },
     el('div', { class: 'head' },
       el('span', { class: 'h3', style: { fontSize: '21px' } }, needsPlacement ? 'נתחיל במבחן קצר' : 'התרגול של היום'),
       el('span', { class: 'small', style: { color: '#F3EEFF' } }, needsPlacement ? 'כ-4 דקות' : 'בערך 10 דקות')),
     needsPlacement
       ? el('p', { style: { fontSize: '15px', lineHeight: 1.45, margin: 0 } }, 'כמה שאלות כמו משחק, כדי ש-Spark יכיר אותך ויתאים לך את התרגול.')
-      : el('div', { class: 'chips-steps' }, chip(1, 'חזרה'), chip(2, 'מילים חדשות'), chip(3, 'משחק')),
+      : el('div', { class: 'steps' }, step(1, 'חזרה על מילים מהימים האחרונים'), step(2, 'מילים חדשות'), step(3, 'משחק')),
     el('button', { class: 'btn btn-yellow lg', disabled: !ready, onclick: () => go(needsPlacement ? 'placement' : 'session') }, 'בוא נתחיל'),
     needsPlacement && el('button', { class: 'link-btn', type: 'button', style: { color: '#F3EEFF', alignSelf: 'center' }, onclick: () => go('session') }, 'לדלג למבחן ולהתחיל לתרגל'));
 
   // אריחים: משחקים, שיחה, צ'אט (עם בועה), סרטונים (רק כשיש סרטונים מתאימים)
   const tile = (icon, label, sub, onclick, extra) => el('button', { class: 'home-tile', type: 'button', onclick },
-    el('span', { class: 'tile-ico' }, el('img', { src: `content/img/${icon}.svg`, alt: '', width: 36, height: 36 }), extra),
+    el('span', { class: 'tile-ico' }, el('img', { src: `content/img/${icon}.svg`, alt: '', width: 54, height: 54 }), extra),
     el('b', {}, label), el('span', { class: 'small muted' }, sub));
   const chatBadge = el('span', { class: 'chat-badge big', hidden: true });
   const tiles = el('div', { class: 'home-tiles' },
@@ -75,8 +75,10 @@ export function homeScreen({ go }) {
   if (!guest) watchChatBadge(chatBadge, profile);
 
   // שורה אחת: משימות, אתגרים ומטרה משפחתית (הפרטים במסך נפרד)
-  const pill = (label) => { const count = el('span', { class: 'pill-count', hidden: true }); return { node: el('button', { class: 'home-pill', type: 'button', onclick: () => go('inbox') }, label, count), count }; };
-  const pTasks = pill('משימות'); const pChal = pill('אתגרים'); const pGoal = pill('מטרה');
+  const pill = (label, onclick) => { const count = el('span', { class: 'pill-count', hidden: true }); return { node: el('button', { class: 'home-pill', type: 'button', onclick }, label, count), count }; };
+  const pTasks = pill('משימות', () => popup(node, 'משימות מההורים', (box) => fillTasks(box, profile, go), 'אין משימות כרגע'));
+  const pChal = pill('אתגרים', () => popup(node, 'אתגרים', (box) => fillChallenges(box, profile, go), 'אין אתגרים כרגע'));
+  const pGoal = pill('מטרה', () => popup(node, 'המטרה של המשפחה', (box) => fillGoal(box, profile), 'המטרה לא נטענה'));
   const pills = el('div', { class: 'home-pills' }, pTasks.node, pChal.node, pGoal.node);
   if (!guest) loadHomeSummary(profile).then((sum) => {
     const set = (p, n) => { p.count.hidden = !n; p.count.textContent = String(n); };
@@ -90,6 +92,21 @@ export function homeScreen({ go }) {
     xpSlim, practice, tiles, !guest && pills);
   if (level === 1) node.dataset.beginner = '1';
   return node;
+}
+
+/** חלון קופץ בתוך מסך הבית: כותרת, תוכן שנטען (fill מחזיר Promise), והודעה אם נשאר ריק. */
+function popup(host, title, fill, emptyText) {
+  const body = el('div', { class: 'pop-body' }, el('div', { class: 'spinner', style: { margin: '12px auto' } }));
+  const overlay = el('div', { class: 'pop-overlay', role: 'dialog', onclick: (e) => { if (e.target === overlay) overlay.remove(); } },
+    el('div', { class: 'pop-card' },
+      el('div', { class: 'pop-head' }, el('b', { style: { fontSize: '19px' } }, title),
+        el('button', { class: 'icon-btn', type: 'button', 'aria-label': 'סגירה', onclick: () => overlay.remove(), html: icons.close() })),
+      body));
+  host.append(overlay);
+  const content = el('div');
+  Promise.resolve(fill(content)).then(() => {
+    body.replaceChildren(content.childElementCount ? content : el('p', { class: 'muted', style: { textAlign: 'center' } }, emptyText));
+  });
 }
 
 /** סיכום למסך הבית: כמה משימות פתוחות, אתגרים ממתינים, ואחוז המטרה המשפחתית (וחגיגה עם בונוס אם הושגה). */

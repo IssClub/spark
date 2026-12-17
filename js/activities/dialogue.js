@@ -52,11 +52,10 @@ function askTurn({ host, ctx, d, node, history, level }) {
     toggle(textEl, showText, 'הצג טקסט', 'הסתר טקסט');
     toggle(heEl, showHe, 'תרגום', 'הסתר תרגום');
     const pcCard = el('div', { class: 'prompt-card dlg-pc' },
-      el('div', { class: 'ltr', style: { display: 'flex', alignItems: 'center', gap: '12px', justifyContent: 'center' } },
-        el('button', { class: 'icon-btn lilac', type: 'button', 'aria-label': 'השמע', style: { width: '64px', height: '64px' }, onclick: () => say(false), html: icons.speaker(30) }),
-        el('button', { class: 'chip-btn', type: 'button', onclick: () => say(true) }, 'לאט')),
+      el('button', { class: 'icon-btn lilac play-big', type: 'button', 'aria-label': 'נגן', onclick: () => say(false), html: icons.play(34) }),
       textEl, heEl,
-      el('div', { class: 'tile-row', style: { gap: '8px', justifyContent: 'center' } }, showText, showHe));
+      el('div', { class: 'tile-row', style: { gap: '8px', justifyContent: 'center' } },
+        el('button', { class: 'chip-btn', type: 'button', onclick: () => say(true) }, 'לאט'), showHe, showText));
     const stage = el('div', { class: 'stage' },
       el('div', { class: 'eyebrow', style: { color: 'var(--pink)' } }, `שיחה · ${d.he}`), log, pcCard);
 
@@ -96,6 +95,7 @@ function askTurn({ host, ctx, d, node, history, level }) {
     const success = (reply) => {
       say2('יפה מאוד!');
       fx.correct(msg, { combo: 1 });
+      fx.star(msg);
       done(reply, attempts === 0);
     };
     const failOnce = (heard) => {

@@ -104,17 +104,13 @@ export function gamesScreen({ go }) {
 
   function pick(options, again) {
     return new Promise((resolve) => {
-      const mascot = createMascot({ size: 84, mood: 'cheer' });
       const cards = options.map((o) => el('button', { class: 'bonus-card', type: 'button', onclick: () => { fx.tap(); resolve(o); } },
-        el('img', { src: `content/img/${o.activity.icon}.svg`, alt: '', width: 52, height: 52 }),
+        el('img', { src: `content/img/${o.activity.icon}.svg`, alt: '', width: 42, height: 42 }),
         el('span', {}, o.activity.he)));
-      host.replaceChildren(el('div', { class: 'stage', style: { paddingTop: '8px' } },
-        mascot.el,
-        el('h2', { class: 'h1', style: { fontSize: '26px' } }, again ? 'עוד משחק?' : 'איזה משחק בא לך?'),
-        el('p', { class: 'muted' }, 'בחר משחק, אפשר לשחק כמה שרוצים.'),
-        el('div', { class: 'bonus-grid' }, cards),
+      host.replaceChildren(el('div', { class: 'stage', style: { paddingTop: '0', gap: '10px' } },
+        el('h2', { class: 'h1', style: { fontSize: '24px' } }, again ? 'עוד משחק?' : 'איזה משחק בא לך?'),
+        el('div', { class: 'bonus-grid compact' }, cards),
         el('button', { class: 'btn btn-ghost', type: 'button', style: { marginTop: 'auto' }, onclick: () => resolve(null) }, 'חזרה למסך הבית')));
-      mascot.jump();
     });
   }
 

@@ -16,6 +16,7 @@ export function menuScreen({ go }) {
     guest
       ? row('יציאה ממצב אורח', '', () => { exitGuest(); go('login'); })
       : row('החלפת פרופיל', '', () => { clearActiveProfile(); go('profiles'); }),
+    !guest && row('שינוי אווטאר', 'בחירת דמות', () => go('avatarPick')),
     row('בחירת קול', 'קול ההקראה', () => go('voice')),
     !guest && row('איך זה עובד', 'הדרכה קצרה', () => go('onboarding', { flow: me.kind === 'parent' ? 'parent' : 'child', next: 'home' })),
     !guest && row('מסך הורה', 'דורש קוד הורה', () => go('parentGate')),

@@ -278,3 +278,13 @@ export async function requestPlacementRetest(profileId) {
   const local = session.profiles.find((p) => p.id === profileId);
   if (local) local.placement_done = false;
 }
+
+// ---------- אווטאר ----------
+/** שומר את האווטאר שנבחר ("c:<דמות>") ומעדכן את העותק המקומי. */
+export async function setAvatar(profileId, avatar) {
+  if (isGuest()) { const g = session.profiles.find((p) => p.id === profileId); if (g) g.avatar = avatar; return; }
+  const rows = await run(supabase.from('profiles').update({ avatar }).eq('id', profileId).select('id'));
+  if (!rows.length) throw new Error('only the family admin can change the avatar');
+  const local = session.profiles.find((p) => p.id === profileId);
+  if (local) local.avatar = avatar;
+}

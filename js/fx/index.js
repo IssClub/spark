@@ -17,6 +17,8 @@ export const fx = {
     e.vibrate(15);
     if (combo >= 3) e.banner(`${combo} ברצף!`);
   },
+  /** כוכבים מתפרצים (תשובה נכונה בשיחה). */
+  star(target) { e.starBurst(target); },
   /** טעות: רכה, בלי להעניש. */
   wrong(target) {
     sound.play('wrong');

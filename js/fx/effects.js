@@ -46,6 +46,28 @@ export function burst(target, { count = 14, colors = COLORS } = {}) {
   }
 }
 
+/** כוכבים שמתפרצים מאלמנט (תשובה נכונה בשיחה). */
+export function starBurst(target, { count = 9 } = {}) {
+  if (reduced() || !target) return;
+  const { x, y } = centerOf(target);
+  const host = layer();
+  for (let i = 0; i < count; i++) {
+    const s = document.createElement('span');
+    s.textContent = '⭐';
+    s.style.cssText = `position:fixed;left:${x}px;top:${y}px;font-size:${Math.round(rand(18, 30))}px;pointer-events:none;line-height:1`;
+    host.append(s);
+    const angle = (i / count) * Math.PI * 2 + rand(-0.3, 0.3);
+    const dist = rand(60, 130);
+    s.animate(
+      [
+        { transform: 'translate(-50%,-50%) scale(0.3) rotate(0deg)', opacity: 1 },
+        { transform: `translate(calc(-50% + ${Math.cos(angle) * dist}px), calc(-50% + ${Math.sin(angle) * dist}px)) scale(1.1) rotate(160deg)`, opacity: 0 },
+      ],
+      { duration: rand(700, 1000), easing: 'cubic-bezier(.2,.8,.3,1)' },
+    ).onfinish = () => s.remove();
+  }
+}
+
 /** קונפטי נופל מלמעלה על כל המסך. */
 export function confetti({ count = 80 } = {}) {
   if (reduced()) return;
