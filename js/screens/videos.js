@@ -72,15 +72,17 @@ export function videosScreen({ go }) {
       src: embedUrl(v.yt), title: v.title, allow: 'accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen', allowfullscreen: true, loading: 'lazy' }));
     const exit = el('button', { class: 'vid-exit', type: 'button', 'aria-label': 'יציאה ממסך מלא', onclick: () => setFull(false) }, '✕ סגירה');
     frame.append(exit);
-    // מסך מלא: שכבת CSS שממלאת את המסך (עובדת בכל מכשיר), ובמכשירים שתומכים גם מסך מלא אמיתי ונעילה לרוחב
+    // מסך מלא: קודם מסך מלא אמיתי של הנגן עצמו (הנגן של יוטיוב יודע להתאים את עצמו למסך), ובמכשיר שלא תומך
+    // (למשל אייפון) שכבת CSS שממלאת את המסך בקופסה בדיוק ביחס 16:9, בלי חיתוך.
+    const player = frame.querySelector('iframe');
     async function setFull(on) {
-      frame.classList.toggle('vid-full', on);
-      try {
-        if (on) { await frame.requestFullscreen?.(); await screen.orientation?.lock?.('landscape'); }
-        else { screen.orientation?.unlock?.(); if (document.fullscreenElement) await document.exitFullscreen(); }
-      } catch { /* לא נתמך (למשל באייפון): נשארת שכבת ה-CSS */ }
+      if (!on) { frame.classList.remove('vid-full'); try { screen.orientation?.unlock?.(); if (document.fullscreenElement) await document.exitFullscreen(); } catch { /* אין מה לשחרר */ } return; }
+      if (player.requestFullscreen) {
+        try { await player.requestFullscreen(); await screen.orientation?.lock?.('landscape').catch(() => {}); return; } catch { /* ננסה שכבת CSS */ }
+      }
+      frame.classList.add('vid-full');
     }
-    document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) frame.classList.remove('vid-full'); }, { once: true });
+    document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) { try { screen.orientation?.unlock?.(); } catch { /* ok */ } } });
     root.replaceChildren(
       el('button', { class: 'icon-btn', type: 'button', 'aria-label': 'חזרה', onclick: () => list(videos), html: icons.back() }),
       el('h1', { class: 'h2' }, v.title),

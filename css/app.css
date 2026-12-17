@@ -684,9 +684,9 @@ button.chip-word { border: 0; font: inherit; cursor: pointer; }
 
 /* ---- מסך מלא לסרטון ---- */
 .vid-exit { display: none; position: absolute; top: 10px; right: 10px; z-index: 2; background: rgba(0,0,0,.65); color: #fff; border: 0; border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 15px; }
-.video-frame.vid-full { position: fixed; inset: 0; z-index: 80; aspect-ratio: auto; border-radius: 0; width: 100vw; height: 100dvh; background: #000; }
+.video-frame.vid-full { position: fixed; z-index: 80; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(100vw, calc(100dvh * 16 / 9)); height: auto; aspect-ratio: 16 / 9; border-radius: 0; box-shadow: 0 0 0 100vmax #000; }
 .video-frame.vid-full .vid-exit { display: block; }
 /* טלפון מסובב לרוחב: הסרטון ממלא את המסך אוטומטית */
 @media (orientation: landscape) and (max-height: 520px) {
-  .video-frame { position: fixed; inset: 0; z-index: 80; aspect-ratio: auto; border-radius: 0; width: 100vw; height: 100dvh; }
+  .video-frame { position: fixed; z-index: 80; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(100vw, calc(100dvh * 16 / 9)); height: auto; aspect-ratio: 16 / 9; border-radius: 0; box-shadow: 0 0 0 100vmax #000; }
 }
