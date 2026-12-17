@@ -8,6 +8,7 @@ import { parseAuthHash } from './signup-logic.js';
 import { startRecovery } from './auth.js';
 import { onboardingScreen } from './screens/onboarding.js';
 import { wantsChildIntro, childKey, parentKey } from './onboarding-logic.js';
+import { adminScreen } from './screens/admin.js';
 import { signupScreen } from './screens/signup.js';
 import { createFamilyScreen } from './screens/create-family.js';
 import { profilesScreen } from './screens/profiles.js';
@@ -35,6 +36,7 @@ import { fxDemoScreen } from './screens/fx-demo.js';
 const screens = {
   login: loginScreen,
   signup: signupScreen,
+  admin: adminScreen,
   onboarding: onboardingScreen,
   forgot: forgotScreen,
   resetPassword: resetScreen,
