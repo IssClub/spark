@@ -681,3 +681,12 @@ button.chip-word { border: 0; font: inherit; cursor: pointer; }
 .adm-fam { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; }
 .lvl-btns { display: flex; gap: 4px; }
 .lvl-btns .chip-btn { padding: 2px 10px; min-width: 32px; }
+
+/* ---- מסך מלא לסרטון ---- */
+.vid-exit { display: none; position: absolute; top: 10px; right: 10px; z-index: 2; background: rgba(0,0,0,.65); color: #fff; border: 0; border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 15px; }
+.video-frame.vid-full { position: fixed; inset: 0; z-index: 80; aspect-ratio: auto; border-radius: 0; width: 100vw; height: 100dvh; background: #000; }
+.video-frame.vid-full .vid-exit { display: block; }
+/* טלפון מסובב לרוחב: הסרטון ממלא את המסך אוטומטית */
+@media (orientation: landscape) and (max-height: 520px) {
+  .video-frame { position: fixed; inset: 0; z-index: 80; aspect-ratio: auto; border-radius: 0; width: 100vw; height: 100dvh; }
+}

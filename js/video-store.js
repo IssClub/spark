@@ -21,3 +21,13 @@ export function setApproval(profileId, yt, status) {
   all[yt] = { status, at: new Date().toISOString() };
   write(key('approvals', profileId), all);
 }
+
+/** סיבובי שאלות שהושלמו: { [yt]: { done: מספר, seen: [אינדקסי שאלות שנשאלו] } }. */
+export const loadRounds = (profileId) => read(key('rounds', profileId));
+
+export function recordRound(profileId, yt, indexes) {
+  const all = loadRounds(profileId);
+  const old = all[yt] || { done: 0, seen: [] };
+  all[yt] = { done: old.done + 1, seen: [...new Set([...old.seen, ...indexes])] };
+  write(key('rounds', profileId), all);
+}

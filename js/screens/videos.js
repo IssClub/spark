@@ -4,9 +4,9 @@ import { el, icons, toast } from '../ui.js';
 import { getActiveProfile, session } from '../auth.js';
 import { awardXp } from '../data.js';
 import { fx } from '../fx/index.js';
-import { videoProblems, embedUrl, scoreAnswers } from '../video-logic.js';
+import { videoProblems, embedUrl, scoreAnswers, roundsFor, roundsLeft, pickRound, shuffleOptions, ROUND_SIZE } from '../video-logic.js';
 import { videoAccess, ageOf, passed } from '../video-access.js';
-import { loadResults, loadApprovals, saveResult } from '../video-store.js';
+import { loadResults, loadApprovals, saveResult, loadRounds, recordRound } from '../video-store.js';
 
 /** רשימת הסרטונים התקינים מ-content/videos.json (אין קובץ או שגיאה = רשימה ריקה). */
 export async function loadVideos() {
@@ -41,11 +41,13 @@ export function videosScreen({ go }) {
   function list(videos) {
     const { open, locked } = accessFor(me, videos);
     const results = loadResults(me.id);
+    const rounds = loadRounds(me.id);
     const card = (v, lockedCard) => el('button', { class: 'card dlg-pick' + (lockedCard ? ' vid-locked' : ''), type: 'button', onclick: () => (lockedCard ? request(videos, v) : watch(videos, v)) },
       el('div', { class: 'h3', style: { fontSize: '18px' } }, (lockedCard ? '🔒 ' : '') + v.title),
       el('div', { class: 'small muted' }, `${v.titleHe || ''}${v.titleHe ? ' · ' : ''}${lockedCard ? `לגילאי ${v.ageMin}+ · דורש אישור הורה` : `רמה ${v.level ?? 1} · ${v.questions.length} שאלות`}`),
       !lockedCard && results[v.yt] && el('div', { class: 'small', style: { color: passed(results[v.yt]) ? 'var(--mint)' : 'var(--ink-2)', fontWeight: 700 } },
-        `${passed(results[v.yt]) ? '✓ עברת' : 'נסית'}: ${results[v.yt].correct}/${results[v.yt].total}`));
+        `${passed(results[v.yt]) ? '✓ עברת' : 'נסית'}: ${results[v.yt].correct}/${results[v.yt].total}`),
+      !lockedCard && el('div', { class: 'small muted' }, roundsLeft(v, rounds[v.yt]?.done || 0) ? `נותרו עוד ${roundsLeft(v, rounds[v.yt]?.done || 0)} פעמים להשלים` : 'השלמת את כל הפעמים'));
     root.replaceChildren(back(), el('h1', { class: 'h1' }, 'סרטונים באנגלית'),
       el('p', { class: 'muted' }, 'צופים, ואז עונים על שאלות. אפשר להפעיל כתוביות בנגן.'),
       ...(open.length ? open.map((v) => card(v, false)) : [el('p', { class: 'muted' }, 'כרגע אין סרטונים מתאימים לגיל ולרמה שלך. ככל שתתקדם בתרגול יופיעו עוד סרטונים.')]),
@@ -65,22 +67,44 @@ export function videosScreen({ go }) {
   }
 
   function watch(videos, v) {
+    const left = roundsLeft(v, loadRounds(me.id)[v.yt]?.done || 0);
+    const frame = el('div', { class: 'video-frame' }, el('iframe', {
+      src: embedUrl(v.yt), title: v.title, allow: 'accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen', allowfullscreen: true, loading: 'lazy' }));
+    const exit = el('button', { class: 'vid-exit', type: 'button', 'aria-label': 'יציאה ממסך מלא', onclick: () => setFull(false) }, '✕ סגירה');
+    frame.append(exit);
+    // מסך מלא: שכבת CSS שממלאת את המסך (עובדת בכל מכשיר), ובמכשירים שתומכים גם מסך מלא אמיתי ונעילה לרוחב
+    async function setFull(on) {
+      frame.classList.toggle('vid-full', on);
+      try {
+        if (on) { await frame.requestFullscreen?.(); await screen.orientation?.lock?.('landscape'); }
+        else { screen.orientation?.unlock?.(); if (document.fullscreenElement) await document.exitFullscreen(); }
+      } catch { /* לא נתמך (למשל באייפון): נשארת שכבת ה-CSS */ }
+    }
+    document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) frame.classList.remove('vid-full'); }, { once: true });
     root.replaceChildren(
       el('button', { class: 'icon-btn', type: 'button', 'aria-label': 'חזרה', onclick: () => list(videos), html: icons.back() }),
       el('h1', { class: 'h2' }, v.title),
-      el('div', { class: 'video-frame' }, el('iframe', {
-        src: embedUrl(v.yt), title: v.title, allow: 'accelerometer; encrypted-media; gyroscope; picture-in-picture', allowfullscreen: true, loading: 'lazy' })),
-      el('button', { class: 'btn btn-primary', type: 'button', onclick: () => ask(videos, v) }, 'סיימתי לצפות, לשאלות'));
+      frame,
+      el('button', { class: 'btn btn-ghost', type: 'button', onclick: () => setFull(true) }, 'מסך מלא (אפשר גם לסובב את הטלפון לרוחב)'),
+      left
+        ? el('div', { class: 'small muted', style: { textAlign: 'center' } }, `עוד ${left} ${left === 1 ? 'פעם' : 'פעמים'} להשלים את הסרטון (${Math.min(ROUND_SIZE, v.questions.length)} שאלות בכל פעם)`)
+        : el('div', { class: 'small muted', style: { textAlign: 'center' } }, 'השלמת את הסרטון בכל הפעמים. אפשר לצפות שוב, בלי שאלות ובלי XP.'),
+      left
+        ? el('button', { class: 'btn btn-primary', type: 'button', onclick: () => ask(videos, v) }, 'סיימתי לצפות, לשאלות')
+        : el('button', { class: 'btn btn-primary', type: 'button', onclick: () => list(videos) }, 'חזרה לסרטונים'));
   }
 
   function ask(videos, v) {
+    const doneRounds = loadRounds(me.id)[v.yt] || { done: 0, seen: [] };
+    const picked = pickRound(v, doneRounds.seen);
+    const round = picked.map((k) => shuffleOptions(v.questions[k]));
     const answers = [];
     let i = 0;
     const show = () => {
-      const q = v.questions[i];
+      const q = round[i];
       const state = { locked: false };
       root.replaceChildren(
-        el('div', { class: 'small muted' }, `שאלה ${i + 1} מתוך ${v.questions.length}`),
+        el('div', { class: 'small muted' }, `שאלה ${i + 1} מתוך ${round.length}`),
         el('h2', { class: 'h2', dir: 'ltr', style: { textAlign: 'left' } }, q.q),
         q.qHe && el('div', { class: 'small muted' }, q.qHe),
         el('div', { style: { display: 'flex', flexDirection: 'column', gap: '10px' } },
@@ -91,14 +115,15 @@ export function videosScreen({ go }) {
               btn.classList.add(k === q.answer ? 'ok' : 'bad');
               if (k !== q.answer) btn.parentElement.children[q.answer].classList.add('ok');
               if (k === q.answer) fx.correct(btn); else fx.wrong(btn);
-              setTimeout(() => { i += 1; i < v.questions.length ? show() : finish(); }, 1100);
+              setTimeout(() => { i += 1; i < round.length ? show() : finish(); }, 1100);
             } }, o);
             return btn;
           })));
     };
     const finish = async () => {
-      const r = scoreAnswers(v.questions, answers);
+      const r = scoreAnswers(round, answers);
       saveResult(me.id, v.yt, r.correct, r.total);
+      recordRound(me.id, v.yt, picked);
       if (r.xp) awardXp(me.id, r.xp).catch(() => toast('לא הצלחנו לשמור את ה-XP', { error: true }));
       if (r.perfect) fx.win();
       const ok = passed({ correct: r.correct, total: r.total });
