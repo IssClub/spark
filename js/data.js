@@ -247,3 +247,16 @@ export async function deleteProfile(profileId) {
   if (i >= 0) session.profiles.splice(i, 1);
   delete session.skills[profileId];
 }
+
+// ---------- דשבורד מנהל ראשי (תלוי במיגרציה 002) ----------
+/** האם המשתמש המחובר הוא מנהל ראשי. כל כשל (למשל המיגרציה עוד לא הורצה) = לא. */
+export async function isPlatformAdmin() {
+  try { const { data, error } = await supabase.rpc('is_platform_admin'); return !error && data === true; } catch { return false; }
+}
+
+/** סיכום שימוש לכל המשפחות (סיכומים בלבד). זורק שגיאה אם אינו מנהל ראשי. */
+export async function loadAdminOverview() {
+  const { data, error } = await supabase.rpc('admin_usage_overview');
+  if (error) throw error;
+  return data;
+}

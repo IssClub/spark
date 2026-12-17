@@ -2,7 +2,7 @@
 import { el, icons, loadingScreen, friendlyError, toast, field } from '../ui.js';
 import { avatarNode } from '../avatars.js';
 import { session, isAdmin, clearActiveProfile, getActiveProfile } from '../auth.js';
-import { loadReportData, listTasks, loadTaskContext, setTaskStatus, loadFamilyGoal, saveFamilyGoal, deleteProfile } from '../data.js';
+import { loadReportData, listTasks, loadTaskContext, setTaskStatus, loadFamilyGoal, saveFamilyGoal, deleteProfile, isPlatformAdmin } from '../data.js';
 import { canDeleteProfile, nameMatches } from '../profile-delete.js';
 import { weekKey, defaultTarget, GOAL_STEP } from '../goal.js';
 import { evaluateTask, dueLabel } from '../tasks.js';
@@ -13,6 +13,8 @@ import { buildReport, weekRange } from '../report.js';
 const TONE = { good: 'var(--mint)', weak: 'var(--pink)', mid: 'var(--primary)' };
 
 export function parentScreen({ go }) {
+  let platformAdmin = false; // מנהל ראשי? (מציג כפתור דשבורד)
+  isPlatformAdmin().then((v) => { platformAdmin = v; });
   let goalTarget = null; // היעד השבועי הנוכחי (null = ברירת מחדל)
   const root = el('div', { class: 'screen', style: { gap: '14px' } }, loadingScreen('טוען את הדוח...'));
   load();
@@ -83,7 +85,8 @@ export function parentScreen({ go }) {
         el('button', { class: 'icon-btn', type: 'button', 'aria-label': 'חזרה', onclick: () => go('home'), html: icons.back() }),
         el('div', { style: { flex: 1 } }, el('h1', { class: 'h2' }, 'מסך הורה'), el('div', { class: 'small muted' }, `השבוע: ${label}`))),
       tabs, goalCard(), body,
-      isAdmin() && el('button', { class: 'btn btn-ghost', type: 'button', onclick: () => go('addProfile') }, 'הוספת לומד'));
+      isAdmin() && el('button', { class: 'btn btn-ghost', type: 'button', onclick: () => go('addProfile') }, 'הוספת לומד'),
+      platformAdmin && el('button', { class: 'btn btn-outline', type: 'button', onclick: () => go('admin') }, 'דשבורד מנהל (כל המשפחות)'));
   }
 }
 
