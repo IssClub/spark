@@ -25,3 +25,32 @@ export function scoreAnswers(questions, answers) {
   const correct = questions.filter((q, i) => answers[i] === q.answer).length;
   return { correct, total: questions.length, xp: correct * XP_PER_CORRECT, perfect: correct === questions.length };
 }
+
+// ---------- סיבובי שאלות: בנק שאלות, 5 אקראיות בכל פעם ----------
+export const ROUND_SIZE = 5;
+
+/** כמה סיבובים מלאים אפשר לעשות עם הבנק (לפחות אחד, גם בבנק קטן). */
+export const roundsFor = (video) => Math.max(1, Math.floor(video.questions.length / ROUND_SIZE));
+
+/** כמה פעמים נשארו להשלים את הסרטון. */
+export const roundsLeft = (video, done) => Math.max(0, roundsFor(video) - done);
+
+/**
+ * בוחר אינדקסים של שאלות לסיבוב: אקראי מתוך מה שעוד לא נשאל (seen = אינדקסים שכבר נשאלו).
+ * אם נשארו פחות מ-ROUND_SIZE שלא נשאלו, משלימים משאלות שכבר נשאלו.
+ */
+export function pickRound(video, seen = [], rng = Math.random) {
+  const all = video.questions.map((_, i) => i);
+  const fresh = all.filter((i) => !seen.includes(i));
+  const shuffle = (a) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+  const take = shuffle(fresh).slice(0, ROUND_SIZE);
+  if (take.length < Math.min(ROUND_SIZE, all.length)) take.push(...shuffle(all.filter((i) => !take.includes(i))).slice(0, Math.min(ROUND_SIZE, all.length) - take.length));
+  return take;
+}
+
+/** מערבב את סדר התשובות ומעדכן את האינדקס הנכון (כדי שלא ילמדו את המיקום בעל פה). */
+export function shuffleOptions(question, rng = Math.random) {
+  const order = question.options.map((_, i) => i);
+  for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  return { ...question, options: order.map((i) => question.options[i]), answer: order.indexOf(question.answer) };
+}
