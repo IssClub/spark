@@ -4,166 +4,448 @@
   "title": "The Dog and his Bone",
   "titleHe": "הכלב והעצם",
   "level": 1,
+  "ageMin": 7,
+  "channel": "The Fable Cottage",
   "questions": [
    {
     "q": "Where does the dog find the bone?",
-    "qHe": "איפה הכלב מוצא את העצם?",
     "options": [
      "In a trash can",
      "In the park",
      "On a bridge"
     ],
-    "answer": 0
+    "answer": 0,
+    "qHe": "איפה הכלב מוצא את העצם?"
    },
    {
     "q": "What does the dog see in the water?",
-    "qHe": "מה הכלב רואה במים?",
     "options": [
      "A fish with a bone",
      "Another dog with a bone",
      "A boat"
     ],
-    "answer": 1
+    "answer": 1,
+    "qHe": "מה הכלב רואה במים?"
    },
    {
     "q": "What happens when the dog barks?",
-    "qHe": "מה קורה כשהכלב נובח?",
     "options": [
      "The other dog runs away",
      "He finds a bigger bone",
      "His bone drops into the water"
     ],
-    "answer": 2
+    "answer": 2,
+    "qHe": "מה קורה כשהכלב נובח?"
    },
    {
     "q": "What is the moral of the story?",
-    "qHe": "מה המוסר של הסיפור?",
     "options": [
      "Dogs love water",
      "Be happy with what you have",
      "Always run home fast"
     ],
-    "answer": 1
+    "answer": 1,
+    "qHe": "מה המוסר של הסיפור?"
    }
-  ],
+  ]
+ },
+ {
+  "yt": "_6mlmRJHxNo",
+  "title": "The Oak Tree",
+  "titleHe": "עץ האלון",
+  "level": 1,
   "ageMin": 7,
-  "channel": "The Fable Cottage"
+  "channel": "The Fable Cottage",
+  "questions": [
+   {
+    "q": "What do the hikers hope to find at the tree?",
+    "options": [
+     "A river",
+     "Apples or pears",
+     "A house"
+    ],
+    "answer": 1,
+    "qHe": "מה המטיילים מקווים למצוא בעץ?"
+   },
+   {
+    "q": "How does the oak tree help the hikers when it rains?",
+    "options": [
+     "It gives them fruit",
+     "It makes the rain stop",
+     "It keeps them dry, like a big umbrella"
+    ],
+    "answer": 2,
+    "qHe": "איך עץ האלון עוזר למטיילים כשיורד גשם?"
+   },
+   {
+    "q": "What do the hikers make their bed from?",
+    "options": [
+     "Soft, green oak leaves",
+     "Their jackets",
+     "Old branches"
+    ],
+    "answer": 0,
+    "qHe": "ממה המטיילים מכינים מיטה?"
+   },
+   {
+    "q": "What is the moral of the story?",
+    "options": [
+     "Never walk in the rain",
+     "Sometimes the best gifts aren't what we originally hoped for",
+     "Pears are better than apples"
+    ],
+    "answer": 1,
+    "qHe": "מה המוסר של הסיפור?"
+   }
+  ]
  },
  {
   "yt": "9Q2t6o5TlwI",
   "title": "The Bear and the Bee",
   "titleHe": "הדוב והדבורה",
   "level": 2,
+  "ageMin": 7,
+  "channel": "The Fable Cottage",
   "questions": [
    {
     "q": "Why does Mr Bear go to the forest?",
-    "qHe": "למה מר דוב הולך ליער?",
     "options": [
      "To find honey",
      "To meet Mrs Bear",
      "To buy a stick"
     ],
-    "answer": 0
+    "answer": 0,
+    "qHe": "למה מר דוב הולך ליער?"
    },
    {
     "q": "Where does the first bee sting Mr Bear?",
-    "qHe": "איפה הדבורה הראשונה עוקצת את הדוב?",
     "options": [
      "On his ear",
      "On his elbow",
      "On his nose"
     ],
-    "answer": 2
+    "answer": 2,
+    "qHe": "איפה הדבורה הראשונה עוקצת את הדוב?"
    },
    {
     "q": "What happens after he smashes the beehive?",
-    "qHe": "מה קורה אחרי שהוא מנפץ את הכוורת?",
     "options": [
      "Thousands of bees chase him",
      "The bees say sorry",
      "The honey falls down"
     ],
-    "answer": 0
+    "answer": 0,
+    "qHe": "מה קורה אחרי שהוא מנפץ את הכוורת?"
    },
    {
     "q": "What is the moral of the story?",
-    "qHe": "מה המוסר של הסיפור?",
     "options": [
      "Bears should never eat honey",
      "Small animals are always faster",
      "A hot temper always gets you into trouble"
     ],
-    "answer": 2
+    "answer": 2,
+    "qHe": "מה המוסר של הסיפור?"
    }
-  ],
+  ]
+ },
+ {
+  "yt": "l0Z8A4u3CtI",
+  "title": "The Wind and the Sun",
+  "titleHe": "הרוח והשמש",
+  "level": 2,
   "ageMin": 7,
-  "channel": "The Fable Cottage"
+  "channel": "The Fable Cottage",
+  "questions": [
+   {
+    "q": "What are the wind and the sun arguing about?",
+    "options": [
+     "Who is the most powerful",
+     "Who is the fastest",
+     "Who is the oldest"
+    ],
+    "answer": 0,
+    "qHe": "על מה הרוח והשמש מתווכחות?"
+   },
+   {
+    "q": "What is the contest?",
+    "options": [
+     "Who can blow the hardest",
+     "Who can take the man's jacket off first",
+     "Who can melt the most snow"
+    ],
+    "answer": 1,
+    "qHe": "מהי התחרות?"
+   },
+   {
+    "q": "What does the man do when the wind blows harder?",
+    "options": [
+     "He takes off his jacket",
+     "He runs home",
+     "He pulls his hood on and zips his jacket higher"
+    ],
+    "answer": 2,
+    "qHe": "מה האיש עושה כשהרוח מתחזקת?"
+   },
+   {
+    "q": "How does the sun win?",
+    "options": [
+     "She shines gently, and the man gets warm and removes his jacket",
+     "She melts a lake",
+     "She pushes the man"
+    ],
+    "answer": 0,
+    "qHe": "איך השמש מנצחת?"
+   },
+   {
+    "q": "What is the moral of the story?",
+    "options": [
+     "Strong winds are dangerous",
+     "Sometimes warmth and gentleness can achieve more than strength and force",
+     "Always wear a winter jacket"
+    ],
+    "answer": 1,
+    "qHe": "מה המוסר של הסיפור?"
+   }
+  ]
+ },
+ {
+  "yt": "BF3bXji-J7I",
+  "title": "The Fox and the Crow",
+  "titleHe": "השועל והעורבת",
+  "level": 2,
+  "ageMin": 7,
+  "channel": "The Fable Cottage",
+  "questions": [
+   {
+    "q": "What does the crow have in her beak?",
+    "options": [
+     "A fish",
+     "A nut",
+     "A piece of cheese"
+    ],
+    "answer": 2,
+    "qHe": "מה יש לעורבת במקור?"
+   },
+   {
+    "q": "What does the fox ask the crow to do?",
+    "options": [
+     "To sing a song",
+     "To fly away",
+     "To share her cheese"
+    ],
+    "answer": 0,
+    "qHe": "מה השועל מבקש מהעורבת לעשות?"
+   },
+   {
+    "q": "What happens when the crow opens her mouth?",
+    "options": [
+     "The fox runs away",
+     "The cheese falls into the fox's mouth",
+     "The crow drops a branch"
+    ],
+    "answer": 1,
+    "qHe": "מה קורה כשהעורבת פותחת את הפה?"
+   },
+   {
+    "q": "What is the moral of the story?",
+    "options": [
+     "Beware of flatterers",
+     "Foxes are always hungry",
+     "Birds should never sing"
+    ],
+    "answer": 0,
+    "qHe": "מה המוסר של הסיפור?"
+   }
+  ]
  },
  {
   "yt": "VLpSxHwfU04",
   "title": "How Airplanes Fly",
   "titleHe": "איך מטוסים עפים",
   "level": 3,
+  "ageMin": 10,
+  "channel": "SciShow Kids",
   "questions": [
    {
     "q": "What is thrust?",
-    "qHe": "מהו thrust?",
     "options": [
      "The air that pushes down on us",
      "The push from the engines that moves the plane forward",
      "The special panels on the wings"
     ],
-    "answer": 1
+    "answer": 1,
+    "qHe": "מהו thrust?"
    },
    {
     "q": "What is the shape of an airplane wing?",
-    "qHe": "מה צורת הכנף של מטוס?",
     "options": [
      "Flat on the bottom and rounded on the top",
      "Rounded on the bottom and flat on the top",
      "Flat on both sides"
     ],
-    "answer": 0
+    "answer": 0,
+    "qHe": "מה צורת הכנף של מטוס?"
    },
    {
     "q": "Why does the air push the wing up?",
-    "qHe": "למה האוויר דוחף את הכנף למעלה?",
     "options": [
      "The engines flap the wings",
      "The wheels push against the ground",
      "The slower air under the wing pushes more than the faster air above it"
     ],
-    "answer": 2
+    "answer": 2,
+    "qHe": "למה האוויר דוחף את הכנף למעלה?"
    },
    {
     "q": "What is the force that lifts the airplane called?",
-    "qHe": "איך נקרא הכוח שמרים את המטוס?",
     "options": [
      "Lift",
      "Thrust",
      "Speed"
     ],
-    "answer": 0
+    "answer": 0,
+    "qHe": "איך נקרא הכוח שמרים את המטוס?"
    },
    {
     "q": "How do pilots control where the airplane goes?",
-    "qHe": "איך הטייסים שולטים בכיוון המטוס?",
     "options": [
      "With the wheels",
      "With the engines and special panels on the wings and tail",
      "By flapping the wings"
     ],
-    "answer": 1
+    "answer": 1,
+    "qHe": "איך הטייסים שולטים בכיוון המטוס?"
    }
-  ],
+  ]
+ },
+ {
+  "yt": "Xk4-6II8l5Q",
+  "title": "Why Do Leaves Change Colors in the Fall?",
+  "titleHe": "למה העלים משנים צבע בסתיו?",
+  "level": 3,
   "ageMin": 10,
-  "channel": "SciShow Kids"
+  "channel": "SciShow Kids",
+  "questions": [
+   {
+    "q": "What is the special job of chlorophyll?",
+    "options": [
+     "It makes leaves fall",
+     "It captures the energy in sunlight so the plant can make food",
+     "It keeps the tree warm"
+    ],
+    "answer": 1,
+    "qHe": "מה התפקיד המיוחד של הכלורופיל?"
+   },
+   {
+    "q": "Why do we only see green leaves in spring and summer?",
+    "options": [
+     "There is so much chlorophyll that it covers up the other colors",
+     "The other colors do not exist yet",
+     "The leaves are painted by the sun"
+    ],
+    "answer": 0,
+    "qHe": "למה רואים רק עלים ירוקים באביב ובקיץ?"
+   },
+   {
+    "q": "What happens in the fall when less sunlight hits the leaves?",
+    "options": [
+     "The tree grows more leaves",
+     "The leaves get greener",
+     "The tree makes less chlorophyll, so we see the other colors"
+    ],
+    "answer": 2,
+    "qHe": "מה קורה בסתיו כשפחות אור שמש פוגע בעלים?"
+   },
+   {
+    "q": "Why do the leaves fall off in the winter?",
+    "options": [
+     "Without chlorophyll they have no job, and the tree saves their energy",
+     "The wind is too strong",
+     "The tree is too heavy"
+    ],
+    "answer": 0,
+    "qHe": "למה העלים נושרים בחורף?"
+   },
+   {
+    "q": "Which trees stay green all autumn and winter?",
+    "options": [
+     "Cherry trees",
+     "Pine, spruce and fir trees",
+     "Apple trees"
+    ],
+    "answer": 1,
+    "qHe": "אילו עצים נשארים ירוקים כל הסתיו והחורף?"
+   }
+  ]
+ },
+ {
+  "yt": "zJdeQABAc_w",
+  "title": "Where Does Chocolate Come From?",
+  "titleHe": "מאיפה מגיע השוקולד?",
+  "level": 3,
+  "ageMin": 10,
+  "channel": "SciShow Kids",
+  "questions": [
+   {
+    "q": "Which tree do chocolate beans grow on?",
+    "options": [
+     "The cacao tree",
+     "The coconut tree",
+     "The cherry tree"
+    ],
+    "answer": 0,
+    "qHe": "על איזה עץ גדלים פולי השוקולד?"
+   },
+   {
+    "q": "Where do most cacao trees grow?",
+    "options": [
+     "In cold mountains",
+     "In dry deserts",
+     "In warm, wet rainforests"
+    ],
+    "answer": 2,
+    "qHe": "איפה גדלים רוב עצי הקקאו?"
+   },
+   {
+    "q": "What is inside each cacao pod?",
+    "options": [
+     "Chocolate bars",
+     "About 50 beans and white pulp",
+     "Only water"
+    ],
+    "answer": 1,
+    "qHe": "מה יש בתוך כל תרמיל קקאו?"
+   },
+   {
+    "q": "What do they do first at the chocolate factory?",
+    "options": [
+     "They roast the beans in big ovens",
+     "They pour the chocolate into molds",
+     "They wrap the chocolate"
+    ],
+    "answer": 0,
+    "qHe": "מה עושים קודם במפעל השוקולד?"
+   },
+   {
+    "q": "How does a cacao bean taste?",
+    "options": [
+     "Very sweet",
+     "Pretty bitter",
+     "Salty"
+    ],
+    "answer": 1,
+    "qHe": "איך טעם פול קקאו?"
+   }
+  ]
  },
  {
   "yt": "z5G4NCwWUxY",
   "title": "The Great Aqua Adventure (the water cycle)",
   "titleHe": "מחזור המים",
   "level": 4,
+  "ageMin": 10,
+  "channel": "Crash Course Kids",
   "questions": [
    {
     "q": "What gives energy to the water cycle?",
@@ -215,130 +497,341 @@
     ],
     "answer": 2
    }
-  ],
-  "ageMin": 10,
-  "channel": "Crash Course Kids"
+  ]
  },
  {
-  "yt": "dqONk48l5vY",
-  "title": "What would happen if you didn't sleep?",
-  "titleHe": "מה יקרה אם לא נישן?",
-  "level": 5,
+  "yt": "vwfbdPyzgDo",
+  "title": "Over (to) the Moon",
+  "titleHe": "בדרך לירח",
+  "level": 4,
+  "ageMin": 10,
+  "channel": "Crash Course Kids",
   "questions": [
    {
-    "q": "How long did Randy Gardner stay awake?",
-    "qHe": "כמה זמן רנדי גרדנר נשאר ער?",
+    "q": "How many people have been on the Moon?",
     "options": [
-     "48 hours",
-     "3 days",
-     "264 hours (11 days)"
+     "Twelve",
+     "One hundred",
+     "Three"
     ],
-    "answer": 2
+    "answer": 0,
+    "qHe": "כמה אנשים היו על הירח?"
    },
    {
-    "q": "According to the video, how many hours of sleep do adolescents need each night?",
-    "qHe": "לפי הסרטון, כמה שעות שינה צריכים מתבגרים בלילה?",
+    "q": "What do astronauts need to reach to overcome the force of Earth's gravity?",
     "options": [
-     "About ten",
-     "Seven to eight",
-     "Four to five"
+     "Maximum weight",
+     "Escape velocity",
+     "A strong battery"
     ],
-    "answer": 0
+    "answer": 1,
+    "qHe": "מה האסטרונאוטים צריכים להשיג כדי להתגבר על כוח המשיכה של כדור הארץ?"
    },
    {
-    "q": "As this chemical builds up in the brain, it increases the urge to sleep. What is it?",
-    "qHe": "כשהחומר הזה מצטבר במוח, הוא מגביר את הצורך לישון. מהו?",
+    "q": "Which two things affect the pull of gravity?",
     "options": [
-     "Caffeine",
-     "Cerebrospinal fluid",
-     "Adenosine"
+     "Color and temperature",
+     "Size and color",
+     "The mass of the objects and the distance between them"
     ],
-    "answer": 2
+    "answer": 2,
+    "qHe": "אילו שני דברים משפיעים על כוח המשיכה?"
    },
    {
-    "q": "How does caffeine work?",
-    "qHe": "איך קפאין פועל?",
+    "q": "What happens to Earth's pull on a spaceship as it moves farther away?",
     "options": [
-     "It blocks adenosine's receptor pathways",
-     "It repairs DNA",
-     "It slows down the heart rate"
+     "It gets weaker",
+     "It gets stronger",
+     "It stays the same"
     ],
-    "answer": 0
+    "answer": 0,
+    "qHe": "מה קורה לכוח המשיכה של כדור הארץ על החללית כשהיא מתרחקת?"
    },
    {
-    "q": "What is the glymphatic system?",
-    "qHe": "מהי המערכת הגלימפטית?",
+    "q": "What are shooting stars really?",
     "options": [
-     "A system that makes us feel tired",
-     "A clean-up system that removes waste from the brain and is more active during sleep",
-     "A pathway that carries oxygen to the muscles"
+     "Small stars falling",
+     "Pieces of space rock that get too close to the Earth",
+     "Lights from airplanes"
     ],
-    "answer": 1
+    "answer": 1,
+    "qHe": "מהם כוכבים נופלים באמת?"
    }
-  ],
+  ]
+ },
+ {
+  "yt": "f2O6mQkFiiw",
+  "title": "How to Practice Effectively...for Just About Anything",
+  "titleHe": "איך מתרגלים ביעילות",
+  "level": 5,
   "ageMin": 14,
   "channel": "TED-Ed",
-  "matureNote": "בסרטון מוזכרים מוות של אדם שלא ישן, מחלה גנטית נדירה וקטלנית, הזיות ואשליות (\"הלוצינציות\"), וכן נושאים ביולוגיים מורכבים. הוא מיועד לבני 14 ומעלה."
- },
- {
-  "yt": "zQGOcOUBi6s",
-  "title": "The Immune System Explained: Bacteria Infection",
-  "titleHe": "מערכת החיסון: זיהום חיידקי",
-  "level": 6,
   "questions": [
    {
-    "q": "What is the first barrier of the immune system?",
-    "qHe": "מהו המחסום הראשון של מערכת החיסון?",
+    "q": "How does the video define practice?",
     "options": [
-     "The blood",
-     "The skin",
-     "The lymph node"
+     "Doing an action once, perfectly",
+     "The repetition of an action with the goal of improvement",
+     "Watching experts do something"
     ],
     "answer": 1
    },
    {
-    "q": "Why do neutrophils evolve to die after about five days?",
-    "qHe": "למה נויטרופילים \"מתים\" אחרי כחמישה ימים?",
+    "q": "What is myelin?",
     "options": [
-     "They run out of energy",
-     "They turn into macrophages",
-     "To prevent them from causing too much damage"
+     "A fatty substance that wraps axons, like insulation on electrical cables",
+     "A kind of muscle memory",
+     "A chemical that makes us sleepy"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "According to the video, what matters besides the number of hours of practice?",
+    "options": [
+     "The age of the person",
+     "The quality and effectiveness of the practice",
+     "The time of day"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What did the basketball study find?",
+    "options": [
+     "Only physical practice helped",
+     "Mental practice made players worse",
+     "Players who only practiced mentally improved by nearly the same amount as those who practiced physically"
     ],
     "answer": 2
    },
    {
-    "q": "What does the dendritic cell do?",
-    "qHe": "מה עושה התא הדנדריטי?",
+    "q": "On average, how long did the 260 students stay on task at a time?",
     "options": [
-     "It collects parts of the enemy, shows them on its surface, and looks for a matching helper T cell",
-     "It produces antibodies",
-     "It swallows up to 100 intruders"
+     "Six minutes",
+     "Thirty minutes",
+     "One hour"
     ],
     "answer": 0
-   },
+   }
+  ]
+ },
+ {
+  "yt": "yRwoReHd7XU",
+  "title": "What Is the Rarest Color in Nature?",
+  "titleHe": "מהו הצבע הנדיר ביותר בטבע?",
+  "level": 5,
+  "ageMin": 14,
+  "channel": "TED-Ed",
+  "questions": [
    {
-    "q": "What do B cells produce?",
-    "qHe": "מה תאי B מייצרים?",
+    "q": "What are the two main ways light generates color in nature?",
     "options": [
-     "Memory cells",
-     "Millions of antibodies",
-     "Healthy skin cells"
+     "Heat and cold",
+     "Absorption (pigments) and structural coloration (scattering)",
+     "Reflection and shadow"
     ],
     "answer": 1
    },
    {
-    "q": "Why do memory cells stay behind after the infection?",
-    "qHe": "למה תאי הזיכרון נשארים אחרי הזיהום?",
+    "q": "What do pigments do?",
     "options": [
-     "To be ready to fight the same enemy if it comes back",
-     "To heal the wound",
-     "To make the body swell"
+     "They absorb some wavelengths of light and leave the others behind",
+     "They make objects glow in the dark",
+     "They make light travel faster"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Why does the feather look blue even though it has no blue pigment?",
+    "options": [
+     "It is painted blue",
+     "It absorbs red light",
+     "Its nanostructure scatters and amplifies blue light"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "According to the video, which color is the rarest in nature?",
+    "options": [
+     "Violet",
+     "Blue",
+     "Red"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Why is violet so rare?",
+    "options": [
+     "It is not visible to animals",
+     "Very few nanostructures scatter only violet, and its energetic wavelengths are easily absorbed by pigments",
+     "It only exists at night"
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ {
+  "yt": "6hfOvs8pY1k",
+  "title": "What's an Algorithm?",
+  "titleHe": "מהו אלגוריתם?",
+  "level": 5,
+  "ageMin": 14,
+  "channel": "TED-Ed",
+  "questions": [
+   {
+    "q": "What is an algorithm?",
+    "options": [
+     "A set of instructions for solving a problem, step by step",
+     "A kind of computer",
+     "A mathematical mistake"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Why does the counting algorithm start with n equal to zero?",
+    "options": [
+     "Because zero is a lucky number",
+     "Because computers only know zero",
+     "Because before we start counting, we haven't counted anything yet"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "What is a loop?",
+    "options": [
+     "A mistake in the code",
+     "A sequence of steps that repeats some number of times",
+     "The last line of the code"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Why is the \"count in pairs\" algorithm wrong when there are 3 people in the room?",
+    "options": [
+     "There is one person left without a pair, so the count stays at 2",
+     "It counts too fast",
+     "It never stops"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "How do they fix the bug?",
+    "options": [
+     "By counting one person at a time again",
+     "By removing the loop",
+     "By adding a condition: if one person remains unpaired, add 1"
+    ],
+    "answer": 2
+   }
+  ]
+ },
+ {
+  "yt": "PgSRAsgrKmg",
+  "title": "How Do Crystals Work?",
+  "titleHe": "איך גבישים עובדים?",
+  "level": 6,
+  "ageMin": 14,
+  "channel": "TED-Ed",
+  "questions": [
+   {
+    "q": "What is the defining feature of a crystal?",
+    "options": [
+     "It is always transparent",
+     "Its atoms are arranged in a highly organized, repeating pattern",
+     "It is always found in rocks"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What kind of crystalline structure does quartz have?",
+    "options": [
+     "Cubic",
+     "Triclinic",
+     "Hexagonal"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Why is glass not crystalline?",
+    "options": [
+     "It cools quickly, so its atoms do not have time to arrange into an ordered structure",
+     "It is made of melted metal",
+     "It is too hard"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Why don't the crystals in granite have recognizable shapes?",
+    "options": [
+     "They are too small to see",
+     "They grow very close to other crystals and quickly run out of space",
+     "They are made of glass"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What can influence the shape a diamond grows into?",
+    "options": [
+     "The color of the rock around it",
+     "The shape of the jewelry",
+     "Pressure, temperature and chemical environment"
+    ],
+    "answer": 2
+   }
+  ]
+ },
+ {
+  "yt": "NKmGVE85GUU",
+  "title": "Why Can't You Divide by Zero?",
+  "titleHe": "למה אי אפשר לחלק באפס?",
+  "level": 6,
+  "ageMin": 14,
+  "channel": "TED-Ed",
+  "questions": [
+   {
+    "q": "What happens to the answer when you divide 10 by smaller and smaller numbers?",
+    "options": [
+     "It gets bigger and bigger",
+     "It gets smaller and smaller",
+     "It stays 10"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "What is the multiplicative inverse of 2?",
+    "options": [
+     "Two",
+     "Minus two",
+     "One-half"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Why does zero have no multiplicative inverse?",
+    "options": [
+     "Anything multiplied by zero is still zero, so no number can give one",
+     "Zero is too small",
+     "Zero is a negative number"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "What did the \"infinity means one over zero\" experiment end up showing?",
+    "options": [
+     "That infinity equals ten",
+     "That one equals two",
+     "That zero equals one"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Which example shows that mathematicians have broken a rule before?",
+    "options": [
+     "Defining the square root of negative one as a new number, i",
+     "Inventing the number ten",
+     "Counting backwards"
     ],
     "answer": 0
    }
-  ],
-  "ageMin": 14,
-  "channel": "Kurzgesagt",
-  "matureNote": "בסרטון מוזכרים מוות של תאים ואזכור של \"התאבדות\" כמונח ביולוגי לתאים, זיהומים ופציעה, וביולוגיה מורכבת מאוד באנגלית מתקדמת. הוא מיועד לבני 14 ומעלה."
+  ]
  }
 ]
