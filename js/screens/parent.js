@@ -2,7 +2,7 @@
 import { el, icons, loadingScreen, friendlyError, toast, field } from '../ui.js';
 import { avatarNode } from '../avatars.js';
 import { session, isAdmin, clearActiveProfile, getActiveProfile } from '../auth.js';
-import { loadReportData, listTasks, loadTaskContext, setTaskStatus, loadFamilyGoal, saveFamilyGoal, deleteProfile, isPlatformAdmin, setSkillLevel, requestPlacementRetest } from '../data.js';
+import { loadReportData, listTasks, loadTaskContext, setTaskStatus, loadFamilyGoal, saveFamilyGoal, deleteProfile, isPlatformAdmin, setSkillLevel, requestPlacementRetest, resetUsageData } from '../data.js';
 import { canDeleteProfile, nameMatches } from '../profile-delete.js';
 import { weekKey, defaultTarget, GOAL_STEP } from '../goal.js';
 import { evaluateTask, dueLabel } from '../tasks.js';
@@ -121,6 +121,7 @@ function childView({ profile, report: r, tasks }, go, reload) {
         : el('span', { class: 'small muted' }, 'עדיין לא נשלחו משימות.')),
     el('div', { class: 'small muted', style: { textAlign: 'center' } },
       `${profile.display_name}: רצף ${profile.current_streak} ימים · ${profile.xp} XP${r.accuracy !== null ? ` · הצלחה ${Math.round(r.accuracy * 100)}% השבוע` : ''}`),
+    resetBlock(profile, reload),
     deleteBlock(profile, reload));
 }
 
@@ -140,6 +141,32 @@ function retestButton(profile, reload) {
     el('button', { class: 'btn-outline', type: 'button', onclick: async () => {
       try { await requestPlacementRetest(profile.id); toast(`בכניסה הבאה של ${profile.display_name} יתחיל מבחן מיקום`); reload(); } catch (e) { toast(friendlyError(e), { error: true }); }
     } }, 'בקש מבחן מיקום מחדש'));
+}
+
+/** איפוס נתוני תרגול: כפתור, וחלון שמסביר מה נמחק ומה נשאר ודורש להקליד את שם הפרופיל. */
+function resetBlock(profile, reload) {
+  if (!isAdmin()) return null;
+  const open = () => {
+    const typed = el('input', { class: 'input', type: 'text', autocomplete: 'off', placeholder: profile.display_name });
+    const error = el('p', { class: 'form-error', role: 'alert' });
+    const go = el('button', { class: 'btn danger', type: 'button', style: { width: 'auto', padding: '10px 20px' }, onclick: async () => {
+      error.textContent = '';
+      if (!nameMatches(profile.display_name, typed.value)) { error.textContent = 'השם לא תואם'; return; }
+      go.disabled = true;
+      try { await resetUsageData(profile.id); box.remove(); toast('נתוני התרגול אופסו'); reload(); }
+      catch (e) { error.textContent = friendlyError(e); go.disabled = false; }
+    } }, 'איפוס לצמיתות');
+    const box = el('div', { class: 'chat-modal', role: 'dialog' }, el('div', { class: 'card chat-modal-card', style: { maxHeight: '85dvh', overflowY: 'auto' } },
+      el('b', { style: { fontSize: '20px' } }, `לאפס את נתוני התרגול של ${profile.display_name}?`),
+      el('p', { style: { margin: 0, textAlign: 'right' } }, 'יימחקו לצמיתות: ההתקדמות במילים ובתכנים, כל התרגולים והתוצאות שלהם. הרמות יחזרו ל-1, ו-XP, דרגה ורצף ימים יתאפסו, והמבחן ייעשה שוב.'),
+      el('p', { class: 'small muted', style: { margin: 0, textAlign: 'right' } }, `יישארו: הפרופיל (שם, אווטאר וקוד), הצ'אט, המשימות והאתגרים. נתוני הסרטונים נמחקים רק במכשיר הזה.`),
+      field(`כדי לאשר, כתוב את השם: ${profile.display_name}`, typed), error,
+      el('div', { style: { display: 'flex', gap: '10px', justifyContent: 'center' } }, go,
+        el('button', { class: 'btn btn-ghost', type: 'button', onclick: () => box.remove() }, 'ביטול'))));
+    document.body.append(box);
+  };
+  return el('div', { style: { textAlign: 'center' } },
+    el('button', { class: 'link-btn', type: 'button', style: { color: 'var(--red-ink)' }, onclick: open }, `איפוס נתוני תרגול של ${profile.display_name}`));
 }
 
 /** מחיקת פרופיל: כפתור קטן בתחתית, וחלון שדורש להקליד את שם הפרופיל לפני המחיקה. */

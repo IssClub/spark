@@ -1,7 +1,8 @@
 // app.js — נקודת הכניסה: מחליט איזה מסך להציג.
-import { el, render, loadingScreen, friendlyError } from './ui.js';
+import { el, render, loadingScreen, friendlyError, toast } from './ui.js';
 import { supabase } from './supabase.js';
 import { session, restoreSession, loadFamily, loadProfiles, getActiveProfile } from './auth.js';
+import { flushOutbox } from './data.js';
 import { loginScreen } from './screens/login.js';
 import { forgotScreen, resetScreen } from './screens/reset.js';
 import { parseAuthHash } from './signup-logic.js';
@@ -86,6 +87,15 @@ function go(name, params) {
   render(screen({ go }, params));
 }
 
+/** תוצאות תרגול שנשמרו במכשיר ולא הגיעו לשרת (תקלה או אין חיבור): שולחים ברקע, ומרעננים את הנתונים. */
+async function sendPending() {
+  try {
+    const n = await flushOutbox();
+    if (n) { await loadProfiles(); toast('התקדמות שנשמרה במכשיר נשלחה'); }
+  } catch { /* ננסה שוב בפעם הבאה */ }
+}
+addEventListener('online', sendPending);
+
 const safeGet = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
 
 async function start() {
@@ -104,6 +114,7 @@ async function start() {
     await loadFamily();
     if (!session.member) return safeGet(parentKey(session.user.id)) ? go('createFamily') : render(onboardingScreen({ go }, { flow: 'parent', next: 'createFamily' }));
     await loadProfiles();
+    sendPending();
     go(getActiveProfile() ? 'home' : 'profiles');
   } catch (e) {
     render(el('div', { class: 'screen center', style: { gap: '16px' } },

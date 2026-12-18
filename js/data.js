@@ -2,9 +2,13 @@
 import { supabase, run } from './supabase.js';
 import { session } from './auth.js';
 import { isGuest, guestStore, guestSaveSession, guestSavePlacement } from './guest.js';
+import { createOutbox, newId, pending, MAX_ATTEMPTS } from './outbox.js';
+import { RESET_PROFILE_FIELDS, RESET_SKILL, RESET_TABLES, localKeysFor } from './usage-reset.js';
 
 const familyId = () => session.member.family_id;
 const PAGE = 1000;
+const outbox = createOutbox(typeof localStorage !== 'undefined' ? localStorage : null);
+const inflight = new Set(); // סשנים שנשלחים כרגע (כדי לא לשלוח פעמיים במקביל)
 
 /** כל ההתקדמות של פרופיל, כ-Map לפי item_id (key של הפריט). */
 export async function loadProgress(profileId) {
@@ -38,14 +42,38 @@ export async function loadSkills(profileId) {
  */
 export async function saveSession(payload) {
   if (isGuest()) return guestSaveSession(payload);
+  // קודם לתור במכשיר, ורק אחר כך לשרת: אם השמירה נכשלת או שהאפליקציה נסגרת, התוצאות נשלחות בפתיחה הבאה
+  payload.outboxId ||= newId();
+  payload.familyId ||= familyId();
+  payload.queuedAt ||= Date.now();
+  outbox.put(payload);
+  inflight.add(payload.outboxId);
+  try { await runSave(payload, () => outbox.put(payload)); outbox.remove(payload.outboxId); } finally { inflight.delete(payload.outboxId); }
+}
+
+/** שולח מחדש סשנים שנשמרו במכשיר ולא הגיעו לשרת. מחזיר כמה נשלחו. נעצר בכשל הראשון (כנראה אין חיבור). */
+export async function flushOutbox() {
+  if (isGuest() || !session.member) return 0;
+  let sent = 0;
+  for (const p of pending(outbox.list(), familyId(), inflight)) {
+    inflight.add(p.outboxId); p.fromOutbox = true;
+    try { await runSave(p, () => outbox.put(p)); outbox.remove(p.outboxId); sent += 1; }
+    catch { p.attempts = (p.attempts || 0) + 1; if (p.attempts >= MAX_ATTEMPTS) outbox.remove(p.outboxId); else outbox.put(p); inflight.delete(p.outboxId); break; }
+    finally { inflight.delete(p.outboxId); }
+  }
+  return sent;
+}
+
+async function runSave(payload, checkpoint) {
   const saved = (payload.saved ||= {});
-  const fam = familyId();
+  const fam = payload.familyId || familyId();
   const pid = payload.profileId;
 
   if (!payload.sessionId) {
     const row = await run(supabase.from('sessions')
       .insert({ profile_id: pid, family_id: fam, started_at: payload.startedAt }).select('id').single());
     payload.sessionId = row.id;
+    checkpoint();
   }
 
   if (!saved.items && payload.itemRows.length) {
@@ -54,12 +82,14 @@ export async function saveSession(payload) {
       { onConflict: 'profile_id,item_id' },
     ));
     saved.items = true;
+    checkpoint();
   }
   if (!saved.results && payload.results.length) {
     await run(supabase.from('activity_results').insert(
       payload.results.map((r) => ({ ...r, session_id: payload.sessionId, profile_id: pid, family_id: fam })),
     ));
     saved.results = true;
+    checkpoint();
   }
   if (!saved.skills && payload.skills.length) {
     await run(supabase.from('skill_levels').upsert(
@@ -67,17 +97,21 @@ export async function saveSession(payload) {
       { onConflict: 'profile_id,skill' },
     ));
     saved.skills = true;
+    checkpoint();
   }
   if (!saved.session) {
     await run(supabase.from('sessions').update({
       ended_at: new Date().toISOString(), xp_earned: payload.xpEarned, summary: payload.summary,
     }).eq('id', payload.sessionId));
     saved.session = true;
+    checkpoint();
   }
   if (!saved.profile) {
-    await run(supabase.from('profiles').update(payload.profile).eq('id', pid));
     const local = session.profiles.find((p) => p.id === pid);
-    if (local) Object.assign(local, payload.profile);
+    // סשן ישן שנשלח מהתור: לא מורידים XP אם בשרת כבר יש יותר (סשנים חדשים יותר כבר נשמרו)
+    const stale = payload.fromOutbox && local && local.xp >= payload.profile.xp;
+    if (!stale) await run(supabase.from('profiles').update(payload.profile).eq('id', pid));
+    if (local && !stale) Object.assign(local, payload.profile);
     if (session.skills[pid]) for (const s of payload.skills) session.skills[pid][s.skill] = s.level;
     saved.profile = true;
   }
@@ -287,4 +321,23 @@ export async function setAvatar(profileId, avatar) {
   if (!rows.length) throw new Error('only the family admin can change the avatar');
   const local = session.profiles.find((p) => p.id === profileId);
   if (local) local.avatar = avatar;
+}
+
+// ---------- איפוס נתוני תרגול של פרופיל (מנהל משפחה בלבד) ----------
+/**
+ * מוחק את נתוני התרגול של הפרופיל: התקדמות, תוצאות, סשנים ותגים; מאפס רמות, XP, רצף ומבחן מיקום.
+ * הפרופיל נשאר. מנקה גם את הנתונים של הפרופיל במכשיר הזה (סרטונים, תור שליחה, הודעות שנקראו).
+ */
+export async function resetUsageData(profileId) {
+  if (isGuest()) throw new Error('only the family admin can reset');
+  if (session.member?.role !== 'admin') throw new Error('only the family admin can reset'); // מחיקת שורות מותרת במסד רק למנהל
+  for (const table of RESET_TABLES) await run(supabase.from(table).delete().eq('profile_id', profileId));
+  await run(supabase.from('skill_levels').update(RESET_SKILL).eq('profile_id', profileId));
+  const rows = await run(supabase.from('profiles').update(RESET_PROFILE_FIELDS).eq('id', profileId).select('id'));
+  if (!rows.length) throw new Error('only the family admin can reset');
+  const local = session.profiles.find((p) => p.id === profileId);
+  if (local) Object.assign(local, RESET_PROFILE_FIELDS);
+  if (session.skills[profileId]) for (const k of Object.keys(session.skills[profileId])) session.skills[profileId][k] = RESET_SKILL.level;
+  for (const p of outbox.list().filter((x) => x.profileId === profileId)) outbox.remove(p.outboxId);
+  try { for (const k of localKeysFor(profileId)) localStorage.removeItem(k); } catch { /* מצב פרטי */ }
 }
