@@ -1,0 +1,32 @@
+# בדיקות אוטומטיות על כל PR ועל כל דחיפה ל-main: בדיקות היחידה, ובדיקת תחביר של כל קבצי ה-JS (כמודולים).
+name: tests
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: התקנת ts-fsrs (הספרייה שהבדיקות טוענות; באפליקציה היא נטענת מ-CDN)
+        run: |
+          mkdir -p "$RUNNER_TEMP/fsrs" && cd "$RUNNER_TEMP/fsrs"
+          npm init -y >/dev/null
+          npm install ts-fsrs@6.0.1 --no-audit --no-fund
+      - name: בדיקת תחביר (מודולים)
+        run: |
+          fail=0
+          for f in js/*.js js/screens/*.js js/activities/*.js js/fx/*.js sw.js tools/loadtest/loadtest.mjs; do
+            node --experimental-default-type=module --check "$f" || fail=1
+          done
+          exit $fail
+      - name: בדיקות
+        run: TSFSRS_DIR="$RUNNER_TEMP/fsrs" node --test tests/*.mjs
