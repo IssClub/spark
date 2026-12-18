@@ -3,6 +3,7 @@ import { supabase, run } from './supabase.js';
 import { session } from './auth.js';
 import { isGuest, guestStore, guestSaveSession, guestSavePlacement } from './guest.js';
 import { createOutbox, newId, pending, MAX_ATTEMPTS } from './outbox.js';
+import { RESET_PROFILE_FIELDS, RESET_SKILL, RESET_TABLES, localKeysFor } from './usage-reset.js';
 
 const familyId = () => session.member.family_id;
 const PAGE = 1000;
@@ -320,4 +321,23 @@ export async function setAvatar(profileId, avatar) {
   if (!rows.length) throw new Error('only the family admin can change the avatar');
   const local = session.profiles.find((p) => p.id === profileId);
   if (local) local.avatar = avatar;
+}
+
+// ---------- איפוס נתוני תרגול של פרופיל (מנהל משפחה בלבד) ----------
+/**
+ * מוחק את נתוני התרגול של הפרופיל: התקדמות, תוצאות, סשנים ותגים; מאפס רמות, XP, רצף ומבחן מיקום.
+ * הפרופיל נשאר. מנקה גם את הנתונים של הפרופיל במכשיר הזה (סרטונים, תור שליחה, הודעות שנקראו).
+ */
+export async function resetUsageData(profileId) {
+  if (isGuest()) throw new Error('only the family admin can reset');
+  if (session.member?.role !== 'admin') throw new Error('only the family admin can reset'); // מחיקת שורות מותרת במסד רק למנהל
+  for (const table of RESET_TABLES) await run(supabase.from(table).delete().eq('profile_id', profileId));
+  await run(supabase.from('skill_levels').update(RESET_SKILL).eq('profile_id', profileId));
+  const rows = await run(supabase.from('profiles').update(RESET_PROFILE_FIELDS).eq('id', profileId).select('id'));
+  if (!rows.length) throw new Error('only the family admin can reset');
+  const local = session.profiles.find((p) => p.id === profileId);
+  if (local) Object.assign(local, RESET_PROFILE_FIELDS);
+  if (session.skills[profileId]) for (const k of Object.keys(session.skills[profileId])) session.skills[profileId][k] = RESET_SKILL.level;
+  for (const p of outbox.list().filter((x) => x.profileId === profileId)) outbox.remove(p.outboxId);
+  try { for (const k of localKeysFor(profileId)) localStorage.removeItem(k); } catch { /* מצב פרטי */ }
 }
