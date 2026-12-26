@@ -140,6 +140,9 @@ export function setBusy(button, busy, busyText) {
 export function friendlyError(e) {
   const msg = String(e?.message || e || '');
   if (/invalid login credentials/i.test(msg)) return 'אימייל או סיסמה שגויים';
+  if (/invalid or expired invite/i.test(msg)) return 'הקישור לא תקף, כבר נוצל או שפג תוקפו. בקש מההורה קישור חדש';
+  if (/anonymous sign-?ins? (are )?disabled/i.test(msg)) return 'ההצטרפות בקישור עוד לא פתוחה. פנה למנהל';
+  if (/user already belongs to a family/i.test(msg)) return 'המכשיר הזה כבר מחובר. התנתק קודם ונסה שוב';
   if (/email not confirmed/i.test(msg)) return 'האימייל עוד לא אומת. בדוק את המייל ולחץ על הקישור';
   if (/user already registered/i.test(msg)) return 'האימייל הזה כבר רשום. נסה להתחבר';
   if (/signups? (are )?(not allowed|disabled)/i.test(msg)) return 'ההרשמה עוד לא פתוחה. פנה למנהל';

@@ -2,7 +2,8 @@
 import { el, icons, loadingScreen, friendlyError, toast, field } from '../ui.js';
 import { avatarNode } from '../avatars.js';
 import { session, isAdmin, clearActiveProfile, getActiveProfile } from '../auth.js';
-import { loadReportData, listTasks, loadTaskContext, setTaskStatus, loadFamilyGoal, saveFamilyGoal, deleteProfile, isPlatformAdmin, setSkillLevel, requestPlacementRetest, resetUsageData } from '../data.js';
+import { loadReportData, listTasks, loadTaskContext, setTaskStatus, loadFamilyGoal, saveFamilyGoal, deleteProfile, isPlatformAdmin, setSkillLevel, requestPlacementRetest, resetUsageData, createChildInvite, revokeChildAccess } from '../data.js';
+import { inviteLink } from '../invite-logic.js';
 import { canDeleteProfile, nameMatches } from '../profile-delete.js';
 import { weekKey, defaultTarget, GOAL_STEP } from '../goal.js';
 import { evaluateTask, dueLabel } from '../tasks.js';
@@ -121,8 +122,40 @@ function childView({ profile, report: r, tasks }, go, reload) {
         : el('span', { class: 'small muted' }, 'עדיין לא נשלחו משימות.')),
     el('div', { class: 'small muted', style: { textAlign: 'center' } },
       `${profile.display_name}: רצף ${profile.current_streak} ימים · ${profile.xp} XP${r.accuracy !== null ? ` · הצלחה ${Math.round(r.accuracy * 100)}% השבוע` : ''}`),
+    inviteBlock(profile, reload),
     resetBlock(profile, reload),
     deleteBlock(profile, reload));
+}
+
+/** קישור לילד: יוצר קישור חד-פעמי לשליחה, ומאפשר לנתק את המכשיר המחובר. */
+function inviteBlock(profile, reload) {
+  if (!isAdmin() || profile.kind !== 'learner') return null;
+  const linked = !!profile.linked_user_id;
+  const out = el('div', { style: { display: 'flex', flexDirection: 'column', gap: '8px' } });
+  const create = async (btn) => {
+    btn.disabled = true;
+    try {
+      const link = inviteLink(location.href, await createChildInvite(profile.id));
+      const msg = `היי ${profile.display_name}! הנה הקישור ל-Spark, ללימוד אנגלית. פותחים אותו בטלפון ולוחצים "בוא נתחיל": ${link}`;
+      const box = el('input', { class: 'input ltr', type: 'text', readonly: true, value: link, onfocus: (e) => e.target.select() });
+      out.replaceChildren(
+        el('p', { class: 'small muted', style: { margin: 0 } }, 'הקישור עובד פעם אחת ותקף 7 ימים. שלח רק לילד.'), box,
+        el('div', { style: { display: 'flex', gap: '8px', flexWrap: 'wrap' } },
+          navigator.share && el('button', { class: 'btn-outline', type: 'button', onclick: () => navigator.share({ text: msg }).catch(() => {}) }, 'שיתוף'),
+          el('button', { class: 'btn-outline', type: 'button', onclick: async () => {
+            try { await navigator.clipboard.writeText(msg); toast('הועתק'); } catch { box.select(); toast('סמן והעתק ידנית'); }
+          } }, 'העתקה')));
+    } catch (e) { toast(friendlyError(e), { error: true }); btn.disabled = false; }
+  };
+  const makeBtn = el('button', { class: 'btn-outline', type: 'button', onclick: () => create(makeBtn) }, linked ? 'קישור חדש (מחליף את המכשיר המחובר)' : 'צור קישור לילד');
+  const revoke = linked && el('button', { class: 'link-btn', type: 'button', style: { color: 'var(--red-ink)' }, onclick: async () => {
+    if (!window.confirm(`לנתק את המכשיר של ${profile.display_name}?`)) return;
+    try { await revokeChildAccess(profile.id); toast('המכשיר נותק'); reload(); } catch (e) { toast(friendlyError(e), { error: true }); }
+  } }, 'נתק את המכשיר');
+  return el('div', { class: 'card', style: { display: 'flex', flexDirection: 'column', gap: '10px' } },
+    el('b', {}, 'המכשיר של ' + profile.display_name),
+    el('span', { class: 'small muted' }, linked ? 'מחובר מכשיר: הילד נכנס ישר לפרופיל שלו.' : 'עוד לא מחובר מכשיר. שלח לילד קישור, והוא ייכנס ישר לפרופיל שלו.'),
+    makeBtn, out, revoke);
 }
 
 /** כפתורי − ו+ לשינוי ידני של רמת מיומנות (קפיצה של 0.5). */

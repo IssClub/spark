@@ -59,6 +59,24 @@ export async function setNewPassword(password) {
   if (error) throw error;
 }
 
+/**
+ * הצטרפות ילד בקישור הזמנה: כניסה אנונימית ואז מימוש הקוד (קושר את החשבון לפרופיל).
+ * כשל במימוש מוחק את החשבון האנונימי שנוצר.
+ */
+export async function redeemInvite(token) {
+  const { data, error } = await supabase.auth.signInAnonymously();
+  if (error) throw error;
+  session.user = data.user;
+  try {
+    const { error: e2 } = await supabase.rpc('redeem_child_invite', { p_token: token });
+    if (e2) throw e2;
+  } catch (e) {
+    try { await supabase.auth.signOut(); } catch { /* ok */ }
+    session.user = null;
+    throw e;
+  }
+}
+
 export async function signOut() {
   try { await supabase.auth.signOut(); } catch (e) { /* ממשיכים ומנקים מקומית */ }
   session.user = null;
@@ -97,6 +115,8 @@ export async function loadProfiles() {
 }
 
 export const isAdmin = () => session.member?.role === 'admin';
+/** חשבון ילד (נכנס בקישור הזמנה): רואה רק את הפרופיל שלו. */
+export const isChild = () => session.member?.role === 'child';
 
 /** רמה כללית (מספר שלם 1–5) לתצוגה: ממוצע המיומנויות, מעוגל כלפי מטה. */
 export function overallLevel(profileId) {

@@ -1,6 +1,6 @@
 // תפריט (⋮) במסך הבית: מה שהיה מפוזר בתחתית המסך הראשי.
 import { el, icons } from '../ui.js';
-import { getActiveProfile, clearActiveProfile } from '../auth.js';
+import { getActiveProfile, clearActiveProfile, isChild } from '../auth.js';
 import { isGuest, exitGuest } from '../guest.js';
 import { APP_VERSION } from '../version.js';
 
@@ -15,10 +15,10 @@ export function menuScreen({ go }) {
       el('h1', { class: 'h2', style: { flex: 1 } }, 'תפריט')),
     guest
       ? row('יציאה ממצב אורח', '', () => { exitGuest(); go('login'); })
-      : row('החלפת פרופיל', '', () => { clearActiveProfile(); go('profiles'); }),
+      : !isChild() && row('החלפת פרופיל', '', () => { clearActiveProfile(); go('profiles'); }),
     !guest && row('שינוי אווטאר', 'בחירת דמות', () => go('avatarPick')),
     row('בחירת קול', 'קול ההקראה', () => go('voice')),
     !guest && row('איך זה עובד', 'הדרכה קצרה', () => go('onboarding', { flow: me.kind === 'parent' ? 'parent' : 'child', next: 'home' })),
-    !guest && row('מסך הורה', 'דורש קוד הורה', () => go('parentGate')),
+    !guest && !isChild() && row('מסך הורה', 'דורש קוד הורה', () => go('parentGate')),
     el('div', { class: 'small muted', style: { marginTop: 'auto', textAlign: 'center', opacity: .7 } }, `גרסה ${APP_VERSION}`));
 }

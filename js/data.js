@@ -269,7 +269,8 @@ export async function saveFamilyGoal(weekKey, target) {
 
 /** התשובות הנכונות של כל המשפחה מתחילת השבוע (שורות מקוצרות, לסיכום). */
 export async function loadWeekCorrect(weekStart) {
-  return run(supabase.from('activity_results').select('profile_id, items_correct').gte('created_at', weekStart.toISOString()).limit(5000));
+  // סיכום מהשרת לפי פרופיל (עובד גם לחשבון ילד, שאינו רואה תוצאות של אחרים)
+  return run(supabase.rpc('family_goal_progress', { p_since: weekStart.toISOString() }));
 }
 
 // ---------- מחיקת פרופיל ----------
@@ -340,4 +341,20 @@ export async function resetUsageData(profileId) {
   if (session.skills[profileId]) for (const k of Object.keys(session.skills[profileId])) session.skills[profileId][k] = RESET_SKILL.level;
   for (const p of outbox.list().filter((x) => x.profileId === profileId)) outbox.remove(p.outboxId);
   try { for (const k of localKeysFor(profileId)) localStorage.removeItem(k); } catch { /* מצב פרטי */ }
+}
+
+// ---------- קישור הזמנה לילד (מנהל בלבד) ----------
+/** יוצר קוד הזמנה חד-פעמי (תקף 7 ימים) לפרופיל ילד. הקוד מוחזר פעם אחת בלבד. */
+export async function createChildInvite(profileId) {
+  const { data, error } = await supabase.rpc('create_child_invite', { p_profile_id: profileId });
+  if (error) throw error;
+  return data;
+}
+
+/** מנתק את המכשיר המחובר של הילד (הקישור הבא יתחבר שוב). */
+export async function revokeChildAccess(profileId) {
+  const { error } = await supabase.rpc('revoke_child_access', { p_profile_id: profileId });
+  if (error) throw error;
+  const local = session.profiles.find((p) => p.id === profileId);
+  if (local) local.linked_user_id = null;
 }
