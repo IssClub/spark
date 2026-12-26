@@ -1,7 +1,7 @@
 // app.js — נקודת הכניסה: מחליט איזה מסך להציג.
 import { el, render, loadingScreen, friendlyError, toast } from './ui.js';
 import { supabase } from './supabase.js';
-import { session, restoreSession, loadFamily, loadProfiles, getActiveProfile } from './auth.js';
+import { session, restoreSession, loadFamily, loadProfiles, getActiveProfile, setActiveProfile, isChild } from './auth.js';
 import { flushOutbox } from './data.js';
 import { loginScreen } from './screens/login.js';
 import { forgotScreen, resetScreen } from './screens/reset.js';
@@ -36,6 +36,8 @@ import { avatarPickScreen } from './screens/avatar-pick.js';
 import { videosScreen } from './screens/videos.js';
 import { videoApproveScreen } from './screens/video-approve.js';
 import { fxDemoScreen } from './screens/fx-demo.js';
+import { joinScreen, disconnectedScreen } from './screens/join.js';
+import { parseInviteToken } from './invite-logic.js';
 
 const screens = {
   login: loginScreen,
@@ -110,11 +112,23 @@ async function start() {
     }
     if (link.error) return render(forgotScreen({ go }, { notice: 'הקישור פג תוקף או כבר נוצל. בקש קישור חדש.' }));
     await restoreSession();
+    // קישור הזמנה לילד: ?join=<קוד>
+    const joinToken = parseInviteToken(new URLSearchParams(location.search).get('join'));
+    if (joinToken) return render(joinScreen({ go }, { token: joinToken, hadSession: !!session.user }));
     if (!session.user) return go('login');
     await loadFamily();
+    // חשבון אנונימי בלי משפחה = ילד שההורה ניתק: לא מציגים לו הרשמת הורה
+    if (!session.member && session.user.is_anonymous) return render(disconnectedScreen({ go }));
     if (!session.member) return safeGet(parentKey(session.user.id)) ? go('createFamily') : render(onboardingScreen({ go }, { flow: 'parent', next: 'createFamily' }));
     await loadProfiles();
     sendPending();
+    // ילד: נכנס ישר לפרופיל המקושר אליו (בלי בחירת פרופיל וקוד)
+    if (isChild()) {
+      const mine = session.profiles.find((p) => p.linked_user_id === session.user.id);
+      if (!mine) return render(disconnectedScreen({ go }));
+      setActiveProfile(mine.id);
+      return go('home');
+    }
     go(getActiveProfile() ? 'home' : 'profiles');
   } catch (e) {
     render(el('div', { class: 'screen center', style: { gap: '16px' } },
